@@ -1,0 +1,24 @@
+Nucleus · Lean 4.35.0 and mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+lean -j2 -DwarningAsError=true -o PrimeFirst.olean PrimeFirst.lean
+leanchecker PrimeFirst
+'PrimeFirst.reserve_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.endpoint_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.bucket_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.separate_buckets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.cell_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.cell_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.matched_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.exact_unpaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.eventual_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.eventual_exact_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.unpaid_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.unreserved_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.outer_side_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.eventually_pays_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.signed_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.unpaid_prime_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.unpaid_bound_without_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.slots_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.reserved_left_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFirst.prime_first_routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PrimeFirst 5001f91f2af420d7aa28460c01c49a397324231133ce5a3a1cf4d8d5c5219417

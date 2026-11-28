@@ -1,0 +1,5 @@
+SageMath 10.9 on Nucleus
+Explicit rational endpoint ledger verified for every t from 1 through 200
+{'start': 6494029, 'length': 2548, 'prime_range': [210987, 211065], 'prime_start': 210987, 'reserve_range': [246460, 246590], 'minimum_slack': [12510, 13101], 'matched_outer_enclosure': [233332, 233488], 'signed_range': [512.83876373, 596.608042376], 'unpaid_positive': [512.83876373, 596.608042376], 'seed_interval': [596.608042375, 596.608042376]}
+{'start': 246928484461, 'length': 496918, 'prime_range': [4762541983, 4762551059], 'prime_start': 4762541983, 'reserve_range': [9382146599, 9382165256], 'minimum_slack': [498358112, 498322633], 'matched_outer_enclosure': [8883026221, 8883806463], 'signed_range': [-35698.044538253, -35043.815411718], 'unpaid_positive': [0.0, 0.0], 'seed_interval': [-35423.742620942, -35423.742620941]}
+PASS
