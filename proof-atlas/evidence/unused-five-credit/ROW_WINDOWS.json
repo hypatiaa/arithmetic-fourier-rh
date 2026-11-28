@@ -1,0 +1,272 @@
+[
+  {
+    "cutoffs": [
+      6494029,
+      6496576
+    ],
+    "B": 2548,
+    "prime_rows": 167,
+    "common_multiplier": 1,
+    "micro_units_per_weight": 1000000,
+    "prime_demand": [
+      42313651043,
+      42374847327
+    ],
+    "stages": {
+      "2": {
+        "columns": 90,
+        "weight": [
+          22945703722,
+          22978159363
+        ],
+        "cumulative_margin": [
+          -19429143605,
+          -19335491680
+        ],
+        "minimum_row_margin": -132030958,
+        "maximum_row_margin": -97103199
+      },
+      "3": {
+        "columns": 64,
+        "weight": [
+          16310667388,
+          16334238260
+        ],
+        "cumulative_margin": [
+          -3118476217,
+          -3001253420
+        ],
+        "minimum_row_margin": -29220166,
+        "maximum_row_margin": -7296133
+      },
+      "5": {
+        "columns": 43,
+        "weight": [
+          10893588765,
+          10907104604
+        ],
+        "cumulative_margin": [
+          7775112548,
+          7905851184
+        ],
+        "minimum_row_margin": 32162493,
+        "maximum_row_margin": 63039189
+      },
+      "35": {
+        "columns": 9,
+        "weight": [
+          2290663351,
+          2294113483
+        ],
+        "cumulative_margin": [
+          5480999065,
+          5615187833
+        ],
+        "minimum_row_margin": 19009331,
+        "maximum_row_margin": 47105373
+      },
+      "210": {
+        "columns": 1,
+        "weight": [
+          232674606,
+          232841524
+        ],
+        "cumulative_margin": [
+          5248157541,
+          5382513227
+        ],
+        "minimum_row_margin": 17986522,
+        "maximum_row_margin": 46104730
+      }
+    },
+    "example": {
+      "prime": 1277,
+      "extra_demand": "[15.63214995002485563738119636497315078 +/- 1.41e-36]",
+      "first_endpoint": 1415,
+      "first_endpoint_credit_remaining": "[0.229451383171915316057524959901146 +/- 5.92e-34]",
+      "last_endpoint": 1765,
+      "last_endpoint_payment_after_entering": "[0.440123781239056049243191285173407 +/- 3.71e-34]",
+      "last_endpoint_unused": "[1.799317114983420531188779801557897 +/- 6.24e-34]"
+    }
+  },
+  {
+    "cutoffs": [
+      246928484461,
+      246928492560
+    ],
+    "B": 496918,
+    "prime_rows": 19383,
+    "common_multiplier": 1,
+    "micro_units_per_weight": 1000000,
+    "prime_demand": [
+      570427299888305,
+      570427362424810
+    ],
+    "stages": {
+      "2": {
+        "columns": 10248,
+        "weight": [
+          301596218499481,
+          301596256744868
+        ],
+        "cumulative_margin": [
+          -268831143925329,
+          -268831043143437
+        ],
+        "minimum_row_margin": -15287309918,
+        "maximum_row_margin": -11746592703
+      },
+      "3": {
+        "columns": 7051,
+        "weight": [
+          207540516518216,
+          207540541296846
+        ],
+        "cumulative_margin": [
+          -61290627407113,
+          -61290501846591
+        ],
+        "minimum_row_margin": -3538540792,
+        "maximum_row_margin": -2657388280
+      },
+      "5": {
+        "columns": 4435,
+        "weight": [
+          130529173511787,
+          130529189839577
+        ],
+        "cumulative_margin": [
+          69238546104674,
+          69238687992986
+        ],
+        "minimum_row_margin": 3038681562,
+        "maximum_row_margin": 3961260641
+      },
+      "35": {
+        "columns": 761,
+        "weight": [
+          22416270875079,
+          22416272439074
+        ],
+        "cumulative_margin": [
+          46822273665600,
+          46822417117907
+        ],
+        "minimum_row_margin": 2052135284,
+        "maximum_row_margin": 2693757716
+      },
+      "210": {
+        "columns": 156,
+        "weight": [
+          4598557463345,
+          4598560803596
+        ],
+        "cumulative_margin": [
+          42223712862004,
+          42223859654562
+        ],
+        "minimum_row_margin": 1850046771,
+        "maximum_row_margin": 2434078894
+      }
+    },
+    "example": {
+      "prime": 248461,
+      "extra_demand": "[1485.48116192444371458806032850448634 +/- 7.88e-33]",
+      "first_endpoint": 344105,
+      "first_endpoint_credit_remaining": "[0.41607898924986289618771766638 +/- 4.20e-30]",
+      "last_endpoint": 386315,
+      "last_endpoint_payment_after_entering": "[0.80553736138680328753846140667 +/- 2.82e-30]",
+      "last_endpoint_unused": "[0.92621149630059086587181592685 +/- 2.64e-30]"
+    }
+  },
+  {
+    "cutoffs": [
+      246928492561,
+      246928981378
+    ],
+    "B": 496919,
+    "prime_rows": 19384,
+    "common_multiplier": 1,
+    "micro_units_per_weight": 1000000,
+    "prime_demand": [
+      570475359198408,
+      570479594717353
+    ],
+    "stages": {
+      "2": {
+        "columns": 10248,
+        "weight": [
+          301608370898105,
+          301610685614300
+        ],
+        "cumulative_margin": [
+          -268871223819248,
+          -268864673584108
+        ],
+        "minimum_row_margin": -15288907371,
+        "maximum_row_margin": -11747192837
+      },
+      "3": {
+        "columns": 7051,
+        "weight": [
+          207548900921128,
+          207550467484799
+        ],
+        "cumulative_margin": [
+          -61322322898120,
+          -61314206099309
+        ],
+        "minimum_row_margin": -3540768558,
+        "maximum_row_margin": -2657959179
+      },
+      "5": {
+        "columns": 4435,
+        "weight": [
+          130534478977696,
+          130535438113859
+        ],
+        "cumulative_margin": [
+          69212156079576,
+          69221232014550
+        ],
+        "minimum_row_margin": 3037935012,
+        "maximum_row_margin": 3959875186
+      },
+      "35": {
+        "columns": 761,
+        "weight": [
+          22417180866599,
+          22417346848275
+        ],
+        "cumulative_margin": [
+          46794809231301,
+          46804051147951
+        ],
+        "minimum_row_margin": 2051385254,
+        "maximum_row_margin": 2692372173
+      },
+      "210": {
+        "columns": 156,
+        "weight": [
+          4598736165185,
+          4598778781784
+        ],
+        "cumulative_margin": [
+          42196030449517,
+          42205314982766
+        ],
+        "minimum_row_margin": 1849296026,
+        "maximum_row_margin": 2432693333
+      }
+    },
+    "example": {
+      "prime": 248461,
+      "extra_demand": "[1485.48129971837820480665450321507479 +/- 5.45e-33]",
+      "first_endpoint": 344315,
+      "first_endpoint_credit_remaining": "[0.37417994412920931929658047889 +/- 2.14e-30]",
+      "last_endpoint": 386335,
+      "last_endpoint_payment_after_entering": "[1.36365843926780067246097806324 +/- 2.75e-30]",
+      "last_endpoint_unused": "[0.36787148575450122604280102634 +/- 5.02e-30]"
+    }
+  }
+]

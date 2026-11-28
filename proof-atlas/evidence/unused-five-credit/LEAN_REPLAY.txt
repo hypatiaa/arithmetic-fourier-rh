@@ -1,0 +1,12 @@
+Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+lean -j2 -DwarningAsError=true and independent leanchecker on each built module.
+PASS FiveCredit 556d57cbb50fd5d58cd3ccb097239355542042953f723cc738451c8c9616ca8e
+'FiveCredit.disjoint_cores' depends on axioms: [propext, Quot.sound]
+'FiveCredit.selected_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveCredit.full_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveCredit.unpaid_less_unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveCredit.first_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveCredit.second_coefficient_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveCredit.full_upper_iff_signed_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeOffsets.full_absolute_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FiveCreditAudit 9517c540c107496982e660f8cfa65f8fa49c54f6ddb55a35160c6f8b3c48a9af
