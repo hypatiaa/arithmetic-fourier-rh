@@ -74,6 +74,7 @@ Object.entries({cLocal:[1.78,-.67,-.10],cCert:[1.55,-.69,-.35],cShort:[1.37,-.52
 Object.entries({dGrade:[2.18,-.65,-.30],dKer:[2.02,-.47,.12],dBound:[1.90,-.22,.52],dGap:[1.73,.02,.92],dImp:[1.40,.35,1.00],
   dLifo:[2.20,-.84,.71],dMatch:[2.18,-.62,1.01],dObstruct:[1.98,-.40,1.20],dCharGap:[1.72,-.19,1.43],dChars:[1.38,.05,1.36]}).forEach(([id,p])=>put(id,p));
 put("mRestore",[1.59,.16,.71]);
+chain("Fourth moment and the first signed row",[[.49,.28,.20],[.13,.52,.47],[-.22,.76,.68],[-.47,.96,.80],[-.73,1.13,.91]]);
 if(pos.size!==nodes.size)throw Error("Missing graph coordinates: "+[...nodes.keys()].filter(k=>!pos.has(k)).join(", "));
 const anchors=new Set(["riemannHypothesis","allChi","wWilson","FourierHelix.phase","variantHat","gap","band","norm","fid","RH","Deduction.ch_core",R["Zero-detection branch"].steps[0],"ZMod.wilsons_lemma"]);
 const comparisons=new Set();
