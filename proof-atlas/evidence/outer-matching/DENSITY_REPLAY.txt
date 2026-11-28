@@ -1,0 +1,13 @@
+Lean 4.35.0 (eb6cafb7290e8bd5f2937522d8d804f58f02bafc), Nucleus
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Verified.olean SHA-256 34bc69a105f1084ee8b6c77119632bae8c17f22669b36c84dcd5743172fff649
+Source SHA-256 after compilation and leanchecker replay
+PASS OuterMatching 3b7e8036a4c22976794b71a4683f98ad8e4a3872f5f67a8ed82eaa5955eff4e5
+PASS GarciaPairs 6db41ee40041a7da9db5f1651a269c7a5a7cb6a05add9cc41ab599e3f958ae60
+PASS SquarefreeBase c8c0e724ba37dda3bc4bef10267a0d77f3e6befa28c098ee48cddd68ac7dd797
+PASS CoprimeSquarefree affc9c3654f00043861de95fd85b547f1aef71388c6589f5fbb968c625be7e0b
+'OuterDensity.harmonic_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuterDensity.exchange_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuterDensity.unconditional_deficit_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuterDensity.eventually_three_percent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OuterDensity 299ffb079441f1914eb4066e5b1a0a7ddf8b6436fa37dd8b89cd419807f0a9e7
