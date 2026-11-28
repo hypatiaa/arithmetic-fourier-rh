@@ -1,0 +1,12 @@
+Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+lean -j2 -DwarningAsError=true -o Downstream.olean Downstream.lean
+leanchecker Downstream
+'HardPair.Downstream.scalar_remainder_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.upper_remainder_iff_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.zero_free_of_upper_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.upper_remainder_iff_riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.riemannHypothesis_of_upper_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.signedRow_eq_S_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.remainder_power_iff_S_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.remainder_bounds_iff_riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Downstream d3d2c0d834dec7db313aace019af0ea564d8233e7072614e38695cafd6e3c22a

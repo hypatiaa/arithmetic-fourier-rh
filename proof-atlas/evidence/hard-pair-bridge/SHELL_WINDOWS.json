@@ -1,0 +1,47 @@
+[
+  {
+    "B": 2548,
+    "cutoffs": [
+      6492304,
+      6497400
+    ],
+    "shell_size": 5097,
+    "anchor": 6494029,
+    "mean_Q_lower": -635,
+    "mean_Q_upper": -545,
+    "band_scale": 25,
+    "left_mu": -1,
+    "right_mu": -1,
+    "twice_band_form": 17
+  },
+  {
+    "B": 496918,
+    "cutoffs": [
+      246927498724,
+      246928492560
+    ],
+    "shell_size": 993837,
+    "anchor": 246928484461,
+    "mean_Q_lower": 34396,
+    "mean_Q_upper": 35057,
+    "band_scale": 4969,
+    "left_mu": -49,
+    "right_mu": -24,
+    "twice_band_form": 24917
+  },
+  {
+    "B": 496919,
+    "cutoffs": [
+      246928492561,
+      246929486399
+    ],
+    "shell_size": 993839,
+    "anchor": 246928484461,
+    "mean_Q_lower": 34573,
+    "mean_Q_upper": 35234,
+    "band_scale": 4969,
+    "left_mu": -49,
+    "right_mu": -24,
+    "twice_band_form": 24917
+  }
+]

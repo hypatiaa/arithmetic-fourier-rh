@@ -1,0 +1,31 @@
+Lean 4.35.0 / mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Kernel replay with lean -j2 -DwarningAsError=true and leanchecker for each module; SHA-256 below.
+PASS QuadraticBridge 0b10980e01b181fbfbe502b125b938e81a16f1719c38718c948c156ce6dd7faa
+PASS Downstream d3d2c0d834dec7db313aace019af0ea564d8233e7072614e38695cafd6e3c22a
+PASS SquareShell 3e3924c4d715ab9179b96251a3d7b9205cbae5780bb036bf491f57f1e0b8ffe7
+PASS ShellRamp 5565e4b70bf02120f638802975bb770bbb1fcbdfdff7bef041ab222c72fca359
+'QuadraticBridge.full_signed_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.lower_quadratic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.two_band_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.balanced_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.signedRow_eq_S_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.scalar_remainder_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.remainder_power_iff_S_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.remainder_bounds_iff_riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.upper_remainder_iff_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.zero_free_of_upper_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.upper_remainder_iff_riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.Downstream.riemannHypothesis_of_upper_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.SquareShell.abs_coefficient_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.SquareShell.row_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.SquareShell.one_sample_per_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.SquareShell.averaged_lower_iff_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.SquareShell.rh_of_shell_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.ShellRamp.count_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.ShellRamp.kernel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.ShellRamp.full_shell_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.ShellRamp.rh_of_ramp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.ShellRamp.mean_tracks_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.ShellRamp.mean_iff_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardPair.ShellRamp.mean_lower_iff_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ShellAudit 04c0d849bd3e141a4ac0d0a626c27d1981b096d08100436d3b5c69783e0519a1
