@@ -1,0 +1,5 @@
+SageMath 10.9, Nucleus
+Direct edge and wheel checks passed through 1599
+{'start': 6494029, 'cutoffs': 2548, 'pairs_start': 4511, 'pairs_min': 4510, 'pairs_max': 4514, 'unpaid_min': 229415, 'unpaid_max': 229494, 'isolated_negative_min': 69131, 'any_shared_factor_unpaid_min': 69623}
+{'start': 246928484461, 'cutoffs': 496918, 'pairs_start': 171457562, 'pairs_min': 171457561, 'pairs_max': 171457906, 'unpaid_min': 8711568659, 'unpaid_max': 8712348558, 'isolated_negative_min': 1574149667, 'any_shared_factor_unpaid_min': 1573351724}
+complete
