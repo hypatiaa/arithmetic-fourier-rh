@@ -1,0 +1,425 @@
+[
+  {
+    "cutoffs": [
+      6494029,
+      6496576
+    ],
+    "B": 2548,
+    "primes": 167,
+    "first_fully_covering_bucket": 5,
+    "prime_demand": [
+      42313.651043,
+      42374.847327
+    ],
+    "ledger": [
+      {
+        "least_factor": 2,
+        "columns": 90,
+        "capacity": [
+          22945.703722,
+          22978.159363
+        ],
+        "spent": [
+          22945.703722,
+          22978.159363
+        ],
+        "minimum_row_margin": -132.030958,
+        "maximum_row_margin": -97.103199
+      },
+      {
+        "least_factor": 3,
+        "columns": 64,
+        "capacity": [
+          16310.667388,
+          16334.23826
+        ],
+        "spent": [
+          16310.667388,
+          16334.23826
+        ],
+        "minimum_row_margin": -29.220166,
+        "maximum_row_margin": -7.296133
+      },
+      {
+        "least_factor": 5,
+        "columns": 43,
+        "capacity": [
+          10893.588765,
+          10907.104604
+        ],
+        "spent": [
+          3001.25342,
+          3118.476217
+        ],
+        "minimum_row_margin": 32.162493,
+        "maximum_row_margin": 63.039189
+      },
+      {
+        "least_factor": 7,
+        "columns": 30,
+        "capacity": [
+          7628.113817,
+          7635.915783
+        ],
+        "spent": [
+          0.0,
+          0.0
+        ],
+        "minimum_row_margin": 72.448653,
+        "maximum_row_margin": 111.381191
+      },
+      {
+        "least_factor": 11,
+        "columns": 20,
+        "capacity": [
+          5061.365698,
+          5069.80458
+        ],
+        "spent": [
+          0.0,
+          0.0
+        ],
+        "minimum_row_margin": 100.211645,
+        "maximum_row_margin": 145.288434
+      },
+      {
+        "least_factor": 0,
+        "columns": 93,
+        "capacity": [
+          23455.992138,
+          23492.511432
+        ],
+        "spent": [
+          0.0,
+          0.0
+        ],
+        "minimum_row_margin": 218.816831,
+        "maximum_row_margin": 302.383109
+      },
+      {
+        "least_factor": -1,
+        "columns": 44,
+        "capacity": [
+          11033.517459,
+          11049.982879
+        ],
+        "spent": [
+          0.0,
+          0.0
+        ],
+        "minimum_row_margin": 274.3992,
+        "maximum_row_margin": 373.292897
+      }
+    ],
+    "example_at_start": {
+      "anchor": 1277,
+      "demand": "[271.726121139731792341646585179758207 +/- 5.74e-34]",
+      "last_endpoint": 1415,
+      "last_factors": [
+        5,
+        283
+      ],
+      "last_payment": "[1.848956048040808710653261118836724 +/- 3.83e-34]",
+      "last_capacity": "[2.078407431212724026710786078737869499 +/- 4.10e-37]"
+    },
+    "gcd_two": {
+      "primes": 90,
+      "semiprimes": 35,
+      "capacity": [
+        4807.333257,
+        4815.642689
+      ],
+      "spent": 0
+    },
+    "unused_235_lower": 7775,
+    "A_lower": -39,
+    "A_upper": -36,
+    "diag_lower": 1323,
+    "diag_upper": 6096,
+    "full_R_upper": -648,
+    "full_R_lower": -5512,
+    "complement_235_less_square_lower": 2263
+  },
+  {
+    "cutoffs": [
+      246928484461,
+      246928492560
+    ],
+    "B": 496918,
+    "primes": 19383,
+    "first_fully_covering_bucket": 5,
+    "prime_demand": [
+      570427299.888305,
+      570427362.42481
+    ],
+    "ledger": [
+      {
+        "least_factor": 2,
+        "columns": 10248,
+        "capacity": [
+          301596218.499481,
+          301596256.744868
+        ],
+        "spent": [
+          301596218.499481,
+          301596256.744868
+        ],
+        "minimum_row_margin": -15287.309918,
+        "maximum_row_margin": -11746.592703
+      },
+      {
+        "least_factor": 3,
+        "columns": 7051,
+        "capacity": [
+          207540516.518216,
+          207540541.296846
+        ],
+        "spent": [
+          207540516.518216,
+          207540541.296846
+        ],
+        "minimum_row_margin": -3538.540792,
+        "maximum_row_margin": -2657.38828
+      },
+      {
+        "least_factor": 5,
+        "columns": 4435,
+        "capacity": [
+          130529173.511787,
+          130529189.839577
+        ],
+        "spent": [
+          61290501.846591,
+          61290627.407113
+        ],
+        "minimum_row_margin": 3038.681562,
+        "maximum_row_margin": 3961.260641
+      },
+      {
+        "least_factor": 7,
+        "columns": 3252,
+        "capacity": [
+          95753780.350889,
+          95753795.788554
+        ],
+        "spent": [
+          0.0,
+          0.0
+        ],
+        "minimum_row_margin": 7234.337389,
+        "maximum_row_margin": 9392.149083
+      },
+      {
+        "least_factor": 11,
+        "columns": 2164,
+        "capacity": [
+          63696240.162296,
+          63696244.563422
+        ],
+        "spent": [
+          0.0,
+          0.0
+        ],
+        "minimum_row_margin": 10022.996532,
+        "maximum_row_margin": 13003.927569
+      },
+      {
+        "least_factor": 0,
+        "columns": 24900,
+        "capacity": [
+          731992026.527058,
+          731992113.755331
+        ],
+        "spent": [
+          0.0,
+          0.0
+        ],
+        "minimum_row_margin": 41923.069245,
+        "maximum_row_margin": 54598.793077
+      },
+      {
+        "least_factor": -1,
+        "columns": 23474,
+        "capacity": [
+          688965933.61112,
+          688966014.939117
+        ],
+        "spent": [
+          0.0,
+          0.0
+        ],
+        "minimum_row_margin": 71778.972245,
+        "maximum_row_margin": 93801.815455
+      }
+    ],
+    "example_at_start": {
+      "anchor": 248461,
+      "demand": "[31409.34199383723543181611901050971 +/- 5.90e-30]",
+      "last_endpoint": 344105,
+      "last_factors": [
+        5,
+        68821
+      ],
+      "last_payment": "[1.83476177144093111254418477066 +/- 6.99e-30]",
+      "last_capacity": "[2.250840760690794008731902437043084781 +/- 4.19e-37]"
+    },
+    "gcd_two": {
+      "primes": 10248,
+      "semiprimes": 3763,
+      "capacity": [
+        58549723.879812,
+        58549736.41668
+      ],
+      "spent": 0
+    },
+    "unused_235_lower": 69238546,
+    "A_lower": -181,
+    "A_upper": -178,
+    "diag_lower": 258607,
+    "diag_upper": 1185482,
+    "full_R_upper": -293288,
+    "full_R_lower": -1220825,
+    "complement_235_less_square_lower": 68017721
+  },
+  {
+    "cutoffs": [
+      246928492561,
+      246928981378
+    ],
+    "B": 496919,
+    "primes": 19384,
+    "first_fully_covering_bucket": 5,
+    "prime_demand": [
+      570475359.198408,
+      570479594.717353
+    ],
+    "ledger": [
+      {
+        "least_factor": 2,
+        "columns": 10248,
+        "capacity": [
+          301608370.898105,
+          301610685.6143
+        ],
+        "spent": [
+          301608370.898105,
+          301610685.6143
+        ],
+        "minimum_row_margin": -15288.907371,
+        "maximum_row_margin": -11747.192837
+      },
+      {
+        "least_factor": 3,
+        "columns": 7051,
+        "capacity": [
+          207548900.921128,
+          207550467.484799
+        ],
+        "spent": [
+          207548900.921128,
+          207550467.484799
+        ],
+        "minimum_row_margin": -3540.768558,
+        "maximum_row_margin": -2657.959179
+      },
+      {
+        "least_factor": 5,
+        "columns": 4435,
+        "capacity": [
+          130534478.977696,
+          130535438.113859
+        ],
+        "spent": [
+          61314206.099309,
+          61322322.89812
+        ],
+        "minimum_row_margin": 3037.935012,
+        "maximum_row_margin": 3959.875186
+      },
+      {
+        "least_factor": 7,
+        "columns": 3252,
+        "capacity": [
+          95757629.806962,
+          95758377.181486
+        ],
+        "spent": [
+          0.0,
+          0.0
+        ],
+        "minimum_row_margin": 7233.60457,
+        "maximum_row_margin": 9390.833378
+      },
+      {
+        "least_factor": 11,
+        "columns": 2164,
+        "capacity": [
+          63698766.885341,
+          63699297.110923
+        ],
+        "spent": [
+          0.0,
+          0.0
+        ],
+        "minimum_row_margin": 10022.051048,
+        "maximum_row_margin": 13002.626671
+      },
+      {
+        "least_factor": 0,
+        "columns": 24900,
+        "capacity": [
+          732021469.125957,
+          732027006.330153
+        ],
+        "spent": [
+          0.0,
+          0.0
+        ],
+        "minimum_row_margin": 41921.439797,
+        "maximum_row_margin": 54597.672763
+      },
+      {
+        "least_factor": -1,
+        "columns": 23474,
+        "capacity": [
+          688993534.229075,
+          688998681.49285
+        ],
+        "spent": [
+          0.0,
+          0.0
+        ],
+        "minimum_row_margin": 71777.081516,
+        "maximum_row_margin": 93800.853785
+      }
+    ],
+    "example_at_start": {
+      "anchor": 248461,
+      "demand": "[31411.63475008652343705044421099055 +/- 2.26e-30]",
+      "last_endpoint": 344315,
+      "last_factors": [
+        5,
+        68863
+      ],
+      "last_payment": "[1.87376340304849424853653017435 +/- 6.34e-30]",
+      "last_capacity": "[2.247943347177703567833110653244882533 +/- 5.06e-37]"
+    },
+    "gcd_two": {
+      "primes": 10248,
+      "semiprimes": 3763,
+      "capacity": [
+        58549535.904571,
+        58549970.805995
+      ],
+      "spent": 0
+    },
+    "unused_235_lower": 69212156,
+    "A_lower": -194,
+    "A_upper": -191,
+    "diag_lower": 258608,
+    "diag_upper": 1185484,
+    "full_R_upper": -293263,
+    "full_R_lower": -1220801,
+    "complement_235_less_square_lower": 67991355
+  }
+]

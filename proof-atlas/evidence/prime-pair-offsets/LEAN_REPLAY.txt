@@ -1,0 +1,15 @@
+Lean 4.35.0 | mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+lean -j2 -DwarningAsError=true followed by leanchecker on the built module
+PASS PrimeOffsets 139c9233bfda80d2f7b728cf610ac3923626fe6a557a839a1e80762c665a5511
+'PrimeOffsets.payer_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeOffsets.row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeOffsets.fractional_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeOffsets.eventually_row_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeOffsets.eventually_unpaid_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeOffsets.unpaid_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeOffsets.full_remainder_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeOffsets.eventually_complement_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeOffsets.three_bucket_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeOffsets.eventual_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeOffsets.full_absolute_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PrimeOffsetsAudit 8d3893af7b0282b2a408da539523175b8be7f132b1688fa06df5df5a6c023ae1
