@@ -1,0 +1,56 @@
+[
+  {
+    "B": 2548,
+    "window": [
+      6494029,
+      6496576
+    ],
+    "diagonal_integers": [
+      3042,
+      3725
+    ],
+    "whole_shell_diagonal": [
+      2744,
+      4015
+    ],
+    "previous_signed_row_upper": 597,
+    "previous_A_lower": -39,
+    "independent_full_R_upper": -2367
+  },
+  {
+    "B": 496918,
+    "window": [
+      246928484461,
+      246928492560
+    ],
+    "diagonal_integers": [
+      646717,
+      665400
+    ],
+    "whole_shell_diagonal": [
+      646210,
+      665907
+    ],
+    "previous_signed_row_upper": -35043,
+    "previous_A_lower": -181,
+    "independent_full_R_upper": -681398
+  },
+  {
+    "B": 496919,
+    "window": [
+      246928492561,
+      246928981378
+    ],
+    "diagonal_integers": [
+      646422,
+      665650
+    ],
+    "whole_shell_diagonal": [
+      646151,
+      665910
+    ],
+    "previous_signed_row_upper": -35043,
+    "previous_A_lower": -194,
+    "independent_full_R_upper": -681077
+  }
+]

@@ -1,0 +1,113 @@
+[
+  {
+    "B": 2548,
+    "P": 2,
+    "first_prime": 619,
+    "last_prime": 631,
+    "Q": "-567299/180180",
+    "first_completed_squares": "10",
+    "reduced_after_first": "-2369099/180180",
+    "whole_shell": {
+      "cutoffs": [
+        6492304,
+        6497400
+      ],
+      "diagonal_e8": [
+        1168037664,
+        1173881010
+      ],
+      "minus_Q_minus_diagonal_e8": [
+        -859029751,
+        -853186404
+      ]
+    },
+    "window": {
+      "cutoffs": [
+        6494029,
+        6496576
+      ],
+      "diagonal_e8": [
+        1170015641,
+        1172936168
+      ],
+      "minus_Q_minus_diagonal_e8": [
+        -858084908,
+        -855164381
+      ]
+    }
+  },
+  {
+    "B": 496918,
+    "P": 327,
+    "first_prime": 120539,
+    "last_prime": 124213,
+    "Q": "-6740079419/80080",
+    "first_completed_squares": "534645/2",
+    "reduced_after_first": "-28147265219/80080",
+    "whole_shell": {
+      "cutoffs": [
+        246927498724,
+        246928492560
+      ],
+      "diagonal_e8": [
+        182189710719,
+        182194574212
+      ],
+      "minus_Q_minus_diagonal_e8": [
+        8234488016946,
+        8234492880440
+      ]
+    },
+    "window": {
+      "cutoffs": [
+        246928484461,
+        246928492560
+      ],
+      "diagonal_e8": [
+        182194534578,
+        182194574212
+      ],
+      "minus_Q_minus_diagonal_e8": [
+        8234488016946,
+        8234488056581
+      ]
+    }
+  },
+  {
+    "B": 496919,
+    "P": 327,
+    "first_prime": 120539,
+    "last_prime": 124213,
+    "Q": "-6740079419/80080",
+    "first_completed_squares": "534645/2",
+    "reduced_after_first": "-28147265219/80080",
+    "whole_shell": {
+      "cutoffs": [
+        246928492561,
+        246929486399
+      ],
+      "diagonal_e8": [
+        182194574216,
+        182199437720
+      ],
+      "minus_Q_minus_diagonal_e8": [
+        8234483153439,
+        8234488016943
+      ]
+    },
+    "window": {
+      "cutoffs": [
+        246928492561,
+        246928981378
+      ],
+      "diagonal_e8": [
+        182194574216,
+        182196966320
+      ],
+      "minus_Q_minus_diagonal_e8": [
+        8234485624839,
+        8234488016942
+      ]
+    }
+  }
+]

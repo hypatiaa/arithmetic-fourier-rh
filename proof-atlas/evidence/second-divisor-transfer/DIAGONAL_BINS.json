@@ -1,0 +1,29 @@
+{
+  "bins": 1024,
+  "bin_weight_denominator": 10000,
+  "x_cutoff_for_defect": "1/8",
+  "t_over_B_square_max": "1000003/1000000",
+  "quarter_sums": [
+    [
+      3157132,
+      0
+    ],
+    [
+      5316361,
+      10723550
+    ],
+    [
+      4365496,
+      0
+    ],
+    [
+      3045001,
+      0
+    ]
+  ],
+  "delta_lower_average": "1588399/1024000",
+  "negative_diagonal_upper_average": "214471/204800",
+  "margin": "129011/256000",
+  "sqrt_B_error_coefficient": "3991131/250",
+  "explicit_B_threshold": 100000000000000
+}

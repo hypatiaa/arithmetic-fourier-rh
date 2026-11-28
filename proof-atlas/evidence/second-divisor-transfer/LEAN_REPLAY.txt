@@ -1,0 +1,26 @@
+Lean 4.35.0 / mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+lean -j2 -DwarningAsError=true and independent leanchecker. SHA-256 of checked source.
+PASS SecondTransfer 5c90ea791ee149060bc7fe3bf2bcb2f2600bd6113fbbf68bfd25105c842c1220
+PASS PrimeFibre 70154f992b81831e785bb8cb6f72c13a8a1e748c50427a5619bfd162d8d17aae
+PASS MobiusStrip 3b02ae42a28793f6215ac3b986018d8f688eceab2c4bfea3d2b778541b94ff76
+PASS DiagonalAllowance 836599e0420672c5f721b710ad5c6eef9020f69a9a17ad50a673968305faf911
+'SecondTransfer.compress_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.second_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.restored_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.square_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.sharp_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.upper_iff_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.budget_iff_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.PrimeFibre.twice_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.PrimeFibre.restored_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.PrimeFibre.negative_prime_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.MobiusStrip.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.MobiusStrip.strip_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.MobiusStrip.increment_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.MobiusStrip.increment_bounds_iff_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.diagonal_loss_at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.negDiag_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.full_after_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.signed_bin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondTransfer.cover_from_bin_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SecondAudit 2727e007bb767a7000834e32d451d20cb4f7f62147c57960a759e26129ec84b5
