@@ -1,0 +1,14 @@
+{
+  "cutoffs": [
+    1,
+    6496576
+  ],
+  "scale": 1000000000,
+  "positive_or_zero_upper_bounds": 0,
+  "largest_certified_upper": -0.11914632,
+  "cutoff_of_largest_upper": 28,
+  "window_upper_range_fixed_point": [
+    -2789614168936,
+    -2701602018566
+  ]
+}

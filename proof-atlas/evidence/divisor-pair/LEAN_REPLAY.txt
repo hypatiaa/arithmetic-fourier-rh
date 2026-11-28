@@ -1,0 +1,23 @@
+Lean 4.35.0 on Nucleus
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+For each module: lean -j2 -DwarningAsError=true -o NAME.olean NAME.lean, then leanchecker NAME.
+PASS lines contain the SHA-256 of the compiled source.
+PASS DivisorPair 2f97e505a0437afa11a6cc983b854c7a76920360833dd0e33563f37cc76e738c
+PASS DivisorPairBounds cd9c9db46203e7230132e1dc6d9f5180a23b8c0d5afc34c1b1731f007da38250
+PASS CommonMultipliers 283c4d2c7ab2474fa168b5bf2de2b10102f8991e02ff9b7f2dad550436934420
+'DivisorPair.defect_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.defect_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.diagonal_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.A_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.common_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.common_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.sparse_common_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.top_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.upper_prime_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.remainder_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.H_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.K_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.harmonic_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.row_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPair.divisor_pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS DivisorPairAudit fbc7f5169489ffba15ce0c1821224f05fec42e94f51bbb5668a810347f5b0cb5
