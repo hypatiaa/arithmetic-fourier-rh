@@ -1,0 +1,21 @@
+Lean 4.35.0 / mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+lean -j2 -DwarningAsError=true and independent leanchecker for each module. Source SHA-256 follows each module name.
+PASS BandPayment b849991434cdfcf1818cc1d95f71a92f5f96987116d1d653c1d3be0000b9075e
+PASS OuterPayment ba66eced6d79377800adb8f70b7a872942b4c5159daeddb6c3ec6b8f209154a3
+PASS Capacity 52122230e5bc96dd092fb14eaa057551d2f47e90b19a672fd42a59f5a75df8ce
+'BandPayment.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandPayment.quarter_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandPayment.payment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BandPayment.paid_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuterPayment.entry_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuterPayment.linear_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuterPayment.double_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuterPayment.outer_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuterPayment.full_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuterPayment.upper_from_leftover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OuterPayment.inner_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusCapacity.scaled_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusCapacity.narrow_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusCapacity.outer_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusCapacity.full_inner_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PaymentAudit 48075a1b6da96eaece4e62e4d2a74f7978a91e8c791a053bcb69770023bd21d6

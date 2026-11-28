@@ -1,0 +1,265 @@
+{
+  "shells": [
+    {
+      "B": 2548,
+      "m": 25,
+      "cutoffs": [
+        6492304,
+        6497400
+      ],
+      "u": -1,
+      "v": -1,
+      "positive_incidence_mass": 70,
+      "negative_incidence_mass": 69,
+      "inner_positive_signed_pair_units": 9661,
+      "inner_negative_signed_pair_units": 9660,
+      "band_form": "17/2",
+      "net_inner_payment": "3/2",
+      "completed_form": "10",
+      "largest_fraction": [
+        {
+          "domain": "all inner entries",
+          "endpoint": 950,
+          "kernel_levels": [
+            7,
+            7
+          ],
+          "exact_max_booked_fraction_at_ends": [
+            "630/4169",
+            "630/4169"
+          ]
+        },
+        {
+          "domain": "nonzero Mobius entries",
+          "endpoint": 949,
+          "kernel_levels": [
+            7,
+            7
+          ],
+          "exact_max_booked_fraction_at_ends": [
+            "630/4169",
+            "630/4169"
+          ]
+        }
+      ]
+    },
+    {
+      "B": 496918,
+      "m": 4969,
+      "cutoffs": [
+        246927498724,
+        246928492560
+      ],
+      "u": -49,
+      "v": -24,
+      "positive_incidence_mass": 21344,
+      "negative_incidence_mass": 21320,
+      "inner_positive_signed_pair_units": 910108736,
+      "inner_negative_signed_pair_units": 910108160,
+      "band_form": "24917/2",
+      "net_inner_payment": "864",
+      "completed_form": "26645/2",
+      "largest_fraction": [
+        {
+          "domain": "all inner entries",
+          "endpoint": 188822,
+          "kernel_levels": [
+            6,
+            6
+          ],
+          "exact_max_booked_fraction_at_ends": [
+            "90/527",
+            "90/527"
+          ]
+        },
+        {
+          "domain": "nonzero Mobius entries",
+          "endpoint": 188822,
+          "kernel_levels": [
+            6,
+            6
+          ],
+          "exact_max_booked_fraction_at_ends": [
+            "90/527",
+            "90/527"
+          ]
+        }
+      ]
+    },
+    {
+      "B": 496919,
+      "m": 4969,
+      "cutoffs": [
+        246928492561,
+        246929486399
+      ],
+      "u": -49,
+      "v": -24,
+      "positive_incidence_mass": 21344,
+      "negative_incidence_mass": 21320,
+      "inner_positive_signed_pair_units": 910108736,
+      "inner_negative_signed_pair_units": 910108160,
+      "band_form": "24917/2",
+      "net_inner_payment": "864",
+      "completed_form": "26645/2",
+      "largest_fraction": [
+        {
+          "domain": "all inner entries",
+          "endpoint": 188822,
+          "kernel_levels": [
+            6,
+            6
+          ],
+          "exact_max_booked_fraction_at_ends": [
+            "90/527",
+            "90/527"
+          ]
+        },
+        {
+          "domain": "nonzero Mobius entries",
+          "endpoint": 188822,
+          "kernel_levels": [
+            6,
+            6
+          ],
+          "exact_max_booked_fraction_at_ends": [
+            "90/527",
+            "90/527"
+          ]
+        }
+      ]
+    }
+  ],
+  "negative_scales_in_first_200": 69,
+  "first_negative_examples": [
+    {
+      "B": 600,
+      "m": 6,
+      "cutoffs": [
+        360000,
+        361200
+      ],
+      "u": -1,
+      "v": 2,
+      "positive_incidence_mass": 13,
+      "negative_incidence_mass": 15,
+      "inner_positive_signed_pair_units": 394,
+      "inner_negative_signed_pair_units": 390,
+      "band_form": "-7/2",
+      "net_inner_payment": "6",
+      "completed_form": "5/2",
+      "largest_fraction": [
+        {
+          "domain": "all inner entries",
+          "endpoint": 228,
+          "kernel_levels": [
+            6,
+            6
+          ],
+          "exact_max_booked_fraction_at_ends": [
+            "90/527",
+            "90/527"
+          ]
+        },
+        {
+          "domain": "nonzero Mobius entries",
+          "endpoint": 227,
+          "kernel_levels": [
+            6,
+            7
+          ],
+          "exact_max_booked_fraction_at_ends": [
+            "90/527",
+            "630/4169"
+          ]
+        }
+      ]
+    },
+    {
+      "B": 900,
+      "m": 9,
+      "cutoffs": [
+        810000,
+        811800
+      ],
+      "u": 2,
+      "v": -2,
+      "positive_incidence_mass": 22,
+      "negative_incidence_mass": 20,
+      "inner_positive_signed_pair_units": 884,
+      "inner_negative_signed_pair_units": 880,
+      "band_form": "-6",
+      "net_inner_payment": "6",
+      "completed_form": "0",
+      "largest_fraction": [
+        {
+          "domain": "all inner entries",
+          "endpoint": 342,
+          "kernel_levels": [
+            6,
+            6
+          ],
+          "exact_max_booked_fraction_at_ends": [
+            "90/527",
+            "90/527"
+          ]
+        },
+        {
+          "domain": "nonzero Mobius entries",
+          "endpoint": 341,
+          "kernel_levels": [
+            6,
+            6
+          ],
+          "exact_max_booked_fraction_at_ends": [
+            "90/527",
+            "90/527"
+          ]
+        }
+      ]
+    },
+    {
+      "B": 1100,
+      "m": 11,
+      "cutoffs": [
+        1210000,
+        1212200
+      ],
+      "u": 2,
+      "v": -3,
+      "positive_incidence_mass": 28,
+      "negative_incidence_mass": 25,
+      "inner_positive_signed_pair_units": 1409,
+      "inner_negative_signed_pair_units": 1400,
+      "band_form": "-11",
+      "net_inner_payment": "27/2",
+      "completed_form": "5/2",
+      "largest_fraction": [
+        {
+          "domain": "all inner entries",
+          "endpoint": 418,
+          "kernel_levels": [
+            6,
+            6
+          ],
+          "exact_max_booked_fraction_at_ends": [
+            "90/527",
+            "90/527"
+          ]
+        },
+        {
+          "domain": "nonzero Mobius entries",
+          "endpoint": 418,
+          "kernel_levels": [
+            6,
+            6
+          ],
+          "exact_max_booked_fraction_at_ends": [
+            "90/527",
+            "90/527"
+          ]
+        }
+      ]
+    }
+  ]
+}
