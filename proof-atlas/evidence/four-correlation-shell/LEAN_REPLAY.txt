@@ -1,0 +1,31 @@
+Lean 4.35.0 / mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Nucleus: lean -j2 -DwarningAsError=true and independent leanchecker. Source SHA-256.
+PASS FourRows f54614ba5c56570d81ad6eb53aaeeb4e3b1903f4c2190474cd5dc549f3779625
+PASS FourHits d54dd994fa58d83492173c8ef27c295cd84c41f9b0c78ed24da1092c5c560781
+PASS JointShell e7d259bb4c84a5602c60668b9404469d286895967ed92ad1abce0f2d3cc33344
+PASS FourJoint 96dfb4706480d1d7ec80fcf6c226ca0d923c9899b46366a74a77751fc7102448
+PASS StripHarmonic cac80fb052f7ca02dabee3922aa75d3d89a52889d54c60d8585e3779daa81647
+PASS JointBounds 8b8b133d83b533846b7ffd13747cb9da4bdc9372996fd3f3a05a84c25547dc59
+'FourRows.full_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.three_row_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.sum_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointShell.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointShell.row_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointShell.strip_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointShell.count_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointShell.shell_specialization' depends on axioms: [propext]
+'JointShell.weighted_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.window_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourJoint.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourJoint.exact_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourJoint.flat_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourJoint.joint_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourJoint.full_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourHarmonic.harmonic_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourJoint.harmonic_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourJoint.joint_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourJoint.joint_lower_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourJoint.mean_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourJoint.joint_mean_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourJoint.joint_mean_iff_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ShellAudit 93f67cf6389e1248fe3e3234672d1479abf616c19542fe72ff524442efe97ddc
