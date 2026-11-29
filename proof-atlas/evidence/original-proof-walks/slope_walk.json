@@ -1,0 +1,548 @@
+{
+ "revision": "a6ac91a412dcbaab31801355ec5707024a71bf65",
+ "order_sha256": "bdb14f51de496149d6d356eeeb2755087d0c96c67a236e82ffd696b2b3d17e05",
+ "files": {
+  "Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LinkGl.lean": "f968ce06056ca8326be9b449b4717cab0f7d9e81354503b3427e928480816443",
+  "Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean": "349d9eafe63952c2fa4ccb2055bef7de0144d442c552196183fe48f01958f033",
+  "Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean": "80ceae1e3c5728267fe7e7848342ca2d754c5363e9b6d8ae2d628c70f26772e0",
+  "Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChTop.lean": "9be04f7335746cae6bbdf52a813ae6713a90bf2a555eefc56f538bfd96af954f",
+  "Development/AutomorphicArithmetic/DedekindLFunctions/SplitInertia.lean": "7cba3fb7f7bae39df7e93248dfcf9b4255c37e8c1ebc0cb6a821b506b3839563",
+  "Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean": "73abeaad38ed40bde0c2f974f53cae9d851e72d23ae389dea129b2bbddc58bc8",
+  "Development/AutomorphicArithmetic/PrimitiveCosets/LevelGmLeOnFamilyScales.lean": "978ad99fd0d9e2dc25af57715030516195b629ccd9d5a114451fc5402f1d1426",
+  "Development/AutomorphicArithmetic/PrimitiveCosets/WindowInequalityOfArtinInputs.lean": "02d09bb042cbcb56956053a9a4ca75302f5a2cc93583f299005078f4656826aa",
+  "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopPlug.lean": "7d1d7972a4abe1284c5e4da9dd65a6eb605b06efb5e993b298fe5aaed88e9adf",
+  "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopShape.lean": "9647d4cbe444f79de90c7a5371801e83c58a040499bf03fd61faf37be9e6eaa3",
+  "Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneqMean.lean": "9f5336ea186f3332c2d14f1844bc187019963dcb1f721d4cc30efbad4100cbab",
+  "Formalism/HarderNarasimhan/HarderNarasimhanProofs/TheoremFSharp.lean": "c365ecf5a0125193a1217a8cfc34e12b548ea4967526d880424f49e2f83c3f1f",
+  "Formalism/HarderNarasimhan/ShiftInvariance.lean": "b6446ba242e53bcc131ebbc6ab586d543e979ceae2d372d32e4976952319f520",
+  "Formalism/HarderNarasimhan/StatementPl.lean": "16766730a8dd781538ca5035ff73ddf7612decae9f293bbd995679093d9adc39",
+  "Formalism/RankGapBounds/MeanBoundSecondForm.lean": "3e437728559aa38523941d029f892eeefed7f654d09dd5f4dae6bb0f278a4950",
+  "Formalism/SharpRestriction/GlobalSchurBounds/LinkMin.lean": "941b138648541f9ee32e8380de9fba54e5a86e6f1d1d639393d148fac7754ad8",
+  "Formalism/SharpRestriction/GlobalSchurBounds/LogXLowerFamilyOfTheorems.lean": "bf2ecd34e87411e67f767c23b8c3ec6a62fcd34738138a63c326d58f12e5f431",
+  "Formalism/SharpRestriction/GlobalSchurBounds/LossesSmallShares.lean": "ba647275567e1662bbc0ae3ebc3e48e0831d354658aeb9071c3cc474a1e6e13e",
+  "Formalism/SharpRestriction/GlobalSchurBounds/QuadraticLogDerivCongr.lean": "3c863264dc9f4fd63a46d3ee2b5ae5fd6fba7d64a572466ef5388b76830618bf",
+  "Formalism/SharpRestriction/GlobalSchurBounds/TopDensityNGeSixteen.lean": "f952a3ad11b8a3e5ae77f196fa3c434780eea7db9905f9a6941148d8e2d299b7",
+  "Formalism/SizeWindowBrackets/ChainSlopeWindows/JointDModelAppliesUnitLattice.lean": "07ec76e7f620ab0d88a42e2da3d1b714665a9476690ebcdd89838014177e3295",
+  "Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean": "b28d36820d558a77dd1b3d15fa0d8f13b130081b82f9439cc61bc676a137efd4"
+ },
+ "declarations": {
+  "Deduction.CH.gapA": {
+   "file": "Development/AutomorphicArithmetic/DedekindLFunctions/SplitInertia.lean",
+   "line": 50,
+   "code": "def gapA (D : ArithData H) (N : ℕ) (ell : AddChar (E0 × H) ℂ → ℂ) {m : ℕ} (TT : Finset H) (a : H → ℝ)\n    (w : H → Fin m → E0 × H → ℝ) (u0 : H) : ℝ :=\n  ∑ t ∈ TT, ∑ j : Fin m, (ASK D N (a t) t (w u0 j) - (MAIN ell (a t) (w u0 j)).re)\n\nopen Classical in"
+  },
+  "Deduction.ch_core": {
+   "file": "Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean",
+   "line": 343,
+   "code": "theorem ch_core (C ε CE Ko c M : ℝ) (hC : 0 ≤ C) (hε : 0 < ε) (hc : |c| ≤ 1) : ∃ x1 : ℝ, ∀ x ≥ x1,\n    ∀ (H : Type) [AddCommGroup H] [Fintype H] [DecidableEq H] (m : ℕ) (D : ArithData H) (S : Finset ℕ)\n      (ell : AddChar (E0 × H) ℂ → ℂ) (N : ℕ) (TT T2 : Finset H) (a : H → ℝ) (w : H → Fin m → E0 × H → ℝ)\n      (b b' k aE η X' θ : ℝ) (A0 : AddSubgroup H) (Kp : Finset (AddChar (E0 × H) ℂ)),\n      HostFactsS D S → 0 < b → 0 ≤ aE → 0 < k → (m : ℝ) ≤ x ^ ((1 : ℝ) / 2 + ε / 2) → x * m ≤ k →"
+  },
+  "Deduction.ch_top": {
+   "file": "Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChTop.lean",
+   "line": 37,
+   "code": "theorem ch_top {H : Type} [AddCommGroup H] [Fintype H] [DecidableEq H] {U0 : Type} [Fintype U0] {W : U0 → Type} [∀ u0, Fintype (W u0)] [∀ u0, Nonempty (W u0)]\n    {Top : Type} [Fintype Top] {m f : ℕ} (Dd : Data U0 W Top m f) (tr : U0 → H) (C : Consts) (Xpp eK K : ℝ)\n    (D : ArithData H) (ell : AddChar (E0 × H) ℂ → ℂ) (N : ℕ) (TT T2 : Finset H) (a : H → ℝ)\n    (w : H → Fin m → E0 × H → ℝ) (eT : Top ≃ TT) (eP : Fin f ≃ PhiSet (H := H))\n    (h1 : IdentU Dd tr D N ell TT a w eT eP) (h2 : SizeData₂ Dd C Xpp) (h3 : ErrWindows Dd C Xpp eK K) (h4 : BNBoundsU Dd T2)"
+  },
+  "Formalism.HN.frame_theorem_sharp": {
+   "file": "Formalism/HarderNarasimhan/HarderNarasimhanProofs/TheoremFSharp.lean",
+   "line": 388,
+   "code": "theorem frame_theorem_sharp : TheoremFSharp := theoremFSharp_of frame_linear_algebra_first"
+  },
+  "Formalism.HN.htMap": {
+   "file": "Formalism/HarderNarasimhan/StatementPl.lean",
+   "line": 60,
+   "code": "def htMap (b : Basis ι K V) (X : InfinitePlace K → Matrix ι ι ℂ) (b' : Basis κ K W)\n    (X' : InfinitePlace K → Matrix κ κ ℂ) (φ : V →ₗ[K] W) : ℝ :=\n  (1 / (nPl K : ℝ)) * ∑ v, Real.log (opNormAt b X b' X' v φ ^ 2)"
+  },
+  "Formalism.HN.muDef": {
+   "file": "Formalism/HarderNarasimhan/StatementPl.lean",
+   "line": 64,
+   "code": "def muDef (b : Basis ι K V) (X : InfinitePlace K → Matrix ι ι ℂ) (L : Submodule (𝓞 K) V) : ℝ :=\n  2 * slope (Formalism.HermitianLatticesTheory.realize b X) L - Real.log 2 + logDisc K / (Module.finrank ℚ K : ℝ)"
+  },
+  "Formalism.HN.slopeIneqMean_of": {
+   "file": "Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneqMean.lean",
+   "line": 117,
+   "code": "theorem slopeIneqMean_of (h1 : Twist) (h2 : PlLat) (h3 : SlopeIneq.{0, 0, 0, 0, 0}) :\n    SlopeIneqMean := by\n  intro K V ι W κ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ b X b' X' hX hX' φ A hA hφA\n  have hφ : φ ≠ 0 := by\n    rintro rfl"
+  },
+  "Formalism.HN.slope_inequality_mean": {
+   "file": "Formalism/HarderNarasimhan/HarderNarasimhanProofs/SlopeIneqMean.lean",
+   "line": 249,
+   "code": "theorem slope_inequality_mean : SlopeIneqMean := by\n  exact slopeIneqMean_of (twist_of rescale_covolume_formula place_lattice_structure\n    (shiftInvariance_of slope_characterization slope_characterization polygon_slopes_characterization)) place_lattice_structure slope_inequality_general"
+  },
+  "Formalism.HN.theoremFSharp": {
+   "file": "Formalism/HarderNarasimhan/ShiftInvariance.lean",
+   "line": 60,
+   "code": "theorem theoremFSharp : TheoremFSharp := frame_theorem_sharp"
+  },
+  "Formalism.HN.theoremFSharp_of": {
+   "file": "Formalism/HarderNarasimhan/HarderNarasimhanProofs/TheoremFSharp.lean",
+   "line": 168,
+   "code": "theorem theoremFSharp_of (hLA : FrameLA1) : TheoremFSharp := by\n  intro K W κ κ₁ I _ _ _ _ _ _ _ _ _ _ _ _ _ _ V ι _ _ _ _ _ _ b' X' cc b X N B h v Y Y' Ball γ\n    s u HH e η δ hX' hX hY hY' hccFG hccSpan hNFG hNSpan hR hBN hht hs hu hmax hHH hHH0\n    hδ0 hδ1 hcard hBall hγ hF2 he0 he1 hF1 hη\n  classical"
+  },
+  "Formalism.HN.thmF_place": {
+   "file": "Formalism/HarderNarasimhan/HarderNarasimhanProofs/TheoremFSharp.lean",
+   "line": 35,
+   "code": "theorem thmF_place {K W κ κ₁ I : Type} [Field K] [NumberField K] [StarRing K]\n    [IsTotallyComplex K] [AddCommGroup W] [Module K W] [Module (𝓞 K) W] [IsScalarTower (𝓞 K) K W]\n    [Fintype κ] [DecidableEq κ] [Fintype κ₁] [DecidableEq κ₁] [Fintype I]\n    {V ι : I → Type} [∀ i, AddCommGroup (V i)] [∀ i, Module K (V i)] [∀ i, Module (𝓞 K) (V i)]\n    [∀ i, IsScalarTower (𝓞 K) K (V i)] [∀ i, Fintype (ι i)] [∀ i, DecidableEq (ι i)]"
+  },
+  "Formalism.HN.thmF_share": {
+   "file": "Formalism/HarderNarasimhan/HarderNarasimhanProofs/TheoremFSharp.lean",
+   "line": 11,
+   "code": "theorem thmF_share {I : Type} [Fintype I] (m : I → ℕ) (x : ∀ i, Fin (m i) → ℝ) (s u τ : ℝ)\n    (hu : 0 ≤ u) (hτ : 0 ≤ τ) (hsum : (∑ i, (m i : ℝ)) * s ≤ ∑ i, ∑ j, x i j)\n    (hle : ∀ i j, x i j ≤ s + u) :\n    (∑ i, ((univ.filter (fun j => x i j < s - τ)).card : ℝ)) ≤\n      (∑ i, (m i : ℝ)) * (u / (u + τ)) := by"
+  },
+  "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.joint_a_ramified_holds": {
+   "file": "Formalism/SizeWindowBrackets/ChainSlopeWindows/JointDModelAppliesUnitLattice.lean",
+   "line": 254,
+   "code": "theorem joint_a_ramified_holds : JointARam := by\n  intro K W κ κ₁ I _ _ _ _ _ _ _ _ _ _ _ _ _ _ V ι _ _ _ _ _ _ b' X' cc b X N B h v Y Y' Ball γ ιf _ _ Bf Vr s u HH δ Dstar sg η0 η1 e0 de hG hN hγ hBV hV hD hsg hsg20 hR h0 h0' h1 he0\n    hse hde hde4 hcor hS\n  exact (ramification_condition_holds K W κ κ₁ I V ι b' X' cc b X N B h v Y Y' Ball γ ιf Bf Vr s u HH δ Dstar sg η0\n    η1 e0 de hG hN hγ hBV hV hD hsg hsg20 hR h0 h0' h1 he0 hse hde hde4 hcor hS).1"
+  },
+  "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.ramification_condition_holds": {
+   "file": "Formalism/SizeWindowBrackets/ChainSlopeWindows/JointDModelAppliesUnitLattice.lean",
+   "line": 215,
+   "code": "theorem ramification_condition_holds :\n  ∀ (K W κ κ₁ I : Type) [Field K] [NumberField K] [StarRing K] [IsTotallyComplex K]\n    [AddCommGroup W] [Module K W] [Module (𝓞 K) W] [IsScalarTower (𝓞 K) K W]\n    [Fintype κ] [DecidableEq κ] [Fintype κ₁] [DecidableEq κ₁] [Fintype I] [Nonempty I]\n    (V ι : I → Type) [∀ i, AddCommGroup (V i)] [∀ i, Module K (V i)] [∀ i, Module (𝓞 K) (V i)]"
+  },
+  "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.sharp_flat_lattice_theorem_holds": {
+   "file": "Formalism/SizeWindowBrackets/ChainSlopeWindows/JointDModelAppliesUnitLattice.lean",
+   "line": 194,
+   "code": "theorem sharp_flat_lattice_theorem_holds :\n  ∀ (K W κ κ₁ I : Type) [Field K] [NumberField K] [StarRing K] [IsTotallyComplex K]\n    [AddCommGroup W] [Module K W] [Module (𝓞 K) W] [IsScalarTower (𝓞 K) K W]\n    [Fintype κ] [DecidableEq κ] [Fintype κ₁] [DecidableEq κ₁] [Fintype I] [Nonempty I]\n    (V ι : I → Type) [∀ i, AddCommGroup (V i)] [∀ i, Module K (V i)] [∀ i, Module (𝓞 K) (V i)]"
+  },
+  "Formalism.LFunctionChainParameters.WeightedSlopeBounds.Ga_bound5": {
+   "file": "Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean",
+   "line": 113,
+   "code": "lemma Ga_bound5 (hS : D.HidaSetting C) (hDIV : D.DIV C) (hE : EComp5 D C)\n    (hH : D.HComp C) (hCount : Count5 D C) (hSl : D.Slopes C) (hSN : QuotientSlopeBoundsWith D C Xpp)\n    (hSI : D.SlopeIneq) (hHH : D.HHBound C) (hFP : D.FParams) (u0 : U0) :\n    D.Ga u0 ≤ D.Main u0 + Real.log (Fintype.card (W u0) : ℝ) + K0v5 D C\n      + wmean (D.d u0) (Lo5 D C Xpp u0)"
+  },
+  "Formalism.LFunctionChainParameters.WeightedSlopeBounds.each_unit_bound_statement": {
+   "file": "Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean",
+   "line": 175,
+   "code": "theorem each_unit_bound_statement {U0 : Type} [Fintype U0] {W : U0 → Type}\n    [∀ u0, Fintype (W u0)] [∀ u0, Nonempty (W u0)] {Top : Type} [Fintype Top] {m f : ℕ}\n    (D : Data U0 W Top m f) (C : Consts) (Xpp : ℝ) : PointwiseBoundVariant D C Xpp := by\n  intro hS hDIV hE hH hCount hSl hSN hLoss hSI hHH hFP u0\n  have hx : 0 < D.x := hS.1"
+  },
+  "Formalism.LFunctionChainParameters.WeightedSlopeBounds.s_lower5": {
+   "file": "Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean",
+   "line": 50,
+   "code": "lemma s_lower5 (hS : D.HidaSetting C) (hDIV : D.DIV C) (hE : EComp5 D C) (hCount : Count5 D C)\n    (hSl : D.Slopes C) (hSN : QuotientSlopeBoundsWith D C Xpp) (u0 : U0) :\n    D.Ga u0 + D.muCC u0 - K5v5 D C u0 - wmean (D.d u0) (Lo5 D C Xpp u0) ≤ D.s u0 := by\n  have hA := D.sumA_nonneg C hS\n  obtain ⟨-, -, -, -, -, -, -, -, -, hd, -⟩ := hS"
+  },
+  "Formalism.MainNotions.Lnk.Mod.data_HHBound": {
+   "file": "Formalism/SharpRestriction/GlobalSchurBounds/QuadraticLogDerivCongr.lean",
+   "line": 714,
+   "code": "theorem data_HHBound (C : Consts) (hC : C.cHH = CH)\n    (h : ∀ u0 : M.e.A, sFrame (Fm.D x (M.pt u0)).div.Nu (Fm.D x (M.pt u0)).div.h + (Fm.D x (M.pt u0)).div.RR.muMax ≤\n      (Fm.L x (M.pt u0)).sc.x ^ CH * (Fm.L x (M.pt u0)).sc.b)\n    (hd : ∀ u0 : M.e.A, (Fm.D x (M.pt u0)).div.RR.muMinDual = -(Fm.D x (M.pt u0)).div.RR.muMax) :\n    (M.data N CH etaB eB ηv ev).HHBound C := by"
+  },
+  "Formalism.MainNotions.Lnk.Mod.data_SlopeIneq": {
+   "file": "Formalism/SharpRestriction/GlobalSchurBounds/QuadraticLogDerivCongr.lean",
+   "line": 699,
+   "code": "theorem data_SlopeIneq\n    (h : ∀ u0 : M.e.A, ∀ HH : ℝ,\n      sFrame (Fm.D x (M.pt u0)).div.Nu (Fm.D x (M.pt u0)).div.h - (Fm.D x (M.pt u0)).div.RR.muMinDual ≤ HH → 0 < HH →\n      sFrame (Fm.D x (M.pt u0)).div.Nu (Fm.D x (M.pt u0)).div.h -\n          Real.log (Fintype.card (Fm.D x (M.pt u0)).what₂.Word : ℝ) -"
+  },
+  "Formalism.MainNotions.Lnk.frameF_of": {
+   "file": "Formalism/SharpRestriction/GlobalSchurBounds/TopDensityNGeSixteen.lean",
+   "line": 606,
+   "code": "theorem frameF_of {eps : ℝ} (Fm : FamP eps) (CH C0 : ℝ) (hCH : 0 < CH) (hC0 : 1 ≤ C0)\n    (hReal : FrameRealF Fm CH) (hLat : LatF Fm) (cPr : ChosenProviso Fm C0) (cCo : ChosenCode Fm C0 CH)\n    (hNF : NuFullF Fm) : FrameF Fm CH := by\n  obtain ⟨a0, hReal⟩ := hReal\n  obtain ⟨a1, hLat⟩ := hLat"
+  },
+  "Formalism.MainNotions.Lnk.frame_at_of": {
+   "file": "Formalism/SharpRestriction/GlobalSchurBounds/TopDensityNGeSixteen.lean",
+   "line": 538,
+   "code": "theorem frame_at_of {D : D7} (L : SizeData₂ D) (C0 CH sg de eB : ℝ) (hsgx : sg = L.sc.x ^ (-CH)) (hsg20 : sg ≤ 1 / 20)\n    (hde0 : 0 ≤ de) (hde4 : de ≤ 1 / 4) (hC0 : 1 ≤ C0)\n    (hR : FrameReal_at D sg de eB) (hP : ChProviso_at L C0) (hCo : ChCode_at L C0 CH) (hFull : D.NuFull)\n    (hLat : Lat_at D) : Frame_at D (5 * sg + 3 * Real.sqrt de) eB := by\n  obtain ⟨κ₁, i1, i2, v, Y, Y', Ball, γ, ιf, i3, i4, Bf, Vr, η0, η1, e0, hG, hγ, hBV, hV, hcard, h0, h0', h1, he0,"
+  },
+  "Formalism.MainNotions.Lnk.linkCore": {
+   "file": "Formalism/SharpRestriction/GlobalSchurBounds/LossesSmallShares.lean",
+   "line": 38,
+   "code": "theorem linkCore (Fm : FamP eps) (Cabs CH eL C5 c6 : ℝ) (hCabs : 0 ≤ Cabs) (hCH : 0 ≤ CH) (heL : 0 ≤ eL) (hc6 : 0 < c6)\n    (hCount : CountF Fm) (hSM : SlopesMF Fm) (hSN : SlopesNF Fm) (hLat : LatF Fm) (hNodes : NodesF Fm)\n    (hFr : FrameF Fm CH) (hLoss : LossFS Fm eL) (hChar : CharF Fm) (hWin : WinF Fm)\n    (cTT : ChosenTT Fm) (cQD : ChosenQD Fm C5) (cTh : ChosenThin Fm c6) (lI : LinkIRR Fm) (lD : LinkDIV Fm Cabs CH) :\n    ∃ K cHH eK CL x0 : ℝ, ∀ x ≥ x0, x ∈ Fm.Win → ChainTied Fm Cabs eL K cHH eK CL x := by"
+  },
+  "Formalism.MainNotions.Wire.FamGLmin.link7": {
+   "file": "Formalism/SharpRestriction/GlobalSchurBounds/LogXLowerFamilyOfTheorems.lean",
+   "line": 60,
+   "code": "theorem FamGLmin.link7 {𝒞 : FamClass} {C5 : ℝ} (h : FamGLmin 𝒞 C5) (Cabs C0 : ℝ) (hCabs : 0 ≤ Cabs) (hC0 : 3 ≤ C0) :\n    Closed 𝒞 fun Fm CH => TuSize Fm → LinkGLOBAL7 Fm Cabs CH C0 Cabs 0 :=\n  ((closed_CH 𝒞).and (h.h2b.and (h.h2v.and (h.h3.and (h.hZa.and (h.hZb.and (h.tCV.and (h.hW.and (h.hμ.and\n    (h.hI.and (h.hR.and h.hB))))))))))).imp\n    fun Fm CH _ ⟨hCH, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11⟩ =>"
+  },
+  "Formalism.MainNotions.Wire.FamGLmin.link8": {
+   "file": "Formalism/SharpRestriction/GlobalSchurBounds/LogXLowerFamilyOfTheorems.lean",
+   "line": 71,
+   "code": "theorem FamGLmin.link8 {𝒞 : FamClass} {C5 : ℝ} (h : FamGLmin 𝒞 C5) (Cabs C0 : ℝ) (hCabs : 0 ≤ Cabs) (hC0 : 3 ≤ C0)\n    (hW : ∀ {eps : ℝ} (Fm : FamP eps), 𝒞 Fm → ChosenWall Fm) :\n    Closed 𝒞 fun Fm CH => TuSize Fm → DGamSize Fm → LinkGLOBAL Fm Cabs CH C0 Cabs 0 :=\n  ((h.link7 Cabs C0 hCabs hC0).and (Closed.of_class (P := fun Fm _ => ChosenWall Fm) fun Fm _ hc => hW Fm hc)).imp\n    fun Fm CH _ ⟨l, hWa⟩ hT _ => linkGLOBAL_of_7w Fm Cabs CH C0 Cabs 0 (l hT) hWa"
+  },
+  "Formalism.MainNotions.linkGLOBAL7_items": {
+   "file": "Formalism/SharpRestriction/GlobalSchurBounds/LinkMin.lean",
+   "line": 693,
+   "code": "theorem linkGLOBAL7_items (Fm : FamP eps) (Cabs CH C0 : ℝ) (hCabs : 0 ≤ Cabs) (hCH : 0 < CH) (hC0 : 3 ≤ C0)\n\n    (h5 : StandardLattice.PartFiveFamilyBounds Fm)\n\n    (hZ2 : flipTwoThree.ConclusionF5 Fm) (hZ3 : flipTwoThree.ConclusionF6 Fm)"
+  },
+  "Formalism.MainNotions.linkGLOBAL7_min": {
+   "file": "Formalism/SharpRestriction/GlobalSchurBounds/LinkMin.lean",
+   "line": 723,
+   "code": "theorem linkGLOBAL7_min (Fm : FamP eps) (Cabs CH C0 C5 : ℝ) (hCabs : 0 ≤ Cabs) (hCH : 0 < CH) (hC0 : 3 ≤ C0)\n\n    (h2b : flipTwoThree.fam0 Fm StandardLattice.MassRatio₂) (h2v : flipTwoThree.fam0 Fm StandardLattice.BaseVolumeEqualsMass) (h3 : flipTwoThree.fam0 Fm StandardLattice.SigmaDegreeTwoSidedBoundOfGap)\n\n    (hZa : flipTwoThree.FamilySlopeLowerOpenPart Fm) (hZb : flipTwoThree.FamilySlopeMaxOpenPart Fm C5)"
+  },
+  "Formalism.RankGapBounds.WeightedMeanData.Data.HHBound": {
+   "file": "Formalism/RankGapBounds/MeanBoundSecondForm.lean",
+   "line": 158,
+   "code": "def HHBound : Prop :=\n  ∀ u0, D.s u0 - D.muMinCC u0 ≤ D.HH u0 ∧ 0 < D.HH u0 ∧ D.HH u0 ≤ D.x ^ C.cHH * D.b"
+  },
+  "Formalism.RankGapBounds.WeightedMeanData.Data.SlopeIneq": {
+   "file": "Formalism/RankGapBounds/MeanBoundSecondForm.lean",
+   "line": 151,
+   "code": "def SlopeIneq : Prop :=\n  ∀ u0, 0 ≤ D.del u0 → D.del u0 < 1 → 0 ≤ D.η u0 → 0 ≤ D.e u0 → D.e u0 ≤ 1 / 4 →\n    D.s u0 - D.muMinCC u0 ≤ D.HH u0 → 0 < D.HH u0 →\n    D.s u0 - Real.log (Fintype.card (W u0) : ℝ)\n      - (1 - D.del u0)⁻¹ * (4 * D.uF u0 * Real.log (1 + D.HH u0 / D.uF u0)"
+  },
+  "GlobalTheory.Top.link_gl": {
+   "file": "Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/LinkGl.lean",
+   "line": 14,
+   "code": "theorem GlobalTheory.Top.link_gl : ∀ (𝒜 : FamClass)\n    (hduty : ∀ {eps : ℝ} (Fm : FamP eps), 𝒜 Fm → Duty Fm)\n    (tie : Closed (D3 3 𝒜) fun Fm _ => RealPlaceSecondLayerConditions Fm)\n    (hU : ∀ D, MassRatioUnderVolume D)\n    (hG : ∀ D, GenusMassVolumes.GenusMassAt D 2), (Closed (D3 3 𝒜) fun Fm CH => ChosenE Fm 3 CH → NuFullF Fm ∧ J.MuRank Fm) ∧ (Closed (D3 3 𝒜) fun Fm CH => TuSize Fm → DGamSize Fm → LinkGLOBAL Fm 2 CH 3 2 0) := by"
+  },
+  "UpperTheory.Comparison₂.core_gm": {
+   "file": "Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean",
+   "line": 12,
+   "code": "theorem UpperTheory.Comparison₂.core_gm :\n    ∀ (Λ : Level) (eD eL K cHH eK C eps : ℝ), 0 < eps → ∃ x1 : ℝ, ∀ x ≥ x1, ∀ (φ : Frame) (H : HostAx φ) (TT : Finset φ.A),\n      EAtH Λ H.toHostRaw TT x eps C → CoreAtH H.toHostRaw TT eD eL K cHH eK eps x →\n        Λ.Gm x ≤ x ^ ((1 : ℝ) / 2 + (eD + eL + 7) * eps) := by\n  intro Λ eD eL K cHH eK C eps heps"
+  },
+  "UpperTheory.Comparison₂.level_gm_le_on_family_scales": {
+   "file": "Development/AutomorphicArithmetic/PrimitiveCosets/LevelGmLeOnFamilyScales.lean",
+   "line": 28,
+   "code": "theorem level_gm_le_on_family_scales (Λ : Level) :\n    ChebyshevInequalityOnWindows (Fam := FamP) (fun Fm => Fm.toFamCore) (fun Fm => ChainTied Fm) Λ :=\n  windowInequality_of_artinInputs (fun Fm => tiedCore_of_chainTied Fm) Λ"
+  },
+  "UpperTheory.Comparison₂.windowInequality_of_artinInputs": {
+   "file": "Development/AutomorphicArithmetic/PrimitiveCosets/WindowInequalityOfArtinInputs.lean",
+   "line": 17,
+   "code": "theorem windowInequality_of_artinInputs\n    (h : ∀ {eps : ℝ} (Fm : Fam eps) (eD eL K cHH eK CL x : ℝ), Tied Fm eD eL K cHH eK CL x → FamCoreConstantBounds (core Fm) eD eL K cHH eK x)\n    (Λ : Level) : ChebyshevInequalityOnWindows @core @Tied Λ := by\n  rintro eD eL eps he Fm ⟨C, xE, hE⟩ ⟨K, cHH, eK, CL, x0, hT⟩\n  obtain ⟨x1, hx1⟩ := core_gm Λ eD eL K cHH eK C eps he"
+  },
+  "UpperTheory.Top.shape_closed_link_n_of_green": {
+   "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopShape.lean",
+   "line": 33,
+   "code": "theorem UpperTheory.Top.shape_closed_link_n_of_green : GlobalTheory.GLq.Green → _root_.GlobalTheory.Fc.TopShapeAlt True True (fun 𝒞 => Closed 𝒞 fun Fm _ => LinkN Fm) UpperTheory.Top.TopG := by\n  intro hGreen 𝒜 cT hEx sel hduty selS selP selDH selC selB hRB hTw hPA hLamP hDivG hDcPtG hTu hn4 hLit hVC hWu hRF hTF c30 hc30 sTy sNG sM sLp sO h30 hInstR selJ jOn hMt rRows aPt0 aPtTw aPer0 aPerTw aP10 aAtG aC2 hServ nR nRest cIc hcI irrC zL tie hU hG la G hla hH hV\n  have hgl := GlobalTheory.Top.link_gl 𝒜 hduty tie hU hG\n  have bRest := _root_.GlobalTheory.Top.link_brest_alt 𝒜 sel selS selP selDH selC selB hRB hPA hDivG hDcPtG rRows tie\n  have hCsz : Closed (D3 3 𝒜) fun Fm _ => 0 ≤ Fm.Csz := Formalism.MainNotions.DIV.closed_Csz_ge_fn (D3 3 𝒜) fun _ => 0"
+  },
+  "UpperTheory.Top.zeroFreeAll_of_topG": {
+   "file": "Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean",
+   "line": 26,
+   "code": "theorem zeroFreeAll_of_topG {la : ℝ} (hla : 1 < la) (h : TopG) (hS : ∀ ψ : PChar, HostExW la (GChi ψ).req) : ZeroFreeAll := by\n  have key : ZeroFreeOn fun _ => True :=\n    zeroFreeOn_of_tiedWin_cyc (Fam := FamP) (core := fun Fm => Fm.toFamCore) (Tied := fun Fm => ChainTied Fm) hla\n      (fun ψ _ => UpperTheory.Comparison₂.level_gm_le_on_family_scales _) (fun ψ _ => UpperTheory.Comparison₂.formB _) fun ψ _ => by\n        obtain ⟨eD, eL, ε₁, h1, h2⟩ := h la (GChi ψ) hla (hS ψ) (hypV_of_cls ψ la)"
+  },
+  "UpperTheory.Top.zero_free_all_of_green_v_win": {
+   "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopPlug.lean",
+   "line": 12,
+   "code": "theorem UpperTheory.Top.zero_free_all_of_green_v_win (hG : GlobalTheory.GLq.Green) (hV : UpperTheory.Top.VWin)\n    (h : Nonempty (_root_.GlobalTheory.Fc.HypsAlt (fun 𝒞 => Closed 𝒞 fun Fm _ => LinkN Fm) _root_.GlobalTheory.Fc.DefiniteSideCondition)) : Formalism.HC.ZeroFreeAll :=\n  h.elim fun h => UpperTheory.Top.zeroFreeAll_of_topG (la := 3 / 2) (by norm_num)\n    (_root_.GlobalTheory.Fc.forall_goal_of_shape_of_hyps _ _ _ _ (_root_.UpperTheory.Top.shape_closed_link_n_of_green hG) trivial trivial h) fun ψ => UpperTheory.Top.supplyChi ψ (hV ψ)"
+  }
+ },
+ "edges": [
+  {
+   "dependency": "Deduction.CH.gapA",
+   "consumer": "UpperTheory.Comparison₂.core_gm",
+   "exported": true
+  },
+  {
+   "dependency": "Deduction.ch_core",
+   "consumer": "UpperTheory.Comparison₂.core_gm",
+   "exported": true,
+   "use_line": 21
+  },
+  {
+   "dependency": "Deduction.ch_top",
+   "consumer": "UpperTheory.Comparison₂.core_gm",
+   "exported": true,
+   "use_line": 59
+  },
+  {
+   "dependency": "Formalism.HN.frame_theorem_sharp",
+   "consumer": "Formalism.HN.theoremFSharp",
+   "exported": true,
+   "use_line": 60
+  },
+  {
+   "dependency": "Formalism.HN.htMap",
+   "consumer": "Formalism.HN.slopeIneqMean_of",
+   "exported": false,
+   "use_line": 128
+  },
+  {
+   "dependency": "Formalism.HN.muDef",
+   "consumer": "Formalism.HN.theoremFSharp_of",
+   "exported": false,
+   "use_line": 249
+  },
+  {
+   "dependency": "Formalism.HN.slopeIneqMean_of",
+   "consumer": "Formalism.HN.slope_inequality_mean",
+   "exported": true,
+   "use_line": 250
+  },
+  {
+   "dependency": "Formalism.HN.slope_inequality_mean",
+   "consumer": "Formalism.HN.theoremFSharp_of",
+   "exported": false,
+   "use_line": 292
+  },
+  {
+   "dependency": "Formalism.HN.theoremFSharp",
+   "consumer": "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.sharp_flat_lattice_theorem_holds",
+   "exported": true,
+   "use_line": 212
+  },
+  {
+   "dependency": "Formalism.HN.theoremFSharp_of",
+   "consumer": "Formalism.HN.frame_theorem_sharp",
+   "exported": true,
+   "use_line": 388
+  },
+  {
+   "dependency": "Formalism.HN.thmF_place",
+   "consumer": "Formalism.HN.theoremFSharp_of",
+   "exported": true,
+   "use_line": 311
+  },
+  {
+   "dependency": "Formalism.HN.thmF_share",
+   "consumer": "Formalism.HN.theoremFSharp_of",
+   "exported": true,
+   "use_line": 228
+  },
+  {
+   "dependency": "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.joint_a_ramified_holds",
+   "consumer": "Formalism.MainNotions.Lnk.frame_at_of",
+   "exported": true,
+   "use_line": 596
+  },
+  {
+   "dependency": "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.ramification_condition_holds",
+   "consumer": "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.joint_a_ramified_holds",
+   "exported": true,
+   "use_line": 257
+  },
+  {
+   "dependency": "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.sharp_flat_lattice_theorem_holds",
+   "consumer": "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.ramification_condition_holds",
+   "exported": true,
+   "use_line": 251
+  },
+  {
+   "dependency": "Formalism.LFunctionChainParameters.WeightedSlopeBounds.Ga_bound5",
+   "consumer": "Formalism.LFunctionChainParameters.WeightedSlopeBounds.each_unit_bound_statement",
+   "exported": true,
+   "use_line": 187
+  },
+  {
+   "dependency": "Formalism.LFunctionChainParameters.WeightedSlopeBounds.each_unit_bound_statement",
+   "consumer": "Deduction.ch_top",
+   "exported": true,
+   "use_line": 54
+  },
+  {
+   "dependency": "Formalism.LFunctionChainParameters.WeightedSlopeBounds.s_lower5",
+   "consumer": "Formalism.LFunctionChainParameters.WeightedSlopeBounds.Ga_bound5",
+   "exported": true,
+   "use_line": 121
+  },
+  {
+   "dependency": "Formalism.MainNotions.Lnk.Mod.data_HHBound",
+   "consumer": "Formalism.MainNotions.Lnk.linkCore",
+   "exported": true,
+   "use_line": 209
+  },
+  {
+   "dependency": "Formalism.MainNotions.Lnk.Mod.data_SlopeIneq",
+   "consumer": "Formalism.MainNotions.Lnk.linkCore",
+   "exported": true,
+   "use_line": 207
+  },
+  {
+   "dependency": "Formalism.MainNotions.Lnk.frameF_of",
+   "consumer": "Formalism.MainNotions.linkGLOBAL7_items",
+   "exported": true,
+   "use_line": 717
+  },
+  {
+   "dependency": "Formalism.MainNotions.Lnk.frame_at_of",
+   "consumer": "Formalism.MainNotions.Lnk.frameF_of",
+   "exported": true,
+   "use_line": 645
+  },
+  {
+   "dependency": "Formalism.MainNotions.Lnk.linkCore",
+   "consumer": "Formalism.MainNotions.linkGLOBAL7_items",
+   "exported": true,
+   "use_line": 720
+  },
+  {
+   "dependency": "Formalism.MainNotions.Wire.FamGLmin.link7",
+   "consumer": "Formalism.MainNotions.Wire.FamGLmin.link8",
+   "exported": true,
+   "use_line": 74
+  },
+  {
+   "dependency": "Formalism.MainNotions.Wire.FamGLmin.link8",
+   "consumer": "GlobalTheory.Top.link_gl",
+   "exported": true,
+   "use_line": 30
+  },
+  {
+   "dependency": "Formalism.MainNotions.linkGLOBAL7_items",
+   "consumer": "Formalism.MainNotions.linkGLOBAL7_min",
+   "exported": true,
+   "use_line": 734
+  },
+  {
+   "dependency": "Formalism.MainNotions.linkGLOBAL7_min",
+   "consumer": "Formalism.MainNotions.Wire.FamGLmin.link7",
+   "exported": true,
+   "use_line": 65
+  },
+  {
+   "dependency": "Formalism.RankGapBounds.WeightedMeanData.Data.HHBound",
+   "consumer": "Formalism.MainNotions.Lnk.Mod.data_HHBound",
+   "exported": false,
+   "use_line": 718
+  },
+  {
+   "dependency": "Formalism.RankGapBounds.WeightedMeanData.Data.SlopeIneq",
+   "consumer": "Formalism.MainNotions.Lnk.Mod.data_SlopeIneq",
+   "exported": false,
+   "use_line": 707
+  },
+  {
+   "dependency": "GlobalTheory.Top.link_gl",
+   "consumer": "UpperTheory.Top.shape_closed_link_n_of_green",
+   "exported": true,
+   "use_line": 35
+  },
+  {
+   "dependency": "UpperTheory.Comparison₂.core_gm",
+   "consumer": "UpperTheory.Comparison₂.windowInequality_of_artinInputs",
+   "exported": true,
+   "use_line": 21
+  },
+  {
+   "dependency": "UpperTheory.Comparison₂.level_gm_le_on_family_scales",
+   "consumer": "UpperTheory.Top.zeroFreeAll_of_topG",
+   "exported": true,
+   "use_line": 29
+  },
+  {
+   "dependency": "UpperTheory.Comparison₂.windowInequality_of_artinInputs",
+   "consumer": "UpperTheory.Comparison₂.level_gm_le_on_family_scales",
+   "exported": true,
+   "use_line": 30
+  },
+  {
+   "dependency": "UpperTheory.Top.shape_closed_link_n_of_green",
+   "consumer": "UpperTheory.Top.zero_free_all_of_green_v_win",
+   "exported": true,
+   "use_line": 15
+  },
+  {
+   "dependency": "UpperTheory.Top.zeroFreeAll_of_topG",
+   "consumer": "UpperTheory.Top.zero_free_all_of_green_v_win",
+   "exported": true,
+   "use_line": 14
+  }
+ ],
+ "paths": {
+  "thmF_share": [
+   "Formalism.HN.thmF_share",
+   "Formalism.HN.theoremFSharp_of",
+   "Formalism.HN.frame_theorem_sharp",
+   "Formalism.HN.theoremFSharp",
+   "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.sharp_flat_lattice_theorem_holds",
+   "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.ramification_condition_holds",
+   "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.joint_a_ramified_holds",
+   "Formalism.MainNotions.Lnk.frame_at_of",
+   "Formalism.MainNotions.Lnk.frameF_of",
+   "Formalism.MainNotions.linkGLOBAL7_items",
+   "Formalism.MainNotions.linkGLOBAL7_min",
+   "Formalism.MainNotions.Wire.FamGLmin.link7",
+   "Formalism.MainNotions.Wire.FamGLmin.link8",
+   "GlobalTheory.Top.link_gl",
+   "UpperTheory.Top.shape_closed_link_n_of_green",
+   "UpperTheory.Top.zero_free_all_of_green_v_win"
+  ],
+  "thmF_place": [
+   "Formalism.HN.thmF_place",
+   "Formalism.HN.theoremFSharp_of",
+   "Formalism.HN.frame_theorem_sharp",
+   "Formalism.HN.theoremFSharp",
+   "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.sharp_flat_lattice_theorem_holds",
+   "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.ramification_condition_holds",
+   "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.joint_a_ramified_holds",
+   "Formalism.MainNotions.Lnk.frame_at_of",
+   "Formalism.MainNotions.Lnk.frameF_of",
+   "Formalism.MainNotions.linkGLOBAL7_items",
+   "Formalism.MainNotions.linkGLOBAL7_min",
+   "Formalism.MainNotions.Wire.FamGLmin.link7",
+   "Formalism.MainNotions.Wire.FamGLmin.link8",
+   "GlobalTheory.Top.link_gl",
+   "UpperTheory.Top.shape_closed_link_n_of_green",
+   "UpperTheory.Top.zero_free_all_of_green_v_win"
+  ],
+  "data_SlopeIneq": [
+   "Formalism.RankGapBounds.WeightedMeanData.Data.SlopeIneq",
+   "Formalism.MainNotions.Lnk.Mod.data_SlopeIneq",
+   "Formalism.MainNotions.Lnk.linkCore",
+   "Formalism.MainNotions.linkGLOBAL7_items",
+   "Formalism.MainNotions.linkGLOBAL7_min",
+   "Formalism.MainNotions.Wire.FamGLmin.link7",
+   "Formalism.MainNotions.Wire.FamGLmin.link8",
+   "GlobalTheory.Top.link_gl",
+   "UpperTheory.Top.shape_closed_link_n_of_green",
+   "UpperTheory.Top.zero_free_all_of_green_v_win"
+  ],
+  "data_HHBound": [
+   "Formalism.RankGapBounds.WeightedMeanData.Data.HHBound",
+   "Formalism.MainNotions.Lnk.Mod.data_HHBound",
+   "Formalism.MainNotions.Lnk.linkCore",
+   "Formalism.MainNotions.linkGLOBAL7_items",
+   "Formalism.MainNotions.linkGLOBAL7_min",
+   "Formalism.MainNotions.Wire.FamGLmin.link7",
+   "Formalism.MainNotions.Wire.FamGLmin.link8",
+   "GlobalTheory.Top.link_gl",
+   "UpperTheory.Top.shape_closed_link_n_of_green",
+   "UpperTheory.Top.zero_free_all_of_green_v_win"
+  ],
+  "s_lower5": [
+   "Formalism.LFunctionChainParameters.WeightedSlopeBounds.s_lower5",
+   "Formalism.LFunctionChainParameters.WeightedSlopeBounds.Ga_bound5",
+   "Formalism.LFunctionChainParameters.WeightedSlopeBounds.each_unit_bound_statement",
+   "Deduction.ch_top",
+   "UpperTheory.Comparison₂.core_gm",
+   "UpperTheory.Comparison₂.windowInequality_of_artinInputs",
+   "UpperTheory.Comparison₂.level_gm_le_on_family_scales",
+   "UpperTheory.Top.zeroFreeAll_of_topG",
+   "UpperTheory.Top.zero_free_all_of_green_v_win"
+  ],
+  "gapA": [
+   "Deduction.CH.gapA",
+   "UpperTheory.Comparison₂.core_gm",
+   "UpperTheory.Comparison₂.windowInequality_of_artinInputs",
+   "UpperTheory.Comparison₂.level_gm_le_on_family_scales",
+   "UpperTheory.Top.zeroFreeAll_of_topG",
+   "UpperTheory.Top.zero_free_all_of_green_v_win"
+  ],
+  "ch_core": [
+   "Deduction.ch_core",
+   "UpperTheory.Comparison₂.core_gm",
+   "UpperTheory.Comparison₂.windowInequality_of_artinInputs",
+   "UpperTheory.Comparison₂.level_gm_le_on_family_scales",
+   "UpperTheory.Top.zeroFreeAll_of_topG",
+   "UpperTheory.Top.zero_free_all_of_green_v_win"
+  ],
+  "htMap": [
+   "Formalism.HN.htMap",
+   "Formalism.HN.slopeIneqMean_of",
+   "Formalism.HN.slope_inequality_mean",
+   "Formalism.HN.theoremFSharp_of",
+   "Formalism.HN.frame_theorem_sharp",
+   "Formalism.HN.theoremFSharp",
+   "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.sharp_flat_lattice_theorem_holds",
+   "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.ramification_condition_holds",
+   "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.joint_a_ramified_holds",
+   "Formalism.MainNotions.Lnk.frame_at_of",
+   "Formalism.MainNotions.Lnk.frameF_of",
+   "Formalism.MainNotions.linkGLOBAL7_items",
+   "Formalism.MainNotions.linkGLOBAL7_min",
+   "Formalism.MainNotions.Wire.FamGLmin.link7",
+   "Formalism.MainNotions.Wire.FamGLmin.link8",
+   "GlobalTheory.Top.link_gl",
+   "UpperTheory.Top.shape_closed_link_n_of_green",
+   "UpperTheory.Top.zero_free_all_of_green_v_win"
+  ],
+  "muDef": [
+   "Formalism.HN.muDef",
+   "Formalism.HN.theoremFSharp_of",
+   "Formalism.HN.frame_theorem_sharp",
+   "Formalism.HN.theoremFSharp",
+   "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.sharp_flat_lattice_theorem_holds",
+   "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.ramification_condition_holds",
+   "Formalism.LFunctionChainParameters.MatrixLatticeEstimates.joint_a_ramified_holds",
+   "Formalism.MainNotions.Lnk.frame_at_of",
+   "Formalism.MainNotions.Lnk.frameF_of",
+   "Formalism.MainNotions.linkGLOBAL7_items",
+   "Formalism.MainNotions.linkGLOBAL7_min",
+   "Formalism.MainNotions.Wire.FamGLmin.link7",
+   "Formalism.MainNotions.Wire.FamGLmin.link8",
+   "GlobalTheory.Top.link_gl",
+   "UpperTheory.Top.shape_closed_link_n_of_green",
+   "UpperTheory.Top.zero_free_all_of_green_v_win"
+  ]
+ }
+}

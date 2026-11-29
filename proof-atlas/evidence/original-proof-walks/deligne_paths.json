@@ -1,0 +1,244 @@
+{
+  "routes": {
+    "GlobalTheory.WeilDeligne.WD": [
+      "GlobalTheory.WeilDeligne.WD",
+      "UpperTheory.FinalTheorems.everyCharacter_of_row",
+      "UpperTheory.FinalTheorems.everyCharacter",
+      "allChi",
+      "rhOfAll",
+      "riemannHypothesis"
+    ],
+    "GlobalTheory.WeilDeligne.WD.charPol_monic": [
+      "GlobalTheory.WeilDeligne.WD.charPol_monic",
+      "UpperTheory.Zero.LLC.extDim",
+      "UpperTheory.Zero.LLC.recTExists",
+      "UpperTheory.FinalTheorems.everyCharacter_of_row",
+      "UpperTheory.FinalTheorems.everyCharacter",
+      "allChi",
+      "rhOfAll",
+      "riemannHypothesis"
+    ],
+    "GlobalTheory.Published.SiegelKlingenDeligneRibet": [
+      "GlobalTheory.Published.SiegelKlingenDeligneRibet",
+      "UpperTheory.LiteratureTheorems.siegel_klingen_deligne_ribet_of_open",
+      "UpperTheory.One.Join.cm_abelian_inputs_from_literature",
+      "UpperTheory.One.Join.automorphic_window_of_inputs",
+      "UpperTheory.One.vwin_of_row",
+      "UpperTheory.FinalTheorems.everyCharacter_of_row",
+      "UpperTheory.FinalTheorems.everyCharacter",
+      "allChi",
+      "rhOfAll",
+      "riemannHypothesis"
+    ],
+    "GlobalTheory.LocLanglands.IsDeligneEps": [
+      "GlobalTheory.LocLanglands.IsDeligneEps",
+      "GlobalTheory.LocLanglands.IsRec",
+      "GlobalTheory.GalCut.ClauseAt",
+      "GalTw.GlobalTheory.DeRhamOfPlainTorus.galoisCompat_unlinkedSupport_of_spherical",
+      "UpperTheory.Gal.ToralGalois.galoisCompat_unlinkedSupport_of_spherical",
+      "UpperTheory.Gal.Int.rest",
+      "UpperTheory.Gal.Int.galoisLocalGlobal_of_geometry_lift",
+      "UpperTheory.Gal.Int.galoisLocalGlobalStrong_of_geometry_lift",
+      "UpperTheory.Gal.Int.galoisRepresentations_of_thetaLift",
+      "UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter",
+      "UpperTheory.FinalTheorems.everyCharacter",
+      "allChi",
+      "rhOfAll",
+      "riemannHypothesis"
+    ]
+  },
+  "declarations": {
+    "riemannHypothesis": {
+      "module": "Main",
+      "kind": "thm",
+      "file": "Main.lean",
+      "line_kw": 4,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Main.lean#L4-L4",
+      "declaration_line": "theorem riemannHypothesis : RiemannHypothesis := rhOfAll"
+    },
+    "rhOfAll": {
+      "module": "Supplements.Kernels.MainTheorems",
+      "kind": "thm",
+      "file": "Supplements/Kernels/MainTheorems.lean",
+      "line_kw": 9,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Supplements/Kernels/MainTheorems.lean#L9-L9",
+      "declaration_line": "theorem rhOfAll : RiemannHypothesis := Formalism.VW.rh_of_every allChi"
+    },
+    "allChi": {
+      "module": "Supplements.Kernels.MainTheorems",
+      "kind": "thm",
+      "file": "Supplements/Kernels/MainTheorems.lean",
+      "line_kw": 7,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Supplements/Kernels/MainTheorems.lean#L7-L7",
+      "declaration_line": "theorem allChi : UpperTheory.EveryCharacter := UpperTheory.FinalTheorems.everyCharacter"
+    },
+    "UpperTheory.FinalTheorems.everyCharacter": {
+      "module": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean",
+      "line_kw": 10,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean#L10-L11",
+      "declaration_line": "theorem UpperTheory.FinalTheorems.everyCharacter : UpperTheory.EveryCharacter :="
+    },
+    "UpperTheory.FinalTheorems.everyCharacter_of_row": {
+      "module": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean",
+      "line_kw": 7,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean#L7-L8",
+      "declaration_line": "theorem UpperTheory.FinalTheorems.everyCharacter_of_row (h : UpperTheory.GalStar.Row0b fun h rc => UpperTheory.Zero.LLC.IsRecT h rc) : UpperTheory.EveryCharacter :="
+    },
+    "GlobalTheory.WeilDeligne.WD": {
+      "module": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.MonodromyZeroOfWeilDeligneRepClassIff",
+      "kind": "def:Lean.DefinitionSafety.safe",
+      "file": "Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/MonodromyZeroOfWeilDeligneRepClassIff.lean",
+      "line_kw": 380,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/MonodromyZeroOfWeilDeligneRepClassIff.lean#L380-L380",
+      "declaration_line": "def WD (h : IsPlaceOver A w) : Type _ := Quotient (isoSetoid h)"
+    },
+    "UpperTheory.Zero.LLC.recTExists": {
+      "module": "Development.AutomorphicArithmetic.Foundations.LocalLanglands.LocalCentralUnits.RecTExists",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean",
+      "line_kw": 20,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/RecTExists.lean#L20-L66",
+      "declaration_line": "theorem UpperTheory.Zero.LLC.recTExists :"
+    },
+    "UpperTheory.Zero.LLC.extDim": {
+      "module": "Development.AutomorphicArithmetic.Foundations.LocalLanglands.LocalCentralUnits.ExtDim",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/ExtDim.lean",
+      "line_kw": 57,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/LocalLanglands/LocalCentralUnits/ExtDim.lean#L57-L78",
+      "declaration_line": "theorem UpperTheory.Zero.LLC.extDim :"
+    },
+    "GlobalTheory.WeilDeligne.WD.charPol_monic": {
+      "module": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.MonodromyZeroOfWeilDeligneRepClassIff",
+      "kind": "thm",
+      "file": "Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/MonodromyZeroOfWeilDeligneRepClassIff.lean",
+      "line_kw": 551,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Definitions/AutomorphicMembership/MonodromyZeroOfWeilDeligneRepClassIff.lean#L551-L553",
+      "declaration_line": "theorem charPol_monic (x : WD h) (σ : Weil h) : (charPol x σ).Monic := by"
+    },
+    "GlobalTheory.Published.SiegelKlingenDeligneRibet": {
+      "module": "Development.AbelianVarietyTheory.PublishedTheorems.Divisors₂.SiegelKlingenDeligneRibet",
+      "kind": "def:Lean.DefinitionSafety.safe",
+      "file": "Development/AbelianVarietyTheory/PublishedTheorems/Divisors₂/SiegelKlingenDeligneRibet.lean",
+      "line_kw": 52,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/PublishedTheorems/Divisors₂/SiegelKlingenDeligneRibet.lean#L52-L52",
+      "declaration_line": "def SiegelKlingenDeligneRibet : Prop := SiegelKlingen ∧ DeligneRibet"
+    },
+    "UpperTheory.One.vwin_of_row": {
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean",
+      "line_kw": 4,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/VwinOfRow.lean#L4-L5",
+      "declaration_line": "theorem UpperTheory.One.vwin_of_row (h : UpperTheory.GalStar.Row0b fun h rc => UpperTheory.Zero.LLC.IsRecT h rc) : UpperTheory.Top.VWin :="
+    },
+    "UpperTheory.One.Join.automorphic_window_of_inputs": {
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean",
+      "line_kw": 71,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean#L71-L74",
+      "declaration_line": "theorem UpperTheory.One.Join.automorphic_window_of_inputs (O : _root_.UpperTheory.LiteratureTheorems.OpenImageCondition)"
+    },
+    "UpperTheory.One.Join.cm_abelian_inputs_from_literature": {
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean",
+      "line_kw": 59,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean#L59-L70",
+      "declaration_line": "theorem UpperTheory.One.Join.cm_abelian_inputs_from_literature (O : _root_.UpperTheory.LiteratureTheorems.OpenImageCondition) : _root_.GlobalTheory.Mem.LiteralAutomorphy.LiteratureCMHypothesis where"
+    },
+    "UpperTheory.LiteratureTheorems.siegel_klingen_deligne_ribet_of_open": {
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TemperedProductOfSquareIntegrable.lean",
+      "line_kw": 219,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TemperedProductOfSquareIntegrable.lean#L219-L220",
+      "declaration_line": "theorem UpperTheory.LiteratureTheorems.siegel_klingen_deligne_ribet_of_open (O : _root_.UpperTheory.LiteratureTheorems.OpenImageCondition) : GlobalTheory.Published.SiegelKlingenDeligneRibet :="
+    },
+    "UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter": {
+      "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.RowSrc",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/RowSrc.lean",
+      "line_kw": 6,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/RowSrc.lean#L6-L6",
+      "declaration_line": "theorem galoisLocalGlobalStrong_recParameter : UpperTheory.GalStar.Row0b recT := galoisRepresentations_of_thetaLift UpperTheory.TP.K.tLiftK"
+    },
+    "UpperTheory.Gal.Int.galoisRepresentations_of_thetaLift": {
+      "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GaloisRepresentationsOfThetaLift",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GaloisRepresentationsOfThetaLift.lean",
+      "line_kw": 6,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/GaloisRepresentationsOfThetaLift.lean#L6-L6",
+      "declaration_line": "theorem galoisRepresentations_of_thetaLift (up : UpperTheory.TP.TLiftK) : UpperTheory.GalStar.Row0b recT := galoisLocalGlobalStrong_of_geometry_lift UpperTheory.Gal.Int.Geo.geoOne_holds up"
+    },
+    "UpperTheory.Gal.Int.galoisLocalGlobalStrong_of_geometry_lift": {
+      "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.Development",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean",
+      "line_kw": 30,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean#L30-L31",
+      "declaration_line": "theorem galoisLocalGlobalStrong_of_geometry_lift (geo : UpperTheory.Gal.Int.Geo.GeoOne) (up : UpperTheory.TP.TLiftK) : UpperTheory.GalStar.Row0b recT :="
+    },
+    "UpperTheory.Gal.Int.galoisLocalGlobal_of_geometry_lift": {
+      "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.Development",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean",
+      "line_kw": 27,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean#L27-L28",
+      "declaration_line": "theorem galoisLocalGlobal_of_geometry_lift (geo : UpperTheory.Gal.Int.Geo.GeoOne) (up : UpperTheory.TP.TLiftK) : UpperTheory.GalStar.Row0 recT :="
+    },
+    "UpperTheory.Gal.Int.rest": {
+      "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.Development",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean",
+      "line_kw": 24,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean#L24-L25",
+      "declaration_line": "theorem rest (h : GlobalTheory.RoadU.CoreAll) : UpperTheory.GalStar.Row0 recT :="
+    },
+    "GlobalTheory.GalCut.ClauseAt": {
+      "module": "Development.AbelianVarietyTheory.Definitions.GaloisGeometry.IsWeight",
+      "kind": "def:Lean.DefinitionSafety.safe",
+      "file": "Development/AbelianVarietyTheory/Definitions/GaloisGeometry/IsWeight.lean",
+      "line_kw": 28,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/Definitions/GaloisGeometry/IsWeight.lean#L28-L48",
+      "declaration_line": "def ClauseAt (c : Clause) (π : CuspSub E a) (ι : Qbar l ≃+* ℂ) (r : G E Ω →* GL (Fin a) (Qbar l)) (w : HeightOneSpectrum (𝓞 E)) : Prop :="
+    },
+    "GlobalTheory.LocLanglands.IsRec": {
+      "module": "Development.AbelianVarietyTheory.PublishedTheorems.AutomorphicForms₂.LocalLanglandsGL",
+      "kind": "def:Lean.DefinitionSafety.safe",
+      "file": "Development/AbelianVarietyTheory/PublishedTheorems/AutomorphicForms₂/LocalLanglandsGL.lean",
+      "line_kw": 76,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/PublishedTheorems/AutomorphicForms₂/LocalLanglandsGL.lean#L76-L77",
+      "declaration_line": "def IsRec (rc : IrrGL (w.adicCompletion E) → WD h) : Prop :="
+    },
+    "GlobalTheory.LocLanglands.IsDeligneEps": {
+      "module": "Development.AbelianVarietyTheory.PublishedTheorems.AutomorphicForms₂.HasExponentZeroIff",
+      "kind": "induct",
+      "file": "Development/AbelianVarietyTheory/PublishedTheorems/AutomorphicForms₂/HasExponentZeroIff.lean",
+      "line_kw": 195,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AbelianVarietyTheory/PublishedTheorems/AutomorphicForms₂/HasExponentZeroIff.lean#L195-L211",
+      "declaration_line": "structure IsDeligneEps (ε : EpsFamily A) : Prop where"
+    },
+    "UpperTheory.Gal.ToralGalois.galoisCompat_unlinkedSupport_of_spherical": {
+      "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.SphericalGaloisCompatibility.GaloisCompatUnlinkedSupportOfSpherical",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/SphericalGaloisCompatibility/GaloisCompatUnlinkedSupportOfSpherical.lean",
+      "line_kw": 10,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/SphericalGaloisCompatibility/GaloisCompatUnlinkedSupportOfSpherical.lean#L10-L10",
+      "declaration_line": "theorem galoisCompat_unlinkedSupport_of_spherical : GlobalTheory.RoadU.CoreAll → GlobalTheory.DeRhamOfPlainTorus.R1 := GalTw.GlobalTheory.DeRhamOfPlainTorus.galoisCompat_unlinkedSupport_of_spherical inq_holds"
+    },
+    "GalTw.GlobalTheory.DeRhamOfPlainTorus.galoisCompat_unlinkedSupport_of_spherical": {
+      "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.SphericalGaloisCompatibility.ToralDeRham.GaloisCompatUnlinkedSupportOfSpherical",
+      "kind": "thm",
+      "file": "Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/SphericalGaloisCompatibility/ToralDeRham/GaloisCompatUnlinkedSupportOfSpherical.lean",
+      "line_kw": 69,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/SphericalGaloisCompatibility/ToralDeRham/GaloisCompatUnlinkedSupportOfSpherical.lean#L69-L82",
+      "declaration_line": "theorem galoisCompat_unlinkedSupport_of_spherical : UpperTheory.Gal.ToralGalois.Inq → GlobalTheory.RoadU.CoreAll → GlobalTheory.DeRhamOfPlainTorus.R1 := by"
+    }
+  }
+}

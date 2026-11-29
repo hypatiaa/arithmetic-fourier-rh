@@ -1,0 +1,395 @@
+{
+ "revision": "a6ac91a412dcbaab31801355ec5707024a71bf65",
+ "graph": "project_edges.tsv",
+ "columns": [
+  "user",
+  "dependency"
+ ],
+ "paths": [
+  [
+   "GlobalTheory.metaplectic_euclidean_gaussian",
+   "GlobalTheory.T.metaplectic_cover_weil_representation",
+   "GlobalTheory.metaplecticRepresentation_holds",
+   "UpperTheory.LiteratureTheorems.metaplectic_representation_of_literature",
+   "UpperTheory.LiteratureTheorems.published_results_first",
+   "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+   "UpperTheory.FinalTheorems.everyCharacter_of_row",
+   "UpperTheory.FinalTheorems.everyCharacter",
+   "allChi",
+   "rhOfAll",
+   "riemannHypothesis"
+  ],
+  [
+   "GlobalTheory.T.archimedean_splittings_differ_by_character",
+   "GlobalTheory.HoweD.lieScalarD",
+   "GlobalTheory.T.howeSplitting_acts_fockAction_plus_traceMultiples",
+   "GlobalTheory.HoweD.FockData.exists_fock_data",
+   "GlobalTheory.T.exists_frames_fockMap_polynomial_lie_actions",
+   "GlobalTheory.howeDualityReal_holds",
+   "UpperTheory.LiteratureTheorems.howe_duality_real_of_literature",
+   "UpperTheory.LiteratureTheorems.published_results_first",
+   "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+   "UpperTheory.FinalTheorems.everyCharacter_of_row",
+   "UpperTheory.FinalTheorems.everyCharacter",
+   "allChi",
+   "rhOfAll",
+   "riemannHypothesis"
+  ],
+  [
+   "GlobalTheory.FinWeilForm.finWeil_eq",
+   "GlobalTheory.T.finiteWeilRep_eq_latticeIntertwiner_mul_character",
+   "GlobalTheory.RatAut.of_oi_comm",
+   "GlobalTheory.RatAut.of_oi_eq_subst",
+   "GlobalTheory.RatAut.of_oi_apply_zero",
+   "GlobalTheory.RatAut.automorphy_target",
+   "GlobalTheory.T.thetaDistribution_invariant_rationalTarget",
+   "GlobalTheory.WeilProduct.exists_weilDatum_etaTilde",
+   "GlobalTheory.T.exists_weilDatum_powers_unramifiedEtaTilde",
+   "GlobalTheory.WeilExist.exists_isWeilDatumO",
+   "GlobalTheory.weilRepresentationUnitaryPair",
+   "UpperTheory.LiteratureTheorems.weil_representation_unitary_pair_of_literature",
+   "UpperTheory.LiteratureTheorems.published_results_first",
+   "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+   "UpperTheory.FinalTheorems.everyCharacter_of_row",
+   "UpperTheory.FinalTheorems.everyCharacter",
+   "allChi",
+   "rhOfAll",
+   "riemannHypothesis"
+  ],
+  [
+   "GlobalTheory.Published.MetaplecticRepresentation",
+   "GlobalTheory.FunPr.ThetaLocalInputs.mk",
+   "UpperTheory.LiteratureTheorems.published_results_first",
+   "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+   "UpperTheory.FinalTheorems.everyCharacter_of_row",
+   "UpperTheory.FinalTheorems.everyCharacter",
+   "allChi",
+   "rhOfAll",
+   "riemannHypothesis"
+  ]
+ ],
+ "edges": [
+  [
+   "GlobalTheory.FunPr.ThetaLocalInputs.mk",
+   "GlobalTheory.Published.MetaplecticRepresentation"
+  ],
+  [
+   "GlobalTheory.HoweD.FockData.exists_fock_data",
+   "GlobalTheory.T.howeSplitting_acts_fockAction_plus_traceMultiples"
+  ],
+  [
+   "GlobalTheory.HoweD.lieScalarD",
+   "GlobalTheory.T.archimedean_splittings_differ_by_character"
+  ],
+  [
+   "GlobalTheory.RatAut.automorphy_target",
+   "GlobalTheory.RatAut.of_oi_apply_zero"
+  ],
+  [
+   "GlobalTheory.RatAut.of_oi_apply_zero",
+   "GlobalTheory.RatAut.of_oi_eq_subst"
+  ],
+  [
+   "GlobalTheory.RatAut.of_oi_comm",
+   "GlobalTheory.T.finiteWeilRep_eq_latticeIntertwiner_mul_character"
+  ],
+  [
+   "GlobalTheory.RatAut.of_oi_eq_subst",
+   "GlobalTheory.RatAut.of_oi_comm"
+  ],
+  [
+   "GlobalTheory.T.exists_frames_fockMap_polynomial_lie_actions",
+   "GlobalTheory.HoweD.FockData.exists_fock_data"
+  ],
+  [
+   "GlobalTheory.T.exists_weilDatum_powers_unramifiedEtaTilde",
+   "GlobalTheory.WeilProduct.exists_weilDatum_etaTilde"
+  ],
+  [
+   "GlobalTheory.T.finiteWeilRep_eq_latticeIntertwiner_mul_character",
+   "GlobalTheory.FinWeilForm.finWeil_eq"
+  ],
+  [
+   "GlobalTheory.T.howeSplitting_acts_fockAction_plus_traceMultiples",
+   "GlobalTheory.HoweD.lieScalarD"
+  ],
+  [
+   "GlobalTheory.T.metaplectic_cover_weil_representation",
+   "GlobalTheory.metaplectic_euclidean_gaussian"
+  ],
+  [
+   "GlobalTheory.T.thetaDistribution_invariant_rationalTarget",
+   "GlobalTheory.RatAut.automorphy_target"
+  ],
+  [
+   "GlobalTheory.WeilExist.exists_isWeilDatumO",
+   "GlobalTheory.T.exists_weilDatum_powers_unramifiedEtaTilde"
+  ],
+  [
+   "GlobalTheory.WeilProduct.exists_weilDatum_etaTilde",
+   "GlobalTheory.T.thetaDistribution_invariant_rationalTarget"
+  ],
+  [
+   "GlobalTheory.howeDualityReal_holds",
+   "GlobalTheory.T.exists_frames_fockMap_polynomial_lie_actions"
+  ],
+  [
+   "GlobalTheory.metaplecticRepresentation_holds",
+   "GlobalTheory.Published.MetaplecticRepresentation"
+  ],
+  [
+   "GlobalTheory.metaplecticRepresentation_holds",
+   "GlobalTheory.T.metaplectic_cover_weil_representation"
+  ],
+  [
+   "GlobalTheory.weilRepresentationUnitaryPair",
+   "GlobalTheory.WeilExist.exists_isWeilDatumO"
+  ],
+  [
+   "UpperTheory.FinalTheorems.everyCharacter",
+   "UpperTheory.FinalTheorems.everyCharacter_of_row"
+  ],
+  [
+   "UpperTheory.FinalTheorems.everyCharacter_of_row",
+   "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin"
+  ],
+  [
+   "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+   "UpperTheory.LiteratureTheorems.published_results_first"
+  ],
+  [
+   "UpperTheory.LiteratureTheorems.howe_duality_real_of_literature",
+   "GlobalTheory.howeDualityReal_holds"
+  ],
+  [
+   "UpperTheory.LiteratureTheorems.metaplectic_representation_of_literature",
+   "GlobalTheory.metaplecticRepresentation_holds"
+  ],
+  [
+   "UpperTheory.LiteratureTheorems.published_results_first",
+   "GlobalTheory.FunPr.ThetaLocalInputs.mk"
+  ],
+  [
+   "UpperTheory.LiteratureTheorems.published_results_first",
+   "UpperTheory.LiteratureTheorems.howe_duality_real_of_literature"
+  ],
+  [
+   "UpperTheory.LiteratureTheorems.published_results_first",
+   "UpperTheory.LiteratureTheorems.metaplectic_representation_of_literature"
+  ],
+  [
+   "UpperTheory.LiteratureTheorems.published_results_first",
+   "UpperTheory.LiteratureTheorems.weil_representation_unitary_pair_of_literature"
+  ],
+  [
+   "UpperTheory.LiteratureTheorems.weil_representation_unitary_pair_of_literature",
+   "GlobalTheory.weilRepresentationUnitaryPair"
+  ],
+  [
+   "allChi",
+   "UpperTheory.FinalTheorems.everyCharacter"
+  ],
+  [
+   "rhOfAll",
+   "allChi"
+  ],
+  [
+   "riemannHypothesis",
+   "rhOfAll"
+  ]
+ ],
+ "nodes": {
+  "GlobalTheory.FinWeilForm.finWeil_eq": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/FiniteWeilRepEqLatticeIntertwinerMulCharacter.lean",
+   "line": 234,
+   "sha256": "94e985cedae2f14a3c251823eabcac91f4597b44bc18c8572b808b704fef4c3a",
+   "snippet": "theorem finWeil_eq : ∀ (D : D7) (ψ : AddChar (AF D.host.F) ℂ) (hψ : IsStdChar D ψ (-1)) (S T : HSp D) (ΛS : Submodule (𝓞 D.host.E) (Fin S.rank → D.host.E)) (ΛT : Submodule (𝓞 D.host.E) (Fin T.rank → D.host.E)), IsSelfDualC S ΛS → IsSelfDualC T ΛT → ∀ (χS χT : (AE D)ˣ →* Circle) (nS nT : ℕ), IsHeckeChar D χS → IsHeckeChar D χT → ResEta D χS nS → ResEta D χT nT → ∀ of : GA D S × GA D T →* Module.End ℂ (WO S T → ℂ), IsFinWeil ψ S T ΛS ΛT χS χT of → ∀ (lam : ℕ →* ℂ), GoodNorm (GlobalTheory.FinWeil.sgO D) lam → (∀ n : ℕ, n ≠ 0 → (∀ q : ℕ, q.Prime → Formalism.MainNotions.StandardLatticesGL3.InertQ D q → ¬ q ∣ n) → lam n = (Real.sqrt n : ℂ)) → ∀ (w : 𝓞 D.host.E) (Om : GA D S × GA D T →* Module.End ℂ (thetaSub ψ S T)), IsLatRep hψ.1 ΛS ΛT w lam Om → ∀ ε, IsHalfIdem D ε → ∀ (g : GA D S) (h : GA D T) (x y : (AE D)ˣ), (x : AE D) = ε * (Formalism.L2.Theta.mt S g).det + (1 - ε) → (y : AE D) = ε * (Formalism.L2.Theta.mt T h).det + (1 - ε) → ∀ f : thetaSub ψ S T, of (g, h) f = ((((χT x)⁻¹ * χS y : Circle) : ℂ)) • (Om (g, h) f : WO S T → ℂ) := by\n  intro D ψ hψ S T ΛS ΛT hS hT χS χT nS nT hχS hχT hrS hrT of hof lam hlam hsq w Om h ε hε g₀ k₀ x₀ y₀ hx₀ hy₀ f₀\n  obtain ⟨c, c1, c2, c3, c4, c5⟩ := exists_half_character hε S χT _ hχT hrT\n  obtain ⟨d, d1, d2, d3, d4, d5⟩ := exists_half_character hε T χS _ hχS hrS\n  let z : GA D S × GA D T → Circle := fun p => (c p.1)⁻¹ * d p.2"
+  },
+  "GlobalTheory.FunPr.ThetaLocalInputs.mk": {
+   "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/LocalTypeDictionary/BernsteinUnitaryProductIrreducible.lean",
+   "line": 6,
+   "sha256": "6d2351c8a5683d478cc805a1af4f2d9463efff46e56d712607d2d2cb25cac645",
+   "snippet": "structure ThetaLocalInputs : Prop where\n  greenSeriesSt : GlobalTheory.Published.GreenSeriesSt\n  linnik : GlobalTheory.Published.Linnik\n  complexMultiplicationJSt : GlobalTheory.Published.ComplexMultiplicationJSt\n  cuspidalMirabolic : GlobalTheory.Published.CuspidalMirabolic"
+  },
+  "GlobalTheory.HoweD.FockData.exists_fock_data": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsFramesFockMapPolynomialLieActions.lean",
+   "line": 29,
+   "sha256": "69f0c930dc14f37e59c69cc6307b6da438db656f79ef0b9d3ba5190ba26c4097",
+   "snippet": "theorem exists_fock_data : ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E) , IsCMExt F E σ → ∀ (n d : ℕ) (X : Spc F E n) (W : Spc F E d) (M : Model σ X W) (ψ : AddChar (AF F) ℂ) (χX χW : Chr F E) (om : Rep σ X W), IsStd ψ → (∀ i j, σ (X.J j i) = X.J i j) → X.J.det ≠ 0 → (∀ i j, σ (W.J j i) = -W.J i j) → W.J.det ≠ 0 → M.IsWeil ψ χX χW om → ∀ τ : ∀ w : InfinitePlace F, EmbOver E w, (∀ w, IsCartan (X.J.map (τ w).1) (X.θ w)) → (∀ w, IsCartan (Complex.I • W.J.map (τ w).1) (W.θ w)) → ∃ (P Q R S : InfinitePlace F → ℕ) (A : ∀ w : InfinitePlace F, Matrix (Fin n) (Ix (P w) (Q w)) ℂ) (C : ∀ w : InfinitePlace F, Matrix (Fin d) (Ix (R w) (S w)) ℂ) (Φ : TensD F P Q R S →ₗ[ℂ] SInf F (Fin n × Fin d)) (c c' : InfinitePlace F → ℂ), FramedD τ (incM F X.J) (incM F W.J) 1 Complex.I A C ∧ Function.Injective Φ ∧ LinearMap.range Φ = M.Pol ψ τ ∧ ActsByD τ A (om.comp (MonoidHom.inl _ _)) Φ (fun w => fockAct1 (P w) (Q w) (R w) (S w)) c ∧ ActsByD τ C (om.comp (MonoidHom.inr _ _)) Φ (fun w => fockAct2 (P w) (Q w) (R w) (S w)) c' := by\n  intro F E _ _ _ _ _ σ hCM n d X W M ψ χX χW om hψ hXh hXd hWs hWd hW τ hXc hWc\n\n  have hX : ∀ w, ∃ (r s : ℕ) (A : Matrix (Fin n) (Ix r s) ℂ),\n      IsFrame (X.J.map (τ w).1) A ∧ X.θ w * A = A * Jm r s := by"
+  },
+  "GlobalTheory.HoweD.lieScalarD": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/HoweSplittingActsFockActionPlusTraceMultiples.lean",
+   "line": 16,
+   "sha256": "601d0a2b1493b70d0ac3477327c662a2507f5b9397de2cc493b9ff6ebf90572c",
+   "snippet": "theorem lieScalarD : ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E) (α β κ : Type) [Fintype α]\n    [DecidableEq α] [Fintype β] [DecidableEq β] [Fintype κ] (P Q R S : InfinitePlace F → ℕ) (ψ : AddChar (AF F) ℂ)\n    (τ : ∀ w : InfinitePlace F, EmbOver E w) (JA : Matrix α α (AE F E)) (JB : Matrix β β (AE F E))\n    (d : Darboux (symp (R := AF F) (cA σ) (-1) JA JB) κ) (a b : ℂ) (A : ∀ w : InfinitePlace F, Matrix α (Ix (P w) (Q w)) ℂ)\n    (C : ∀ w : InfinitePlace F, Matrix β (Ix (R w) (S w)) ℂ) (Φ : TensD F P Q R S →ₗ[ℂ] SInf F κ)"
+  },
+  "GlobalTheory.Published.MetaplecticRepresentation": {
+   "file": "Development/AbelianVarietyTheory/PublishedTheorems/TwistedTraceFormula/MetaplecticRepresentation.lean",
+   "line": 94,
+   "sha256": "607cd9fd54dfae2c8dada665046327cd4c8c5da40215cfd1f4d4ea21868c3d78",
+   "snippet": "def MetaplecticRepresentation : Prop :=\n  ∀ (ι : Type) [Fintype ι] [DecidableEq ι],\n    ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (_ : IsTopologicalGroup G)\n      (pr : G →* symplecticGroup ι ℝ)\n      (Ω : G →* (Lp ℂ 2 (volume : Measure (ι → ℝ)) →L[ℂ] Lp ℂ 2 (volume : Measure (ι → ℝ))))"
+  },
+  "GlobalTheory.RatAut.automorphy_target": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ThetaDistributionInvariantRationalTarget.lean",
+   "line": 364,
+   "sha256": "b784de7338cda5ecc2ba9df8e57af947d90503dd8a374daec2de0cf6c5b35dde",
+   "snippet": "theorem automorphy_target : ∀ (D : D7) (ψ : AddChar (AF D.host.F) ℂ), IsStdChar D ψ (-1) → ∀ (S T : HSp D) (θ : InfFam D), IsInfFam θ → ∀ (ΛS : Submodule (𝓞 D.host.E) (Fin S.rank → D.host.E)) (ΛT : Submodule (𝓞 D.host.E) (Fin T.rank → D.host.E)), IsSelfDualC S ΛS → IsSelfDualC T ΛT → ∀ η, IsEtaTilde D η → ∀ (of oi : (GA D S × GA D T →* Module.End ℂ (WO S T → ℂ))), IsFinWeil ψ S T ΛS ΛT (η ^ S.rank) (η ^ T.rank) of → IsInfWeil ψ θ S T oi → ∀ γ' ∈ GQ T, ∀ f, IsThetaFunO ψ S T f → of (1, γ') (oi (1, γ') f) 0 = f 0 :=\n  fun _ _ hψ _ _ _ hθ _ _ hS hT _ hη _ _ hf hi _ hγ' f h =>\n    of_oi_apply_zero hψ hθ hS hT hη hf hi (one_mem _) hγ' f h\n\nend GlobalTheory.RatAut"
+  },
+  "GlobalTheory.RatAut.of_oi_apply_zero": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ThetaDistributionInvariantRationalTarget.lean",
+   "line": 354,
+   "sha256": "b784de7338cda5ecc2ba9df8e57af947d90503dd8a374daec2de0cf6c5b35dde",
+   "snippet": "theorem of_oi_apply_zero (hψ : IsStdChar D ψ (-1)) (hθ : IsInfFam θ) (hS : IsSelfDualC S ΛS) (hT : IsSelfDualC T ΛT)\n    (hη : IsEtaTilde D η) (hf : IsFinWeil ψ S T ΛS ΛT (η ^ S.rank) (η ^ T.rank) of) (hi : IsInfWeil ψ θ S T oi)\n    {γ : GA D S} (hγ : γ ∈ GQ S) {γ' : GA D T} (hγ' : γ' ∈ GQ T) (f : WO S T → ℂ) (h : IsThetaFunO ψ S T f) :\n    of (γ, γ') (oi (γ, γ') f) 0 = f 0 := by\n  rw [of_oi_eq_subst hψ hθ hS hT hη hf hi hγ hγ' f h]"
+  },
+  "GlobalTheory.RatAut.of_oi_comm": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ThetaDistributionInvariantRationalTarget.lean",
+   "line": 236,
+   "sha256": "b784de7338cda5ecc2ba9df8e57af947d90503dd8a374daec2de0cf6c5b35dde",
+   "snippet": "theorem of_oi_comm (hψ : IsStdChar D ψ (-1)) (hS : IsSelfDualC S ΛS) (hT : IsSelfDualC T ΛT)\n    (hη : IsEtaTilde D η) (hf : IsFinWeil ψ S T ΛS ΛT (η ^ S.rank) (η ^ T.rank) of) (hi : IsInfWeil ψ θ S T oi)\n    (p q : GA D S × GA D T) (f : WO S T → ℂ) (h : IsThetaFunO ψ S T f) : of p (oi q f) = oi q (of p f) := by\n  obtain ⟨lam, hlam, hsq⟩ := exists_goodNorm D\n  obtain ⟨w, Om, hO⟩ := exists_isLatRep hψ hS hT hlam"
+  },
+  "GlobalTheory.RatAut.of_oi_eq_subst": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ThetaDistributionInvariantRationalTarget.lean",
+   "line": 321,
+   "sha256": "b784de7338cda5ecc2ba9df8e57af947d90503dd8a374daec2de0cf6c5b35dde",
+   "snippet": "theorem of_oi_eq_subst (hψ : IsStdChar D ψ (-1)) (hθ : IsInfFam θ) (hS : IsSelfDualC S ΛS) (hT : IsSelfDualC T ΛT)\n    (hη : IsEtaTilde D η) (hf : IsFinWeil ψ S T ΛS ΛT (η ^ S.rank) (η ^ T.rank) of) (hi : IsInfWeil ψ θ S T oi)\n    {γ : GA D S} (hγ : γ ∈ GQ S) {γ' : GA D T} (hγ' : γ' ∈ GQ T) (f : WO S T → ℂ) (h : IsThetaFunO ψ S T f) :\n    of (γ, γ') (oi (γ, γ') f) = fun w => f (actO S T γ⁻¹ γ'⁻¹ w) := by\n  have hc : ∀ (V : HSp D) τ, ∃ s, IsCartanInv (gramAt D V τ) s := fun V τ =>"
+  },
+  "GlobalTheory.T.archimedean_splittings_differ_by_character": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ArchimedeanSplittingsDifferByCharacterStatement.lean",
+   "line": 9,
+   "sha256": "dd4bd8fce5a29a8418de8f51f777b92ffd3d270496957036e09178188e871693",
+   "snippet": "theorem _root_.GlobalTheory.T.archimedean_splittings_differ_by_character : ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E) (α β κ : Type) [Fintype α]\n    [DecidableEq α] [Fintype β] [DecidableEq β] [Fintype κ] (ψ : AddChar (AF F) ℂ) (JA : Matrix α α (AE F E))\n    (JB : Matrix β β (AE F E)) (d : Darboux (symp (R := AF F) (cA σ) (-1) JA JB) κ)\n    (om ω₀ : UG (cA σ) JB →* Module.End ℂ ((κ → AF F) → ℂ)), IsStd ψ →\n    IsUSplitting (adeleClass F) ψ d (actB (cA σ)) om →"
+  },
+  "GlobalTheory.T.exists_frames_fockMap_polynomial_lie_actions": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsFramesFockMapPolynomialLieActionsStatement.lean",
+   "line": 10,
+   "sha256": "de1e86144390c707d067e6c6cb09a9f543fd2052a8c2eeb9995e2c2186e2e1e5",
+   "snippet": "theorem _root_.GlobalTheory.T.exists_frames_fockMap_polynomial_lie_actions : ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E) , IsCMExt F E σ → ∀ (n d : ℕ) (X : Spc F E n) (W : Spc F E d) (M : Model σ X W) (ψ : AddChar (AF F) ℂ) (χX χW : Chr F E) (om : Rep σ X W), IsStd ψ → (∀ i j, σ (X.J j i) = X.J i j) → X.J.det ≠ 0 → (∀ i j, σ (W.J j i) = -W.J i j) → W.J.det ≠ 0 → M.IsWeil ψ χX χW om → ∀ τ : ∀ w : InfinitePlace F, EmbOver E w, (∀ w, IsCartan (X.J.map (τ w).1) (X.θ w)) → (∀ w, IsCartan (Complex.I • W.J.map (τ w).1) (W.θ w)) → ∃ (P Q R S : InfinitePlace F → ℕ) (A : ∀ w : InfinitePlace F, Matrix (Fin n) (Ix (P w) (Q w)) ℂ) (C : ∀ w : InfinitePlace F, Matrix (Fin d) (Ix (R w) (S w)) ℂ) (Φ : TensD F P Q R S →ₗ[ℂ] SInf F (Fin n × Fin d)) (c c' : InfinitePlace F → ℂ), FramedD τ (incM F X.J) (incM F W.J) 1 Complex.I A C ∧ Function.Injective Φ ∧ LinearMap.range Φ = M.Pol ψ τ ∧ ActsByD τ A (om.comp (MonoidHom.inl _ _)) Φ (fun w => fockAct1 (P w) (Q w) (R w) (S w)) c ∧ ActsByD τ C (om.comp (MonoidHom.inr _ _)) Φ (fun w => fockAct2 (P w) (Q w) (R w) (S w)) c' := by\n  first | exact @GlobalTheory.HoweD.FockData.exists_fock_data | exact GlobalTheory.HoweD.FockData.exists_fock_data | (intros; apply GlobalTheory.HoweD.FockData.exists_fock_data <;> assumption)"
+  },
+  "GlobalTheory.T.exists_weilDatum_powers_unramifiedEtaTilde": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsWeilDatumPowersUnramifiedEtaTildeStatement.lean",
+   "line": 8,
+   "sha256": "4ca49542ca3715d121a093ff5dd272affa45bc57873e665dd6771cd6c422e453",
+   "snippet": "theorem _root_.GlobalTheory.T.exists_weilDatum_powers_unramifiedEtaTilde : ∀ (D : D7) (ψ : AddChar (AF D.host.F) ℂ), IsStdChar D ψ (-1) → ∀ (S T : HSp D) (θ : InfFam D), IsInfFam θ → ∀ (ΛS : Submodule (𝓞 D.host.E) (Fin S.rank → D.host.E)) (ΛT : Submodule (𝓞 D.host.E) (Fin T.rank → D.host.E)), IsSelfDualC S ΛS → IsSelfDualC T ΛT → ∀ η, IsEtaTilde D η → ∃ om, IsWeilDatumO ψ S T (η ^ S.rank) (η ^ T.rank) om ∧ (∀ v ε, NonSplitAt D v ε → FixesVacAt ψ S T ΛS ΛT om v ε) ∧ VacCharPlus ψ θ S T om := by\n  first | exact @GlobalTheory.WeilProduct.exists_weilDatum_etaTilde | exact GlobalTheory.WeilProduct.exists_weilDatum_etaTilde | (intros; apply GlobalTheory.WeilProduct.exists_weilDatum_etaTilde <;> assumption)"
+  },
+  "GlobalTheory.T.finiteWeilRep_eq_latticeIntertwiner_mul_character": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/FiniteWeilRepEqLatticeIntertwinerMulCharacterStatement.lean",
+   "line": 8,
+   "sha256": "6711fefb665846b15c0f4b1c03f8bb9796c88528c3e0f4bcbb41866ddc842d07",
+   "snippet": "theorem _root_.GlobalTheory.T.finiteWeilRep_eq_latticeIntertwiner_mul_character : ∀ (D : D7) (ψ : AddChar (AF D.host.F) ℂ) (hψ : IsStdChar D ψ (-1)) (S T : HSp D) (ΛS : Submodule (𝓞 D.host.E) (Fin S.rank → D.host.E)) (ΛT : Submodule (𝓞 D.host.E) (Fin T.rank → D.host.E)), IsSelfDualC S ΛS → IsSelfDualC T ΛT → ∀ (χS χT : (AE D)ˣ →* Circle) (nS nT : ℕ), IsHeckeChar D χS → IsHeckeChar D χT → ResEta D χS nS → ResEta D χT nT → ∀ of : GA D S × GA D T →* Module.End ℂ (WO S T → ℂ), IsFinWeil ψ S T ΛS ΛT χS χT of → ∀ (lam : ℕ →* ℂ), GoodNorm (GlobalTheory.FinWeil.sgO D) lam → (∀ n : ℕ, n ≠ 0 → (∀ q : ℕ, q.Prime → Formalism.MainNotions.StandardLatticesGL3.InertQ D q → ¬ q ∣ n) → lam n = (Real.sqrt n : ℂ)) → ∀ (w : 𝓞 D.host.E) (Om : GA D S × GA D T →* Module.End ℂ (thetaSub ψ S T)), IsLatRep hψ.1 ΛS ΛT w lam Om → ∀ ε, IsHalfIdem D ε → ∀ (g : GA D S) (h : GA D T) (x y : (AE D)ˣ), (x : AE D) = ε * (Formalism.L2.Theta.mt S g).det + (1 - ε) → (y : AE D) = ε * (Formalism.L2.Theta.mt T h).det + (1 - ε) → ∀ f : thetaSub ψ S T, of (g, h) f = ((((χT x)⁻¹ * χS y : Circle) : ℂ)) • (Om (g, h) f : WO S T → ℂ) := by\n  first | exact @GlobalTheory.FinWeilForm.finWeil_eq | exact GlobalTheory.FinWeilForm.finWeil_eq | (intros; apply GlobalTheory.FinWeilForm.finWeil_eq <;> assumption)"
+  },
+  "GlobalTheory.T.howeSplitting_acts_fockAction_plus_traceMultiples": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/HoweSplittingActsFockActionPlusTraceMultiplesStatement.lean",
+   "line": 8,
+   "sha256": "e6b0fad715fd763f8fa4f821ace090765e455bb06bab579237a10d5a33b25dd1",
+   "snippet": "theorem _root_.GlobalTheory.T.howeSplitting_acts_fockAction_plus_traceMultiples : ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (σ : E →ₐ[F] E) (α β κ : Type) [Fintype α]\n    [DecidableEq α] [Fintype β] [DecidableEq β] [Fintype κ] (P Q R S : InfinitePlace F → ℕ) (ψ : AddChar (AF F) ℂ)\n    (τ : ∀ w : InfinitePlace F, EmbOver E w) (JA : Matrix α α (AE F E)) (JB : Matrix β β (AE F E))\n    (d : Darboux (symp (R := AF F) (cA σ) (-1) JA JB) κ) (a b : ℂ) (A : ∀ w : InfinitePlace F, Matrix α (Ix (P w) (Q w)) ℂ)\n    (C : ∀ w : InfinitePlace F, Matrix β (Ix (R w) (S w)) ℂ) (Φ : TensD F P Q R S →ₗ[ℂ] SInf F κ)"
+  },
+  "GlobalTheory.T.metaplectic_cover_weil_representation": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/MetaplecticCoverWeilRepresentationStatement.lean",
+   "line": 9,
+   "sha256": "0e8ab343b6c999a3b7b1ee4c961edb79c206802ff16fa93f2705b1d67a590264",
+   "snippet": "theorem _root_.GlobalTheory.T.metaplectic_cover_weil_representation : ∀ (l : Type) [Fintype l] [DecidableEq l], ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (_ : IsTopologicalGroup G) (pr : G →* Matrix.symplecticGroup l ℝ) (om : G →* (L2 l ≃ₗᵢ[ℂ] L2 l)) (omS : G →* (Sch l →L[ℂ] Sch l)) (φ : Sch l), IsCoveringMap pr ∧ Function.Surjective pr ∧ (∃ ε : G, ε ≠ 1 ∧ (∀ g, pr g = 1 ↔ g = 1 ∨ g = ε) ∧ ∀ f, om ε f = -f) ∧ (∀ f : L2 l, Continuous fun g => om g f) ∧ (∀ (g : G) (w : l ⊕ l → ℝ) (f : L2 l), om g (rho w f) = rho ((pr g : Matrix (l ⊕ l) (l ⊕ l) ℝ) *ᵥ w) (om g f)) ∧ (∀ (g : G) (f : Sch l), om g (f.toLp 2) = (omS g f).toLp 2) ∧ (∀ x : EuclideanSpace ℝ l, φ x = cexp (-π * ((x.ofLp ⬝ᵥ x.ofLp : ℝ) : ℂ))) ∧ (Continuous fun x : G × Sch l => omS x.1 x.2) ∧ ∀ (g : G) (P Q : Matrix l l ℂ), (∀ a b, P a b = ((pr g).1 (.inl a) (.inl b) : ℂ) - I * ((pr g).1 (.inl a) (.inr b) : ℂ)) → (∀ a b, Q a b = ((pr g).1 (.inr a) (.inl b) : ℂ) - I * ((pr g).1 (.inr a) (.inr b) : ℂ)) → ∃ c : ℂ, c ^ 2 * P.det = 1 ∧ ∀ x : EuclideanSpace ℝ l, omS g φ x = c * cexp (π * I * ((fun i => (x i : ℂ)) ⬝ᵥ (-(Q * P⁻¹)) *ᵥ fun i => (x i : ℂ))) := by\n  first | exact @GlobalTheory.metaplectic_euclidean_gaussian | exact GlobalTheory.metaplectic_euclidean_gaussian | (intros; apply GlobalTheory.metaplectic_euclidean_gaussian <;> assumption)"
+  },
+  "GlobalTheory.T.thetaDistribution_invariant_rationalTarget": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ThetaDistributionInvariantRationalTargetStatement.lean",
+   "line": 8,
+   "sha256": "40a31b9206273e6f648e80df55fc286277ec479d2530b401ac607f4182a69dd6",
+   "snippet": "theorem _root_.GlobalTheory.T.thetaDistribution_invariant_rationalTarget : ∀ (D : D7) (ψ : AddChar (AF D.host.F) ℂ), IsStdChar D ψ (-1) → ∀ (S T : HSp D) (θ : InfFam D), IsInfFam θ → ∀ (ΛS : Submodule (𝓞 D.host.E) (Fin S.rank → D.host.E)) (ΛT : Submodule (𝓞 D.host.E) (Fin T.rank → D.host.E)), IsSelfDualC S ΛS → IsSelfDualC T ΛT → ∀ η, IsEtaTilde D η → ∀ (of oi : (GA D S × GA D T →* Module.End ℂ (WO S T → ℂ))), IsFinWeil ψ S T ΛS ΛT (η ^ S.rank) (η ^ T.rank) of → IsInfWeil ψ θ S T oi → ∀ γ' ∈ GQ T, ∀ f, IsThetaFunO ψ S T f → of (1, γ') (oi (1, γ') f) 0 = f 0 := by\n  first | exact @GlobalTheory.RatAut.automorphy_target | exact GlobalTheory.RatAut.automorphy_target | (intros; apply GlobalTheory.RatAut.automorphy_target <;> assumption)"
+  },
+  "GlobalTheory.WeilExist.exists_isWeilDatumO": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsWeilDatumOfSplittingCharacters.lean",
+   "line": 32,
+   "sha256": "6da8f86dde30bc86ae3bbe64cb622570266f2ab31b228cbb9097ad542b1ab2c0",
+   "snippet": "theorem exists_isWeilDatumO : ∀ (D : D7) (ψ : AddChar (AF D.host.F) ℂ), IsStdChar D ψ (-1) → ∀ (S T : HSp D) (χS χT : (AE D)ˣ →* Circle), (∃ η, IsEtaTilde D η) → IsHeckeChar D χS → IsHeckeChar D χT → ResEta D χS S.rank → ResEta D χT T.rank → ∃ om, IsWeilDatumO ψ S T χS χT om := by\n  intro D ψ hψ S T χS χT ⟨η, hη⟩ hS hT rS rT\n  obtain ⟨θ, hθ⟩ := hψ.2.1\n  obtain ⟨om, hom, -⟩ := GlobalTheory.T.exists_weilDatum_powers_unramifiedEtaTilde D ψ hψ S T θ hθ _ _ (GlobalTheory.PlaceModel.isSelfDualC_latFrame S) (GlobalTheory.PlaceModel.isSelfDualC_latFrame T) η hη\n  obtain ⟨om', hom', -⟩ := GlobalTheory.T.exists_weilDatum_twist_heckeCharacters D ψ hψ S T _ _ ((η ^ S.rank)⁻¹ * χS) ((η ^ T.rank)⁻¹ * χT) om hom"
+  },
+  "GlobalTheory.WeilProduct.exists_weilDatum_etaTilde": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsWeilDatumPowersUnramifiedEtaTilde.lean",
+   "line": 48,
+   "sha256": "3b8c1bd8c9e931f584e90212c905e4c80eea74c7509ce159ae411b8afe1c28c5",
+   "snippet": "theorem exists_weilDatum_etaTilde : ∀ (D : D7) (ψ : AddChar (AF D.host.F) ℂ), IsStdChar D ψ (-1) → ∀ (S T : HSp D) (θ : InfFam D), IsInfFam θ → ∀ (ΛS : Submodule (𝓞 D.host.E) (Fin S.rank → D.host.E)) (ΛT : Submodule (𝓞 D.host.E) (Fin T.rank → D.host.E)), IsSelfDualC S ΛS → IsSelfDualC T ΛT → ∀ η, IsEtaTilde D η → ∃ om, IsWeilDatumO ψ S T (η ^ S.rank) (η ^ T.rank) om ∧ (∀ v ε, NonSplitAt D v ε → FixesVacAt ψ S T ΛS ΛT om v ε) ∧ VacCharPlus ψ θ S T om := by\n  intro D ψ hψ S T θ hθ ΛS ΛT hS hT η hη\n  obtain ⟨of, hf⟩ := exists_isFinWeil D ψ hψ S T ΛS ΛT hS hT _ _ (isHeckeChar_pow hη.1 S.rank)\n    (isHeckeChar_pow hη.1 T.rank) (resEta_pow hη.2.2.1 _) (resEta_pow hη.2.2.1 _)\n  obtain ⟨oi, hi⟩ := GlobalTheory.RealWeil.exists_isInfWeil D ψ hψ θ hθ S T"
+  },
+  "GlobalTheory.howeDualityReal_holds": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/HoweDualityRealHolds.lean",
+   "line": 18,
+   "sha256": "093b4d9e5b1c67a17a61cb16102cd6a06af72fc0c129d4f3c977779b9d0a8954",
+   "snippet": "theorem howeDualityReal_holds : GlobalTheory.Published.HoweDualityReal := by\n  intro F E _ _ _ _ _ σ hCM n d X W M ψ χX χW om hψ hX1 hX2 hW1 hW2 _ _ _ _ hWeil τ hcX hcW\n  obtain ⟨P, Q, R, S, A, C, Φ, c, c', hfr, hinj, hrange, hact1, hact2⟩ :=\n    GlobalTheory.T.exists_frames_fockMap_polynomial_lie_actions F E σ hCM n d X W M ψ χX χW om hψ hX1 hX2 hW1 hW2 hWeil τ hcX hcW\n  obtain ⟨-, hA, hC⟩ := hfr"
+  },
+  "GlobalTheory.metaplecticRepresentation_holds": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/MetaplecticRepresentationHolds.lean",
+   "line": 17,
+   "sha256": "ff35940bf0c0ea15fbab6a3f09849b298866bb45be4f9d0ca366758df915b589",
+   "snippet": "theorem metaplecticRepresentation_holds : GlobalTheory.Published.MetaplecticRepresentation := by\n  intro ι _ _\n  obtain ⟨G, iG, tG, tgG, pr, om, omS, φ, hcov, hsurj, ⟨ε, hε1, hker, hεf⟩, hcont, hint, hcompat, hφ, hjc,\n    hgauss⟩ := GlobalTheory.T.metaplectic_cover_weil_representation ι\n  obtain ⟨e, u, he, hu⟩ := GlobalTheory.T.schwartz_L2_euclidean_identification ι"
+  },
+  "GlobalTheory.metaplectic_euclidean_gaussian": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DivisorProofs/MetaplecticCoverWeilRepresentation.lean",
+   "line": 13,
+   "sha256": "9f3a867f90a5a481fb46742c8b4856bbcfba8be44cb6751766cb183d1fab732b",
+   "snippet": "theorem GlobalTheory.metaplectic_euclidean_gaussian : ∀ (l : Type) [Fintype l] [DecidableEq l], ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (_ : IsTopologicalGroup G) (pr : G →* Matrix.symplecticGroup l ℝ) (om : G →* (L2 l ≃ₗᵢ[ℂ] L2 l)) (omS : G →* (Sch l →L[ℂ] Sch l)) (φ : Sch l), IsCoveringMap pr ∧ Function.Surjective pr ∧ (∃ ε : G, ε ≠ 1 ∧ (∀ g, pr g = 1 ↔ g = 1 ∨ g = ε) ∧ ∀ f, om ε f = -f) ∧ (∀ f : L2 l, Continuous fun g => om g f) ∧ (∀ (g : G) (w : l ⊕ l → ℝ) (f : L2 l), om g (rho w f) = rho ((pr g : Matrix (l ⊕ l) (l ⊕ l) ℝ) *ᵥ w) (om g f)) ∧ (∀ (g : G) (f : Sch l), om g (f.toLp 2) = (omS g f).toLp 2) ∧ (∀ x : EuclideanSpace ℝ l, φ x = cexp (-π * ((x.ofLp ⬝ᵥ x.ofLp : ℝ) : ℂ))) ∧ (Continuous fun x : G × Sch l => omS x.1 x.2) ∧ ∀ (g : G) (P Q : Matrix l l ℂ), (∀ a b, P a b = ((pr g).1 (.inl a) (.inl b) : ℂ) - I * ((pr g).1 (.inl a) (.inr b) : ℂ)) → (∀ a b, Q a b = ((pr g).1 (.inr a) (.inl b) : ℂ) - I * ((pr g).1 (.inr a) (.inr b) : ℂ)) → ∃ c : ℂ, c ^ 2 * P.det = 1 ∧ ∀ x : EuclideanSpace ℝ l, omS g φ x = c * cexp (π * I * ((fun i => (x i : ℂ)) ⬝ᵥ (-(Q * P⁻¹)) *ᵥ fun i => (x i : ℂ))) := by\n  intro l _ _\n  obtain ⟨G, iG, tG, hG, pr, om, omS, φ, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := GlobalTheory.T.metaplecticGaussianNormalisedAlt l\n  refine ⟨G, iG, tG, hG, pr, om, omS, φ, h1, h2, h3, h4, h5, h6, h7,\n    GlobalTheory.T.continuous_metaplectic_schwartz_action_prod l G pr om omS h1.continuous h4 h5 h6, ?_⟩"
+  },
+  "GlobalTheory.weilRepresentationUnitaryPair": {
+   "file": "Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ImportsBis.lean",
+   "line": 8,
+   "sha256": "f68142e9812e887d5ebd2bd48a107bbb764499549a87d20819a831dc09f18b7f",
+   "snippet": "theorem weilRepresentationUnitaryPair : GlobalTheory.Published.WeilRepresentationUnitaryPair :=\n  fun D ψ S T χS χT hψ hS hT rS rT =>\n    GlobalTheory.WeilExist.exists_isWeilDatumO D ψ hψ S T χS χT\n      (GlobalTheory.WeilParts.exists_isEtaTilde_unramified D) hS hT rS rT\n"
+  },
+  "UpperTheory.FinalTheorems.everyCharacter": {
+   "file": "Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean",
+   "line": 10,
+   "sha256": "a5f71e107087e37b2c598709795b0f56c0a6741cf1e8ab99ee1f97e2fce0fe34",
+   "snippet": "theorem UpperTheory.FinalTheorems.everyCharacter : UpperTheory.EveryCharacter :=\n  UpperTheory.FinalTheorems.everyCharacter_of_row UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter\n\ntheorem UpperTheory.FinalTheorems.riemannHypothesis : RiemannHypothesis :=\n  UpperTheory.riemannHypothesis_of_everyCharacter UpperTheory.FinalTheorems.everyCharacter"
+  },
+  "UpperTheory.FinalTheorems.everyCharacter_of_row": {
+   "file": "Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean",
+   "line": 7,
+   "sha256": "a5f71e107087e37b2c598709795b0f56c0a6741cf1e8ab99ee1f97e2fce0fe34",
+   "snippet": "theorem UpperTheory.FinalTheorems.everyCharacter_of_row (h : UpperTheory.GalStar.Row0b fun h rc => UpperTheory.Zero.LLC.IsRecT h rc) : UpperTheory.EveryCharacter :=\n  UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin ⟨h, UpperTheory.Zero.LLC.recTExists, h⟩ (UpperTheory.One.vwin_of_row h)\n\ntheorem UpperTheory.FinalTheorems.everyCharacter : UpperTheory.EveryCharacter :=\n  UpperTheory.FinalTheorems.everyCharacter_of_row UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter"
+  },
+  "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin": {
+   "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean",
+   "line": 810,
+   "sha256": "246b74eeb03dae250c45b46c155b3590cb53c2bac86f5e35f4b74338db487068",
+   "snippet": "theorem UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin (O : _root_.UpperTheory.LiteratureTheorems.OpenLiteratureStatements) (hV : UpperTheory.Top.VWin) : UpperTheory.EveryCharacter :=\n  _root_.UpperTheory.Lit.every_character_of_theta_integrals_local_matching (_root_.UpperTheory.LiteratureTheorems.published_results_eigen O) (_root_.UpperTheory.LiteratureTheorems.published_results_first O) (_root_.UpperTheory.LiteratureTheorems.theta_integrals_agree_and_local_matching_of_literature O).1 (_root_.UpperTheory.LiteratureTheorems.theta_integrals_agree_and_local_matching_of_literature O).2\n    (_root_.SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt (_root_.UpperTheory.LiteratureTheorems.resolution_char_zero_of_literature O) (_root_.UpperTheory.LiteratureTheorems.principalisation_char_zero_of_literature O) (_root_.UpperTheory.LiteratureTheorems.poincare_lelong_inv_of_literature O) PositivityTheory.Pf1.HilbertSamuelMoriwaki.hsUse_outright PositivityTheory.Pf1.HilbertSamuelMoriwaki.moriwakiBig_outright (_root_.UpperTheory.LiteratureTheorems.fargues_exact_of_literature O) (_root_.UpperTheory.LiteratureTheorems.zarhin_statement O) (_root_.UpperTheory.LiteratureTheorems.nef_rr_of_literature O) (_root_.UpperTheory.LiteratureTheorems.siegel_toroidal_integral_of_literature O) (_root_.UpperTheory.LiteratureTheorems.toroidal_for_fan_ks_of_literature O) (_root_.UpperTheory.LiteratureTheorems.semi_abelian_lie_seminegative_of_literature O) (_root_.UpperTheory.LiteratureTheorems.point_separation_pair_of_literature O) (_root_.UpperTheory.LiteratureTheorems.ar_degree_of_literature O) (_root_.UpperTheory.LiteratureTheorems.published_results_arithmetic O) (_root_.UpperTheory.LiteratureTheorems.grothendieck_deformation_of_literature O))\n    (_root_.UpperTheory.LiteratureTheorems.local_langlands_gl_recT_exists_of_literature O) hV\nend"
+  },
+  "UpperTheory.LiteratureTheorems.howe_duality_real_of_literature": {
+   "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean",
+   "line": 437,
+   "sha256": "246b74eeb03dae250c45b46c155b3590cb53c2bac86f5e35f4b74338db487068",
+   "snippet": "theorem UpperTheory.LiteratureTheorems.howe_duality_real_of_literature (O : _root_.UpperTheory.LiteratureTheorems.OpenLiteratureStatements) : GlobalTheory.Published.HoweDualityReal :=\n  GlobalTheory.howeDualityReal_holds\ntheorem UpperTheory.LiteratureTheorems.ideal_invariants_one_orbit_st_of_literature (O : _root_.UpperTheory.LiteratureTheorems.OpenLiteratureStatements) : GlobalTheory.Published.IdealInvariantsOneOrbitSt :=\n  PositivityTheory.Prw.idealInvariantsOneOrbitSt_holds\ntheorem UpperTheory.LiteratureTheorems.induced_simple_lowest_alcove_of_literature (O : _root_.UpperTheory.LiteratureTheorems.OpenLiteratureStatements) : GlobalTheory.Published.InducedSimpleLowestAlcove :="
+  },
+  "UpperTheory.LiteratureTheorems.metaplectic_representation_of_literature": {
+   "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean",
+   "line": 463,
+   "sha256": "246b74eeb03dae250c45b46c155b3590cb53c2bac86f5e35f4b74338db487068",
+   "snippet": "theorem UpperTheory.LiteratureTheorems.metaplectic_representation_of_literature (O : _root_.UpperTheory.LiteratureTheorems.OpenLiteratureStatements) : GlobalTheory.Published.MetaplecticRepresentation :=\n  GlobalTheory.metaplecticRepresentation_holds\ntheorem UpperTheory.LiteratureTheorems.moy_prasad_jacquet_iso_of_literature (O : _root_.UpperTheory.LiteratureTheorems.OpenLiteratureStatements) : GlobalTheory.Published.MoyPrasadJacquetIso :=\n  PositivityTheory.Prw.moyPrasadJacquetIso_holds\ntheorem UpperTheory.LiteratureTheorems.nadel_vanishing_and_non_klt_divisor_of_literature (O : _root_.UpperTheory.LiteratureTheorems.OpenLiteratureStatements) : GlobalTheory.Published.NadelVanishingAndNonKltDivisor :="
+  },
+  "UpperTheory.LiteratureTheorems.published_results_first": {
+   "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean",
+   "line": 727,
+   "sha256": "246b74eeb03dae250c45b46c155b3590cb53c2bac86f5e35f4b74338db487068",
+   "snippet": "theorem UpperTheory.LiteratureTheorems.published_results_first (O : _root_.UpperTheory.LiteratureTheorems.OpenLiteratureStatements) : GlobalTheory.FunPr.ThetaLocalInputs where\n  greenSeriesSt := (_root_.UpperTheory.LiteratureTheorems.green_series_st_of_literature O)\n  linnik := (_root_.UpperTheory.LiteratureTheorems.linnik_of_literature O)\n  complexMultiplicationJSt := (_root_.UpperTheory.LiteratureTheorems.complex_multiplication_j_st_of_literature O)\n  cuspidalMirabolic := (_root_.UpperTheory.LiteratureTheorems.cuspidal_mirabolic_of_literature O)"
+  },
+  "UpperTheory.LiteratureTheorems.weil_representation_unitary_pair_of_literature": {
+   "file": "Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/EveryCharacterOfLiteratureOfVWin.lean",
+   "line": 539,
+   "sha256": "246b74eeb03dae250c45b46c155b3590cb53c2bac86f5e35f4b74338db487068",
+   "snippet": "theorem UpperTheory.LiteratureTheorems.weil_representation_unitary_pair_of_literature (O : _root_.UpperTheory.LiteratureTheorems.OpenLiteratureStatements) : GlobalTheory.Published.WeilRepresentationUnitaryPair :=\n  (GlobalTheory.weilRepresentationUnitaryPair )\ntheorem UpperTheory.LiteratureTheorems.weil_siegel_formula_unitary_of_literature (O : _root_.UpperTheory.LiteratureTheorems.OpenLiteratureStatements) : GlobalTheory.Published.WeilSiegelFormulaUnitary :=\n  UpperTheory.Lit.Sw47.weilUnitary\ntheorem UpperTheory.LiteratureTheorems.weyl_branching_of_literature (O : _root_.UpperTheory.LiteratureTheorems.OpenLiteratureStatements) : GlobalTheory.Published.WeylBranching :="
+  },
+  "allChi": {
+   "file": "Supplements/Kernels/MainTheorems.lean",
+   "line": 7,
+   "sha256": "1e734200b9b6a6d2a968743bd0c433d614bd6606cf538ac6d4f0ff70044dde53",
+   "snippet": "theorem allChi : UpperTheory.EveryCharacter := UpperTheory.FinalTheorems.everyCharacter\n\ntheorem rhOfAll : RiemannHypothesis := Formalism.VW.rh_of_every allChi\n\ntheorem critAll (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (s : ℂ)"
+  },
+  "rhOfAll": {
+   "file": "Supplements/Kernels/MainTheorems.lean",
+   "line": 9,
+   "sha256": "1e734200b9b6a6d2a968743bd0c433d614bd6606cf538ac6d4f0ff70044dde53",
+   "snippet": "theorem rhOfAll : RiemannHypothesis := Formalism.VW.rh_of_every allChi\n\ntheorem critAll (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (hχ : χ.IsPrimitive) (s : ℂ)\n    (h0 : 0 < s.re) (h1 : s.re < 1) (hz : LFunction χ s = 0) : s.re = 1 / 2 :=\n  Formalism.VW.critLine allChi N χ hχ s h0 h1 hz"
+  },
+  "riemannHypothesis": {
+   "file": "Main.lean",
+   "line": 4,
+   "sha256": "017645ca448f2fd1f6fd5c4c2cb2c6e96e472725be13f6e180ca6e1574360939",
+   "snippet": "theorem riemannHypothesis : RiemannHypothesis := rhOfAll\n\ntheorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine := rhOfAll\n\ntheorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := allChi"
+  }
+ }
+}
