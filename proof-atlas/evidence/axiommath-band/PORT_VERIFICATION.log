@@ -1,0 +1,31 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+c578e9b1b80b7d649bde82eb8f0ff02d176ae301
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4
+PASS leanchecker Statements
+PASS leanchecker CrystalBridge
+PASS leanchecker RationalPredicate
+PASS leanchecker PerronForC4
+PASS leanchecker CrystalBridgeConverseC1
+PASS leanchecker CrystalBridgeConverseC2
+PASS leanchecker CrystalBridgeConverseC3
+PASS leanchecker CrystalBridgeConverseC4
+PASS leanchecker CrystalBridgeConverse
+PASS leanchecker RationalBandTransfer
+'Ratioque.CrystalBridge.axiomMath_rationalPredicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.allChiVCancellation_of_everyCharacter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.CrystalBridge.allChiVCancellation_of_rationalStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf  ../Statements.lean
+09be0284432a0026e184cd57349f8f1f17ba761d9485e095269f40bc7313d6ab  ../CrystalBridge.lean
+0fd66464832b5cfc2f7bd86c2232b8d480a02722e0da6f79db05155e07cf3ecd  ../RationalPredicate.lean
+66dce3d459a310d14ddbe05450bbe2636c4ec66142a149c23617027382b5690f  PerronForC4.lean
+c7532d848eec1bec113e897b2ec570a221d02744fd112fb37c8764cf591ff3eb  CrystalBridgeConverseC1.lean
+b08f2dc013b1debffeda46f6d6a9ed951d4609c667a8e8f54d3482cd437b5fe1  CrystalBridgeConverseC2.lean
+aef50958130976040ff0ef320f95190280d18c7c84a74ce7515cff187c0fe8e9  CrystalBridgeConverseC3.lean
+e6e3705cd0ff5e4ec61df8f0cc0839b26fd17492cfdd223c409a07a275258ed9  CrystalBridgeConverseC4.lean
+e0c5645e2c7f2ab8c1766811bf4840ec6c4ab1928d8b0e1553b35e2fa86b6ad2  CrystalBridgeConverse.lean
+a02463c0f68a2231e4290f88ef76c77e9301e10da44b7a0241eed566ebb98e20  RationalBandTransfer.lean
