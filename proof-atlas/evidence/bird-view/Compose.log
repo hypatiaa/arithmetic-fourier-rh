@@ -1,0 +1,11 @@
+'allChi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rhOfAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.allChiVCancellation_iff_everyCharacter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ratioque.Franel.franel_growth_iff_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.Franel.abs_mertens_le_franel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.Compose.everyCharacter_eq_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.Compose.allChiVCancellation_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.Compose.vCancellation_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratioque.CrystalBridge.Compose.franel_growth_holds' depends on axioms: [propext, Classical.choice, Quot.sound]

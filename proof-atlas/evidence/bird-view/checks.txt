@@ -1,0 +1,19 @@
+leanchecker  CrystalBridge rc=0 secs=35 maxrss_kb=3452116
+leanchecker  CrystalBridgeConverseC1 rc=0 secs=16 maxrss_kb=3494860
+leanchecker  CrystalBridgeConverseC2 rc=0 secs=16 maxrss_kb=3489552
+leanchecker  CrystalBridgeConverseC3 rc=0 secs=15 maxrss_kb=3523816
+leanchecker  Verified rc=0 secs=28 maxrss_kb=3610552
+leanchecker  CrystalBridgeConverseC4 rc=0 secs=15 maxrss_kb=3597256
+leanchecker  CrystalBridgeConverse rc=0 secs=15 maxrss_kb=3597632
+leanchecker  FranelKernel rc=0 secs=15 maxrss_kb=3029688
+leanchecker  FranelRank rc=0 secs=15 maxrss_kb=3030896
+leanchecker  FranelBernoulli rc=0 secs=15 maxrss_kb=3030564
+leanchecker  FranelPair rc=0 secs=15 maxrss_kb=3029676
+leanchecker  FranelGrids rc=0 secs=15 maxrss_kb=3594660
+leanchecker  FranelDiagonal rc=0 secs=15 maxrss_kb=3594708
+leanchecker  FranelEnergy rc=0 secs=15 maxrss_kb=3596060
+leanchecker  FranelPosition rc=0 secs=16 maxrss_kb=3596056
+leanchecker  FranelMertensBound rc=0 secs=15 maxrss_kb=3596992
+leanchecker  Compose rc=0 secs=890 maxrss_kb=19492800
+leanchecker --fresh CrystalBridgeConverse rc=0 secs=485 maxrss_kb=4140848
+leanchecker --fresh FranelMertensBound rc=0 secs=455 maxrss_kb=4183152
