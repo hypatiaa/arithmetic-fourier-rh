@@ -1,0 +1,88 @@
+{
+  "routes": {
+    "GlobalTheory.T.unit_fundamental_lemma_first_holds": [
+      "GlobalTheory.T.unit_fundamental_lemma_first_holds",
+      "PositivityTheory.Rg.Tf.Loc.bcflUnit",
+      "_private.Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.RegularSemisimpleFibres.PStableOf.0.splitStrong_holds",
+      "UpperTheory.Gal.InertialTypesAlt.stableOf",
+      "UpperTheory.Gal.ToralGalois.R2.toTor_holds",
+      "UpperTheory.Gal.ToralGalois.R2.localGlobalCompatAtIwahoriFixed_of_unlinked",
+      "UpperTheory.Gal.Int.rest",
+      "UpperTheory.Gal.Int.galoisLocalGlobal_of_geometry_lift",
+      "UpperTheory.Gal.Int.galoisLocalGlobalStrong_of_geometry_lift",
+      "UpperTheory.Gal.Int.galoisRepresentations_of_thetaLift",
+      "UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter",
+      "UpperTheory.FinalTheorems.everyCharacter",
+      "allChi",
+      "rhOfAll",
+      "riemannHypothesis"
+    ],
+    "GlobalTheory.T.unit_fundamental_lemma_second_holds": [
+      "GlobalTheory.T.unit_fundamental_lemma_second_holds",
+      "PositivityTheory.Rg.Tf.Loc.bcflUnit",
+      "_private.Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.RegularSemisimpleFibres.PStableOf.0.splitStrong_holds",
+      "UpperTheory.Gal.InertialTypesAlt.stableOf",
+      "UpperTheory.Gal.ToralGalois.R2.toTor_holds",
+      "UpperTheory.Gal.ToralGalois.R2.localGlobalCompatAtIwahoriFixed_of_unlinked",
+      "UpperTheory.Gal.Int.rest",
+      "UpperTheory.Gal.Int.galoisLocalGlobal_of_geometry_lift",
+      "UpperTheory.Gal.Int.galoisLocalGlobalStrong_of_geometry_lift",
+      "UpperTheory.Gal.Int.galoisRepresentations_of_thetaLift",
+      "UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter",
+      "UpperTheory.FinalTheorems.everyCharacter",
+      "allChi",
+      "rhOfAll",
+      "riemannHypothesis"
+    ]
+  },
+  "declarations": {
+    "GlobalTheory.T.unit_fundamental_lemma_first_holds": {
+      "file": "Development/AutomorphicSpectrum/Proofs/BlockDecomposition/UnitFundamentalLemmaFirstHoldsStatement.lean",
+      "line_kw": 5,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/UnitFundamentalLemmaFirstHoldsStatement.lean#L5-L6",
+      "declaration_line": "theorem _root_.GlobalTheory.T.unit_fundamental_lemma_first_holds : PositivityTheory.Rg.Tf.Loc.D0a → PositivityTheory.Rg.Tf.Loc.T0 → PositivityTheory.Rg.Tf.Loc.A1 → PositivityTheory.Rg.Tf.Loc.A2 → PositivityTheory.Rg.Tf.Loc.A3 → PositivityTheory.Rg.Tf.Loc.N4 → PositivityTheory.Rg.Tf.Loc.L2 → PositivityTheory.Rg.Tf.Loc.L3 → PositivityTheory.Rg.Tf.Loc.L4 → PositivityTheory.Rg.Tf.Loc.H2 → PositivityTheory.Rg.Tf.Loc.H3 → PositivityTheory.Rg.Tf.Loc.H4 → PositivityTheory.Rg.Tf.Loc.Z1 := by\n  first | exact @GlobalTheory.CompanionTheory.UnitFL.unit_fundamental_lemma_first | exact GlobalTheory.CompanionTheory.UnitFL.unit_fundamental_lemma_first | (intros; apply GlobalTheory.CompanionTheory.UnitFL.unit_fundamental_lemma_first <;> assumption)"
+    },
+    "GlobalTheory.T.unit_fundamental_lemma_second_holds": {
+      "file": "Development/AutomorphicSpectrum/Proofs/BlockDecomposition/UnitFundamentalLemmaSecondHoldsStatement.lean",
+      "line_kw": 5,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/UnitFundamentalLemmaSecondHoldsStatement.lean#L5-L6",
+      "declaration_line": "theorem _root_.GlobalTheory.T.unit_fundamental_lemma_second_holds : PositivityTheory.Rg.Tf.Loc.L2 → PositivityTheory.Rg.Tf.Loc.N4 → PositivityTheory.Rg.Tf.Loc.Z2 := by\n  first | exact @GlobalTheory.CompanionTheory.UnitFL.unit_fundamental_lemma_second | exact GlobalTheory.CompanionTheory.UnitFL.unit_fundamental_lemma_second | (intros; apply GlobalTheory.CompanionTheory.UnitFL.unit_fundamental_lemma_second <;> assumption)"
+    },
+    "PositivityTheory.Rg.Tf.Loc.bcflUnit": {
+      "file": "Development/WeilBound/RepresentationTheoryGL/TwistedFactors/IntegralUnitBaseChange/BcflUnit.lean",
+      "line_kw": 30,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/WeilBound/RepresentationTheoryGL/TwistedFactors/IntegralUnitBaseChange/BcflUnit.lean#L30-L31",
+      "declaration_line": "theorem bcflUnit : BCFLUnit :=\n  bcflUnit_of_leaves GlobalTheory.T.unramified_extension_integral_basis GlobalTheory.T.integralBasisUnramified_of_d0a GlobalTheory.T.unramified_dual_family_holds GlobalTheory.T.norm_map_torus_surjective GlobalTheory.T.separable_norm_commuting GlobalTheory.T.norm_commutes_separable_holds GlobalTheory.T.norm_centralizer_identification GlobalTheory.T.norm_map_first_property GlobalTheory.T.norm_map_second_property GlobalTheory.T.norm_map_third_property GlobalTheory.T.norm_map_integral_property GlobalTheory.T.lattice_first_property GlobalTheory.T.lattice_second_property GlobalTheory.T.lattice_third_property GlobalTheory.T.lattice_fourth_property GlobalTheory.T.unipotent_hecke_support GlobalTheory.T.hecke_third_property GlobalTheory.T.unipotent_hecke_fourth_property GlobalTheory.T.unit_fundamental_lemma_first_holds GlobalTheory.T.unit_fundamental_lemma_second_holds"
+    },
+    "_private.Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.RegularSemisimpleFibres.PStableOf.0.splitStrong_holds": {
+      "file": "Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/RegularSemisimpleFibres/PStableOf.lean",
+      "line_kw": 10,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/RegularSemisimpleFibres/PStableOf.lean#L10-L14",
+      "declaration_line": "private theorem splitStrong_holds : UpperTheory.ConvolutionTheory.T.SplitStrong :=\n  UpperTheory.ConvolutionTheory.T.splitStrong\n    (UpperTheory.ConvolutionTheory.T.descStep (UpperTheory.ConvolutionTheory.T.coreDesc UpperTheory.ConvolutionTheory.ci (UpperTheory.ConvolutionTheory.GM.gm_of_bcfl PositivityTheory.Rg.Tf.Loc.bcflUnit))\n      (UpperTheory.ConvolutionTheory.T.liftAll (UpperTheory.ConvolutionTheory.T.liftStep (UpperTheory.ConvolutionTheory.T.coreLift UpperTheory.ConvolutionTheory.ci\n        (UpperTheory.ConvolutionTheory.GM.gm_of_bcfl PositivityTheory.Rg.Tf.Loc.bcflUnit)))))"
+    },
+    "UpperTheory.Gal.InertialTypesAlt.stableOf": {
+      "file": "Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/RegularSemisimpleFibres/PStableOf.lean",
+      "line_kw": 16,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/RegularSemisimpleFibres/PStableOf.lean#L16-L25",
+      "declaration_line": "theorem UpperTheory.Gal.InertialTypesAlt.stableOf :\n    StableOf := by\n  intro K M _ _ _ _ _ _ _ _ hp n hn π P hW\n  have hc := (UpperTheory.ConvolutionTheory.Sph.weakStable K M hp n hn π P hW).1\n  refine ⟨hc, ?_⟩\n  haveI : Fact (Module.finrank K M).Prime := ⟨hp⟩\n  haveI : FiniteDimensional K M := Module.finite_of_finrank_pos hp.pos\n  haveI : IsCyclic (M ≃ₐ[K] M) := isCyclic_of_prime_card (IsGalois.card_aut_eq_finrank K M)\n  obtain ⟨σ, hσ⟩ := IsCyclic.exists_generator (α := M ≃ₐ[K] M)\n  exact splitStrong_holds K M σ hσ hp n hn π P hc hW"
+    },
+    "UpperTheory.Gal.ToralGalois.R2.toTor_holds": {
+      "file": "Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/SphericalGaloisCompatibility/PAdicSplitting/LocalGlobalCompatAtIwahoriFixedOfUnlinked.lean",
+      "line_kw": 14,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/SphericalGaloisCompatibility/PAdicSplitting/LocalGlobalCompatAtIwahoriFixedOfUnlinked.lean#L14-L16",
+      "declaration_line": "theorem toTor_holds : ToTor :=\n  toTor UpperTheory.Gal.InertialTypesAlt.suppBC_outright UpperTheory.Gal.UnramifiedFromSplittingCriterion.unrField_holds UpperTheory.Gal.NearKilling.allLift_holds UpperTheory.Gal.NearKilling.ineNorm\n    (infLifts (infStep UpperTheory.Gal.InertialTypesAlt.stableOf)) (recChars UpperTheory.Gal.InertialTypesAlt.suppIne) UpperTheory.Zero.LLC.recTExists"
+    },
+    "UpperTheory.Gal.ToralGalois.R2.localGlobalCompatAtIwahoriFixed_of_unlinked": {
+      "file": "Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/SphericalGaloisCompatibility/PAdicSplitting/LocalGlobalCompatAtIwahoriFixedOfUnlinked.lean",
+      "line_kw": 18,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/SphericalGaloisCompatibility/PAdicSplitting/LocalGlobalCompatAtIwahoriFixedOfUnlinked.lean#L18-L18",
+      "declaration_line": "theorem localGlobalCompatAtIwahoriFixed_of_unlinked : GlobalTheory.DeRhamOfPlainTorus.R1 → LocalGlobalCompatAtIwahoriFixedPlaces := r2g mixedOf toTor_holds drDesc UpperTheory.Zero.LLC.recTExists"
+    },
+    "UpperTheory.Gal.Int.rest": {
+      "file": "Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean",
+      "line_kw": 24,
+      "github_url": "https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/IntegralStructures/Development.lean#L24-L25",
+      "declaration_line": "theorem rest (h : GlobalTheory.RoadU.CoreAll) : UpperTheory.GalStar.Row0 recT :=\n  UpperTheory.Gal.Int.Row.galoisLocalGlobal_of_localGlobalCompatibility h (UpperTheory.Gal.ToralGalois.galoisCompat_unlinkedSupport_of_spherical h) (UpperTheory.Gal.ToralGalois.R2.localGlobalCompatAtIwahoriFixed_of_unlinked (UpperTheory.Gal.ToralGalois.galoisCompat_unlinkedSupport_of_spherical h))"
+    }
+  }
+}
