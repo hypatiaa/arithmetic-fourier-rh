@@ -1,0 +1,9 @@
+import R5CertifiedHeight10011
+
+#print axioms Zeta.riemannHypothesisUpTo_10011
+#print axioms Zeta.simpleZerosUpTo_10011
+#print axioms RHConnections.R5CertifiedHeight.deriv_ne_zero_of_meromorphicOrderAt_eq_one
+#print axioms RHConnections.R5CertifiedHeight.rotation_eq_of_re_eq_half
+#print axioms RHConnections.R5CertifiedHeight.energy_limsup_of_order_one
+#print axioms RHConnections.R5CertifiedHeight.zero_on_line_and_order_one_10011
+#print axioms RHConnections.R5CertifiedHeight.energy_limsup_10011

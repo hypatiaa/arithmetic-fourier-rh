@@ -1,0 +1,47 @@
+FVLT R5 at the Mercuri–Mehta certified zeta zeros
+2026-12-01 · Linux · Lean 4.35.0 (eb6cafb7290e8bd5f2937522d8d804f58f02bafc)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Mercuri–Mehta v1-1e4 af5c233dc3916fb515e39cd8c3902b1c7615c2bf
+PrimeNumberTheoremAnd 16a8986210e61636b13d58cec400e8c467441b70
+
+The bounded certificate was built from the published source at the pinned
+revision. The final certificate build reported:
+  Built Zeta.Zeros.CountCertificates
+  Built Zeta.Zeros.RiemannHypothesisUpTo
+  Built Zeta.Main
+  Build completed successfully (4088 jobs).
+  Zeta.Main build exit 0
+
+The three existing base import objects matched their prior replay digests:
+  Verified.olean                  34bc69a105f1084ee8b6c77119632bae8c17f22669b36c84dcd5743172fff649
+  CoherentEnergyMeasure.olean     edd05b80b22192936c3f9d23a2080e2bd89ca60215af3c9cdd1d8a9940e7e728
+  CoherentEnergyRHBridge.olean    8465dde97956061c67f64d4dac9d23f7a7640b6a1a58fccb0b31f49713eb5ce8
+
+FVLT radius, sigma, reflection, rotated-centre and R5 resonance modules were
+rebuilt from source. Both bridge modules were elaborated in one environment
+with the freshly built Zeta.Main, one Lean thread and warnings treated as errors.
+  R5MeromorphicOrderBridge 0 11.44s
+  R5CertifiedHeight10011 0 5.36s
+  AxiomAudit 0 4.76s
+
+SHA-256 of the joined proof sources and audit:
+  4ba313d32280f8f315af865e118af69ecce7556cce961f7334920da5cd6b24a1  R5MeromorphicOrderBridge.lean
+  acb8d720cf79cb78cae49eae2ebda1090edfce77413950a1cfddf9c86666d85f  R5CertifiedHeight10011.lean
+  900e85284780308b2cd701cfb512cf48ad3099e0354822527a6369ff956f5a13  AxiomAudit.lean
+
+Axiom reports:
+'Zeta.riemannHypothesisUpTo_10011' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.simpleZerosUpTo_10011' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHConnections.R5CertifiedHeight.deriv_ne_zero_of_meromorphicOrderAt_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHConnections.R5CertifiedHeight.rotation_eq_of_re_eq_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHConnections.R5CertifiedHeight.energy_limsup_of_order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHConnections.R5CertifiedHeight.zero_on_line_and_order_one_10011' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHConnections.R5CertifiedHeight.energy_limsup_10011' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The stock LeanChecker.replayFromImports function was called on each named
+module in the shared environment:
+Kernel replay PASS Zeta.Main
+Kernel replay PASS R5SimpleZeroResonance
+Kernel replay PASS R5MeromorphicOrderBridge
+Kernel replay PASS R5CertifiedHeight10011
+Joined kernel replay exit 0 elapsed 8.03 seconds
