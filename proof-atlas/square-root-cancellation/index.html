@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Square-root cancellation · Proof Atlas</title>
+<style>
+:root{color-scheme:dark;background:#101312;color:#edf1ea;font:16px/1.55 "Segoe UI",system-ui,sans-serif;--green:#c4efa2;--amber:#ffb477;--muted:#b2bdb5;--line:#39463c}
+*{box-sizing:border-box}body{margin:0}header{border-bottom:1px solid var(--line);background:#141a16}header nav,main{max-width:70rem;margin:auto;padding-inline:clamp(1rem,5vw,3rem)}header nav{display:flex;align-items:center;gap:1rem;min-height:3.5rem}header a{font-weight:650}
+main{padding-block:clamp(1.5rem,5vw,4rem);overflow-wrap:break-word}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.05em;max-width:16ch}h2{font-size:clamp(1.45rem,4vw,2.1rem);letter-spacing:-.025em}h3{font-size:1.2rem;letter-spacing:-.02em}p{margin-block:.55rem;color:var(--muted);max-width:74ch}
+a{color:var(--green);text-underline-offset:.2em}a:hover{color:#e4ffd4}a:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:.1rem}
+.hero p{margin-block:1rem;max-width:63ch}.actions,.sources{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1rem}.actions{margin-block:1.15rem}.actions a{border:1px solid var(--line);padding:.52rem .75rem;border-radius:.35rem;background:#202b22;text-decoration:none}.actions a:first-child{background:var(--green);color:#162413;border-color:var(--green);font-weight:650}
+section{margin-top:2.2rem}.panel{border:1px solid var(--line);background:#171e19;border-radius:.5rem;padding:clamp(1rem,3vw,1.6rem)}.featured{background:#18241b;border-color:#536e53}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-top:.7rem}.grid section{margin:0}.sources a{display:inline-flex;align-items:center;min-height:2.15rem;font-size:.94rem}
+.proved,.open,.finite{font-size:.92rem;font-weight:650}.proved{color:var(--green)}.open,.open-link{color:var(--amber)}.finite{color:#a9c6ff}.mark{margin-right:.32rem}.note{margin:1rem 0 .45rem;padding-left:.85rem;border-left:2px solid var(--amber)}.formula{color:#edf1ea;overflow-wrap:anywhere}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.actions a{min-height:44px;display:inline-flex;align-items:center}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Proof Atlas"><a href="../index.html#all">← Proof Atlas</a><a href="../index.html#missing">Independent band estimate</a></nav></header>
+<main>
+<div class="hero">
+<h1>Square-root cancellation</h1>
+<p>The independent routes converge on uniform cancellation of a signed sum. Start with the new quotient-walk reduction, or follow the earlier denominator-band, Farey, and rosette routes to their remaining estimates.</p>
+<div class="actions">
+<a href="../index.html#quotient-walk">Walk the quotient proof →</a>
+<a href="https://github.com/hypatiaa/arithmetic-fourier-rh/tree/31bfdbcdce46e9c3d402a3b38a1beaf0ed490311/proof-atlas/square-root-cancellation/quotient-walk">All 14 Lean modules ↗</a>
+<a class="open-link" href="../index.html#missing">Square-root cancellation node →</a>
+</div>
+</div>
+
+<section class="panel featured" id="quotient-walk" aria-labelledby="quotient-heading">
+<h2 id="quotient-heading">The common interior and the quotient walk</h2>
+<p><span class="proved mark">Lean proved.</span> The common interior equals a signed divisor-pair sum. Replacing the lower endpoint by half the upper quotient costs at most <span class="formula">K<sub>ε</sub>B<sup>1+2ε</sup></span> on every shell. The downward and upward variations are at least <span class="formula">B²/(1000 log B)</span> and <span class="formula">B²/(3000 log B)</span>, respectively, for sufficiently large <i>B</i>.</p>
+<p><span class="proved mark">Lean proved.</span> In <span class="formula">B &lt; t ≤ 6B/5</span>, the upward payment from 35<i>p</i> divided by the downward payment from 5<i>p</i> tends to 3/7. The ratio covers these two prime families only.</p>
+<p class="note"><span class="open mark">Open.</span> Bound the full net signed one-quotient sum by <span class="formula">O<sub>ε</sub>(B<sup>1+2ε</sup>)</span> for every <span class="formula">ε &gt; 0</span>.</p>
+<div class="sources">
+<a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/31bfdbcdce46e9c3d402a3b38a1beaf0ed490311/proof-atlas/square-root-cancellation/quotient-walk/QuotientInterior.lean#L245">Signed interior Lean ↗</a>
+<a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/31bfdbcdce46e9c3d402a3b38a1beaf0ed490311/proof-atlas/square-root-cancellation/quotient-walk/QuotientHalf.lean#L38">Endpoint error Lean ↗</a>
+<a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/31bfdbcdce46e9c3d402a3b38a1beaf0ed490311/proof-atlas/square-root-cancellation/quotient-walk/QuotientUnconditional.lean#L9">Variation Lean ↗</a>
+<a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/31bfdbcdce46e9c3d402a3b38a1beaf0ed490311/proof-atlas/square-root-cancellation/quotient-walk/QuotientRepaymentLimit.lean#L18">3/7 limit Lean ↗</a>
+<a class="open-link" href="../index.html#quotient-open">Open net bound →</a>
+</div>
+<div class="sources">
+<a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/31bfdbcdce46e9c3d402a3b38a1beaf0ed490311/proof-atlas/square-root-cancellation/quotient-walk/QUOTIENT_HALF_REPLAY.txt">Interior and endpoint replay ↗</a>
+<a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/31bfdbcdce46e9c3d402a3b38a1beaf0ed490311/proof-atlas/square-root-cancellation/quotient-walk/QUOTIENT_JOINT_REPLAY.txt">Variation replay ↗</a>
+<a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/31bfdbcdce46e9c3d402a3b38a1beaf0ed490311/proof-atlas/square-root-cancellation/quotient-walk/QUOTIENT_REPAYMENT_REPLAY.txt">3/7 replay ↗</a>
+<a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/31bfdbcdce46e9c3d402a3b38a1beaf0ed490311/proof-atlas/square-root-cancellation/quotient-walk/README.md">Reproduction and dependency pins ↗</a>
+</div>
+</section>
+
+<section aria-labelledby="routes-heading">
+<h2 id="routes-heading">Related proof routes</h2>
+<div class="grid">
+<section class="panel" id="independent-band">
+<h3>Independent denominator band</h3>
+<p><span class="proved mark">Lean proved.</span> A uniform bound on the untwisted prime-to-six Möbius band implies RH.</p>
+<p><span class="open mark">Open.</span> Prove <span class="formula">|V(X)| ≪<sub>ε</sub> X<sup>½+ε</sup></span> directly for every <span class="formula">ε &gt; 0</span>.</p>
+<div class="sources">
+<a href="../index.html#missing">Open band node →</a>
+<a href="https://github.com/hypatiaa/FVLT/blob/8370e7a4e1fb87caf50404b767b7d9af6c3eec19/Lean/projects/farey-character-bridge/CrystalBridge.lean#L823">Conditional implication Lean ↗</a>
+</div>
+</section>
+<section class="panel" id="farey">
+<h3>Farey anchor offsets</h3>
+<p><span class="proved mark">Lean proved.</span> The Farey merge is formalized. A written sampling argument also transfers externally supplied Franel growth to the retained offsets.</p>
+<p><span class="open mark">Open.</span> Obtain control of the large-denominator anchor discrepancies by the independent geometric route.</p>
+<div class="sources">
+<a href="../index.html#clusters">Open offset node →</a>
+<a href="../index.html#bird-offsets">Franel transfer →</a>
+<a href="https://github.com/hypatiaa/FVLT/blob/aad125fc220f9c89cf961081e9ece54455f4b158/Lean/projects/farey-merge/NUCLEUS_REPLAY.log">Farey merge replay ↗</a>
+</div>
+</section>
+<section class="panel" id="rosette">
+<h3>Fair rosette and Mertens</h3>
+<p><span class="proved mark">Lean proved.</span> The fair clock isolates the constant Fourier coefficient, which is the Mertens sum.</p>
+<p><span class="open mark">Open.</span> Establish the uniform loud-arc estimate. Exact checks at fixed cutoffs are finite evidence.</p>
+<div class="sources">
+<a href="../index.html#rosette">Rosette walk →</a>
+<a href="../index.html#rosette-open">Open loud-arc node →</a>
+<a href="https://github.com/hypatiaa/FVLT/blob/720dde18acf3c0905fe14a343f23bdbbb279e6eb/Lean/projects/small-prime-rosette/FreshReplay.txt">Rosette replay ↗</a>
+</div>
+</section>
+<section class="panel" id="crystal">
+<h3>Crystal bridge</h3>
+<p><span class="proved mark">Lean proved.</span> Two evaluations of the signed band recover the full Mertens sum through <span class="formula">M(X) = V(X) − V(X/3)</span>.</p>
+<p><span class="open mark">Open.</span> Supply uniform square-root-scale control of the band on the independent route.</p>
+<div class="sources">
+<a href="../index.html#crystal">Crystal walk →</a>
+<a href="https://github.com/hypatiaa/FVLT/blob/8370e7a4e1fb87caf50404b767b7d9af6c3eec19/Lean/projects/farey-character-bridge/CrystalBridge.lean#L283">Mertens identity Lean ↗</a>
+</div>
+</section>
+<section class="panel" id="five-switch">
+<h3>5-switch and endpoint packing</h3>
+<p><span class="proved mark">Lean proved.</span> A fresh prime switch preserves the power-bound exponent. Complete opposite-sign pairs cancel, and the endpoint count bounds the unmatched partners of disjoint label intervals.</p>
+<p><span class="finite mark">Finite scan.</span> At <span class="formula">X = 73,791,943</span>, multiples of 5 add −220 to the other denominators’ −2,519.</p>
+<p><span class="open mark">Open.</span> Bound the signed surplus of small and unpaired large labels.</p>
+<div class="sources">
+<a href="../index.html#prime-switch">Prime switch →</a>
+<a href="../index.html#endpoint-packing">Endpoint proof →</a>
+<a href="../index.html#signed-surplus">Open signed surplus →</a>
+<a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/f592a552cf6a046300862105e9cde484ab6eef59/proof-atlas/evidence/prime-switch/REPLAY.txt">Prime-switch and endpoint replay ↗</a>
+<a href="five-switch/REPORT.md">5-switch report ↗</a>
+<a href="five-switch/five_switch.png">5-switch chart ↗</a>
+<a href="five-switch/results.json">Exact finite scan ↗</a>
+</div>
+</section>
+<section class="panel" id="shell-correlations">
+<h3>Shell correlations and divisor diamond</h3>
+<p><span class="proved mark">Lean proved.</span> The signed shell-mean inequality gives an equivalent formulation of RH.</p>
+<p><span class="finite mark">Finite checks.</span> In the smaller window, all measured unsigned saving came from the ×3 edges at <i>j</i> = 1. The highlighted ×5 edges illustrate the mixed difference.</p>
+<p><span class="open mark">Open.</span> Establish the uniform shell-mean bound. The finite quotient-block loss leaves the correction rate and density contribution open.</p>
+<div class="sources">
+<a href="../index.html#divisor-diamond">Divisor diamond walk →</a>
+<a href="../index.html#signed-shell-mean">Open shell mean →</a>
+<a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/b6846a4071a0be6db7efcb5e146eb76feb38fcfd/proof-atlas/evidence/four-correlation-shell/DIAMOND_LEAN_REPLAY.txt">Diamond replay ↗</a>
+</div>
+</section>
+</div>
+</section>
+</main>
+</body>
+</html>
