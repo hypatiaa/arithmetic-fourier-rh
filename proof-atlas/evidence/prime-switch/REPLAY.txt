@@ -1,0 +1,60 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compiling PrimeSwitch c04b67d77e4a1f943847e0aed5889a44d374446b0cc64fd3ec7839d8e5f8fd15
+Compiling SwitchGrowth 3b9cde43189106f74d88665d94ca39141cbf1814d49e0268e08adb07af04f6fe
+'SwitchGrowth.difference_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchGrowth.band_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling RatioPair ce331072d2d5b1d82016e85f6fd725197f1e6c2b3cb215cf36631c52a501d221
+Compiling LargePairBoundary f117a76a1a46188b4084a14718b4516c29e5b1861fa2d4dd4ed12397a24d90b6
+Compiling DiamondWindow 1abb5b45cff05b0761daeb2b98768fcc986009d7ac7cd6786f20e601becb3c6e
+'DiamondWindow.weighted_diamonds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.hits_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.four_clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.flat_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.abs_difference_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling ClippedEdge 7f4f600ecb9d45eb623fa1b9748b9eb200a62c149ecf581284c43e28c06d52c0
+'PrimeSwitch.interval_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.band_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.band_switch_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.band_switch_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.band_switch_five_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.band_switch_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.band_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.band_switch_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchGrowth.difference_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchGrowth.band_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.RatioPair.mem_activeInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.RatioPair.sum_activeInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.RatioPair.moebius_77_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.RatioPair.moebius_73_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.RatioPair.mem_family77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.RatioPair.mem_family73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.RatioPair.mem_unmatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.RatioPair.cofactor_locations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.RatioPair.pairedBand_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.RatioPair.pairedBand_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.RatioPair.band_sum_eq_unmatched_add_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargePairBoundary.crosses_iff_label_cut' depends on axioms: [propext]
+'LargePairBoundary.crossing_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargePairBoundary.mem_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargePairBoundary.events_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargePairBoundary.single_member_crosses' does not depend on any axioms
+'LargePairBoundary.clipped_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.split_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.weighted_diamonds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.hits_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.four_clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.flat_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.abs_difference_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClippedEdge.support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClippedEdge.five_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClippedEdge.only_three_saves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS 37
+Kernel replay PASS PrimeSwitch
+Kernel replay PASS SwitchGrowth
+Kernel replay PASS RatioPair
+Kernel replay PASS LargePairBoundary
+Kernel replay PASS DiamondWindow
+Kernel replay PASS ClippedEdge
