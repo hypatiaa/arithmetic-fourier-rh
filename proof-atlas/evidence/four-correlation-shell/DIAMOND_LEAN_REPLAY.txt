@@ -1,0 +1,8 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+1abb5b45cff05b0761daeb2b98768fcc986009d7ac7cd6786f20e601becb3c6e  DiamondWindow.lean
+'DiamondWindow.weighted_diamonds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.hits_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.four_clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.flat_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondWindow.abs_difference_le' depends on axioms: [propext, Classical.choice, Quot.sound]

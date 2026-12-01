@@ -1,0 +1,446 @@
+{
+  "runtime_sec": 15.1,
+  "excursion": {
+    "start": 68226537,
+    "peak": 73791943,
+    "end": 77774198,
+    "cutoffs": 9547662
+  },
+  "check_A_7switch": {
+    "checkpoints": {
+      "68226537": {
+        "A7": {
+          "even": 3780064,
+          "odd": 3780820,
+          "sum": -756
+        },
+        "B7": {
+          "even": 539749,
+          "odd": 540383,
+          "sum": -634
+        },
+        "A5": -122
+      },
+      "73791943": {
+        "A7": {
+          "even": 4087514,
+          "odd": 4090143,
+          "sum": -2629
+        },
+        "B7": {
+          "even": 584057,
+          "odd": 584167,
+          "sum": -110
+        },
+        "A5": -2519
+      },
+      "77774198": {
+        "A7": {
+          "even": 4309244,
+          "odd": 4309695,
+          "sum": -451
+        },
+        "B7": {
+          "even": 615367,
+          "odd": 615924,
+          "sum": -557
+        },
+        "A5": 106
+      }
+    },
+    "extrema": {
+      "A7": [
+        -2642,
+        73833737,
+        -384,
+        77712941
+      ],
+      "B7": [
+        -661,
+        68260619,
+        295,
+        70093954
+      ],
+      "A5": [
+        -2538,
+        73828067,
+        106,
+        77774198
+      ],
+      "abs_A7_plus_abs_B7": [
+        868,
+        77712943,
+        2791,
+        73928954
+      ]
+    },
+    "levels": {
+      "offset": 6539895,
+      "reinforce": 2997666,
+      "zero": 10101
+    },
+    "events": {
+      "a7_up": 1587255,
+      "a7_down": 1586950,
+      "b7_up": 226768,
+      "b7_down": 226691,
+      "flat": 5919997
+    },
+    "reinforce_pct": 31.3969,
+    "offset_pct": 68.4973
+  },
+  "check_B_peeling_at_peak": [
+    {
+      "Y": 3,
+      "even": 5606160,
+      "odd": 5608899,
+      "total": 11215059,
+      "signed": -2739
+    },
+    {
+      "Y": 5,
+      "even": 4671681,
+      "odd": 4674200,
+      "total": 9345881,
+      "signed": -2519
+    },
+    {
+      "Y": 7,
+      "even": 4087514,
+      "odd": 4090143,
+      "total": 8177657,
+      "signed": -2629
+    },
+    {
+      "Y": 11,
+      "even": 3746449,
+      "odd": 3749731,
+      "total": 7496180,
+      "signed": -3282
+    },
+    {
+      "Y": 13,
+      "even": 3478062,
+      "odd": 3482688,
+      "total": 6960750,
+      "signed": -4626
+    },
+    {
+      "Y": 17,
+      "even": 3283605,
+      "odd": 3290432,
+      "total": 6574037,
+      "signed": -6827
+    },
+    {
+      "Y": 19,
+      "even": 3117620,
+      "odd": 3127711,
+      "total": 6245331,
+      "signed": -10091
+    },
+    {
+      "Y": 23,
+      "even": 2985315,
+      "odd": 2999780,
+      "total": 5985095,
+      "signed": -14465
+    },
+    {
+      "Y": 29,
+      "even": 2883119,
+      "odd": 2902459,
+      "total": 5785578,
+      "signed": -19340
+    },
+    {
+      "Y": 31,
+      "even": 2789803,
+      "odd": 2814986,
+      "total": 5604789,
+      "signed": -25183
+    },
+    {
+      "Y": 47,
+      "even": 2520962,
+      "odd": 2577160,
+      "total": 5098122,
+      "signed": -56198
+    },
+    {
+      "Y": 97,
+      "even": 2133591,
+      "odd": 2296371,
+      "total": 4429962,
+      "signed": -162780
+    },
+    {
+      "Y": 199,
+      "even": 1714655,
+      "odd": 2113858,
+      "total": 3828513,
+      "signed": -399203
+    },
+    {
+      "Y": 499,
+      "even": 1262363,
+      "odd": 2072132,
+      "total": 3334495,
+      "signed": -809769
+    },
+    {
+      "Y": 997,
+      "even": 930455,
+      "odd": 2072132,
+      "total": 3002587,
+      "signed": -1141677
+    },
+    {
+      "Y": 2503,
+      "even": 496087,
+      "odd": 2072132,
+      "total": 2568219,
+      "signed": -1576045
+    },
+    {
+      "Y": 5003,
+      "even": 175938,
+      "odd": 2072132,
+      "total": 2248070,
+      "signed": -1896194
+    },
+    {
+      "Y": 8581,
+      "even": 0,
+      "odd": 2072132,
+      "total": 2072132,
+      "signed": -2072132
+    }
+  ],
+  "check_C_crystal_ranks_at_peak": {
+    "even_total": 4671681,
+    "odd_total": 4674200,
+    "signed_A5": -2519,
+    "by_omega": [
+      {
+        "omega": 1,
+        "parity": "odd",
+        "count": 2072132,
+        "signed_contrib": -2072132
+      },
+      {
+        "omega": 2,
+        "parity": "even",
+        "count": 4059943,
+        "signed_contrib": 4059943
+      },
+      {
+        "omega": 3,
+        "parity": "odd",
+        "count": 2554320,
+        "signed_contrib": -2554320
+      },
+      {
+        "omega": 4,
+        "parity": "even",
+        "count": 611154,
+        "signed_contrib": 611154
+      },
+      {
+        "omega": 5,
+        "parity": "odd",
+        "count": 47748,
+        "signed_contrib": -47748
+      },
+      {
+        "omega": 6,
+        "parity": "even",
+        "count": 584,
+        "signed_contrib": 584
+      }
+    ],
+    "by_spf_bucket": [
+      {
+        "bucket": "7",
+        "even": 584167,
+        "odd": 584057,
+        "count": 1168224,
+        "signed": 110
+      },
+      {
+        "bucket": "11..19",
+        "even": 969894,
+        "odd": 962432,
+        "count": 1932326,
+        "signed": 7462
+      },
+      {
+        "bucket": "23..47",
+        "even": 596658,
+        "odd": 550551,
+        "count": 1147209,
+        "signed": 46107
+      },
+      {
+        "bucket": "53..97",
+        "even": 387371,
+        "odd": 280789,
+        "count": 668160,
+        "signed": 106582
+      },
+      {
+        "bucket": "101..199",
+        "even": 418936,
+        "odd": 182513,
+        "count": 601449,
+        "signed": 236423
+      },
+      {
+        "bucket": "211..499",
+        "even": 452292,
+        "odd": 41726,
+        "count": 494018,
+        "signed": 410566
+      },
+      {
+        "bucket": "503..997",
+        "even": 331908,
+        "odd": 0,
+        "count": 331908,
+        "signed": 331908
+      },
+      {
+        "bucket": "1009..2503",
+        "even": 434368,
+        "odd": 0,
+        "count": 434368,
+        "signed": 434368
+      },
+      {
+        "bucket": "2521..8581",
+        "even": 496087,
+        "odd": 0,
+        "count": 496087,
+        "signed": 496087
+      },
+      {
+        "bucket": ">8581 (pure primes)",
+        "even": 0,
+        "odd": 2072132,
+        "count": 2072132,
+        "signed": -2072132
+      }
+    ]
+  },
+  "check_D_ratio_pairings_at_peak": [
+    {
+      "pair": [
+        77,
+        73
+      ],
+      "ratio": 1.054795,
+      "interior_pairs_cancelled": 90777,
+      "interior_terms_removed": 181554,
+      "lost_right_count": 10525,
+      "lost_right_signed": 49,
+      "lost_left_count": 5264,
+      "lost_left_signed": -52,
+      "endpoint_loss_total_count": 15789,
+      "endpoint_loss_total_signed": -3,
+      "unmatched_count": 9148538,
+      "unmatched_signed": -2516
+    },
+    {
+      "pair": [
+        143,
+        139
+      ],
+      "ratio": 1.028777,
+      "interior_pairs_cancelled": 53648,
+      "interior_terms_removed": 107296,
+      "lost_right_count": 3186,
+      "lost_right_signed": 70,
+      "lost_left_count": 1585,
+      "lost_left_signed": -9,
+      "endpoint_loss_total_count": 4771,
+      "endpoint_loss_total_signed": 61,
+      "unmatched_count": 9233814,
+      "unmatched_signed": -2580
+    }
+  ],
+  "check_E_logarithmic_switch_at_peak": {
+    "lhs_signed": -44719.9534,
+    "rhs_signed": -44719.9534,
+    "relative_error": 1.0331480101214638e-13,
+    "lhs_unsigned": 166449280.0325,
+    "rhs_unsigned": 166449280.0325,
+    "dyadic_bands": [
+      {
+        "band": "7..13",
+        "prime_count": 3,
+        "signed_contrib": 656.8742,
+        "unsigned_weight": 5853076.8341
+      },
+      {
+        "band": "17..31",
+        "prime_count": 5,
+        "signed_contrib": 1197.3406,
+        "unsigned_weight": 6119880.2388
+      },
+      {
+        "band": "37..97",
+        "prime_count": 14,
+        "signed_contrib": 8216.3532,
+        "unsigned_weight": 8782555.0109
+      },
+      {
+        "band": "101..499",
+        "prime_count": 70,
+        "signed_contrib": 36063.6075,
+        "unsigned_weight": 14646275.9619
+      },
+      {
+        "band": "503..2503",
+        "prime_count": 273,
+        "signed_contrib": 125188.4531,
+        "unsigned_weight": 14680585.1623
+      },
+      {
+        "band": "2521..8581 (<=sqrt(X))",
+        "prime_count": 701,
+        "signed_contrib": 277557.8336,
+        "unsigned_weight": 11365696.9668
+      },
+      {
+        "band": "8597..65521",
+        "prime_count": 5473,
+        "signed_contrib": 1647508.1959,
+        "unsigned_weight": 18952769.0577
+      },
+      {
+        "band": "65537..524287",
+        "prime_count": 36848,
+        "signed_contrib": 6686763.9779,
+        "unsigned_weight": 19384838.0736
+      },
+      {
+        "band": "524309..4194301",
+        "prime_count": 252557,
+        "signed_contrib": 18664478.3438,
+        "unsigned_weight": 20356175.3025
+      },
+      {
+        "band": "4194319..X/2",
+        "prime_count": 1959697,
+        "signed_contrib": 9407538.2454,
+        "unsigned_weight": 9407538.2454
+      },
+      {
+        "band": "X/2+1..X (pure primes)",
+        "prime_count": 2072132,
+        "signed_contrib": -36899889.1786,
+        "unsigned_weight": 36899889.1786
+      }
+    ]
+  }
+}
