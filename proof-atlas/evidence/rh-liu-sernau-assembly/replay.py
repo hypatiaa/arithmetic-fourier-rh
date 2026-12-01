@@ -39,6 +39,7 @@ default_modules = [
     "MainAssembly",
     "PatchWorkspace",
     "PartVIClosure",
+    "EllipticPrimeRoles",
 ]
 modules = sys.argv[1:] or default_modules
 

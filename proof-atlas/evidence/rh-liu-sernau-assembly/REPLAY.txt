@@ -13,6 +13,7 @@ Compiling SquareRootCancellationRoutes 88fd622747a992b8c776e042a8b3d1cf23b416a5f
 Compiling MainAssembly 4d4b6ac9ea0040ee84c8ee1429781a2474c7ca1ca7a3fe7a3f475cac036dbdc3
 Compiling PatchWorkspace 8ab398ea888662b38bb1b7cbefdcd59097258131fa03ed7cd2e6a04d6621f132
 Compiling PartVIClosure b52289b051eea216cc7f8363aab9b80a30cb0f0637610153f6372b1f9d2b98eb
+Compiling EllipticPrimeRoles 2cefba572ae88290d7725d17462a0486e88dd8ac68ab8ef37ff493c78cdc09c8
 'RHAssembly.LiuSpine.integer_remainder_of_parts_II_to_V' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RHAssembly.LiuSpine.absorb_const_into_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RHAssembly.LiuSpine.part_vi_rule_of_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -40,9 +41,29 @@ Compiling PartVIClosure b52289b051eea216cc7f8363aab9b80a30cb0f0637610153f6372b1f
 'RHAssembly.PartVI.prop_46_2_bad_prime_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RHAssembly.PartVI.part_vi_closure_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RHAssembly.PartVI.riemannHypothesis_of_reduced_liu_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS 27
+'RHAssembly.EllipticCompare.curve37a1_invariants' depends on axioms: [propext]
+'RHAssembly.EllipticCompare.curve37a1_rational_points_on_curve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.EllipticCompare.curve37a1_level_prime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.EllipticCompare.curve37a1_traces_and_hasse_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.EllipticCompare.curve37a1_supersingular_and_ordinary_examples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.EllipticCompare.frame_prime_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.EllipticCompare.curve37a1_good_on_all_liu_frame_primes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.EllipticCompare.abs_legendreSym_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.EllipticCompare.quadratic_twist_split_inert_ramified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.EllipticCompare.liuLegendre_step_and_head_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.EllipticCompare.rh_of_legendre_liu_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS 38
 Kernel replay PASS LiuSpineHoles
 Kernel replay PASS SquareRootCancellationRoutes
 Kernel replay PASS MainAssembly
 Kernel replay PASS PatchWorkspace
 Kernel replay PASS PartVIClosure
+Kernel replay PASS EllipticPrimeRoles

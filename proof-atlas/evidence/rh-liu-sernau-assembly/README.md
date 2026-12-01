@@ -19,9 +19,10 @@ compiles directly into Mathlib's `RiemannHypothesis` via `RHAssembly.riemannHypo
 | `MainAssembly.lean` | 3166 | `4d4b6ac9ea0040ee84c8ee1429781a2474c7ca1ca7a3fe7a3f475cac036dbdc3` | Unified `RHClosurePatch` union + `riemannHypothesis_of_patch` & `riemannHypothesis_iff_patch` |
 | `PatchWorkspace.lean` | 1203 | `8ab398ea888662b38bb1b7cbefdcd59097258131fa03ed7cd2e6a04d6621f132` | Drop-in active slot `rh_from_active_patch` for closing any patch |
 | `PartVIClosure.lean` | 24407 | `b52289b051eea216cc7f8363aab9b80a30cb0f0637610153f6372b1f9d2b98eb` | Closes 6 concrete sub-holes from §§5, 45, 46, 47 (`ReducedLiuCoreHoles → RiemannHypothesis`) |
-| `replay.py` | 5570 | `3d0c7f1ffbe4cf4d45f6982c61185b7f1aca202eaff6a861fdd791be0251be75` | Clean-room Lean 4.35.0 compiler, `-DwarningAsError=true` enforcer, `#print axioms` auditor, and `LeanChecker` replay driver |
-| `REPLAY.txt` | 4940 | `1ed3a593d9e95613c877c091e43af6241622899d0a95f212cb9e6a945d37489e` | Recorded Lean 4.35.0 build log: `Axiom audit PASS 27` and `Kernel replay PASS` on all 5 assembly modules |
-| `HOLE_LEDGER.md` | — | see `SHA256SUMS.txt` | Detailed ledger of omitted Alpöge-v1 branches, 27 proved links, Sage scale audit, and remaining patch holes |
+| `EllipticPrimeRoles.lean` | 14264 | `2cefba572ae88290d7725d17462a0486e88dd8ac68ab8ef37ff493c78cdc09c8` | Formalizes Group D curve `37a1` (`WeierstrassCurve ℤ`), Hasse traces `p = 2..37`, frame nesting (`6 ∣ 18480`, `18480 ∣ 8·30030`), and `legendreSym` twist bridge |
+| `replay.py` | 5596 | `78c395533af76f6ce383d42189c03e452edb5ceff7f98987ce68661a048b485b` | Clean-room Lean 4.35.0 compiler, `-DwarningAsError=true` enforcer, `#print axioms` auditor, and `LeanChecker` replay driver |
+| `REPLAY.txt` | 6353 | `9f195240fa4adaff31600d467dcf2a00a2c337c3ea12325ec9a0220e22d3df6e` | Recorded Lean 4.35.0 build log: `Axiom audit PASS 38` and `Kernel replay PASS` on all 6 assembly modules |
+| `HOLE_LEDGER.md` | — | see `SHA256SUMS.txt` | Detailed ledger of omitted Alpöge-v1 branches, 38 proved links, Sage scale audit, `37a1` prime roles, and remaining patch holes |
 
 ## How to Run Verification
 
@@ -31,6 +32,6 @@ python replay.py
 
 `replay.py` verifies:
 1. Mathlib pin `56a005855ea17e0b0958f73ec801ae140b0a1679` and `Verified.olean` (`34bc69a105f1084ee8b6c77119632bae8c17f22669b36c84dcd5743172fff649`),
-2. Clean compilation of all 7 pinned dependencies + all 5 assembly modules with `-DwarningAsError=true`,
-3. `#print axioms` across all `27` assembly theorems (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorryAx`, zero custom axioms),
-4. `LeanChecker` `replayFromImports` kernel replay on `LiuSpineHoles`, `SquareRootCancellationRoutes`, `MainAssembly`, `PatchWorkspace`, and `PartVIClosure`.
+2. Clean compilation of all 7 pinned dependencies + all 6 assembly modules with `-DwarningAsError=true`,
+3. `#print axioms` across all `38` assembly theorems (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorryAx`, zero custom axioms),
+4. `LeanChecker` `replayFromImports` kernel replay on `LiuSpineHoles`, `SquareRootCancellationRoutes`, `MainAssembly`, `PatchWorkspace`, `PartVIClosure`, and `EllipticPrimeRoles`.

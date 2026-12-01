@@ -1,6 +1,6 @@
 # Hole Ledger — Liu–Sernau Spine vs. Square-Root Cancellation Routes
 
-Standalone Lean 4.35.0 assembly (`RH_LIU_SERNAU_ASSEMBLY_20261201`) compiled anew across `5` assembly modules (`7` pinned dependency modules + `Verified.olean`) with `-DwarningAsError=true`, `Axiom audit PASS 27` (`propext`, `Classical.choice`, `Quot.sound` only), and `LeanChecker` `replayFromImports` (`REPLAY.txt`, SHA-256 `1ed3a593d9e95613c877c091e43af6241622899d0a95f212cb9e6a945d37489e`).
+Standalone Lean 4.35.0 assembly (`RH_LIU_SERNAU_ASSEMBLY_20261201`) compiled anew across `6` assembly modules (`7` pinned dependency modules + `Verified.olean`) with `-DwarningAsError=true`, `Axiom audit PASS 38` (`propext`, `Classical.choice`, `Quot.sound` only), and `LeanChecker` `replayFromImports` (`REPLAY.txt`, SHA-256 `9f195240fa4adaff31600d467dcf2a00a2c337c3ea12325ec9a0220e22d3df6e`).
 
 > **Epistemic Status:** Conditional proof-assembly harness only. Every remaining unformalized theorem or open analytic bound enters explicitly as a typed Lean `structure` or `Prop` hypothesis (`0` `sorry`, `0` custom `axiom`). Patching any single constructor of `RHAssembly.RHClosurePatch` compiles directly to Mathlib's `RiemannHypothesis`.
 
@@ -17,7 +17,7 @@ Per Baiying Liu's architecture (*On a complete written proof of the Riemann Hypo
 
 ---
 
-## 2. Already Proved & Kernel-Replayed Assembly Links (27 Theorems)
+## 2. Already Proved & Kernel-Replayed Assembly Links (38 Theorems)
 
 Pinned dependencies:
 - Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679` (Lean `4.35.0`, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`)
@@ -55,6 +55,10 @@ Pinned dependencies:
 | `PartVIClosure.lean` | `prop_46_2_three_lines_exponent` | **Hole 5 closed (`Prop 46.2`, p. 548):** convexity exponent `2 κ (1 - λ) - λ ≤ -5(β - 1/2)/12` |
 | `PartVIClosure.lean` | `prop_46_2_bad_prime_avoidance` | **Hole 6 closed (`Prop 46.2`, p. 549):** divergent `∑_{d∈P} 1/d` avoids convergent `B` |
 | `PartVIClosure.lean` | `part_vi_closure_of_reduced` / `riemannHypothesis_of_reduced_liu_spine` | Compiles `ReducedLiuCoreHoles` (eliminating `h_diff`, `h_head`, `hn_half`, `hI0_nonneg`, `hI0`, `hL_nonneg`, `hsb`) into `RiemannHypothesis` |
+| `EllipticPrimeRoles.lean` (`2cefba572ae88290d7725d17462a0486e88dd8ac68ab8ef37ff493c78cdc09c8`) | `curve37a1_invariants` / `curve37a1_rational_points_on_curve` / `curve37a1_level_prime_iff` | Group D `WeierstrassCurve ℤ` model `37a1` (`c4=48`, `c6=-216`, `Δ=37`), rational multiples `P..5P`, unique level prime `p=37` |
+| `EllipticPrimeRoles.lean` | `curve37a1_traces_and_hasse_small` / `curve37a1_supersingular_and_ordinary_examples` | Kernel-checked `p × p` grid counts, Frobenius traces `a_p`, Hasse bounds `a_p² ≤ 4p` (`p = 2..37`), supersingular vs. ordinary primes |
+| `EllipticPrimeRoles.lean` | `frame_prime_chain` / `curve37a1_good_on_all_liu_frame_primes` | Frame nesting `PrimeSwitch (6) ⊆ Liu (18480) ⊆ FVLT CAT(0) (30030)`; `37a1` has good reduction on all Liu frame primes |
+| `EllipticPrimeRoles.lean` | `abs_legendreSym_le_one` / `quadratic_twist_split_inert_ramified` / `liuLegendre_step_and_head_closed` / `rh_of_legendre_liu_core` | Unified `legendreSym` quadratic twist dichotomy linking Group D twists to Liu's `liuRemainder` (`Prop 47.1` & `Lemma 46.1` closed; wired to `RiemannHypothesis`) |
 
 ---
 
