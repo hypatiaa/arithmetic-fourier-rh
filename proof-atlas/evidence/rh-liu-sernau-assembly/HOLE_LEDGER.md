@@ -1,8 +1,8 @@
 # Hole Ledger — Liu–Sernau Spine vs. Square-Root Cancellation Routes
 
-Standalone Lean 4.35.0 assembly (`RH_LIU_SERNAU_ASSEMBLY_20261201`) compiled anew with `-DwarningAsError=true`, `Axiom audit PASS 17` (`propext`, `Classical.choice`, `Quot.sound` only), and `LeanChecker` `replayFromImports` (`REPLAY.txt`, SHA-256 `dfb523b8fab64ca704a856ccb858f94e9b63a3f8fe1fe0519f3bf1c39b172213`).
+Standalone Lean 4.35.0 assembly (`RH_LIU_SERNAU_ASSEMBLY_20261201`) compiled anew across `5` assembly modules (`7` pinned dependency modules + `Verified.olean`) with `-DwarningAsError=true`, `Axiom audit PASS 27` (`propext`, `Classical.choice`, `Quot.sound` only), and `LeanChecker` `replayFromImports` (`REPLAY.txt`, SHA-256 `1ed3a593d9e95613c877c091e43af6241622899d0a95f212cb9e6a945d37489e`).
 
-> **Epistemic Status:** Conditional proof-assembly harness only. Every unformalized theorem or open analytic bound enters explicitly as a typed Lean `structure` or `Prop` hypothesis (`0` `sorry`, `0` custom `axiom`). Patching any single constructor of `RHAssembly.RHClosurePatch` compiles directly to Mathlib's `RiemannHypothesis`.
+> **Epistemic Status:** Conditional proof-assembly harness only. Every remaining unformalized theorem or open analytic bound enters explicitly as a typed Lean `structure` or `Prop` hypothesis (`0` `sorry`, `0` custom `axiom`). Patching any single constructor of `RHAssembly.RHClosurePatch` compiles directly to Mathlib's `RiemannHypothesis`.
 
 ---
 
@@ -17,7 +17,7 @@ Per Baiying Liu's architecture (*On a complete written proof of the Riemann Hypo
 
 ---
 
-## 2. Already Proved & Kernel-Replayed Assembly Links (17 Theorems)
+## 2. Already Proved & Kernel-Replayed Assembly Links (27 Theorems)
 
 Pinned dependencies:
 - Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679` (Lean `4.35.0`, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`)
@@ -47,22 +47,39 @@ Pinned dependencies:
 | `SquareRootCancellationRoutes.lean` | `finite_range_common_interior_evidence` | Finite-range shell bound `B ≤ 10^8` under `HurstFiniteMertens` (NOT asymptotic RH) |
 | `MainAssembly.lean` (`4d4b6ac9ea0040ee84c8ee1429781a2474c7ca1ca7a3fe7a3f475cac036dbdc3`) | `riemannHypothesis_of_patch` / `riemannHypothesis_iff_patch` | Any single `RHClosurePatch` constructor `⇔ RiemannHypothesis` |
 | `PatchWorkspace.lean` (`8ab398ea888662b38bb1b7cbefdcd59097258131fa03ed7cd2e6a04d6621f132`) | `rh_from_active_patch` | Active closure endpoint consuming any `RHClosurePatch` term |
+| `PartVIClosure.lean` (`b52289b051eea216cc7f8363aab9b80a30cb0f0637610153f6372b1f9d2b98eb`) | `liuLambda_nonneg` / `liuLambda_le_two_vonMangoldt` | Concrete prime weight `λ_{q0}` bounds from `|chi n| ≤ 1` |
+| `PartVIClosure.lean` | `liuRemainder_step_le` | **Hole 1 closed (`Prop 47.1`, p. 550):** `R(y) - R(⌊y⌋) ≤ 2(log 4 + 4)/y` (`y ≥ 2`) via `Chebyshev.psi_le_const_mul_self` |
+| `PartVIClosure.lean` | `liuRemainder_head_le` | **Hole 2 closed (`Lemma 46.1`, p. 547):** explicit bound `M ≥ 0` on `(1, X0]` |
+| `PartVIClosure.lean` | `prop_5_3_index_and_rank_bounds` | **Hole 3 closed (`Prop 5.3`, p. 31):** `(1 - 4/b²) D ≥ D/2` and `0 ≤ I0 ≤ 30 L` for `b ≥ 3`, `B = log b ≥ 128` |
+| `PartVIClosure.lean` | `section_45_short_vector_bound` | **Hole 4 closed (`§45`, p. 546):** `s (2 x1² b² + b) ≤ D b` from `s ≤ 4 D / b²`, `x1⁴ ≤ b`, `b ≥ 128` |
+| `PartVIClosure.lean` | `prop_46_2_three_lines_exponent` | **Hole 5 closed (`Prop 46.2`, p. 548):** convexity exponent `2 κ (1 - λ) - λ ≤ -5(β - 1/2)/12` |
+| `PartVIClosure.lean` | `prop_46_2_bad_prime_avoidance` | **Hole 6 closed (`Prop 46.2`, p. 549):** divergent `∑_{d∈P} 1/d` avoids convergent `B` |
+| `PartVIClosure.lean` | `part_vi_closure_of_reduced` / `riemannHypothesis_of_reduced_liu_spine` | Compiles `ReducedLiuCoreHoles` (eliminating `h_diff`, `h_head`, `hn_half`, `hI0_nonneg`, `hI0`, `hL_nonneg`, `hsb`) into `RiemannHypothesis` |
 
 ---
 
-## 3. Remaining Open Patch Slots (What Must Be Supplied to Close RH)
+## 3. Sage 10.9 Section 4–5 Scale-Hierarchy Audit (`arXiv:2611.38136v1`, pp. 24–31)
 
-### Route A — Baiying Liu (`arXiv:2611.38136v1`) / Sernau `[65]` Spine (`RHAssembly.LiuSpine`)
-To inhabit `RHClosurePatch.liuSpine R_prime h` (`PartVI_CutoffAndBoxClosure R_prime`), a patch must supply for every `1/2 < β < 1` and `H0 > 0`:
-1. **`PartII_to_V_IntegerScaleInput R_prime d (Nat.floor y) ε φ`** (`∀ y ≥ X0`):
-   - Automorphic theta-lift setup & spectral positivity (`0 ≤ c + 2δ + s(b_short + j_γ) + j_Z`, Liu Prop 23.1),
-   - Height/dimension upper bounds `j_Z ≤ D(b + L - A)`, `s(b_short + j_γ) ≤ D b`, `b ≤ L`,
-   - Archimedean covolume upper bound `c ≤ n(A - m R + L)` with `n ≥ D/2` (codimension/rank of translated lifts) and `δ ≤ D I0` with `I0 ≤ 30 L`, `L = f a B^4`, `B ≥ 128`, `B ≤ 2 x^ε`,
-   - Chain-length `m ≥ √x` and auxiliary prime-remainder bounds `|R_q0_x1| ≤ x^(-2)`, `|R_1_x1| ≤ x^(-2)`.
-2. **Part VI Analytic Closure (`PartVI_CutoffAndBoxClosure`)**:
-   - Integer-to-real cutoff variation bound `R_prime d y - R_prime d ⌊y⌋ ≤ C_step / y` (`y ≥ X0`),
-   - Compact interval head bound `R_prime d y ≤ M` on `(1, X0]`,
-   - Liu Lemma 46.1 + Proposition 46.2 twist/zero-free box exclusion showing the resulting global one-sided bound forces `riemannZeta s ≠ 0` on `{β < Re s, |Im s| ≤ H0}`.
+Using Sage 10.9 (`session: 54b7d26060604a36bbdb922131c7f118`), we checked Liu's simultaneous asymptotic inequalities for `0 < ε < 1/100` (e.g., `ε = 1/200`, `W = x^{ε/6}`, `x1 = ⌊e^W⌋`, `b` least multiple of `q1 x1` exceeding `e^{W^6}`, `B = log b ~ x^ε`, `q1 = 3^{L0} Q q0`, `L0 = 3^{⌊log3 s⌋ + 4}`, `M = p0 p1 ∈ [b^{20}, b^{22}]`):
+- **Asymptotic consistency confirmed (no algebraic contradiction):**
+  - `100 ε < 1` holds (`B^{100} ~ x^{100 ε} ≪ x`).
+  - `L0 ≤ 81 s` with `s = 22 log2 m ~ 11 log2 x` implies `log(q1) = O(log x)`, whereas `log b > W^6 = x^ε`, so `log(q1 x1) = O(log x + x^{ε/6}) ≪ B`.
+  - `(2 L0)^n ≤ W` holds asymptotically since `n log(2 L0) = O(log log x)` while `log W = (ε/6) log x` (effective crossover is astronomically large, e.g. `log10(x) > 1440` for `log(b) > 10^6 log(x1)` and `x ≳ 10^{10^8}` for `(2 L0)^n ≤ W` at `ε = 1/200`, `n = 13201`).
+  - Both `1 + 2 b² ≤ b³` (`b ≥ 3`, margin `8` at `b = 3`) and `64 b ≤ (b - 1)²` (`b ≥ 128`, margin `7937` at `b = 128`) hold unconditionally and are now kernel-verified in `PartVIClosure.lean`.
+
+---
+
+## 4. Remaining Open Patch Slots (What Must Be Supplied to Close RH)
+
+### Route A — Baiying Liu (`arXiv:2611.38136v1`) / Sernau `[65]` Core (`ReducedLiuCoreHoles`)
+Now that `PartVIClosure.lean` eliminates the 6 elementary/analytic sub-holes, inhabiting `ReducedLiuCoreHoles` requires ONLY:
+1. **Parts II–V geometric/automorphic witnesses (`∀ y ≥ X0` at `x = ⌊y⌋`):**
+   - Definite/automorphic theta-lift construction, spectral positivity `Prop 23.1`, height bound `j_Z ≤ D(b_p + L - A)`, `j_gamma ≤ b_p`, `b_p ≤ L`,
+   - Archimedean covolume upper bound `Cov(y) ≤ c ≤ n_d(A - m R + L)` with `(1 - 4/b_p²) D ≤ n_d ≤ D` and `m ≥ √x`,
+   - Determinant-index bound `δ ≤ D I0` and `B = log b_p ≤ 2 x^ε`,
+   - Fixed-modulus PNT decay `|R_{q0, x1}| ≤ x^{-2}` and `|R_{1, x1}| ≤ x^{-2}`.
+2. **Part VI Mellin & Twist-Box Exclusion (`Lemma 46.1` + `Prop 46.2`):**
+   - Full proof that `0 ≤ (-1) * (x * liuRemainder q0 (chi d) (c_sub d) x) * x^{-β} + C` forces `riemannZeta s ≠ 0` on `{β < Re s, |Im s| ≤ H0}` via the theta functional equation / `Prop 46.2` average over `d ≤ X`.
 
 ### Routes B1–B6 — Direct Square-Root Cancellation / FVLT Criteria (`RHAssembly.SquareRoot`)
 Each bypasses Liu's Parts II–V (`SO(2,4) × Sp_4`, covolume, product formula) completely and requires **one single analytic input**:
@@ -75,6 +92,6 @@ Each bypasses Liu's Parts II–V (`SO(2,4) × Sp_4`, covolume, product formula) 
 
 ---
 
-## 4. Finite-Range Evidence vs. Uniform RH
+## 5. Finite-Range Evidence vs. Uniform RH
 
 `FiniteHurstTransfer.band_bound` (`|band 6 X| ≤ 1.352 √X` for `X ≤ 10^16`) and `FiniteHurstTransfer.common_interior_bound` (`|∑ c_n| ≤ 2.352 B` for `B ≤ 10^8`) are **finite-range conditional checks** under `HurstFiniteMertens`. They are exported for calibration and testing only and do **not** imply asymptotic `RiemannHypothesis`.

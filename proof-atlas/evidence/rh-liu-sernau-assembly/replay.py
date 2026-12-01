@@ -38,6 +38,7 @@ default_modules = [
     "SquareRootCancellationRoutes",
     "MainAssembly",
     "PatchWorkspace",
+    "PartVIClosure",
 ]
 modules = sys.argv[1:] or default_modules
 

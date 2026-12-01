@@ -1,7 +1,7 @@
 # RH Liu–Sernau & Square-Root Cancellation Standalone Lean 4.35.0 Assembly
 
 Separate Lean 4.35.0 compilation and verification workbench built for `saphir` so that patching **either**:
-1. **Route A:** Baiying Liu (`arXiv:2611.38136v1`, 27 Nov 2026) / Sernau `[65]` / Alpöge `[3]` 6-part spine (`LiuSpineHoles.lean`), **or**
+1. **Route A:** Baiying Liu (`arXiv:2611.38136v1`, 27 Nov 2026) / Sernau `[65]` / Alpöge `[3]` 6-part spine (`LiuSpineHoles.lean` + `PartVIClosure.lean`), **or**
 2. **Routes B1–B6:** Any of the streamlined square-root cancellation / FVLT / Farey criteria (`SquareRootCancellationRoutes.lean`),
 
 compiles directly into Mathlib's `RiemannHypothesis` via `RHAssembly.riemannHypothesis_of_patch` (`MainAssembly.lean` / `PatchWorkspace.lean`), while keeping the Proof Atlas (`hypatiaa/arithmetic-fourier-rh`) and FVLT Kernel Atlas (`hypatiaa/FVLT`) completely intact.
@@ -18,9 +18,10 @@ compiles directly into Mathlib's `RiemannHypothesis` via `RHAssembly.riemannHypo
 | `SquareRootCancellationRoutes.lean` | 5701 | `88fd622747a992b8c776e042a8b3d1cf23b416a5f450fa0a6de2c8d02be325b8` | 6 direct square-root cancellation routes B1–B6 to `RiemannHypothesis` + finite-range `FiniteHurstTransfer` exports |
 | `MainAssembly.lean` | 3166 | `4d4b6ac9ea0040ee84c8ee1429781a2474c7ca1ca7a3fe7a3f475cac036dbdc3` | Unified `RHClosurePatch` union + `riemannHypothesis_of_patch` & `riemannHypothesis_iff_patch` |
 | `PatchWorkspace.lean` | 1203 | `8ab398ea888662b38bb1b7cbefdcd59097258131fa03ed7cd2e6a04d6621f132` | Drop-in active slot `rh_from_active_patch` for closing any patch |
-| `replay.py` | 5549 | `04ce373e4a1a66120ce2c74bfe42cb76549dfee500e297217df4da4f3a57259d` | Clean-room Lean 4.35.0 compiler, `-DwarningAsError=true` enforcer, `#print axioms` auditor, and `LeanChecker` replay driver |
-| `REPLAY.txt` | 3752 | `dfb523b8fab64ca704a856ccb858f94e9b63a3f8fe1fe0519f3bf1c39b172213` | Recorded Lean 4.35.0 build log: `Axiom audit PASS 17` and `Kernel replay PASS` on all 4 assembly modules |
-| `HOLE_LEDGER.md` | — | see `SHA256SUMS.txt` | Detailed ledger of omitted Alpöge-v1 branches, proved links, and remaining patch holes |
+| `PartVIClosure.lean` | 24407 | `b52289b051eea216cc7f8363aab9b80a30cb0f0637610153f6372b1f9d2b98eb` | Closes 6 concrete sub-holes from §§5, 45, 46, 47 (`ReducedLiuCoreHoles → RiemannHypothesis`) |
+| `replay.py` | 5570 | `3d0c7f1ffbe4cf4d45f6982c61185b7f1aca202eaff6a861fdd791be0251be75` | Clean-room Lean 4.35.0 compiler, `-DwarningAsError=true` enforcer, `#print axioms` auditor, and `LeanChecker` replay driver |
+| `REPLAY.txt` | 4940 | `1ed3a593d9e95613c877c091e43af6241622899d0a95f212cb9e6a945d37489e` | Recorded Lean 4.35.0 build log: `Axiom audit PASS 27` and `Kernel replay PASS` on all 5 assembly modules |
+| `HOLE_LEDGER.md` | — | see `SHA256SUMS.txt` | Detailed ledger of omitted Alpöge-v1 branches, 27 proved links, Sage scale audit, and remaining patch holes |
 
 ## How to Run Verification
 
@@ -30,6 +31,6 @@ python replay.py
 
 `replay.py` verifies:
 1. Mathlib pin `56a005855ea17e0b0958f73ec801ae140b0a1679` and `Verified.olean` (`34bc69a105f1084ee8b6c77119632bae8c17f22669b36c84dcd5743172fff649`),
-2. Clean compilation of all 7 pinned dependencies + all 4 assembly modules with `-DwarningAsError=true`,
-3. `#print axioms` across all `17` assembly theorems (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorryAx`, zero custom axioms),
-4. `LeanChecker` `replayFromImports` kernel replay on `LiuSpineHoles`, `SquareRootCancellationRoutes`, `MainAssembly`, and `PatchWorkspace`.
+2. Clean compilation of all 7 pinned dependencies + all 5 assembly modules with `-DwarningAsError=true`,
+3. `#print axioms` across all `27` assembly theorems (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorryAx`, zero custom axioms),
+4. `LeanChecker` `replayFromImports` kernel replay on `LiuSpineHoles`, `SquareRootCancellationRoutes`, `MainAssembly`, `PatchWorkspace`, and `PartVIClosure`.

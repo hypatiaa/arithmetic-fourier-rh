@@ -12,6 +12,7 @@ Compiling LiuSpineHoles e908478853af2cf701886519c0707ad54d3a26652fadb6796cb93b31
 Compiling SquareRootCancellationRoutes 88fd622747a992b8c776e042a8b3d1cf23b416a5f450fa0a6de2c8d02be325b8
 Compiling MainAssembly 4d4b6ac9ea0040ee84c8ee1429781a2474c7ca1ca7a3fe7a3f475cac036dbdc3
 Compiling PatchWorkspace 8ab398ea888662b38bb1b7cbefdcd59097258131fa03ed7cd2e6a04d6621f132
+Compiling PartVIClosure b52289b051eea216cc7f8363aab9b80a30cb0f0637610153f6372b1f9d2b98eb
 'RHAssembly.LiuSpine.integer_remainder_of_parts_II_to_V' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RHAssembly.LiuSpine.absorb_const_into_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RHAssembly.LiuSpine.part_vi_rule_of_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -29,8 +30,19 @@ Compiling PatchWorkspace 8ab398ea888662b38bb1b7cbefdcd59097258131fa03ed7cd2e6a04
 'RHAssembly.riemannHypothesis_of_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RHAssembly.riemannHypothesis_iff_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RHAssembly.PatchSlot.rh_from_active_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS 17
+'RHAssembly.PartVI.liuLambda_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.liuLambda_le_two_vonMangoldt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.liuRemainder_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.liuRemainder_head_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.prop_5_3_index_and_rank_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.section_45_short_vector_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.prop_46_2_three_lines_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.prop_46_2_bad_prime_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.part_vi_closure_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.riemannHypothesis_of_reduced_liu_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS 27
 Kernel replay PASS LiuSpineHoles
 Kernel replay PASS SquareRootCancellationRoutes
 Kernel replay PASS MainAssembly
 Kernel replay PASS PatchWorkspace
+Kernel replay PASS PartVIClosure
