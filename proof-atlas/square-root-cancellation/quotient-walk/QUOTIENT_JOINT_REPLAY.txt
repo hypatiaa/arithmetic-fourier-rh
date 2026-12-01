@@ -1,0 +1,291 @@
+{
+  "verdict": "PASS",
+  "toolchain": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "pins": {
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "verified_source_sha256": "297cc74563e151ea7bdf7732a6bd2da0898e6444b890e2a5754c30881084b536",
+    "verified_olean_sha256": "34bc69a105f1084ee8b6c77119632bae8c17f22669b36c84dcd5743172fff649",
+    "verified_upstream_replay_sha256": "b0c7089aed8dcabe9075f34536da9f90fb319f4b8d4b5f487a38d271f1b20de2"
+  },
+  "upstream_pnt_audit": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "name": "RHConnections.SmoothedPrimeLimit.chebyshev_prime_number_theorem",
+    "partial": false,
+    "unsafe": false
+  },
+  "source_sha256": {
+    "QuotientCells": "c8ffa844c7301332d7427c47c2013135ea69bdbc84b9914f2e847693cd0ba78f",
+    "QuotientFamilies": "d496fea5a36e9a73e1d5ef5b3c230fd13fe131965250b4917711c41d2cdefa51",
+    "QuotientVariation": "cead6d5b06c581b71390a73a6e95fecf0d53d90ec28c25a184f037ff1edb826b",
+    "QuotientPrimeSupply": "e377d25cf642a8a78df17c0099f9a5edac0d683415233af9c0e0729ae793bc40",
+    "QuotientGrowth": "5d9770bd07a0f88d0431bf83ecd14f35a168bf1a70d2c74f2f564b49422abfdf",
+    "QuotientPNT": "b90d1930216738383fff0b38bf1e8e30d22f80b4f36f445f72063afbf4564e7f",
+    "QuotientUnconditional": "982f28d3b3b9f8528d290c942b2dc45e25058b8916e153c079105299b8d5c9e8"
+  },
+  "axioms": {
+    "RHConnections.SmoothedPrimeLimit.chebyshev_prime_number_theorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientCells.count_eq_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientCells.isolated_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientCells.isolate_odd_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientCells.kernel_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeSwitch.QuotientFamilies.antidiagonal_mul_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeSwitch.QuotientFamilies.orderedPairs_five_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeSwitch.QuotientFamilies.orderedPairs_thirtyfive_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeSwitch.QuotientFamilies.signedMultiplicity_five_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeSwitch.QuotientFamilies.signedMultiplicity_thirtyfive_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientVariation.mem_occupied_of_nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientVariation.odd_of_occupied": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientVariation.singleton_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientVariation.five_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientVariation.thirtyfive_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientVariation.downward_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientVariation.upward_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientPrimeSupply.mem_familyPrimes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientPrimeSupply.eventually_card_familyPrimes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientPrimeSupply.eventually_both_families": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientGrowth.of_prime_supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientPNT.eventually_both_families": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuotientUnconditional.two_sided_variation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "kernel_replay_targets": [
+    "QuotientCells",
+    "QuotientFamilies",
+    "QuotientVariation",
+    "QuotientPrimeSupply",
+    "QuotientGrowth",
+    "QuotientPNT",
+    "QuotientUnconditional"
+  ],
+  "full_dependency_replay": false,
+  "steps": {
+    "version": {
+      "seconds": 0.09,
+      "exit_code": 0,
+      "command": [
+        "lean.exe",
+        "-j2",
+        "--version"
+      ],
+      "log_sha256": "b4ab9ebb701e4668c357265b8d2dd1363a99b4d9776c7a5e925fa0d621b9aed6"
+    },
+    "compile_QuotientCells": {
+      "seconds": 23.58,
+      "exit_code": 0,
+      "command": [
+        "lean.exe",
+        "-j2",
+        "-DwarningAsError=true",
+        "-o",
+        "QuotientCells.olean",
+        "QuotientCells.lean"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile_QuotientFamilies": {
+      "seconds": 21.97,
+      "exit_code": 0,
+      "command": [
+        "lean.exe",
+        "-j2",
+        "-DwarningAsError=true",
+        "-o",
+        "QuotientFamilies.olean",
+        "QuotientFamilies.lean"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile_QuotientVariation": {
+      "seconds": 19.07,
+      "exit_code": 0,
+      "command": [
+        "lean.exe",
+        "-j2",
+        "-DwarningAsError=true",
+        "-o",
+        "QuotientVariation.olean",
+        "QuotientVariation.lean"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile_QuotientPrimeSupply": {
+      "seconds": 116.84,
+      "exit_code": 0,
+      "command": [
+        "lean.exe",
+        "-j2",
+        "-DwarningAsError=true",
+        "-o",
+        "QuotientPrimeSupply.olean",
+        "QuotientPrimeSupply.lean"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile_QuotientGrowth": {
+      "seconds": 49.91,
+      "exit_code": 0,
+      "command": [
+        "lean.exe",
+        "-j2",
+        "-DwarningAsError=true",
+        "-o",
+        "QuotientGrowth.olean",
+        "QuotientGrowth.lean"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile_QuotientPNT": {
+      "seconds": 110.69,
+      "exit_code": 0,
+      "command": [
+        "lean.exe",
+        "-j2",
+        "-DwarningAsError=true",
+        "-o",
+        "QuotientPNT.olean",
+        "QuotientPNT.lean"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile_QuotientUnconditional": {
+      "seconds": 166.16,
+      "exit_code": 0,
+      "command": [
+        "lean.exe",
+        "-j2",
+        "-DwarningAsError=true",
+        "-o",
+        "QuotientUnconditional.olean",
+        "QuotientUnconditional.lean"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "axioms": {
+      "seconds": 47.88,
+      "exit_code": 0,
+      "command": [
+        "lean.exe",
+        "-j2",
+        "Audit.lean"
+      ],
+      "log_sha256": "cd1ef21ec1f5a72e5625602318041ad1e8792fd728abbf3108cb5317cd3fe3da"
+    },
+    "kernel_replay": {
+      "seconds": 255.41,
+      "exit_code": 0,
+      "command": [
+        "lean.exe",
+        "-j2",
+        "--run",
+        "CheckModules.lean",
+        "QuotientCells",
+        "QuotientFamilies",
+        "QuotientVariation",
+        "QuotientPrimeSupply",
+        "QuotientGrowth",
+        "QuotientPNT",
+        "QuotientUnconditional"
+      ],
+      "log_sha256": "3e1699aea673062eb4efa0956f1542d0c34b41133c8a115e7fecbd02cfdc461c"
+    }
+  },
+  "publication": {
+    "original_sha256": "bec57ab6aca3282d2837c56c340749114708b5169ba52e9af81456827ce41b00",
+    "redactions": "Host name, scratch directory, search path, upstream local directories, and the absolute Lean executable path."
+  }
+}

@@ -1,0 +1,21 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compiling QuotientInterior 268ba7a17566696c74d9ba62318be86b403dfcea8fe578a1d58b73c39ec9cce3
+Compiling DivisorPower ecff9ae8d0a262f9d451756c70fa98ff4a49a68747ccc01a187cd0e321cd503f
+Compiling QuotientStrip 3cf61ff76190838d7cb3b1abbc1b04c736e4b37ee6b4c839e7ee05ed69b45d9e
+Compiling QuotientHalf 9a9c9fe4abc035ffd00cb09faa1274e215185cff2012ef1fd516314540a04eeb
+'QuotientInterior.u_mul_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientInterior.interval_eq_signed_divisor_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientInterior.common_interior_eq_signed_divisor_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourthMoment.divisorPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientStrip.shift_le_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientStrip.lower_eq' depends on axioms: [propext, Quot.sound]
+'QuotientStrip.half_quotient' depends on axioms: [propext]
+'QuotientStrip.uniform_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientHalf.common_sub_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientHalf.common_half_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS 10
+Kernel replay PASS QuotientInterior
+Kernel replay PASS DivisorPower
+Kernel replay PASS QuotientStrip
+Kernel replay PASS QuotientHalf

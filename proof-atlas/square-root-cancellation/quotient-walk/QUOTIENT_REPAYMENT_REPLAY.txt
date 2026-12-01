@@ -1,0 +1,48 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Imported Verified.olean 34bc69a105f1084ee8b6c77119632bae8c17f22669b36c84dcd5743172fff649
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compiling QuotientCells c8ffa844c7301332d7427c47c2013135ea69bdbc84b9914f2e847693cd0ba78f
+Compiling QuotientFamilies d496fea5a36e9a73e1d5ef5b3c230fd13fe131965250b4917711c41d2cdefa51
+Compiling QuotientVariation cead6d5b06c581b71390a73a6e95fecf0d53d90ec28c25a184f037ff1edb826b
+Compiling QuotientPrimeSupply e377d25cf642a8a78df17c0099f9a5edac0d683415233af9c0e0729ae793bc40
+Compiling QuotientWindowLimit 69b299e2a6544e691bf65f1a11f1703245652247358f41adc32cd8bfbd6f4250
+Compiling QuotientRepayment 77c0c70de754962cc66380a89a4011b510e16ffce0a06ac0fa6697dfa8199986
+Compiling QuotientLogWeight 2054444d13da0477027f6ee0c6c0cbb0c759767d1fa7ce6d7902830d56921fc2
+Compiling QuotientRepaymentLimit 0d0e59bc3aa5771782b05e608402efd39d41f77df463ef60445b3daff8e2883b
+'QuotientCells.count_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientCells.isolated_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientCells.isolate_odd_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientCells.kernel_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.QuotientFamilies.antidiagonal_mul_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.QuotientFamilies.orderedPairs_five_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.QuotientFamilies.orderedPairs_thirtyfive_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.QuotientFamilies.signedMultiplicity_five_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeSwitch.QuotientFamilies.signedMultiplicity_thirtyfive_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'QuotientVariation.mem_occupied_of_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientVariation.odd_of_occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientVariation.singleton_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientVariation.five_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientVariation.thirtyfive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientVariation.downward_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientVariation.upward_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientPrimeSupply.mem_familyPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientPrimeSupply.eventually_card_familyPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientPrimeSupply.eventually_both_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientWindowLimit.weighted_eq_abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientWindowLimit.tendsto_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientRepayment.kernel_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientRepayment.ratio_of_reciprocal_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientLogWeight.remove_log_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientRepaymentLimit.reciprocal_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientRepaymentLimit.repayment_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS 26
+Kernel replay PASS QuotientCells
+Kernel replay PASS QuotientFamilies
+Kernel replay PASS QuotientVariation
+Kernel replay PASS QuotientPrimeSupply
+Kernel replay PASS QuotientWindowLimit
+Kernel replay PASS QuotientRepayment
+Kernel replay PASS QuotientLogWeight
+Kernel replay PASS QuotientRepaymentLimit
