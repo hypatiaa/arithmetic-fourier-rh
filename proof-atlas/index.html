@@ -56,14 +56,20 @@ header{position:sticky;top:0;z-index:10}
 .towerLevel{display:flex;gap:12px;align-items:baseline;font-size:13px;flex-wrap:wrap}.towerLevel span{color:var(--muted)}
 .towerLevel[aria-current]{box-shadow:inset 3px 0 var(--our);padding-left:8px}.towerLevel[data-level="between"]{border-top:1px dashed #61726a;padding-top:6px}
 #towerFocus{border-block:1px solid var(--line);padding:8px 0;margin:10px 0}#towerFocus select{max-width:100%}
-#birdView,#perspective{scroll-margin-top:64px}
+#birdView,#bird-lean,#perspective{scroll-margin-top:64px}
 .towerLevel[data-level="between"]{margin-inline-start:12px;border-top:0;border-inline-start:1px dashed var(--muted);padding:3px 8px;font-style:italic}
 #birdView{background:#141d18;border-bottom:1px solid var(--line);padding:16px clamp(14px,2vw,26px);line-height:1.45}
 #birdView h2{font-size:22px;font-weight:550}#birdView h3{font-size:15px;margin:0}
 #birdView p{font-size:13px;color:#c6cec6;margin:5px 0;max-width:93ch}
 #birdView a{color:var(--our);text-underline-offset:3px}#birdView .birdOpen{color:var(--open)}
-.birdSpine{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;margin:10px 0;font-size:14px}
-.birdSpine a{color:var(--orig)!important}.birdSpine span{color:var(--muted)}
+#bird-lean{margin-block:14px}
+.birdSpine{margin:8px 0 0;padding-inline-start:26px;font-size:14px}
+.birdSpine li{margin:4px 0;padding:3px 0;overflow-wrap:anywhere}
+#birdView .birdSpine li>a:first-child{color:var(--orig);margin-inline-end:14px;font-weight:600}
+.birdLeanSource code{font:12px var(--mono)}
+#towerLevels .towerLean{color:var(--our);font-size:12px}
+#birdView .towerLandmarkNote{color:var(--muted)}
+#birdView .birdFactorial{margin-block:10px}#birdView .birdFactorial a{font-weight:650}
 .birdBranches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}
 .birdBranches section{border-inline-start:2px solid var(--our);padding-inline-start:10px;font-size:12px}
 #birdView summary{font-size:13px}#birdView a:focus-visible{outline:2px solid var(--our);outline-offset:2px}
@@ -79,17 +85,25 @@ header .source{margin-left:0}
 <section id="workspace" class="workspace" aria-label="Proof graph and controls" tabindex="-1"><section id="birdView" hidden aria-labelledby="birdTitle">
   <h2 id="birdTitle">The factorial tower</h2>
   <p>From above, one rung holds the whole factorial. Descend through the clock and the divisor states to the individual primes. Riemann sits between the smooth size of the rung and what the prime wheels count.</p>
+  <p class="birdFactorial"><a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3618e0eb6fba74d5ff8dcc108e80173aaeda2b55/fragments/FactorialSpine.lean#L23-L56" target="_blank" rel="noopener noreferrer">Factorial spine in Lean ↗</a> · The von Mangoldt floor sum for <code>log(N!)</code> and its fractional-part decomposition.</p>
+  <p><a href="#bird-lean">Lean sources for Alpöge’s path ↓</a></p>
   <div id="towerLevels" aria-label="Factorial tower from the rung to the primes"></div>
+  <p class="towerLandmarkNote">The tower levels are reading positions. Each Lean landmark names a declaration used to locate that level.</p>
   <div id="towerFocus"></div>
-  <h3>Alpöge’s path to RH</h3>
-  <nav class="birdSpine" aria-label="Stops on the original proof">
-    <a href="#bird-core">Character average</a><span>→</span>
-    <a href="#bird-window">Window bound</a><span>→</span>
-    <a href="#bird-junction">Zero-free junction</a><span>→</span>
-    <a href="#bird-row">Reciprocity row applied</a><span>→</span>
-    <a href="#bird-characters">All characters</a><span>→</span>
-    <a href="#bird-rh">RH</a>
-  </nav>
+  <section id="bird-lean" aria-labelledby="birdLeanTitle" tabindex="-1">
+    <h3 id="birdLeanTitle">Alpöge’s path to RH in Lean</h3>
+    <p>These six declarations mark stops on the original proof walk. The map names the intermediate references between them.</p>
+    <nav aria-label="Original proof stops and pinned Lean sources">
+      <ol class="birdSpine">
+        <li><a href="#bird-core">Character average</a><a class="birdLeanSource" href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean#L343" target="_blank" rel="noopener noreferrer">Lean · <code>ch_core</code> ↗</a></li>
+        <li><a href="#bird-window">Window bound</a><a class="birdLeanSource" href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/PrimitiveCosets/WindowInequalityOfArtinInputs.lean#L17" target="_blank" rel="noopener noreferrer">Lean · <code>windowInequality_of_artinInputs</code> ↗</a></li>
+        <li><a href="#bird-junction">Zero-free junction</a><a class="birdLeanSource" href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/TopPlug.lean#L12" target="_blank" rel="noopener noreferrer">Lean · <code>zero_free_all_of_green_v_win</code> ↗</a></li>
+        <li><a href="#bird-row">Reciprocity row applied</a><a class="birdLeanSource" href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/CharacterBoxes/MainConclusion.lean#L7-L8" target="_blank" rel="noopener noreferrer">Lean · <code>everyCharacter_of_row</code> ↗</a></li>
+        <li><a href="#bird-characters">All characters</a><a class="birdLeanSource" href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Supplements/Kernels/MainTheorems.lean#L7-L7" target="_blank" rel="noopener noreferrer">Lean · <code>allChi</code> ↗</a></li>
+        <li><a href="#bird-rh">RH</a><a class="birdLeanSource" href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Main.lean#L4-L4" target="_blank" rel="noopener noreferrer">Lean · <code>riemannHypothesis</code> ↗</a></li>
+      </ol>
+    </nav>
+  </section>
   <details><summary>What supplies the saving?</summary>
     <p>Theta lifts supply a reciprocity row and an automorphic window. The definite-side construction supplies evaluation grids and covolume bounds. The slope and division estimates bound the excess for each covered unit. Character averaging retains a second term, SigA. A separate estimate controls it before the window inequality enters the zero-free argument.</p>
     <p><a href="#rest">Reciprocity row</a> · <a href="#div-count5">Division and counting</a> · <a href="#slope-gap">Excess bound</a> · <a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/SOURCE.md">Source audit of the junction and its suppliers ↗</a></p>
@@ -158,6 +172,7 @@ header .source{margin-left:0}
 <h3>Original proof and FVLT attachments</h3>
 <ul>
 <li><a href="#bird">Bird&rsquo;s-eye view</a></li>
+<li><a href="#bird-lean">Bird-view Lean sources</a></li>
 <li><a href="#wilson">Wilson attachment</a></li>
 <li><a href="#oracle">Prime gate</a></li>
 <li><a href="#gauss">Gauss interface</a></li>
@@ -337,7 +352,12 @@ function renderPerspectives(){
    a.title=description;
    const row=makeEl("div");row.className="towerLevel";row.dataset.level=key;
    if(key===level)row.setAttribute("aria-current","location");
-   row.append(a,makeEl("span",symbol));
+   const landmarkSource=makeEl("a","Lean landmark · "+exampleId.split(".").at(-1)+" ↗");
+   landmarkSource.className="towerLean";
+   landmarkSource.href=nodes.get(exampleId).url;
+   landmarkSource.target="_blank";
+   landmarkSource.rel="noopener noreferrer";
+   row.append(a,makeEl("span",symbol),landmarkSource);
    if(key==="primes")row.append(perspectiveLink("Descend to p = 7 →","surface",orbitPath,"qPeriodSum"));
    levels.append(row);
  }
@@ -867,6 +887,12 @@ const entries={
 };
 function openEntry(){
   if(!location.hash || location.hash==="#all"){showOverview();return}
+  if(location.hash==="#bird-lean"){
+    if(!towerMode)openPerspective(perspectiveURL("tower","Character averaging",G.tower.spine[0]).slice(1));
+    $("bird-lean").focus({preventScroll:true});
+    $("bird-lean").scrollIntoView({block:"start"});
+    return;
+  }
   if(location.hash==="#bird"){
     openPerspective(perspectiveURL("tower","Wilson dependency","ZMod.wilsons_lemma").slice(1));return
   }
@@ -883,8 +909,10 @@ $("topicIndex").addEventListener("click",event=>{
   event.preventDefault();
   if(location.hash!==topic.hash)history.pushState(null,"",topic.hash);
   openEntry();
-  $("workspace").focus({preventScroll:true});
-  window.scrollTo(0,0);
+  if(topic.hash!=="#bird-lean"){
+    $("workspace").focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
 });
 for(const a of document.querySelectorAll("#birdView a[href^='#']")){
   a.addEventListener("click",()=>{if(a.hash===location.hash)openEntry()});
