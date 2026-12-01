@@ -1,0 +1,6 @@
+import LiuDependencyOrder
+
+#print axioms LiuDependencyOrder.edges_forward
+#print axioms LiuDependencyOrder.no_twist_feeds_hypotheses
+#print axioms LiuDependencyOrder.acyclic
+#print axioms LiuDependencyOrder.prop28_2_not_after_twist
