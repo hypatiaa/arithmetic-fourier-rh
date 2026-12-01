@@ -1,0 +1,36 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Imported Verified.olean 34bc69a105f1084ee8b6c77119632bae8c17f22669b36c84dcd5743172fff649
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compiled dependency CyclotomicFibreReduction (BAI_YING_LIU_2611_38136_LEAN_20261201/CyclotomicFibreReduction.lean) da09618702e187e1f090bb30f124276de45bb1f6027673a4e843df205bf1f044
+Compiled dependency CovolumeCancellation (BAI_YING_LIU_2611_38136_LEAN_20261201/CovolumeCancellation.lean) a1aadd113f95b1772b613544318bb0c0e4bfd255db57a3cc95c4ffe36cc0f4f5
+Compiled dependency OneSidedMellinBridge (BAI_YING_LIU_2611_38136_LEAN_20261201/OneSidedMellinBridge.lean) 4c8b3610b084d63278bf6a16384d2a0182073fee3f8dedc60663a6d2e785b32e
+Compiled dependency PrimeSwitch (PRIME_SWITCH_LEAN_20261201/PrimeSwitch.lean) c04b67d77e4a1f943847e0aed5889a44d374446b0cc64fd3ec7839d8e5f8fd15
+Compiled dependency QuotientInterior (PRIME_SWITCH_LEAN_20261201/QuotientInterior.lean) 268ba7a17566696c74d9ba62318be86b403dfcea8fe578a1d58b73c39ec9cce3
+Compiled dependency FiniteHurstTransfer (PRIME_SWITCH_LEAN_20261201/FiniteHurstTransfer.lean) b4bca0ba4f1f626f28dcc11ef2ca3af3db6fe0ab254472524b9660316478177f
+Compiled dependency CrystalBridge (RH_AND_ALLCHI_CRYSTAL_BRIDGE_LEAN_v0_1_20261127/CrystalBridge.lean) 09be0284432a0026e184cd57349f8f1f17ba761d9485e095269f40bc7313d6ab
+Compiling LiuSpineHoles e908478853af2cf701886519c0707ad54d3a26652fadb6796cb93b319d4eab14
+Compiling SquareRootCancellationRoutes 88fd622747a992b8c776e042a8b3d1cf23b416a5f450fa0a6de2c8d02be325b8
+Compiling MainAssembly 4d4b6ac9ea0040ee84c8ee1429781a2474c7ca1ca7a3fe7a3f475cac036dbdc3
+Compiling PatchWorkspace 8ab398ea888662b38bb1b7cbefdcd59097258131fa03ed7cd2e6a04d6621f132
+'RHAssembly.LiuSpine.integer_remainder_of_parts_II_to_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuSpine.absorb_const_into_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuSpine.part_vi_rule_of_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuSpine.riemannHypothesis_of_liu_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuSpine.liu_modulus_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_of_one_sided_riesz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_iff_one_sided_riesz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_of_one_sided_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_of_one_sided_fourier_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_of_coherent_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_of_crystal_slab_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_of_farey_first_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.finite_range_dyadic_band_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.finite_range_common_interior_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.riemannHypothesis_of_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.riemannHypothesis_iff_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PatchSlot.rh_from_active_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS 17
+Kernel replay PASS LiuSpineHoles
+Kernel replay PASS SquareRootCancellationRoutes
+Kernel replay PASS MainAssembly
+Kernel replay PASS PatchWorkspace
