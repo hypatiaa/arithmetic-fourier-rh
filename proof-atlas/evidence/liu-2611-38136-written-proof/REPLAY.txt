@@ -1,0 +1,39 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Imported Verified.olean 34bc69a105f1084ee8b6c77119632bae8c17f22669b36c84dcd5743172fff649
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compiling CyclotomicFibreReduction da09618702e187e1f090bb30f124276de45bb1f6027673a4e843df205bf1f044
+Compiling CovolumeCancellation a1aadd113f95b1772b613544318bb0c0e4bfd255db57a3cc95c4ffe36cc0f4f5
+Compiling OneSidedMellinBridge 4c8b3610b084d63278bf6a16384d2a0182073fee3f8dedc60663a6d2e785b32e
+'BaiyingLiu.CyclotomicFibre.coprime_of_mod_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaiyingLiu.CyclotomicFibre.fibre_hit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaiyingLiu.CyclotomicFibre.fibre_riesz_weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaiyingLiu.CyclotomicFibre.liu_modulus_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaiyingLiu.CovolumeCancellation.product_formula_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaiyingLiu.CovolumeCancellation.scale_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaiyingLiu.CovolumeCancellation.proposition_5_3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaiyingLiu.CovolumeCancellation.remainder_bound_from_covolume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BaiyingLiu.CovolumeCancellation.proposition_47_1_integer_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BaiyingLiu.CovolumeCancellation.real_cutoff_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaiyingLiu.OneSidedMellinBridge.riesz_mellin_kernel_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BaiyingLiu.OneSidedMellinBridge.one_sided_tail_to_global_positivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BaiyingLiu.OneSidedMellinBridge.liu_lemma_46_1_analytic_continuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BaiyingLiu.OneSidedMellinBridge.riemannHypothesis_of_liu_part_vi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BaiyingLiu.OneSidedMellinBridge.one_sided_riesz_implies_liu_conclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Axiom audit PASS 15
+Kernel replay PASS CyclotomicFibreReduction
+Kernel replay PASS CovolumeCancellation
+Kernel replay PASS OneSidedMellinBridge
