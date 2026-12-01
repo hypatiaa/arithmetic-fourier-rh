@@ -1,6 +1,6 @@
 # Hole Ledger — Liu–Sernau Spine vs. Square-Root Cancellation Routes
 
-Standalone Lean 4.35.0 assembly (`RH_LIU_SERNAU_ASSEMBLY_20261201`) compiled anew across `6` assembly modules (`7` pinned dependency modules + `Verified.olean`) with `-DwarningAsError=true`, `Axiom audit PASS 38` (`propext`, `Classical.choice`, `Quot.sound` only), and `LeanChecker` `replayFromImports` (`REPLAY.txt`, SHA-256 `9f195240fa4adaff31600d467dcf2a00a2c337c3ea12325ec9a0220e22d3df6e`).
+Standalone Lean 4.35.0 assembly (`RH_LIU_SERNAU_ASSEMBLY_20261201`) compiled anew across `7` assembly modules (`7` pinned dependency modules + `Verified.olean`) with `-DwarningAsError=true`, `Axiom audit PASS 46` (`propext`, `Classical.choice`, `Quot.sound` only), and `LeanChecker` `replayFromImports` (`REPLAY.txt`, SHA-256 `abb28fd17fdce16efbf37aadc0498f0f214ff7a414baf6d47d54ee202d9fd8df`).
 
 > **Epistemic Status:** Conditional proof-assembly harness only. Every remaining unformalized theorem or open analytic bound enters explicitly as a typed Lean `structure` or `Prop` hypothesis (`0` `sorry`, `0` custom `axiom`). Patching any single constructor of `RHAssembly.RHClosurePatch` compiles directly to Mathlib's `RiemannHypothesis`.
 
@@ -17,7 +17,7 @@ Per Baiying Liu's architecture (*On a complete written proof of the Riemann Hypo
 
 ---
 
-## 2. Already Proved & Kernel-Replayed Assembly Links (38 Theorems)
+## 2. Already Proved & Kernel-Replayed Assembly Links (46 Theorems)
 
 Pinned dependencies:
 - Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679` (Lean `4.35.0`, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`)
@@ -59,17 +59,18 @@ Pinned dependencies:
 | `EllipticPrimeRoles.lean` | `curve37a1_traces_and_hasse_small` / `curve37a1_supersingular_and_ordinary_examples` | Kernel-checked `p × p` grid counts, Frobenius traces `a_p`, Hasse bounds `a_p² ≤ 4p` (`p = 2..37`), supersingular vs. ordinary primes |
 | `EllipticPrimeRoles.lean` | `frame_prime_chain` / `curve37a1_good_on_all_liu_frame_primes` | Frame nesting `PrimeSwitch (6) ⊆ Liu (18480) ⊆ FVLT CAT(0) (30030)`; `37a1` has good reduction on all Liu frame primes |
 | `EllipticPrimeRoles.lean` | `abs_legendreSym_le_one` / `quadratic_twist_split_inert_ramified` / `liuLegendre_step_and_head_closed` / `rh_of_legendre_liu_core` | Unified `legendreSym` quadratic twist dichotomy linking Group D twists to Liu's `liuRemainder` (`Prop 47.1` & `Lemma 46.1` closed; wired to `RiemannHypothesis`) |
+| `PartVIMellinAndBox.lean` (`b86f28c5f18262a8cff2dca816f438962f83e598e06d45ec57b810449ddaa353`) | `mellin_const_Ioi_one` / `liu_eq_106_algebraic_identity` / `liu_eq_106_numerator_vanishes_at_one` / `liu_residue_pos_on_real_interval` | Mellin integral `(s - 1)⁻¹`, eq. `(106)` algebraic identity, removable pole at `s = 1`, and positive real-interval residue |
+| `PartVIMellinAndBox.lean` | `prop_46_2_markov_bad_count` / `prop_46_2_dyadic_reciprocal_summable` / `prop_46_2_existence_of_good_prime` | `Prop 46.2` Markov counting + dyadic-shell `∑ 1/d < ∞` from `#{d ≤ X : d ∈ B} ≤ C X^{1-δ}` + good-prime selection |
+| `PartVIMellinAndBox.lean` | `rh_of_separated_liu_holes` (`SeparatedLiuHoles → RiemannHypothesis`) | Separates classical textbook Part VI inputs from Liu's `parts_II_to_V_witness`, dispatching to `RiemannHypothesis` |
 
 ---
 
-## 3. Sage 10.9 Section 4–5 Scale-Hierarchy Audit (`arXiv:2611.38136v1`, pp. 24–31)
+## 3. Sage 10.9 Audits (`arXiv:2611.38136v1`, Parts II–V & §§4–5)
 
-Using Sage 10.9 (`session: 54b7d26060604a36bbdb922131c7f118`), we checked Liu's simultaneous asymptotic inequalities for `0 < ε < 1/100` (e.g., `ε = 1/200`, `W = x^{ε/6}`, `x1 = ⌊e^W⌋`, `b` least multiple of `q1 x1` exceeding `e^{W^6}`, `B = log b ~ x^ε`, `q1 = 3^{L0} Q q0`, `L0 = 3^{⌊log3 s⌋ + 4}`, `M = p0 p1 ∈ [b^{20}, b^{22}]`):
-- **Asymptotic consistency confirmed (no algebraic contradiction):**
-  - `100 ε < 1` holds (`B^{100} ~ x^{100 ε} ≪ x`).
-  - `L0 ≤ 81 s` with `s = 22 log2 m ~ 11 log2 x` implies `log(q1) = O(log x)`, whereas `log b > W^6 = x^ε`, so `log(q1 x1) = O(log x + x^{ε/6}) ≪ B`.
-  - `(2 L0)^n ≤ W` holds asymptotically since `n log(2 L0) = O(log log x)` while `log W = (ε/6) log x` (effective crossover is astronomically large, e.g. `log10(x) > 1440` for `log(b) > 10^6 log(x1)` and `x ≳ 10^{10^8}` for `(2 L0)^n ≤ W` at `ε = 1/200`, `n = 13201`).
-  - Both `1 + 2 b² ≤ b³` (`b ≥ 3`, margin `8` at `b = 3`) and `64 b ≤ (b - 1)²` (`b ≥ 128`, margin `7937` at `b = 128`) hold unconditionally and are now kernel-verified in `PartVIClosure.lean`.
+- **Detailed Parts II–V & Appendices A–E Audit:** See `PARTS_II_TO_V_AUDIT.md` (`33,393` B, SHA-256 `9ccf8657771f2a1732b39f114093c74407607e862920d4c4a31923a31601ba13`, Sage 10.9 `session: 35bcc1044f7443388b9c0fed5659350b`).
+  - **Verified internally coherent:** Exact `-m R` Bargmann Schur-jet + `N^{-|Φ_a| a}` + `c_B` cancellation; `(n - D)(A + L) ≤ 0` holds regardless of `sign(R)`; `κ`-dependent twist `ξ_κ` is cleanly isolated from `Cov(y)`, `Ind(y)`, `G_1`, and `H_{chain}` via all-twist `U_κ, U_{\bar{κ}}` and acyclic level-raising ordering; PDF font-coordinate inspection clarified `q1 = 3 * L0 * Q * q0` (baseline `3 · L0`, matching `p. 24`, `p. 28`, `p. 598`, NOT `3^{L0}`).
+  - **Main formalization bottlenecks:** External automorphic/Galois citations (`[10, 11, 19, 28, 33, 40, 51, 68, 76, 77]`, including BLGGT `[11]` at `ℓ = 2`), integral `p`-adic Hodge theory (`Appendices A–E`), deep period nonvanishing/injectivity (`§33–43`), and orbital truncation / Smith colength bounds (`§10–15`, `§20.2–21`).
+- **Scale Hierarchy Check (`session: 54b7d26060604a36bbdb922131c7f118`):** Asymptotically consistent for `0 < ε < 1/100` (`1 + 2b² ≤ b³` and `64b ≤ (b-1)²` kernel-verified in `PartVIClosure.lean`), with astronomically large finite crossover thresholds (`x ≳ 10^{10^8}` for `ε = 1/200`).
 
 ---
 

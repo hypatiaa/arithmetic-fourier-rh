@@ -14,6 +14,7 @@ Compiling MainAssembly 4d4b6ac9ea0040ee84c8ee1429781a2474c7ca1ca7a3fe7a3f475cac0
 Compiling PatchWorkspace 8ab398ea888662b38bb1b7cbefdcd59097258131fa03ed7cd2e6a04d6621f132
 Compiling PartVIClosure b52289b051eea216cc7f8363aab9b80a30cb0f0637610153f6372b1f9d2b98eb
 Compiling EllipticPrimeRoles 2cefba572ae88290d7725d17462a0486e88dd8ac68ab8ef37ff493c78cdc09c8
+Compiling PartVIMellinAndBox b86f28c5f18262a8cff2dca816f438962f83e598e06d45ec57b810449ddaa353
 'RHAssembly.LiuSpine.integer_remainder_of_parts_II_to_V' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RHAssembly.LiuSpine.absorb_const_into_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RHAssembly.LiuSpine.part_vi_rule_of_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -60,10 +61,27 @@ Compiling EllipticPrimeRoles 2cefba572ae88290d7725d17462a0486e88dd8ac68ab8ef37ff
  Quot.sound]
 'RHAssembly.EllipticCompare.liuLegendre_step_and_head_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RHAssembly.EllipticCompare.rh_of_legendre_liu_core' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit PASS 38
+'RHAssembly.PartVI.MellinBox.mellin_const_Ioi_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.MellinBox.liu_eq_106_algebraic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.MellinBox.liu_eq_106_numerator_vanishes_at_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.MellinBox.liu_residue_pos_on_real_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.MellinBox.prop_46_2_markov_bad_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.MellinBox.prop_46_2_dyadic_reciprocal_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.MellinBox.prop_46_2_existence_of_good_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.MellinBox.rh_of_separated_liu_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS 46
 Kernel replay PASS LiuSpineHoles
 Kernel replay PASS SquareRootCancellationRoutes
 Kernel replay PASS MainAssembly
 Kernel replay PASS PatchWorkspace
 Kernel replay PASS PartVIClosure
 Kernel replay PASS EllipticPrimeRoles
+Kernel replay PASS PartVIMellinAndBox

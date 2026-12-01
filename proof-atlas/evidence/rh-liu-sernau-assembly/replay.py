@@ -40,6 +40,7 @@ default_modules = [
     "PatchWorkspace",
     "PartVIClosure",
     "EllipticPrimeRoles",
+    "PartVIMellinAndBox",
 ]
 modules = sys.argv[1:] or default_modules
 
