@@ -11,3 +11,5 @@ The receipts record Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` an
 Run `python replay.py` with a Lean 4.35.0 installation and a built cache of the pinned Mathlib package and its dependencies. Set `MATHLIB_PACKAGES` to the directory containing `mathlib` and the other Lake packages if the cache is outside `.lake/packages`. Set `LEAN_BINDIR` if the pinned Lean installation is outside the default elan toolchain directory. The harness compiles the listed modules, checks their theorem axioms, and replays them from imports.
 
 Run `python large_atom_pairs.py` with NumPy for the exact integer band checks or `python phase_returns.py` for the rational bounds on the Mellin near-returns.
+
+The [square-shell and gearbox audit](BRIDGE_AUDIT.md) records a separate written reduction. Its exact checker gives a common-interior contribution of −2,673 on the shell containing the peak. The uniform interior estimate remains open. [Checker](check.py)
