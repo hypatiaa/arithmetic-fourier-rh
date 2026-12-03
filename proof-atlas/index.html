@@ -16,6 +16,9 @@ body:not(.atlas-overview) #rosetteClock:not([hidden]){order:-1}
 .topicHeading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:12px}
 .entrylinks h2{font-size:20px;font-weight:550}
 .topicHeading a{display:inline-flex;align-items:center;min-height:34px;color:var(--our);text-underline-offset:3px}
+.topicGuide{max-width:78ch;margin:0 0 18px;line-height:1.5}
+.topicGuide p{margin:8px 0}
+.topicGuide a{color:var(--our);text-underline-offset:3px}
 .topicGroup{display:grid;grid-template-columns:minmax(140px,194px) minmax(0,1fr);gap:8px 18px;align-items:start;border-top:1px solid var(--line);padding:10px 0}
 .topicGroup h3{font-size:14px;font-weight:600;line-height:1.35;margin:8px 0 0}
 .topicGroup ul{display:flex;flex-wrap:wrap;gap:0 16px;list-style:none;margin:0;padding:0}
@@ -224,6 +227,10 @@ header .source{margin-left:0}
 </section>
 <nav id="topicIndex" class="entrylinks" aria-labelledby="topicHeading" tabindex="-1">
 <div class="topicHeading"><h2 id="topicHeading">Proof topics</h2><a href="https://hypatiaa.github.io/FVLT/lean/">Search all Lean theorems</a></div>
+<div class="topicGuide">
+  <p>In the <a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/garcia_torus.html">García phase torus</a>, adding each address to its inverse on the seven-tooth wheel sends both 2 and 4 to tooth 6. Their arrows reinforce. Switch off the inverse term and sum the frequency-one arrows over all units modulo q to get the Möbius value μ(q). Open the <a href="#garcia">García proof step</a> for the exact identity.</p>
+  <p>We use next-step prediction to suggest arithmetic relations to test. In the <a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/#rosette">current FVLT tools and rosette</a>, each tick advances every arrow by its own fixed phase increment. Over a full turn the rotating terms average to zero, leaving M(X), the sum of μ(q) up to X. Follow the <a href="#rosette-mertens">constant mode to its Lean declaration</a> to see why the energy contains M(X)². The <a href="#rosette-open">open step</a> asks how much of a turn can have large amplitude as X grows.</p>
+</div>
 <section class="topicGroup">
 <h3>Square-root cancellation</h3>
 <ul>
