@@ -1,0 +1,8 @@
+'LiuWitt.decode_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuWitt.encode_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuWitt.pairing_zVector_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuWitt.rational_readout_of_glued_annihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuWitt.column_readout_in_class_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuWitt.middle_eq_zero_of_preserved_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuWitt.column_difference_in_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuWitt.column_difference_in_top_cm' depends on axioms: [propext, Classical.choice, Quot.sound]
