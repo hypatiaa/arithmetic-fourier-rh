@@ -1,0 +1,295 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Imported Verified.olean 34bc69a105f1084ee8b6c77119632bae8c17f22669b36c84dcd5743172fff649
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compiled dependency CyclotomicFibreReduction (BAI_YING_LIU_2611_38136_LEAN_20261201/CyclotomicFibreReduction.lean) da09618702e187e1f090bb30f124276de45bb1f6027673a4e843df205bf1f044
+Compiled dependency CovolumeCancellation (BAI_YING_LIU_2611_38136_LEAN_20261201/CovolumeCancellation.lean) a1aadd113f95b1772b613544318bb0c0e4bfd255db57a3cc95c4ffe36cc0f4f5
+Compiled dependency OneSidedMellinBridge (BAI_YING_LIU_2611_38136_LEAN_20261201/OneSidedMellinBridge.lean) 4c8b3610b084d63278bf6a16384d2a0182073fee3f8dedc60663a6d2e785b32e
+Compiled dependency PrimeSwitch (PRIME_SWITCH_LEAN_20261201/PrimeSwitch.lean) c04b67d77e4a1f943847e0aed5889a44d374446b0cc64fd3ec7839d8e5f8fd15
+Compiled dependency QuotientInterior (PRIME_SWITCH_LEAN_20261201/QuotientInterior.lean) 268ba7a17566696c74d9ba62318be86b403dfcea8fe578a1d58b73c39ec9cce3
+Compiled dependency FiniteHurstTransfer (PRIME_SWITCH_LEAN_20261201/FiniteHurstTransfer.lean) b4bca0ba4f1f626f28dcc11ef2ca3af3db6fe0ab254472524b9660316478177f
+Compiled dependency CrystalBridge (RH_AND_ALLCHI_CRYSTAL_BRIDGE_LEAN_v0_1_20261127/CrystalBridge.lean) 09be0284432a0026e184cd57349f8f1f17ba761d9485e095269f40bc7313d6ab
+Compiling LiuSpineHoles e908478853af2cf701886519c0707ad54d3a26652fadb6796cb93b319d4eab14
+Compiling SquareRootCancellationRoutes 88fd622747a992b8c776e042a8b3d1cf23b416a5f450fa0a6de2c8d02be325b8
+Compiling MainAssembly 4d4b6ac9ea0040ee84c8ee1429781a2474c7ca1ca7a3fe7a3f475cac036dbdc3
+Compiling PatchWorkspace 8ab398ea888662b38bb1b7cbefdcd59097258131fa03ed7cd2e6a04d6621f132
+Compiling PartVIClosure b52289b051eea216cc7f8363aab9b80a30cb0f0637610153f6372b1f9d2b98eb
+Compiling EllipticPrimeRoles 2cefba572ae88290d7725d17462a0486e88dd8ac68ab8ef37ff493c78cdc09c8
+Compiling PartVIMellinAndBox 4625f9c6d8986286829090a64edb5146b6732db46576821c2675e50e66375599
+Compiling PartVIAnalyticBridge 8b7a1aa29be3c64963a9714394c380c58e7295dbfe7e3a3f08791d527cefce36
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Compiling PartVIProp46_2_Theta cb8a75add9fff7dc2df4cab4ba5e89bbd15383ee5c3b2bc99194938ed303f7f7
+Compiling PartVIProp46_2_ThreeLines 219f58a76b0c129405b6eabae5aadd64900419a20256de3c0039734dc50a2fe2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Compiling PartVIProp46_2_MeanSquare c345b939b2d07565c7a167e1789a4435a1e72043862b1a32d7cf7259f958ac04
+Compiling PartVIProp46_2 c7b5cafd6c813ceb69f49108b08ad1f29ffde318dafa98312e58a13da28d723d
+Compiling PartVIDirichletAP 563510a484c1a07fa4a52c6da7b853197807c5568449b4f8e7492a7e3231955e
+Compiling PartIItoVInterface 9a4cdd54415f9a1d3e2cf31a76d0fdd6ab7561c5bd1853c928ed1caf2bb5634d
+'RHAssembly.LiuSpine.integer_remainder_of_parts_II_to_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuSpine.absorb_const_into_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuSpine.part_vi_rule_of_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuSpine.riemannHypothesis_of_liu_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.LiuSpine.liu_modulus_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_of_one_sided_riesz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_iff_one_sided_riesz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_of_one_sided_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_of_one_sided_fourier_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_of_coherent_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_of_crystal_slab_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.rh_of_farey_first_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.finite_range_dyadic_band_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.SquareRoot.finite_range_common_interior_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.riemannHypothesis_of_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.riemannHypothesis_iff_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PatchSlot.rh_from_active_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.liuLambda_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.liuLambda_le_two_vonMangoldt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.liuRemainder_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.liuRemainder_head_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.prop_5_3_index_and_rank_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.section_45_short_vector_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.prop_46_2_three_lines_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.prop_46_2_bad_prime_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.part_vi_closure_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.riemannHypothesis_of_reduced_liu_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.EllipticCompare.curve37a1_invariants' depends on axioms: [propext]
+'RHAssembly.EllipticCompare.curve37a1_rational_points_on_curve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.EllipticCompare.curve37a1_level_prime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.EllipticCompare.curve37a1_traces_and_hasse_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.EllipticCompare.curve37a1_supersingular_and_ordinary_examples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.EllipticCompare.frame_prime_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.EllipticCompare.curve37a1_good_on_all_liu_frame_primes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.EllipticCompare.abs_legendreSym_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.EllipticCompare.quadratic_twist_split_inert_ramified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.EllipticCompare.liuLegendre_step_and_head_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.EllipticCompare.rh_of_legendre_liu_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.MellinBox.mellin_const_Ioi_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.MellinBox.liu_eq_106_algebraic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.MellinBox.liu_eq_106_numerator_vanishes_at_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.MellinBox.liu_residue_pos_on_real_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.MellinBox.prop_46_2_markov_bad_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.MellinBox.prop_46_2_dyadic_reciprocal_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.MellinBox.prop_46_2_existence_of_good_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.MellinBox.rh_of_separated_liu_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liu_modulus_hyp_18480' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liuPrimeClass_mod_eight' depends on axioms: [propext]
+'RHAssembly.PartVI.AnalyticBridge.liuPrimeClass_ne_two' depends on axioms: [propext, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liuPrimeClass_coprime' depends on axioms: [propext, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liuModulusHyp_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.legendreDirichletChar_apply_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.legendreDirichletChar_apply_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.legendreDirichletChar_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.legendreDirichletChar_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.twistChar_apply_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.twistChar_apply_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.twistChar_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.good_prime_twisted_LFunction_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.LFunction_eq_zero_iff_primitiveCharacter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.LFunction_twistChar_eq_zero_iff_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.differentiable_liuF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.analyticAt_liuF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liuF_ne_zero_of_one_le_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liuF_one_eq_mul_riemannZeta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.differentiable_liuUntwistedProd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liuUntwistedProd_ne_zero_of_one_le_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.riemannZeta_ne_zero_of_liuUntwistedProd_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.analyticAt_liuTwistedLogDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.analyticAt_liuD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liuD_eq_twisted_sub_untwisted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liu_dirichlet_series_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liuD_one_im_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liuCSub_complex_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.positivity_premise_iff_remainder_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.remainder_le_const_mul_to_eventually_unit_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liuLegendreRemainder_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.mellin_log_Ioi_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.mellin_prime_sum_Ioi_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liuNum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liuMR_reg_of_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.analyticAt_dslope_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.analyticAt_liuNum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.analyticAt_liuMR_reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.liu_eq_106_mellin_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.lemma_46_1_no_real_zero_of_good_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.lemma_46_1_mellin_extension_of_good_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.lemma_46_1_nonvanishing_of_good_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.AnalyticBridge.rh_of_liu_part_vi_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.twistChar_eq_changeLevel_primTwist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.Prop46_2.legendreDirichletChar_isPrimitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.Prop46_2.primTwist_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.primTwist_one_lt_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.primTwist_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.LFunction_twistChar_eq_zero_iff_primTwist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.Prop46_2.legendreDirichletChar_neg_one_of_mod_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.Prop46_2.primTwist_parity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.stdAddChar_apply_int_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.norm_gaussSum_sq_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.norm_rootNumber_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.star_liuTheta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.norm_liuTheta_eq_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.liuTheta_pos_re_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.liuTheta_small_y_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.liuTheta_functional_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.continuousOn_liuTheta_Ici' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.continuousOn_liuTheta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.locallyIntegrableOn_liuTheta_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.liuTheta_isBigO_exp_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.liuTheta_isBigO_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.mellinConvergent_indicator_liuTheta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.Prop46_2.differentiable_mellin_indicator_liuTheta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.Prop46_2.liuTheta_integrand_eq_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.mellin_liuTheta_eq_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.liuGamma_mul_LFunction_eq_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.norm_Complex_Gamma_le_inv_re_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.Prop46_2.norm_liuGamma_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.norm_liuGamma_le_one_of_re_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.liuJ_nonneg_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.norm_liuK_le_half_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.norm_liuK_le_two_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.norm_liuK_bounded_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.liuGamma_box_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.zero_in_box_implies_J_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.card_divisors_le_two_sqrt_of_squarefree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.Prop46_2.polya_vinogradov_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.polya_vinogradov_nonprincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.oddPart_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.oddPart_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.oddPart_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.oddPart_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.two_pow_mul_oddPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.jacobiDirichletChar_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.mod8_indicator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.jacobi_twist_ne_one_of_not_isSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.Prop46_2.jacobi_sum_mod_eight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.sum_sq_jacobiTheta_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.primTwist_natCast_eq_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.primTwist_parity_of_mod_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.integrableOn_liuTheta_mul_inv_Ioi_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.Prop46_2.integral_liuTheta_Ioi_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.sum_liuJ_primes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.Prop46_2.prop_46_2_bad_twist_count_obligation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.Prop46_2.rh_of_liu_part_vi_with_proved_prop_46_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.DirichletAP.dirichlet_ap_reciprocal_divergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.DirichletAP.dirichlet_ap_reciprocal_divergence_of_liu_modulus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.DirichletAP.rh_of_liu_parts_II_to_V_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartVI.DirichletAP.dirichlet_ap_reciprocal_divergence_18480' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartVI.DirichletAP.rh_of_liu_18480_parts_II_to_V_only' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartsIItoV.exists_strip_params_of_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartsIItoV.rh_of_liu_three_pillar_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartsIItoV.rh_of_liu_18480_three_pillar_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHAssembly.PartsIItoV.parts_II_to_V_witness_implies_explicit_remainder_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHAssembly.PartsIItoV.parts_II_to_V_algebraic_stall_of_large_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Axiom audit PASS 154
+Kernel replay PASS LiuSpineHoles
+Kernel replay PASS SquareRootCancellationRoutes
+Kernel replay PASS MainAssembly
+Kernel replay PASS PatchWorkspace
+Kernel replay PASS PartVIClosure
+Kernel replay PASS EllipticPrimeRoles
+Kernel replay PASS PartVIMellinAndBox
+Kernel replay PASS PartVIAnalyticBridge
+Kernel replay PASS PartVIProp46_2_Theta
+Kernel replay PASS PartVIProp46_2_ThreeLines
+Kernel replay PASS PartVIProp46_2_MeanSquare
+Kernel replay PASS PartVIProp46_2
+Kernel replay PASS PartVIDirichletAP
+Kernel replay PASS PartIItoVInterface

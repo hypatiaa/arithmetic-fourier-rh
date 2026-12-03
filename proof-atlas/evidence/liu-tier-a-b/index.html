@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liu replay evidence · Proof Atlas</title>
+<style>
+:root{color-scheme:dark;background:#101312;color:#e9ede7;font:16px/1.6 system-ui,sans-serif}
+body{max-width:69ch;padding:1.4rem;margin:auto}a{color:#c4efa2;text-underline-offset:.24em}h1,h2{line-height:1.2}h2{margin-top:2rem}li{padding:.2rem 0}code{overflow-wrap:anywhere;color:#c4cec5}ul code{display:block;font-size:.8rem}header{border-bottom:1px solid #303731;padding-bottom:.7rem}
+</style>
+<body><header><a href="../../index.html#liu-ab-replay">← Proof Atlas</a> · <a href="../../liu-minimal/#frontier">Minimal Liu Proof Atlas</a></header>
+<main><h1>Liu replay evidence</h1>
+<p>The 25 Tier A modules replayed byte-for-byte on Nucleus and Membrane. Nucleus replayed the six additional Tier B declarations on top of those modules, giving 26 modules and 41 audited declarations. The checked reductions require neither RH nor GRH.</p>
+<p><a href="RH_LIU_TIER_A_B_UNIFIED_REPLAY_v0_1_20261203/NUCLEUS_TIER_A_REPLAY.txt">Nucleus Tier A receipt</a> · <a href="LIU_TIER_A_20261203/MEMBRANE_REPLAY.txt">Membrane Tier A receipt</a> · <a href="RH_LIU_TIER_A_B_UNIFIED_REPLAY_v0_1_20261203/UNIFIED_26MOD_TIER_B_CHECK.txt">Unified Tier B check</a></p>
+<h2>Four open obligations</h2>
+<ol>
+<li><a href="../../index.html#liu-ab-gauge">Common local gauge and unscaled norm</a>. Construct <i>U</i><sub>g</sub>(<i>S</i>) = <i>P</i><sub>g</sub>(<i>S</i>), prove the local inclusions of Proposition 21.1, and establish the unscaled norm estimate when <i>b</i><sub>p</sub> ≥ exp(<i>x</i><sup>ε</sup>).</li>
+<li><a href="../../index.html#liu-ab-period">RT1 and the period-coordinate identity</a>. Verify the norm tests, denominator, integral transport, and height bounds on the same completed tuple used in the mixed Gram product formula.</li>
+<li><a href="../../index.html#liu-ab-first-arrow">Automorphic first arrow</a>. Prove the concrete Gram identity and GC1, the perturbation bound ‖<i>V</i><sub>i</sub> − <i>I</i>‖ ≤ 1/2, and supply the single-lift construction.</li>
+<li><a href="../../index.html#liu-ab-eventual">Eventual witness</a>. Supply one compatible marked Petersson datum for every <i>y</i> ≥ <i>X</i><sub>0</sub>, with the multiplicity floor and both prime remainders for <i>d</i> ≡ 9239 mod 18480.</li>
+</ol>
+<h2>Tuple-inspector audit</h2>
+<p>Propositions 5.1 and 5.2 give an existential ordered tuple <i>Y</i> = (<i>P</i><sub>gᵢ</sub>φ<sub>i</sub>). Sections 34.2.1 and 44.1 state the first-arrow identity at that level. The pinned original adapter extracts an abstract tuple, and the new Tier A adapter retains it through completion. The bus audit #2500 found no explicit ordered matrices <i>A</i>, <i>H</i>, <i>G</i>, <i>V</i> or scalars <i>C</i> for those lifts. The inspector’s dimension limit is eight and its coefficients are Gaussian rationals. Liu’s ranks and automorphic coefficient fields exceed those limits. The finite fixture supplies independent diagnostic evidence on its own inputs.</p>
+<p><a href="fvlt_fourier_mcp_v0_11_0_20261203/prop5_2_tuple_inspector.py">FVLT Fourier v0.11.0 inspector source</a> · <a href="LIU_TIER_A_20261203/LiuTupleCompletionAdapter.lean">Lean tuple adapter</a></p>
+<h2>Pinned source and evidence packages</h2>
+<ul>
+<li><a href="RH_LIU_PARTS_II_V_DEEP_CORE_v0_1_20261203/REPORT.md">Span, Siegel–Weil, discrete series, and normalization</a> · <a href="RH_LIU_PARTS_II_V_DEEP_CORE_v0_1_20261203/SHA256SUMS.txt">Manifest</a><code>2d3d4ac1e37c0cb445b466b187ee275bf2c1d04e0c94e1d9449a718fb42db7c7</code></li>
+<li><a href="RH_LIU_PADIC_CARTAN_PROBE_v0_1_20261203/REPORT.md">Local Cartan probes</a> · <a href="RH_LIU_PADIC_CARTAN_PROBE_v0_1_20261203/SHA256SUMS.txt">Manifest</a><code>88621fde820cfefa4ff4bb7f67947e67e5f34682635551a08f43f3c96093c191</code></li>
+<li><a href="RH_LIU_OPERATOR_SYMMETRY_v0_1_20261203/REPORT.md">Operator symmetry</a> · <a href="RH_LIU_OPERATOR_SYMMETRY_v0_1_20261203/SHA256SUMS.txt">Manifest</a><code>d90f49dac3e578890aa9bb0b4b3b78ccb220ce1bd270f68f233821ea591e6844</code></li>
+<li><a href="RH_LIU_SCALE_BUDGET_AUDIT_v0_1_20261203/REPORT.md">Scale budgets</a> · <a href="RH_LIU_SCALE_BUDGET_AUDIT_v0_1_20261203/SHA256SUMS.txt">Manifest</a><code>4c7debc9b112ce86e5605cb885335c61d3bf6411d97c03e5faa926f70c9e85e8</code></li>
+<li><a href="LIU_PARTS_II_V_MEMBRANE_20261203/REPORT.md">Membrane predecessor replay and two support proofs</a> · <a href="LIU_PARTS_II_V_MEMBRANE_20261203/SHA256SUMS.txt">Manifest</a><code>830390db636deff33369cb81db41a6f21652612b0efd6f65f442ec511f6d684d</code></li>
+<li><a href="LIU_TIER_A_20261203/REPORT.md">Tier A semilinear and completed-tuple adapters</a> · <a href="LIU_TIER_A_20261203/SHA256SUMS.txt">Manifest</a><code>368ade61c4fefda2c72f44990857ea34b9ab08b8c8bfd77a8c358748e735b2f7</code></li>
+<li><a href="RH_LIU_TIER_B_MECHANISMS_v0_1_20261203/REPORT.md">Tier B arithmetic reductions and finite probes</a> · <a href="RH_LIU_TIER_B_MECHANISMS_v0_1_20261203/SHA256SUMS.txt">Manifest</a><code>9a213f86ac5c4e7ccb0074c191f598690d123d7f000610b5e1379a4b16083408</code></li>
+<li><a href="RH_LIU_TIER_A_B_UNIFIED_REPLAY_v0_1_20261203/REPORT.md">Unified 26-module replay</a> · <a href="RH_LIU_TIER_A_B_UNIFIED_REPLAY_v0_1_20261203/SHA256SUMS.txt">Manifest</a><code>f583db73b72d396e49983ec1f692fe8a241542ce5426dce1d496d46ab0b85b0f</code></li>
+</ul></main></body></html>

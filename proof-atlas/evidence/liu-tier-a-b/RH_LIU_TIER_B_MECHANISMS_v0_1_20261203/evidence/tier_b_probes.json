@@ -1,0 +1,4319 @@
+{
+  "toolkit": "/home/saphir/fvlt_fourier_mcp_v0_10_2_20261203",
+  "gram_pairing": [
+    {
+      "name": "witt_self_probe_invisible",
+      "args": {
+        "gram": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "marked": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "transporter": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            "1/2"
+          ]
+        ],
+        "probes": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "result": {
+        "standing": "Exact finite Gaussian-rational Gram-pairing calculation",
+        "kind": "gram_pairing",
+        "input_mode": "transporter",
+        "dimensions": {
+          "ambient": 2,
+          "marked_columns": 1,
+          "probes": 1,
+          "directions": 2
+        },
+        "residual": [
+          [
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "pairing_defect": [
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "marked_pairing_defect": [
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "isometry_defect": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "preserves_form": true,
+        "transporter_rank": 2,
+        "transporter_invertible": true,
+        "is_isometry": true,
+        "moves_marked": true,
+        "pairing_detects_movement": false,
+        "residual_in_pairing_kernel": true,
+        "first_moved_column": 0,
+        "first_moved_residual": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "direction_probe_matrix": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ]
+        ],
+        "direction_rank": 1,
+        "direction_nullity": 1,
+        "separates_directions": false,
+        "direction_kernel_basis": [
+          [
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "ambient_kernel_basis": [
+          [
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "residual_in_directions": true,
+        "columns": [
+          {
+            "column": 0,
+            "moved": true,
+            "detected": false,
+            "in_probe_kernel": true,
+            "in_ambient_radical": false,
+            "in_directions": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "witt_opposite_probe_detects_in_direction",
+      "args": {
+        "gram": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "marked": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "transporter": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            "1/2"
+          ]
+        ],
+        "probes": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "directions": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "result": {
+        "standing": "Exact finite Gaussian-rational Gram-pairing calculation",
+        "kind": "gram_pairing",
+        "input_mode": "transporter",
+        "dimensions": {
+          "ambient": 2,
+          "marked_columns": 1,
+          "probes": 1,
+          "directions": 1
+        },
+        "residual": [
+          [
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "pairing_defect": [
+          [
+            [
+              "1",
+              "0"
+            ]
+          ]
+        ],
+        "marked_pairing_defect": [
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "isometry_defect": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "preserves_form": true,
+        "transporter_rank": 2,
+        "transporter_invertible": true,
+        "is_isometry": true,
+        "moves_marked": true,
+        "pairing_detects_movement": true,
+        "residual_in_pairing_kernel": false,
+        "first_moved_column": 0,
+        "first_moved_residual": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "direction_probe_matrix": [
+          [
+            [
+              "1",
+              "0"
+            ]
+          ]
+        ],
+        "direction_rank": 1,
+        "direction_nullity": 0,
+        "separates_directions": true,
+        "direction_kernel_basis": [
+          []
+        ],
+        "ambient_kernel_basis": [
+          [],
+          []
+        ],
+        "residual_in_directions": true,
+        "columns": [
+          {
+            "column": 0,
+            "moved": true,
+            "detected": true,
+            "in_probe_kernel": false,
+            "in_ambient_radical": false,
+            "in_directions": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "witt_full_basis_probes",
+      "args": {
+        "gram": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "marked": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "transporter": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            "1/2"
+          ]
+        ],
+        "probes": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "result": {
+        "standing": "Exact finite Gaussian-rational Gram-pairing calculation",
+        "kind": "gram_pairing",
+        "input_mode": "transporter",
+        "dimensions": {
+          "ambient": 2,
+          "marked_columns": 1,
+          "probes": 2,
+          "directions": 2
+        },
+        "residual": [
+          [
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "pairing_defect": [
+          [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ]
+          ]
+        ],
+        "marked_pairing_defect": [
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "isometry_defect": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "preserves_form": true,
+        "transporter_rank": 2,
+        "transporter_invertible": true,
+        "is_isometry": true,
+        "moves_marked": true,
+        "pairing_detects_movement": true,
+        "residual_in_pairing_kernel": false,
+        "first_moved_column": 0,
+        "first_moved_residual": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "direction_probe_matrix": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "direction_rank": 2,
+        "direction_nullity": 0,
+        "separates_directions": true,
+        "direction_kernel_basis": [
+          [],
+          []
+        ],
+        "ambient_kernel_basis": [
+          [],
+          []
+        ],
+        "residual_in_directions": true,
+        "columns": [
+          {
+            "column": 0,
+            "moved": true,
+            "detected": true,
+            "in_probe_kernel": false,
+            "in_ambient_radical": false,
+            "in_directions": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "rank4_split_hermitian_partial_glued",
+      "args": {
+        "gram": [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "marked": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "transporter": [
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            "1/2",
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            "1/3"
+          ]
+        ],
+        "probes": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "result": {
+        "standing": "Exact finite Gaussian-rational Gram-pairing calculation",
+        "kind": "gram_pairing",
+        "input_mode": "transporter",
+        "dimensions": {
+          "ambient": 4,
+          "marked_columns": 2,
+          "probes": 3,
+          "directions": 4
+        },
+        "residual": [
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "pairing_defect": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "marked_pairing_defect": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "isometry_defect": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "preserves_form": true,
+        "transporter_rank": 4,
+        "transporter_invertible": true,
+        "is_isometry": true,
+        "moves_marked": true,
+        "pairing_detects_movement": true,
+        "residual_in_pairing_kernel": false,
+        "first_moved_column": 0,
+        "first_moved_residual": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "direction_probe_matrix": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "direction_rank": 3,
+        "direction_nullity": 1,
+        "separates_directions": false,
+        "direction_kernel_basis": [
+          [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "ambient_kernel_basis": [
+          [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "residual_in_directions": true,
+        "columns": [
+          {
+            "column": 0,
+            "moved": true,
+            "detected": true,
+            "in_probe_kernel": false,
+            "in_ambient_radical": false,
+            "in_directions": true
+          },
+          {
+            "column": 1,
+            "moved": true,
+            "detected": false,
+            "in_probe_kernel": true,
+            "in_ambient_radical": false,
+            "in_directions": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "rank4_split_hermitian_full_glued",
+      "args": {
+        "gram": [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "marked": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "transporter": [
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            "1/2",
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            "1/3"
+          ]
+        ],
+        "probes": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "directions": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "result": {
+        "standing": "Exact finite Gaussian-rational Gram-pairing calculation",
+        "kind": "gram_pairing",
+        "input_mode": "transporter",
+        "dimensions": {
+          "ambient": 4,
+          "marked_columns": 2,
+          "probes": 2,
+          "directions": 2
+        },
+        "residual": [
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "pairing_defect": [
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "2",
+              "0"
+            ]
+          ]
+        ],
+        "marked_pairing_defect": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "isometry_defect": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "preserves_form": true,
+        "transporter_rank": 4,
+        "transporter_invertible": true,
+        "is_isometry": true,
+        "moves_marked": true,
+        "pairing_detects_movement": true,
+        "residual_in_pairing_kernel": false,
+        "first_moved_column": 0,
+        "first_moved_residual": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "direction_probe_matrix": [
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ]
+        ],
+        "direction_rank": 2,
+        "direction_nullity": 0,
+        "separates_directions": true,
+        "direction_kernel_basis": [
+          [],
+          []
+        ],
+        "ambient_kernel_basis": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "residual_in_directions": true,
+        "columns": [
+          {
+            "column": 0,
+            "moved": true,
+            "detected": true,
+            "in_probe_kernel": false,
+            "in_ambient_radical": false,
+            "in_directions": true
+          },
+          {
+            "column": 1,
+            "moved": true,
+            "detected": true,
+            "in_probe_kernel": false,
+            "in_ambient_radical": false,
+            "in_directions": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "complex_hermitian_unipotent_shear",
+      "args": {
+        "gram": [
+          [
+            0,
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              -1
+            ],
+            0
+          ]
+        ],
+        "marked": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "transporter": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "probes": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "directions": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "result": {
+        "standing": "Exact finite Gaussian-rational Gram-pairing calculation",
+        "kind": "gram_pairing",
+        "input_mode": "transporter",
+        "dimensions": {
+          "ambient": 2,
+          "marked_columns": 1,
+          "probes": 1,
+          "directions": 1
+        },
+        "residual": [
+          [
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "pairing_defect": [
+          [
+            [
+              "0",
+              "-1"
+            ]
+          ]
+        ],
+        "marked_pairing_defect": [
+          [
+            [
+              "0",
+              "-1"
+            ]
+          ]
+        ],
+        "isometry_defect": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "preserves_form": true,
+        "transporter_rank": 2,
+        "transporter_invertible": true,
+        "is_isometry": true,
+        "moves_marked": true,
+        "pairing_detects_movement": true,
+        "residual_in_pairing_kernel": false,
+        "first_moved_column": 0,
+        "first_moved_residual": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "direction_probe_matrix": [
+          [
+            [
+              "0",
+              "-1"
+            ]
+          ]
+        ],
+        "direction_rank": 1,
+        "direction_nullity": 0,
+        "separates_directions": true,
+        "direction_kernel_basis": [
+          []
+        ],
+        "ambient_kernel_basis": [
+          [],
+          []
+        ],
+        "residual_in_directions": true,
+        "columns": [
+          {
+            "column": 0,
+            "moved": true,
+            "detected": true,
+            "in_probe_kernel": false,
+            "in_ambient_radical": false,
+            "in_directions": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "degenerate_ambient_radical",
+      "args": {
+        "gram": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "marked": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "image": [
+          [
+            0
+          ],
+          [
+            3
+          ]
+        ],
+        "probes": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "result": {
+        "standing": "Exact finite Gaussian-rational Gram-pairing calculation",
+        "kind": "gram_pairing",
+        "input_mode": "image",
+        "dimensions": {
+          "ambient": 2,
+          "marked_columns": 1,
+          "probes": 2,
+          "directions": 2
+        },
+        "residual": [
+          [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "2",
+              "0"
+            ]
+          ]
+        ],
+        "pairing_defect": [
+          [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "marked_pairing_defect": [
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "isometry_defect": null,
+        "preserves_form": null,
+        "transporter_rank": null,
+        "transporter_invertible": null,
+        "is_isometry": null,
+        "moves_marked": true,
+        "pairing_detects_movement": false,
+        "residual_in_pairing_kernel": true,
+        "first_moved_column": 0,
+        "first_moved_residual": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ],
+        "direction_probe_matrix": [
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "direction_rank": 1,
+        "direction_nullity": 1,
+        "separates_directions": false,
+        "direction_kernel_basis": [
+          [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ]
+          ]
+        ],
+        "ambient_kernel_basis": [
+          [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ]
+          ]
+        ],
+        "residual_in_directions": true,
+        "columns": [
+          {
+            "column": 0,
+            "moved": true,
+            "detected": false,
+            "in_probe_kernel": true,
+            "in_ambient_radical": true,
+            "in_directions": true
+          }
+        ]
+      }
+    }
+  ],
+  "split_iwahori": [
+    {
+      "name": "gl2_p2_exp2_0_d1",
+      "args": {
+        "p": 2,
+        "exponents": [
+          2,
+          0
+        ],
+        "depth": 1
+      },
+      "result": {
+        "mode": "split_gl",
+        "p": 2,
+        "depth": 1,
+        "rank": 2,
+        "exponents": [
+          2,
+          0
+        ],
+        "model": "GL_r(Q_p), standard upper flag",
+        "normalization": "vol(GL_r(Z_p)) = 1; additive vol(Z_p) = 1",
+        "quotient_counts": {
+          "compact_group": 6,
+          "iwahori": 2,
+          "pro_unipotent_iwahori": 2
+        },
+        "volumes": {
+          "iwahori": "1/3",
+          "pro_unipotent_iwahori": "1/3",
+          "principal_congruence_kernel": "1/6",
+          "iwahori_intersect_cartan_conjugate": "1/12",
+          "iwahori_cartan_double_coset": "4/3"
+        },
+        "translation_length": 2,
+        "iwahori_double_coset_right_cosets": 4,
+        "root_spaces": [
+          {
+            "a": 0,
+            "b": 1,
+            "valuation_shift": 2,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 2,
+            "intersection_residues_mod_p_depth": 1,
+            "additive_scale_factor": "1/4"
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "valuation_shift": -2,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 1,
+            "additive_scale_factor": "4"
+          }
+        ],
+        "standing": "Exact split GL subgroup and double-coset volumes with the stated Haar normalization."
+      }
+    },
+    {
+      "name": "gl2_p3_exp4_0_d2",
+      "args": {
+        "p": 3,
+        "exponents": [
+          4,
+          0
+        ],
+        "depth": 2
+      },
+      "result": {
+        "mode": "split_gl",
+        "p": 3,
+        "depth": 2,
+        "rank": 2,
+        "exponents": [
+          4,
+          0
+        ],
+        "model": "GL_r(Q_p), standard upper flag",
+        "normalization": "vol(GL_r(Z_p)) = 1; additive vol(Z_p) = 1",
+        "quotient_counts": {
+          "compact_group": 3888,
+          "iwahori": 972,
+          "pro_unipotent_iwahori": 243
+        },
+        "volumes": {
+          "iwahori": "1/4",
+          "pro_unipotent_iwahori": "1/16",
+          "principal_congruence_kernel": "1/3888",
+          "iwahori_intersect_cartan_conjugate": "1/324",
+          "iwahori_cartan_double_coset": "81/4"
+        },
+        "translation_length": 4,
+        "iwahori_double_coset_right_cosets": 81,
+        "root_spaces": [
+          {
+            "a": 0,
+            "b": 1,
+            "valuation_shift": 4,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 4,
+            "intersection_residues_mod_p_depth": 1,
+            "additive_scale_factor": "1/81"
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "valuation_shift": -4,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 3,
+            "additive_scale_factor": "81"
+          }
+        ],
+        "standing": "Exact split GL subgroup and double-coset volumes with the stated Haar normalization."
+      }
+    },
+    {
+      "name": "gl3_p5_exp3_1_0_d2",
+      "args": {
+        "p": 5,
+        "exponents": [
+          3,
+          1,
+          0
+        ],
+        "depth": 2
+      },
+      "result": {
+        "mode": "split_gl",
+        "p": 5,
+        "depth": 2,
+        "rank": 3,
+        "exponents": [
+          3,
+          1,
+          0
+        ],
+        "model": "GL_r(Q_p), standard upper flag",
+        "normalization": "vol(GL_r(Z_p)) = 1; additive vol(Z_p) = 1",
+        "quotient_counts": {
+          "compact_group": 2906250000000,
+          "iwahori": 15625000000,
+          "pro_unipotent_iwahori": 244140625
+        },
+        "volumes": {
+          "iwahori": "1/186",
+          "pro_unipotent_iwahori": "1/11904",
+          "principal_congruence_kernel": "1/2906250000000",
+          "iwahori_intersect_cartan_conjugate": "1/2906250",
+          "iwahori_cartan_double_coset": "15625/186"
+        },
+        "translation_length": 6,
+        "iwahori_double_coset_right_cosets": 15625,
+        "root_spaces": [
+          {
+            "a": 0,
+            "b": 1,
+            "valuation_shift": 2,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 2,
+            "intersection_residues_mod_p_depth": 1,
+            "additive_scale_factor": "1/25"
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "valuation_shift": 3,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 3,
+            "intersection_residues_mod_p_depth": 1,
+            "additive_scale_factor": "1/125"
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "valuation_shift": -2,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 5,
+            "additive_scale_factor": "25"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "valuation_shift": 1,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 5,
+            "additive_scale_factor": "1/5"
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "valuation_shift": -3,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 5,
+            "additive_scale_factor": "125"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "valuation_shift": -1,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 5,
+            "additive_scale_factor": "5"
+          }
+        ],
+        "standing": "Exact split GL subgroup and double-coset volumes with the stated Haar normalization."
+      }
+    },
+    {
+      "name": "gl3_p7_exp3_1_0_d1",
+      "args": {
+        "p": 7,
+        "exponents": [
+          3,
+          1,
+          0
+        ],
+        "depth": 1
+      },
+      "result": {
+        "mode": "split_gl",
+        "p": 7,
+        "depth": 1,
+        "rank": 3,
+        "exponents": [
+          3,
+          1,
+          0
+        ],
+        "model": "GL_r(Q_p), standard upper flag",
+        "normalization": "vol(GL_r(Z_p)) = 1; additive vol(Z_p) = 1",
+        "quotient_counts": {
+          "compact_group": 33784128,
+          "iwahori": 74088,
+          "pro_unipotent_iwahori": 343
+        },
+        "volumes": {
+          "iwahori": "1/456",
+          "pro_unipotent_iwahori": "1/98496",
+          "principal_congruence_kernel": "1/33784128",
+          "iwahori_intersect_cartan_conjugate": "1/53647944",
+          "iwahori_cartan_double_coset": "117649/456"
+        },
+        "translation_length": 6,
+        "iwahori_double_coset_right_cosets": 117649,
+        "root_spaces": [
+          {
+            "a": 0,
+            "b": 1,
+            "valuation_shift": 2,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 2,
+            "intersection_residues_mod_p_depth": 1,
+            "additive_scale_factor": "1/49"
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "valuation_shift": 3,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 3,
+            "intersection_residues_mod_p_depth": 1,
+            "additive_scale_factor": "1/343"
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "valuation_shift": -2,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 1,
+            "additive_scale_factor": "49"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "valuation_shift": 1,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 1,
+            "additive_scale_factor": "1/7"
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "valuation_shift": -3,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 1,
+            "additive_scale_factor": "343"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "valuation_shift": -1,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 1,
+            "additive_scale_factor": "7"
+          }
+        ],
+        "standing": "Exact split GL subgroup and double-coset volumes with the stated Haar normalization."
+      }
+    },
+    {
+      "name": "gl4_p11_exp4_2_0_0_d3",
+      "args": {
+        "p": 11,
+        "exponents": [
+          4,
+          2,
+          0,
+          0
+        ],
+        "depth": 3
+      },
+      "result": {
+        "mode": "split_gl",
+        "p": 11,
+        "depth": 3,
+        "rank": 4,
+        "exponents": [
+          4,
+          2,
+          0,
+          0
+        ],
+        "model": "GL_r(Q_p), standard upper flag",
+        "normalization": "vol(GL_r(Z_p)) = 1; additive vol(Z_p) = 1",
+        "quotient_counts": {
+          "compact_group": 87396894249824885236644578105125776969368504640000,
+          "iwahori": 37404343444773513889164757053633818566810000,
+          "pro_unipotent_iwahori": 3740434344477351388916475705363381856681
+        },
+        "volumes": {
+          "iwahori": "1/2336544",
+          "pro_unipotent_iwahori": "1/23365440000",
+          "principal_congruence_kernel": "1/87396894249824885236644578105125776969368504640000",
+          "iwahori_intersect_cartan_conjugate": "1/887302195159920259104",
+          "iwahori_cartan_double_coset": "379749833583241/2336544"
+        },
+        "translation_length": 14,
+        "iwahori_double_coset_right_cosets": 379749833583241,
+        "root_spaces": [
+          {
+            "a": 0,
+            "b": 1,
+            "valuation_shift": 2,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 2,
+            "intersection_residues_mod_p_depth": 11,
+            "additive_scale_factor": "1/121"
+          },
+          {
+            "a": 0,
+            "b": 2,
+            "valuation_shift": 4,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 4,
+            "intersection_residues_mod_p_depth": 1,
+            "additive_scale_factor": "1/14641"
+          },
+          {
+            "a": 0,
+            "b": 3,
+            "valuation_shift": 4,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 4,
+            "intersection_residues_mod_p_depth": 1,
+            "additive_scale_factor": "1/14641"
+          },
+          {
+            "a": 1,
+            "b": 0,
+            "valuation_shift": -2,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 121,
+            "additive_scale_factor": "121"
+          },
+          {
+            "a": 1,
+            "b": 2,
+            "valuation_shift": 2,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 2,
+            "intersection_residues_mod_p_depth": 11,
+            "additive_scale_factor": "1/121"
+          },
+          {
+            "a": 1,
+            "b": 3,
+            "valuation_shift": 2,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 2,
+            "intersection_residues_mod_p_depth": 11,
+            "additive_scale_factor": "1/121"
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "valuation_shift": -4,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 121,
+            "additive_scale_factor": "14641"
+          },
+          {
+            "a": 2,
+            "b": 1,
+            "valuation_shift": -2,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 121,
+            "additive_scale_factor": "121"
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "valuation_shift": 0,
+            "iwahori_min_valuation": 0,
+            "intersection_min_valuation": 0,
+            "intersection_residues_mod_p_depth": 1331,
+            "additive_scale_factor": "1"
+          },
+          {
+            "a": 3,
+            "b": 0,
+            "valuation_shift": -4,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 121,
+            "additive_scale_factor": "14641"
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "valuation_shift": -2,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 121,
+            "additive_scale_factor": "121"
+          },
+          {
+            "a": 3,
+            "b": 2,
+            "valuation_shift": 0,
+            "iwahori_min_valuation": 1,
+            "intersection_min_valuation": 1,
+            "intersection_residues_mod_p_depth": 121,
+            "additive_scale_factor": "1"
+          }
+        ],
+        "standing": "Exact split GL subgroup and double-coset volumes with the stated Haar normalization."
+      }
+    }
+  ],
+  "garcia_torus": [
+    {
+      "name": "torus_q7_g2_a1_b1",
+      "args": {
+        "q": 7,
+        "generator": 2,
+        "a": 1,
+        "b": 1
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 7,
+        "generator": 2,
+        "a": 1,
+        "b": 1,
+        "units": [
+          1,
+          2,
+          4
+        ],
+        "inverses": [
+          1,
+          4,
+          2
+        ],
+        "teeth": [
+          2,
+          6,
+          6
+        ],
+        "root_sum_terms": [
+          [
+            2,
+            1
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "sum_approx": [
+          1.0244586697611524,
+          -0.5887350527542362
+        ],
+        "input_pairs": 49,
+        "distinct_phase_tuples": 49,
+        "pairs_per_phase_tuple": 1,
+        "ambient_phase_circles": 3,
+        "product_one_for_all_pairs": true
+      }
+    },
+    {
+      "name": "torus_q7_g2_a1_b0_gaussian",
+      "args": {
+        "q": 7,
+        "generator": 2,
+        "a": 1,
+        "b": 0
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 7,
+        "generator": 2,
+        "a": 1,
+        "b": 0,
+        "units": [
+          1,
+          2,
+          4
+        ],
+        "inverses": [
+          1,
+          4,
+          2
+        ],
+        "teeth": [
+          1,
+          2,
+          4
+        ],
+        "root_sum_terms": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "sum_approx": [
+          -0.4999999999999999,
+          1.3228756555322954
+        ],
+        "input_pairs": 49,
+        "distinct_phase_tuples": 49,
+        "pairs_per_phase_tuple": 1,
+        "ambient_phase_circles": 3,
+        "product_one_for_all_pairs": true
+      }
+    },
+    {
+      "name": "torus_q11_g3_a1_b1",
+      "args": {
+        "q": 11,
+        "generator": 3,
+        "a": 1,
+        "b": 1
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 11,
+        "generator": 3,
+        "a": 1,
+        "b": 1,
+        "units": [
+          1,
+          3,
+          9,
+          5,
+          4
+        ],
+        "inverses": [
+          1,
+          4,
+          5,
+          9,
+          3
+        ],
+        "teeth": [
+          2,
+          7,
+          3,
+          3,
+          7
+        ],
+        "root_sum_terms": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            7,
+            2
+          ]
+        ],
+        "sum_approx": [
+          -1.178936131435254,
+          1.3777757304078677
+        ],
+        "input_pairs": 121,
+        "distinct_phase_tuples": 121,
+        "pairs_per_phase_tuple": 1,
+        "ambient_phase_circles": 5,
+        "product_one_for_all_pairs": true
+      }
+    },
+    {
+      "name": "torus_q13_g2_a1_b1",
+      "args": {
+        "q": 13,
+        "generator": 2,
+        "a": 1,
+        "b": 1
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 13,
+        "generator": 2,
+        "a": 1,
+        "b": 1,
+        "units": [
+          1,
+          2,
+          4,
+          8,
+          3,
+          6,
+          12,
+          11,
+          9,
+          5,
+          10,
+          7
+        ],
+        "inverses": [
+          1,
+          7,
+          10,
+          5,
+          9,
+          11,
+          12,
+          6,
+          3,
+          8,
+          4,
+          2
+        ],
+        "teeth": [
+          2,
+          9,
+          1,
+          0,
+          12,
+          4,
+          11,
+          4,
+          12,
+          0,
+          1,
+          9
+        ],
+        "root_sum_terms": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            2
+          ]
+        ],
+        "sum_approx": [
+          5.259534047905008,
+          -2.220446049250313e-16
+        ],
+        "input_pairs": 169,
+        "distinct_phase_tuples": 169,
+        "pairs_per_phase_tuple": 1,
+        "ambient_phase_circles": 12,
+        "product_one_for_all_pairs": true
+      }
+    },
+    {
+      "name": "torus_q15_g2_a1_b1",
+      "args": {
+        "q": 15,
+        "generator": 2,
+        "a": 1,
+        "b": 1
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 15,
+        "generator": 2,
+        "a": 1,
+        "b": 1,
+        "units": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "inverses": [
+          1,
+          8,
+          4,
+          2
+        ],
+        "teeth": [
+          2,
+          10,
+          8,
+          10
+        ],
+        "root_sum_terms": [
+          [
+            2,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            10,
+            2
+          ]
+        ],
+        "sum_approx": [
+          -1.3090169943749483,
+          -1.1968176729092417
+        ],
+        "input_pairs": 225,
+        "distinct_phase_tuples": 75,
+        "pairs_per_phase_tuple": 3,
+        "ambient_phase_circles": 4,
+        "product_one_for_all_pairs": true
+      }
+    },
+    {
+      "name": "torus_q15_g4_a1_b1_fibre15",
+      "args": {
+        "q": 15,
+        "generator": 4,
+        "a": 1,
+        "b": 1
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 15,
+        "generator": 4,
+        "a": 1,
+        "b": 1,
+        "units": [
+          1,
+          4
+        ],
+        "inverses": [
+          1,
+          4
+        ],
+        "teeth": [
+          2,
+          8
+        ],
+        "root_sum_terms": [
+          [
+            2,
+            1
+          ],
+          [
+            8,
+            1
+          ]
+        ],
+        "sum_approx": [
+          -0.30901699437494745,
+          0.5352331346596351
+        ],
+        "input_pairs": 225,
+        "distinct_phase_tuples": 15,
+        "pairs_per_phase_tuple": 15,
+        "ambient_phase_circles": 2,
+        "product_one_for_all_pairs": false
+      }
+    },
+    {
+      "name": "torus_q17_g3_a1_b1",
+      "args": {
+        "q": 17,
+        "generator": 3,
+        "a": 1,
+        "b": 1
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 17,
+        "generator": 3,
+        "a": 1,
+        "b": 1,
+        "units": [
+          1,
+          3,
+          9,
+          10,
+          13,
+          5,
+          15,
+          11,
+          16,
+          14,
+          8,
+          7,
+          4,
+          12,
+          2,
+          6
+        ],
+        "inverses": [
+          1,
+          6,
+          2,
+          12,
+          4,
+          7,
+          8,
+          14,
+          16,
+          11,
+          15,
+          5,
+          13,
+          10,
+          9,
+          3
+        ],
+        "teeth": [
+          2,
+          9,
+          11,
+          5,
+          0,
+          12,
+          6,
+          8,
+          15,
+          8,
+          6,
+          12,
+          0,
+          5,
+          11,
+          9
+        ],
+        "root_sum_terms": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            15,
+            1
+          ]
+        ],
+        "sum_approx": [
+          -3.9590650700996486,
+          1.27675647831893e-15
+        ],
+        "input_pairs": 289,
+        "distinct_phase_tuples": 289,
+        "pairs_per_phase_tuple": 1,
+        "ambient_phase_circles": 16,
+        "product_one_for_all_pairs": true
+      }
+    },
+    {
+      "name": "torus_q19_g2_a1_b1",
+      "args": {
+        "q": 19,
+        "generator": 2,
+        "a": 1,
+        "b": 1
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 19,
+        "generator": 2,
+        "a": 1,
+        "b": 1,
+        "units": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          13,
+          7,
+          14,
+          9,
+          18,
+          17,
+          15,
+          11,
+          3,
+          6,
+          12,
+          5,
+          10
+        ],
+        "inverses": [
+          1,
+          10,
+          5,
+          12,
+          6,
+          3,
+          11,
+          15,
+          17,
+          18,
+          9,
+          14,
+          7,
+          13,
+          16,
+          8,
+          4,
+          2
+        ],
+        "teeth": [
+          2,
+          12,
+          9,
+          1,
+          3,
+          16,
+          18,
+          10,
+          7,
+          17,
+          7,
+          10,
+          18,
+          16,
+          3,
+          1,
+          9,
+          12
+        ],
+        "root_sum_terms": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            2
+          ]
+        ],
+        "sum_approx": [
+          0.8947711179711796,
+          3.885780586188048e-16
+        ],
+        "input_pairs": 361,
+        "distinct_phase_tuples": 361,
+        "pairs_per_phase_tuple": 1,
+        "ambient_phase_circles": 18,
+        "product_one_for_all_pairs": true
+      }
+    },
+    {
+      "name": "torus_q23_g5_a1_b1",
+      "args": {
+        "q": 23,
+        "generator": 5,
+        "a": 1,
+        "b": 1
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 23,
+        "generator": 5,
+        "a": 1,
+        "b": 1,
+        "units": [
+          1,
+          5,
+          2,
+          10,
+          4,
+          20,
+          8,
+          17,
+          16,
+          11,
+          9,
+          22,
+          18,
+          21,
+          13,
+          19,
+          3,
+          15,
+          6,
+          7,
+          12,
+          14
+        ],
+        "inverses": [
+          1,
+          14,
+          12,
+          7,
+          6,
+          15,
+          3,
+          19,
+          13,
+          21,
+          18,
+          22,
+          9,
+          11,
+          16,
+          17,
+          8,
+          20,
+          4,
+          10,
+          2,
+          5
+        ],
+        "teeth": [
+          2,
+          19,
+          14,
+          17,
+          10,
+          12,
+          11,
+          13,
+          6,
+          9,
+          4,
+          21,
+          4,
+          9,
+          6,
+          13,
+          11,
+          12,
+          10,
+          17,
+          14,
+          19
+        ],
+        "root_sum_terms": [
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            1
+          ]
+        ],
+        "sum_approx": [
+          -7.458304846425912,
+          6.106226635438361e-16
+        ],
+        "input_pairs": 529,
+        "distinct_phase_tuples": 529,
+        "pairs_per_phase_tuple": 1,
+        "ambient_phase_circles": 22,
+        "product_one_for_all_pairs": true
+      }
+    },
+    {
+      "name": "torus_q29_g2_a1_b1",
+      "args": {
+        "q": 29,
+        "generator": 2,
+        "a": 1,
+        "b": 1
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 29,
+        "generator": 2,
+        "a": 1,
+        "b": 1,
+        "units": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          3,
+          6,
+          12,
+          24,
+          19,
+          9,
+          18,
+          7,
+          14,
+          28,
+          27,
+          25,
+          21,
+          13,
+          26,
+          23,
+          17,
+          5,
+          10,
+          20,
+          11,
+          22,
+          15
+        ],
+        "inverses": [
+          1,
+          15,
+          22,
+          11,
+          20,
+          10,
+          5,
+          17,
+          23,
+          26,
+          13,
+          21,
+          25,
+          27,
+          28,
+          14,
+          7,
+          18,
+          9,
+          19,
+          24,
+          12,
+          6,
+          3,
+          16,
+          8,
+          4,
+          2
+        ],
+        "teeth": [
+          2,
+          17,
+          26,
+          19,
+          7,
+          13,
+          11,
+          0,
+          18,
+          16,
+          22,
+          10,
+          3,
+          12,
+          27,
+          12,
+          3,
+          10,
+          22,
+          16,
+          18,
+          0,
+          11,
+          13,
+          7,
+          19,
+          26,
+          17
+        ],
+        "root_sum_terms": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            27,
+            1
+          ]
+        ],
+        "sum_approx": [
+          -5.150692882037462,
+          4.440892098500626e-16
+        ],
+        "input_pairs": 841,
+        "distinct_phase_tuples": 841,
+        "pairs_per_phase_tuple": 1,
+        "ambient_phase_circles": 28,
+        "product_one_for_all_pairs": true
+      }
+    },
+    {
+      "name": "torus_q31_g3_a1_b1",
+      "args": {
+        "q": 31,
+        "generator": 3,
+        "a": 1,
+        "b": 1
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 31,
+        "generator": 3,
+        "a": 1,
+        "b": 1,
+        "units": [
+          1,
+          3,
+          9,
+          27,
+          19,
+          26,
+          16,
+          17,
+          20,
+          29,
+          25,
+          13,
+          8,
+          24,
+          10,
+          30,
+          28,
+          22,
+          4,
+          12,
+          5,
+          15,
+          14,
+          11,
+          2,
+          6,
+          18,
+          23,
+          7,
+          21
+        ],
+        "inverses": [
+          1,
+          21,
+          7,
+          23,
+          18,
+          6,
+          2,
+          11,
+          14,
+          15,
+          5,
+          12,
+          4,
+          22,
+          28,
+          30,
+          10,
+          24,
+          8,
+          13,
+          25,
+          29,
+          20,
+          17,
+          16,
+          26,
+          19,
+          27,
+          9,
+          3
+        ],
+        "teeth": [
+          2,
+          24,
+          16,
+          19,
+          6,
+          1,
+          18,
+          28,
+          3,
+          13,
+          30,
+          25,
+          12,
+          15,
+          7,
+          29,
+          7,
+          15,
+          12,
+          25,
+          30,
+          13,
+          3,
+          28,
+          18,
+          1,
+          6,
+          19,
+          16,
+          24
+        ],
+        "root_sum_terms": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            28,
+            2
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            2
+          ]
+        ],
+        "sum_approx": [
+          0.5221250255600589,
+          -3.0531133177191805e-16
+        ],
+        "input_pairs": 961,
+        "distinct_phase_tuples": 961,
+        "pairs_per_phase_tuple": 1,
+        "ambient_phase_circles": 30,
+        "product_one_for_all_pairs": true
+      }
+    },
+    {
+      "name": "torus_q35_g6_a1_b1_fibre35",
+      "args": {
+        "q": 35,
+        "generator": 6,
+        "a": 1,
+        "b": 1
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 35,
+        "generator": 6,
+        "a": 1,
+        "b": 1,
+        "units": [
+          1,
+          6
+        ],
+        "inverses": [
+          1,
+          6
+        ],
+        "teeth": [
+          2,
+          12
+        ],
+        "root_sum_terms": [
+          [
+            2,
+            1
+          ],
+          [
+            12,
+            1
+          ]
+        ],
+        "sum_approx": [
+          0.3853378891876348,
+          1.1859480778026454
+        ],
+        "input_pairs": 1225,
+        "distinct_phase_tuples": 35,
+        "pairs_per_phase_tuple": 35,
+        "ambient_phase_circles": 2,
+        "product_one_for_all_pairs": false
+      }
+    },
+    {
+      "name": "torus_q35_g2_a1_b1",
+      "args": {
+        "q": 35,
+        "generator": 2,
+        "a": 1,
+        "b": 1
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 35,
+        "generator": 2,
+        "a": 1,
+        "b": 1,
+        "units": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          29,
+          23,
+          11,
+          22,
+          9,
+          18
+        ],
+        "inverses": [
+          1,
+          18,
+          9,
+          22,
+          11,
+          23,
+          29,
+          32,
+          16,
+          8,
+          4,
+          2
+        ],
+        "teeth": [
+          2,
+          20,
+          13,
+          30,
+          27,
+          20,
+          23,
+          20,
+          27,
+          30,
+          13,
+          20
+        ],
+        "root_sum_terms": [
+          [
+            2,
+            1
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            20,
+            4
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            30,
+            2
+          ]
+        ],
+        "sum_approx": [
+          -3.085216745042994,
+          -4.3187061469273385
+        ],
+        "input_pairs": 1225,
+        "distinct_phase_tuples": 1225,
+        "pairs_per_phase_tuple": 1,
+        "ambient_phase_circles": 12,
+        "product_one_for_all_pairs": true
+      }
+    },
+    {
+      "name": "torus_q61_g2_a1_b1",
+      "args": {
+        "q": 61,
+        "generator": 2,
+        "a": 1,
+        "b": 1
+      },
+      "result": {
+        "kind": "garcia_phase_torus",
+        "standing": "Exact finite phase addresses; numerical complex endpoint.",
+        "q": 61,
+        "generator": 2,
+        "a": 1,
+        "b": 1,
+        "units": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          3,
+          6,
+          12,
+          24,
+          48,
+          35,
+          9,
+          18,
+          36,
+          11,
+          22,
+          44,
+          27,
+          54,
+          47,
+          33,
+          5,
+          10,
+          20,
+          40,
+          19,
+          38,
+          15,
+          30,
+          60,
+          59,
+          57,
+          53,
+          45,
+          29,
+          58,
+          55,
+          49,
+          37,
+          13,
+          26,
+          52,
+          43,
+          25,
+          50,
+          39,
+          17,
+          34,
+          7,
+          14,
+          28,
+          56,
+          51,
+          41,
+          21,
+          42,
+          23,
+          46,
+          31
+        ],
+        "inverses": [
+          1,
+          31,
+          46,
+          23,
+          42,
+          21,
+          41,
+          51,
+          56,
+          28,
+          14,
+          7,
+          34,
+          17,
+          39,
+          50,
+          25,
+          43,
+          52,
+          26,
+          13,
+          37,
+          49,
+          55,
+          58,
+          29,
+          45,
+          53,
+          57,
+          59,
+          60,
+          30,
+          15,
+          38,
+          19,
+          40,
+          20,
+          10,
+          5,
+          33,
+          47,
+          54,
+          27,
+          44,
+          22,
+          11,
+          36,
+          18,
+          9,
+          35,
+          48,
+          24,
+          12,
+          6,
+          3,
+          32,
+          16,
+          8,
+          4,
+          2
+        ],
+        "teeth": [
+          2,
+          33,
+          50,
+          31,
+          58,
+          53,
+          44,
+          57,
+          7,
+          52,
+          1,
+          42,
+          43,
+          35,
+          14,
+          0,
+          47,
+          26,
+          18,
+          19,
+          60,
+          9,
+          54,
+          4,
+          17,
+          8,
+          3,
+          30,
+          11,
+          28,
+          59,
+          28,
+          11,
+          30,
+          3,
+          8,
+          17,
+          4,
+          54,
+          9,
+          60,
+          19,
+          18,
+          26,
+          47,
+          0,
+          14,
+          35,
+          43,
+          42,
+          1,
+          52,
+          7,
+          57,
+          44,
+          53,
+          58,
+          31,
+          50,
+          33
+        ],
+        "root_sum_terms": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            28,
+            2
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            2
+          ],
+          [
+            42,
+            2
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            47,
+            2
+          ],
+          [
+            50,
+            2
+          ],
+          [
+            52,
+            2
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            54,
+            2
+          ],
+          [
+            57,
+            2
+          ],
+          [
+            58,
+            2
+          ],
+          [
+            59,
+            1
+          ],
+          [
+            60,
+            2
+          ]
+        ],
+        "sum_approx": [
+          10.961316461691085,
+          -2.095545958979983e-15
+        ],
+        "input_pairs": 3721,
+        "distinct_phase_tuples": 3721,
+        "pairs_per_phase_tuple": 1,
+        "ambient_phase_circles": 60,
+        "product_one_for_all_pairs": true
+      }
+    }
+  ],
+  "dual_fock": [
+    {
+      "name": "crt_7_11",
+      "args": {
+        "n1": 7,
+        "n2": 11,
+        "modes1": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            "1/2",
+            0
+          ]
+        ],
+        "modes2": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            "1/2"
+          ]
+        ],
+        "mode_limit": 16
+      },
+      "result": {
+        "kind": "dual_fock_crt",
+        "N": 77,
+        "n1": 7,
+        "n2": 11,
+        "mode_limit": 16,
+        "standing": "Exact finite Gaussian-rational Fourier calculation on coprime periods",
+        "normalization": "alpha = DFT(x)/N, negative-sign forward transform; sum-scale energy = N * sum |alpha|^2",
+        "index_rule": "k = (n2*i + n1*j) mod N",
+        "counts": {
+          "top_bins": 60,
+          "negation_orbits": 30,
+          "factor_negation_orbits_sum": 8
+        },
+        "factors": [
+          {
+            "N": 7,
+            "top_bins": 6,
+            "negation_orbits": 3,
+            "nonzero_bins": 2,
+            "nonzero_top_bins": 1,
+            "total_energy": "35/4",
+            "top_energy": "7/4"
+          },
+          {
+            "N": 11,
+            "top_bins": 10,
+            "negation_orbits": 5,
+            "nonzero_bins": 2,
+            "nonzero_top_bins": 2,
+            "total_energy": "55/4",
+            "top_energy": "55/4"
+          }
+        ],
+        "product": {
+          "total_energy": "1925/16",
+          "top_energy": "385/16",
+          "nonzero_bins": 4,
+          "nonzero_top_bins": 2,
+          "modes": [
+            {
+              "i": 0,
+              "j": 1,
+              "k": 7,
+              "conductor": 11,
+              "re": "1",
+              "im": "0"
+            },
+            {
+              "i": 0,
+              "j": 2,
+              "k": 14,
+              "conductor": 11,
+              "re": "0",
+              "im": "1/2"
+            },
+            {
+              "i": 1,
+              "j": 1,
+              "k": 18,
+              "conductor": 77,
+              "re": "1/2",
+              "im": "0"
+            },
+            {
+              "i": 1,
+              "j": 2,
+              "k": 25,
+              "conductor": 77,
+              "re": "0",
+              "im": "1/4"
+            }
+          ],
+          "modes_truncated": false
+        },
+        "additive": {
+          "total_energy": "385/2",
+          "top_energy": "0",
+          "nonzero_bins": 4,
+          "nonzero_top_bins": 0,
+          "modes": [
+            {
+              "i": 0,
+              "j": 0,
+              "k": 0,
+              "conductor": 1,
+              "re": "1",
+              "im": "0"
+            },
+            {
+              "i": 0,
+              "j": 1,
+              "k": 7,
+              "conductor": 11,
+              "re": "1",
+              "im": "0"
+            },
+            {
+              "i": 0,
+              "j": 2,
+              "k": 14,
+              "conductor": 11,
+              "re": "0",
+              "im": "1/2"
+            },
+            {
+              "i": 1,
+              "j": 0,
+              "k": 11,
+              "conductor": 7,
+              "re": "1/2",
+              "im": "0"
+            }
+          ],
+          "modes_truncated": false
+        }
+      }
+    },
+    {
+      "name": "crt_15_16",
+      "args": {
+        "n1": 15,
+        "n2": 16,
+        "modes1": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "modes2": [
+          [
+            1,
+            "1/2",
+            "1/2"
+          ],
+          [
+            3,
+            1,
+            0
+          ]
+        ],
+        "mode_limit": 16
+      },
+      "result": {
+        "kind": "dual_fock_crt",
+        "N": 240,
+        "n1": 15,
+        "n2": 16,
+        "mode_limit": 16,
+        "standing": "Exact finite Gaussian-rational Fourier calculation on coprime periods",
+        "normalization": "alpha = DFT(x)/N, negative-sign forward transform; sum-scale energy = N * sum |alpha|^2",
+        "index_rule": "k = (n2*i + n1*j) mod N",
+        "counts": {
+          "top_bins": 64,
+          "negation_orbits": 32,
+          "factor_negation_orbits_sum": 8
+        },
+        "factors": [
+          {
+            "N": 15,
+            "top_bins": 8,
+            "negation_orbits": 4,
+            "nonzero_bins": 2,
+            "nonzero_top_bins": 2,
+            "total_energy": "30",
+            "top_energy": "30"
+          },
+          {
+            "N": 16,
+            "top_bins": 8,
+            "negation_orbits": 4,
+            "nonzero_bins": 2,
+            "nonzero_top_bins": 2,
+            "total_energy": "24",
+            "top_energy": "24"
+          }
+        ],
+        "product": {
+          "total_energy": "720",
+          "top_energy": "720",
+          "nonzero_bins": 4,
+          "nonzero_top_bins": 4,
+          "modes": [
+            {
+              "i": 1,
+              "j": 1,
+              "k": 31,
+              "conductor": 240,
+              "re": "1/2",
+              "im": "1/2"
+            },
+            {
+              "i": 1,
+              "j": 3,
+              "k": 61,
+              "conductor": 240,
+              "re": "1",
+              "im": "0"
+            },
+            {
+              "i": 2,
+              "j": 1,
+              "k": 47,
+              "conductor": 240,
+              "re": "-1/2",
+              "im": "1/2"
+            },
+            {
+              "i": 2,
+              "j": 3,
+              "k": 77,
+              "conductor": 240,
+              "re": "0",
+              "im": "1"
+            }
+          ],
+          "modes_truncated": false
+        },
+        "additive": {
+          "total_energy": "840",
+          "top_energy": "0",
+          "nonzero_bins": 4,
+          "nonzero_top_bins": 0,
+          "modes": [
+            {
+              "i": 0,
+              "j": 1,
+              "k": 15,
+              "conductor": 16,
+              "re": "1/2",
+              "im": "1/2"
+            },
+            {
+              "i": 0,
+              "j": 3,
+              "k": 45,
+              "conductor": 16,
+              "re": "1",
+              "im": "0"
+            },
+            {
+              "i": 1,
+              "j": 0,
+              "k": 16,
+              "conductor": 15,
+              "re": "1",
+              "im": "0"
+            },
+            {
+              "i": 2,
+              "j": 0,
+              "k": 32,
+              "conductor": 15,
+              "re": "0",
+              "im": "1"
+            }
+          ],
+          "modes_truncated": false
+        }
+      }
+    },
+    {
+      "name": "crt_30_1001_spine",
+      "args": {
+        "n1": 30,
+        "n2": 1001,
+        "modes1": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "modes2": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        "mode_limit": 16
+      },
+      "result": {
+        "kind": "dual_fock_crt",
+        "N": 30030,
+        "n1": 30,
+        "n2": 1001,
+        "mode_limit": 16,
+        "standing": "Exact finite Gaussian-rational Fourier calculation on coprime periods",
+        "normalization": "alpha = DFT(x)/N, negative-sign forward transform; sum-scale energy = N * sum |alpha|^2",
+        "index_rule": "k = (n2*i + n1*j) mod N",
+        "counts": {
+          "top_bins": 5760,
+          "negation_orbits": 2880,
+          "factor_negation_orbits_sum": 364
+        },
+        "factors": [
+          {
+            "N": 30,
+            "top_bins": 8,
+            "negation_orbits": 4,
+            "nonzero_bins": 2,
+            "nonzero_top_bins": 1,
+            "total_energy": "60",
+            "top_energy": "30"
+          },
+          {
+            "N": 1001,
+            "top_bins": 720,
+            "negation_orbits": 360,
+            "nonzero_bins": 2,
+            "nonzero_top_bins": 2,
+            "total_energy": "2002",
+            "top_energy": "2002"
+          }
+        ],
+        "product": {
+          "total_energy": "120120",
+          "top_energy": "60060",
+          "nonzero_bins": 4,
+          "nonzero_top_bins": 2,
+          "modes": [
+            {
+              "i": 0,
+              "j": 1,
+              "k": 30,
+              "conductor": 1001,
+              "re": "1",
+              "im": "0"
+            },
+            {
+              "i": 0,
+              "j": 2,
+              "k": 60,
+              "conductor": 1001,
+              "re": "0",
+              "im": "1"
+            },
+            {
+              "i": 1,
+              "j": 1,
+              "k": 1031,
+              "conductor": 30030,
+              "re": "1",
+              "im": "0"
+            },
+            {
+              "i": 1,
+              "j": 2,
+              "k": 1061,
+              "conductor": 30030,
+              "re": "0",
+              "im": "1"
+            }
+          ],
+          "modes_truncated": false
+        },
+        "additive": {
+          "total_energy": "120120",
+          "top_energy": "0",
+          "nonzero_bins": 4,
+          "nonzero_top_bins": 0,
+          "modes": [
+            {
+              "i": 0,
+              "j": 0,
+              "k": 0,
+              "conductor": 1,
+              "re": "1",
+              "im": "0"
+            },
+            {
+              "i": 0,
+              "j": 1,
+              "k": 30,
+              "conductor": 1001,
+              "re": "1",
+              "im": "0"
+            },
+            {
+              "i": 0,
+              "j": 2,
+              "k": 60,
+              "conductor": 1001,
+              "re": "0",
+              "im": "1"
+            },
+            {
+              "i": 1,
+              "j": 0,
+              "k": 1001,
+              "conductor": 30,
+              "re": "1",
+              "im": "0"
+            }
+          ],
+          "modes_truncated": false
+        }
+      }
+    },
+    {
+      "name": "crt_720_1001_shell",
+      "args": {
+        "n1": 720,
+        "n2": 1001,
+        "modes1": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            7,
+            0,
+            1
+          ]
+        ],
+        "modes2": [
+          [
+            1,
+            "1/2",
+            0
+          ],
+          [
+            3,
+            0,
+            "1/2"
+          ]
+        ],
+        "mode_limit": 16
+      },
+      "result": {
+        "kind": "dual_fock_crt",
+        "N": 720720,
+        "n1": 720,
+        "n2": 1001,
+        "mode_limit": 16,
+        "standing": "Exact finite Gaussian-rational Fourier calculation on coprime periods",
+        "normalization": "alpha = DFT(x)/N, negative-sign forward transform; sum-scale energy = N * sum |alpha|^2",
+        "index_rule": "k = (n2*i + n1*j) mod N",
+        "counts": {
+          "top_bins": 138240,
+          "negation_orbits": 69120,
+          "factor_negation_orbits_sum": 456
+        },
+        "factors": [
+          {
+            "N": 720,
+            "top_bins": 192,
+            "negation_orbits": 96,
+            "nonzero_bins": 2,
+            "nonzero_top_bins": 2,
+            "total_energy": "1440",
+            "top_energy": "1440"
+          },
+          {
+            "N": 1001,
+            "top_bins": 720,
+            "negation_orbits": 360,
+            "nonzero_bins": 2,
+            "nonzero_top_bins": 2,
+            "total_energy": "1001/2",
+            "top_energy": "1001/2"
+          }
+        ],
+        "product": {
+          "total_energy": "720720",
+          "top_energy": "720720",
+          "nonzero_bins": 4,
+          "nonzero_top_bins": 4,
+          "modes": [
+            {
+              "i": 1,
+              "j": 1,
+              "k": 1721,
+              "conductor": 720720,
+              "re": "1/2",
+              "im": "0"
+            },
+            {
+              "i": 1,
+              "j": 3,
+              "k": 3161,
+              "conductor": 720720,
+              "re": "0",
+              "im": "1/2"
+            },
+            {
+              "i": 7,
+              "j": 1,
+              "k": 7727,
+              "conductor": 720720,
+              "re": "0",
+              "im": "1/2"
+            },
+            {
+              "i": 7,
+              "j": 3,
+              "k": 9167,
+              "conductor": 720720,
+              "re": "-1/2",
+              "im": "0"
+            }
+          ],
+          "modes_truncated": false
+        },
+        "additive": {
+          "total_energy": "1801800",
+          "top_energy": "0",
+          "nonzero_bins": 4,
+          "nonzero_top_bins": 0,
+          "modes": [
+            {
+              "i": 0,
+              "j": 1,
+              "k": 720,
+              "conductor": 1001,
+              "re": "1/2",
+              "im": "0"
+            },
+            {
+              "i": 0,
+              "j": 3,
+              "k": 2160,
+              "conductor": 1001,
+              "re": "0",
+              "im": "1/2"
+            },
+            {
+              "i": 1,
+              "j": 0,
+              "k": 1001,
+              "conductor": 720,
+              "re": "1",
+              "im": "0"
+            },
+            {
+              "i": 7,
+              "j": 0,
+              "k": 7007,
+              "conductor": 720,
+              "re": "0",
+              "im": "1"
+            }
+          ],
+          "modes_truncated": false
+        }
+      }
+    }
+  ]
+}

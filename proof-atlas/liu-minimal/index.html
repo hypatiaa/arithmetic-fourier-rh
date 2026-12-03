@@ -1,0 +1,1404 @@
+<!doctype html>
+<!-- Minimal Proof Atlas viewer. Framing: saphir. Partner seats: Opus (skeleton), Astra & Sol (discipline), Vision (Antigravity).
+     Upstream mathematical source: Baiying Liu, arXiv:2611.38136v1 (27 Nov 2026), following Sernau [65] and Alpöge [3].
+     Candidate Proof Walkthrough · NOT a verified proof of RH. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Minimal Proof Atlas · Liu RH Candidate (arXiv:2611.38136v1)</title>
+<style>
+:root{
+  color-scheme:dark;
+  --page:#101312;
+  --panel:#151917;
+  --panel-alt:#121613;
+  --line:#303731;
+  --muted:#a5ada7;
+  --our:#c4efa2;
+  --orig:#94b5ff;
+  --liu:#f2a68d;
+  --open:#ffb477;
+  --elegance:#ffd580;
+  --ext:#c4a5ec;
+  --white:#e9ede7;
+  --mono:"IBM Plex Mono",Consolas,ui-monospace,monospace;
+  font:14px/1.45 "Inter","Segoe UI",system-ui,sans-serif;
+  color:var(--white);
+  background:var(--page);
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+button,select,input{font:inherit}
+button,select{background:transparent;border:1px solid transparent;color:inherit;cursor:pointer;border-radius:5px}
+button:hover,select:hover{background:#303731}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--our);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+
+header{
+  position:sticky;top:0;z-index:20;
+  min-height:62px;background:var(--panel-alt);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:8px 22px;color:#c7cec9;
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--our);white-space:nowrap}
+.brand b{font-size:18px;color:#f3f7f0;letter-spacing:-.5px}
+.crumb{color:#656d67}
+.honestyPill{
+  font:11px/1.3 var(--mono);color:#ffd5a8;background:#261d15;border:1px solid #6b4c30;
+  border-radius:999px;padding:4px 10px;
+}
+.source{
+  margin-left:auto;font:11px var(--mono);color:#acb9ad;display:flex;align-items:center;gap:8px;white-space:nowrap;
+}
+.source:before{content:"";display:inline-block;width:7px;height:7px;border:1px solid var(--our);border-radius:50%;background:#2b442b}
+
+main{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:calc(100vh - 62px)}
+.rail{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.railhead{padding:20px 18px 12px}
+.eyebrow,.group{text-transform:uppercase;font:10px/1.4 var(--mono);letter-spacing:1.45px;color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1{font-size:24px;letter-spacing:-.8px;font-weight:550;margin-top:4px}
+.tabs{margin:0 14px 12px;padding:3px;background:#0c100e;display:flex;border:1px solid var(--line);border-radius:7px}
+.tabs button{flex:1;font-size:12px;padding:5px;color:var(--muted)}
+.tabs button[aria-pressed=true]{background:#2d352e;color:#f3f6ef}
+.group{margin:12px 12px 5px;font-size:9px}
+.row{
+  width:100%;text-align:left;display:flex;align-items:center;gap:9px;
+  padding:8px 11px;color:#cccfc9;font-size:12px;line-height:1.35;
+}
+.row.selected{background:#293429;box-shadow:inset 2px 0 #bfe99c;color:#edffe0}
+.row small{margin-left:auto;font:10px var(--mono);color:#9aa59c}
+.row .num{color:var(--muted);font:10px var(--mono);min-width:16px}
+.row span:not(.num){overflow-wrap:anywhere}
+#railList{padding:0 8px 14px;max-height:calc(100vh - 335px);overflow:auto;scrollbar-width:thin}
+
+.key{border-top:1px solid var(--line);margin-top:auto;padding:12px 16px;display:grid;gap:6px;color:var(--muted);font:11px var(--mono)}
+.key span{display:flex;gap:10px;align-items:center}
+.dot,.diamond,.square,.ring,.bull,.goldring{width:8px;height:8px;flex:none;display:inline-block;background:var(--orig);border-radius:50%}
+.diamond{border-radius:1px;transform:rotate(45deg);background:var(--our)}
+.square{border-radius:1px;background:var(--liu)}
+.goldring{background:#111913;border:2px solid var(--elegance);width:9px;height:9px}
+.ring{background:#111913;border:2px dashed var(--open);width:10px;height:10px}
+.bull{background:#e8eddf;border:2px solid #747c74}
+
+.workspace{min-width:0;display:flex;flex-direction:column}
+.stage{
+  position:relative;height:clamp(410px,58vh,740px);overflow:hidden;
+  background:radial-gradient(ellipse at 53% 51%,#17221d 0,#101814 46%,#0c110f 83%);
+  isolation:isolate;
+}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.maptitle{position:absolute;top:18px;left:22px;pointer-events:none;max-width:72%}
+.maptitle h2{font-size:22px;font-weight:540;letter-spacing:-.7px;color:#f2f6ef}
+.maptitle .eyebrow{color:#adb9ae}
+.maptitle #mapStats,.guides,#layoutHint{font:10px var(--mono);color:#a2afa5}
+#layoutHint{margin-top:2px}
+.guides{position:absolute;bottom:12px;left:18px;pointer-events:none}
+.axes{color:var(--our);margin-right:10px;letter-spacing:1.2px}
+.guides em{color:#738276;font-style:normal}
+
+#tip{
+  position:absolute;pointer-events:none;z-index:8;background:#1c241ef7;border:1px solid #5f6f60;
+  border-radius:7px;padding:10px 12px;max-width:min(320px,90%);box-shadow:0 6px 22px #0009;font-size:12px;
+}
+#tip strong,#tip small{display:block}
+#tip small{font:10px var(--mono);margin-top:3px}
+#tip span{display:block;color:#c0cac1;margin-top:5px}
+
+.mapControls{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:6px clamp(10px,2vw,22px);border-block:1px solid var(--line);background:#151b17;
+}
+.layoutGroup{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.layoutModes{
+  display:inline-flex;gap:3px;align-items:center;background:#0d120f;border:1px solid var(--line);
+  border-radius:7px;padding:2px;
+}
+.layoutModes button{font-size:12px;min-height:30px;padding:3px 10px;color:var(--muted)}
+.layoutModes button[aria-pressed=true]{background:#2b372b;color:var(--our)}
+.camera{display:flex;align-items:center;gap:2px}
+.camera button,.transport>button:not(.play){width:31px;height:31px;font-size:18px;line-height:1}
+.camera button[aria-pressed=true],#reverse[aria-pressed=true]{color:var(--our);background:#2b372b}
+.camera b{height:16px;border-left:1px solid #3a443c;margin:0 3px}
+
+.layerLegend{
+  display:flex;flex-wrap:wrap;gap:5px 16px;color:var(--muted);font-size:11px;
+  padding:5px clamp(12px,2vw,22px);border-bottom:1px solid var(--line);background:#121714;
+}
+.layerLegend span{display:flex;gap:6px;align-items:center}
+.layerLegend i{width:16px;height:0;display:inline-block;border-top:2px solid var(--our)}
+.layerLegend .simLine{border-color:var(--orig);border-top-style:dashed}
+.layerLegend .conLine{border-color:#d9badf;border-top-style:dotted}
+.layerLegend .elLine{border-color:var(--elegance);border-top-style:dashed}
+.layerLegend .verLine{border-color:#80e0c0;border-top-style:solid}
+.layerLegend .bbLine{border-color:var(--open);border-top-style:dashed}
+
+.transport{display:flex;gap:6px;align-items:center;padding:11px 22px;border-bottom:1px solid var(--line);background:#191e1a}
+.play{width:38px;height:38px;background:var(--our);color:#172513;font-size:15px}
+.play:hover{background:#daffc0}
+.track{flex:1;min-width:0;margin:0 10px}
+.track>div{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.track b{font-weight:550;font-size:12px}
+.track span{font:10px var(--mono);color:var(--muted)}
+input[type=range]{width:100%;height:4px;accent-color:var(--our);cursor:pointer;display:block;margin:8px 0 2px}
+select{background:#202821;border:1px solid #3c453e;font:12px var(--mono);padding:5px 7px}
+
+.routeContext{padding:10px clamp(14px,2vw,24px);border-bottom:1px solid var(--line);background:#121714}
+.routeContext #pathNote{margin:3px 0;font-size:12px;color:#bac4bc;max-width:96ch}
+#relation{font-size:11px;color:var(--our);font-family:var(--mono);margin-top:4px}
+
+.inspector{padding:18px clamp(14px,2vw,24px) 20px;max-width:1200px}
+.detailHead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.detailHead #kind{font:10px var(--mono);text-transform:uppercase;letter-spacing:1.1px}
+.statusBadge{
+  font:10px var(--mono);padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:#18201b;color:#cde4cb;
+}
+.statusBadge.checked{border-color:#537a49;background:#1a2b1a;color:var(--our)}
+.statusBadge.partial{border-color:#5e6c8e;background:#18202c;color:var(--orig)}
+.statusBadge.open,.statusBadge.external{border-color:#8b5f38;background:#261b12;color:var(--open)}
+.statusBadge.elegance{border-color:#826b32;background:#252012;color:var(--elegance)}
+.inspector h2{font-size:23px;font-weight:550;margin:6px 0 3px;overflow-wrap:anywhere}
+.inspector code{color:#9db29c;overflow-wrap:anywhere;font:11px var(--mono)}
+.formulaBox{
+  margin:10px 0;padding:10px 13px;border-radius:6px;border:1px solid #2d3a31;border-left:3px solid var(--our);
+  background:#141c17;font:12px/1.5 var(--mono);color:#e4efe0;overflow-wrap:anywhere;
+}
+.inspector p{max-width:88ch;color:#d0d8d0;font-size:13.5px;margin:8px 0}
+.neighborsWrap{margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.neighborCol{border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#131815;min-width:0}
+.neighborCol h3{font:10px var(--mono);text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:7px}
+.neighborList{display:flex;flex-wrap:wrap;gap:6px}
+.neighborBtn{
+  text-align:left;border:1px solid #334036;background:#18201b;padding:5px 9px;border-radius:5px;
+  font-size:12px;color:#dce6dc;max-width:100%;overflow-wrap:anywhere;
+}
+.neighborBtn:hover{background:#28342a;border-color:var(--our)}
+.neighborBtn small{display:block;font:10px var(--mono);color:var(--muted);margin-top:2px}
+
+.drawers{display:grid;gap:8px;margin-top:12px}
+.drawers details{border:1px solid var(--line);border-radius:7px;background:#131815;padding:9px 13px}
+.drawers summary{color:var(--our);cursor:pointer;font-size:12.5px;font-weight:540}
+.drawers details p{font-size:12.5px;color:#c2cbc2;margin:8px 0 4px}
+#evidenceLinks,#evidenceOpenInputs{color:#c2cbc2;font-size:12.5px;padding-inline-start:20px}
+#evidenceOpenInputs li{margin-block:4px}
+#evidenceLinks a{color:var(--our);overflow-wrap:anywhere}
+.sqlBlock{
+  margin:8px 0 4px;padding:10px;border-radius:5px;background:#0d120f;border:1px solid #2b352d;
+  font:11.5px/1.5 var(--mono);color:#cfe4c8;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.sqlMeta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font:11px var(--mono);color:var(--muted);margin-top:6px}
+.copyBtn{
+  border:1px solid #425345;background:#1b261e;color:var(--our);padding:3px 9px;font:11px var(--mono);
+}
+
+.labStrip{
+  border-top:1px solid var(--line);background:#121714;
+  padding:16px clamp(14px,2vw,24px) 26px;display:grid;gap:16px;
+}
+.labGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.labCard{border:1px solid var(--line);border-radius:8px;background:#151b17;padding:14px 16px;min-width:0}
+.labCard h3{font-size:15px;font-weight:560;color:#eef3ec;margin-bottom:4px}
+.labCard p{font-size:12.5px;color:#b8c3ba;margin:4px 0 8px}
+.sliderRow{display:flex;align-items:center;gap:12px;margin:8px 0}
+.sliderRow label{font:12px var(--mono);color:var(--our);white-space:nowrap}
+.sliderRow output{font:600 13px var(--mono);color:var(--elegance);min-width:54px;text-align:right}
+.readoutGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.statBox{background:#0f1411;border:1px solid #28322a;border-radius:6px;padding:7px 9px}
+.statBox small{display:block;font:10px var(--mono);color:var(--muted)}
+.statBox b{display:block;font:600 12.5px var(--mono);color:#eef4eb;margin-top:2px}
+.ceilingTags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.ceilingTag{font:10px var(--mono);padding:3px 7px;border-radius:4px;border:1px solid #354137;background:#101613;color:#b8c7ba}
+.ceilingTag.tight{border-color:#8a5e3c;background:#261a12;color:var(--open)}
+.ceilingTag.slack{border-color:#456c42;background:#152416;color:var(--our)}
+
+.presetRow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.presetBtn{border:1px solid #3b493d;background:#19221c;padding:4px 10px;font:11.5px var(--mono);color:#cfd9d0}
+.presetBtn[aria-pressed=true]{background:#2b372b;border-color:var(--our);color:var(--our)}
+.covBars{display:grid;gap:8px;margin:10px 0}
+.covBarRow{display:grid;grid-template-columns:130px 1fr 125px;gap:8px;align-items:center;font:11px var(--mono)}
+.covTrack{height:12px;background:#0d120f;border:1px solid #2b352d;border-radius:999px;overflow:hidden}
+.covFill{height:100%;border-radius:999px;transition:width .2s ease}
+
+.matrixWrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#151b17;padding:12px 14px}
+.matrixWrap h3{font-size:15px;font-weight:560;margin-bottom:8px}
+table.compare{width:100%;border-collapse:collapse;font-size:12px;min-width:600px}
+table.compare th,table.compare td{padding:7px 10px;text-align:left;border-bottom:1px solid #28312a;vertical-align:top}
+table.compare th{font:10px var(--mono);text-transform:uppercase;letter-spacing:1.1px;color:var(--muted)}
+table.compare tr:last-child td{border-bottom:0}
+
+footer.atlasFoot{
+  padding:12px clamp(14px,2vw,24px) 20px;border-top:1px solid var(--line);background:#101412;
+  font:11px var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;
+}
+
+@media(max-width:960px){
+  .labGrid,.neighborsWrap{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+  main{grid-template-columns:204px minmax(0,1fr)}
+  .maptitle{top:12px;left:12px;max-width:62%}
+  .maptitle h2{font-size:17px}
+}
+@media(max-width:620px){
+  header{min-height:49px;padding:7px 12px;gap:6px 10px;font-size:12px}
+  .brand b{font-size:15px}
+  .crumb,.source{display:none}
+  .honestyPill{font-size:10px;padding:3px 8px}
+  main{display:flex;flex-direction:column}
+  .rail{border-right:0;border-bottom:1px solid var(--line)}
+  .railhead,.key{display:none}
+  .tabs{margin:6px 10px;width:150px}
+  .tabs button{padding:3px}
+  .rail #railList{display:flex;align-items:center;overflow-x:auto;gap:4px;padding:0 10px 8px;max-height:76px}
+  .group{display:none}
+  .row{flex:none;width:auto;max-width:220px;border:1px solid var(--line);padding:6px 8px;font-size:11px}
+  #railList .row.selected{box-shadow:inset 0 -2px var(--our)}
+  .stage{height:50vh;min-height:330px}
+  .guides{font-size:9px;bottom:8px;left:10px;max-width:80%}
+  .guides .axes{display:none}
+  .mapControls{padding:5px 8px}
+  .layoutModes button{padding:3px 7px;font-size:11px}
+  .camera button{width:26px;height:26px;font-size:16px}
+  .transport{padding:9px 10px;gap:4px}
+  .transport>button:not(.play){width:26px;height:26px}
+  .covBarRow{grid-template-columns:1fr;gap:3px}
+  .readoutGrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-34 20 20)"/>
+        <ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(34 20 20)"/>
+        <path d="M20 4v32"/>
+      </g>
+      <circle cx="20" cy="20" r="3" fill="currentColor"/>
+    </svg>
+    <b>Proof Atlas</b>
+  </div>
+  <span class="crumb">/</span>
+  <span>Minimal Proof · Liu (2611.38136v1)</span>
+  <span class="honestyPill" id="honestyPill">Candidate Proof Walkthrough · NOT a verified proof of RH</span>
+  <a href="../#liu-ab-evidence" style="color:var(--our)">← Main Proof Atlas</a>
+  <span class="source" id="source"></span>
+</header>
+
+<main>
+  <aside class="rail" aria-label="Navigation rail">
+    <div class="railhead">
+      <div class="eyebrow">Navigation</div>
+      <h1>Minimal Spine</h1>
+    </div>
+    <div class="tabs" role="group" aria-label="Navigation tabs">
+      <button id="pathsTab" type="button" aria-pressed="true">Paths</button>
+      <button id="nodesTab" type="button" aria-pressed="false">Nodes</button>
+    </div>
+    <div id="railList"></div>
+    <div class="key" aria-label="Node legend">
+      <span><i class="diamond"></i>Minimal Spine (8 steps)</span>
+      <span><i class="square"></i>Liu Heavy Cluster (603 pp.)</span>
+      <span><i class="dot"></i>Alpöge Heavy (1.2M decls)</span>
+      <span><i class="goldring"></i>Elegance Target (C1 / C9)</span>
+      <span><i class="dot" style="background:var(--ext)"></i>External Black Box</span>
+      <span><i class="bull"></i>RH Target (unproved here)</span>
+    </div>
+  </aside>
+
+  <section class="workspace" aria-label="Interactive proof graph and inspector">
+    <div class="stage" id="stage">
+      <canvas id="map" tabindex="0" aria-label="Interactive 2D Layered and 3D Spatial proof dependency map. Drag to orbit, Shift-drag to pan, scroll to zoom, arrow keys rotate."></canvas>
+      <div class="maptitle">
+        <span class="eyebrow" id="mapEyebrow">2D Layered · Highlights</span>
+        <h2 id="mapTitle">Minimal Proof Spine (8 steps)</h2>
+        <div id="mapStats"></div>
+        <div id="layoutHint"></div>
+      </div>
+      <div id="tip" role="tooltip" hidden></div>
+      <div class="guides"><span class="axes">XYZ</span> Drag to orbit <em>·</em> Shift-drag to pan <em>·</em> Scroll to zoom <em>·</em> Click node to inspect</div>
+    </div>
+
+    <div class="mapControls">
+      <div class="layoutGroup">
+        <div id="layoutModes" class="layoutModes" role="group" aria-label="Canvas projection mode">
+          <button id="layeredLayout" type="button" aria-pressed="true">Layered</button>
+          <button id="spatialLayout" type="button" aria-pressed="false">Spatial</button>
+        </div>
+        <div id="scopeModes" class="layoutModes" role="group" aria-label="Graph scope mode">
+          <button id="highlightsScope" type="button" aria-pressed="true">Highlights (Minimal)</button>
+          <button id="fullScope" type="button" aria-pressed="false">Full Theory</button>
+        </div>
+      </div>
+      <div class="camera" role="group" aria-label="Camera controls">
+        <button data-mode="rotate" type="button" aria-label="Rotate camera" title="Rotate camera" aria-pressed="true">⟳</button>
+        <button data-mode="pan" type="button" aria-label="Pan camera" title="Pan camera" aria-pressed="false">✥</button>
+        <b></b>
+        <button id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+        <button id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+        <button id="fit" type="button" aria-label="Reset camera" title="Reset camera">⛶</button>
+      </div>
+    </div>
+
+    <div class="layerLegend" aria-label="Typed edge legend">
+      <span><i class="verLine" style="border-color:var(--our)"></i>MP_DEPENDS</span>
+      <span><i class="simLine"></i>MP_SIMPLIFIES</span>
+      <span><i class="conLine"></i>MP_CONTRASTS</span>
+      <span><i class="elLine"></i>MP_ELEGANCE_TARGET</span>
+      <span><i class="verLine"></i>MP_VERIFIED_BY</span>
+      <span><i class="bbLine"></i>MP_BLACK_BOX</span>
+    </div>
+
+    <div class="transport">
+      <button id="play" class="play" type="button" aria-label="Play path" title="Play or pause">▶</button>
+      <button id="prev" type="button" aria-label="Previous step" title="Previous step">‹</button>
+      <button id="next" type="button" aria-label="Next step" title="Next step">›</button>
+      <div class="track">
+        <div><b id="trackTitle"></b><span id="position"></span></div>
+        <input type="range" id="scrub" min="0" value="0" aria-label="Path position">
+      </div>
+      <button id="reverse" type="button" title="Reverse playback" aria-label="Reverse playback" aria-pressed="false">⇄</button>
+      <select id="speed" aria-label="Playback speed" title="Playback speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+        <option value="4">4×</option>
+      </select>
+    </div>
+
+    <section class="routeContext" aria-label="Selected route context">
+      <span class="eyebrow">Active route</span>
+      <p id="pathNote"></p>
+      <div id="relation"></div>
+    </section>
+
+    <section class="inspector" aria-label="Selected vertex inspector">
+      <div class="detailHead">
+        <span class="eyebrow">Inspector</span>
+        <span id="kind"></span>
+        <span class="statusBadge" id="statusBadge"></span>
+      </div>
+      <h2 id="detailName"></h2>
+      <code id="ident"></code>
+      <div class="formulaBox" id="formulaBox"></div>
+      <p id="detailText"></p>
+
+      <div class="neighborsWrap" aria-label="Adjacent graph vertices">
+        <div class="neighborCol">
+          <h3 id="inHeading">Incoming edges</h3>
+          <div class="neighborList" id="inNeighbors"></div>
+        </div>
+        <div class="neighborCol">
+          <h3 id="outHeading">Outgoing edges</h3>
+          <div class="neighborList" id="outNeighbors"></div>
+        </div>
+      </div>
+
+      <div class="drawers">
+        <details id="evidenceDrawer" hidden>
+          <summary id="evidenceTitle"></summary>
+          <p id="evidenceVerified"></p>
+          <p id="evidenceRemaining"></p>
+          <ol id="evidenceOpenInputs" hidden></ol>
+          <p id="evidenceDiagnostic" hidden></p>
+          <ul id="evidenceLinks"></ul>
+        </details>
+        <details id="weightDrawer">
+          <summary>Full-Theory Weight (603 pp. Liu vs. 1.2M decls Alpöge)</summary>
+          <p id="fullWeightText"></p>
+          <p id="sourcesText"></p>
+        </details>
+        <details id="eleganceDrawer">
+          <summary>Elegance Target / Open Questions</summary>
+          <p id="eleganceText"></p>
+        </details>
+        <details id="arcadeDrawer">
+          <summary>Live ArcadeDB <code>s6_store</code> SQL Query</summary>
+          <div class="sqlMeta">
+            <span id="arcadeStateMeta"></span>
+            <button id="copySqlBtn" class="copyBtn" type="button">Copy SQL</button>
+          </div>
+          <pre class="sqlBlock" id="sqlQuery"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="labStrip" aria-label="Interactive amplification, covolume, and comparison instruments">
+      <div class="labGrid">
+        <article class="labCard">
+          <h3>Amplification Balance Explorer (<code>m = x^θ</code>)</h3>
+          <p>The exponent 1/2 is the gain-vs-cost balance. If the required arithmetic witness exists at exponent <code>θ</code>, the reduction targets <code>Re s &gt; 1 − θ</code>. The arithmetic witness remains open.</p>
+          <div class="sliderRow">
+            <label for="thetaSlider">θ =</label>
+            <input id="thetaSlider" type="range" min="0.05" max="0.50" step="0.01" value="0.50" aria-label="Amplification exponent theta">
+            <output id="thetaVal" for="thetaSlider">0.50</output>
+          </div>
+          <div class="readoutGrid">
+            <div class="statBox"><small>Conditional target strip</small><b id="stripReadout">Re s &gt; 0.50</b></div>
+            <div class="statBox"><small>Multiplicity vs. cost</small><b id="multReadout">m = x^0.50 · m² = x^1.00</b></div>
+            <div class="statBox"><small>Regime</small><b id="regimeReadout">Full RH ceiling (x B²)</b></div>
+          </div>
+          <div class="ceilingTags" id="ceilingTags"></div>
+        </article>
+
+        <article class="labCard">
+          <h3>Covolume Cancellation Bar (<code>n / D</code> &amp; Target C9)</h3>
+          <p>Prop 5.1 bounds <code>Cov(y) ≤ n(A − mR + L)</code> and Prop 5.2 gives <code>D(A − 3L) ≤ Cov(y) + 2DI₀</code>. Target <b>C9</b> asks what happens if <code>n/D</code> drops from <code>≈ 1</code> to a constant fraction.</p>
+          <div class="presetRow" role="group" aria-label="Span fraction n over D presets">
+            <button class="presetBtn" data-nd="1" type="button" aria-pressed="true">n/D = 1.00 (4/b² slack)</button>
+            <button class="presetBtn" data-nd="0.75" type="button" aria-pressed="false">n/D = 0.75 (C9 probe)</button>
+            <button class="presetBtn" data-nd="0.50" type="button" aria-pressed="false">n/D = 0.50 (C9 probe)</button>
+          </div>
+          <div class="covBars">
+            <div class="covBarRow">
+              <span>Upper Cov(y)/D</span>
+              <div class="covTrack"><div class="covFill" id="covUpperFill" style="width:72%;background:var(--our)"></div></div>
+              <span id="covUpperVal">n(A − mR + L)</span>
+            </div>
+            <div class="covBarRow">
+              <span>Lower Floor / D</span>
+              <div class="covTrack"><div class="covFill" id="covLowerFill" style="width:68%;background:var(--orig)"></div></div>
+              <span id="covLowerVal">D(A − 3L) − 2DI₀</span>
+            </div>
+          </div>
+          <p id="covDiagnostic" style="font:11.5px/1.45 var(--mono);color:#d7e3d5;margin-top:6px"></p>
+        </article>
+      </div>
+
+      <div class="matrixWrap">
+        <h3>Alpöge vs. Sernau / Liu vs. Minimal Elegance Target</h3>
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Alpöge (Lean · 1.2M decls)</th>
+              <th>Sernau / Liu (PDF · 603 pp.)</th>
+              <th>Minimal Elegance Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Zero-free endgame</b></td>
+              <td><code>ch_core</code> + <code>sigA_le</code> character boxes over subgroup <code>A0</code></td>
+              <td>One fixed modulus <code>q₀ = 18480</code> + one-sided Mellin (Lemma 46.1)</td>
+              <td>Keep Part VI (closed in the Lean 4.35.0 v0.5 assembly)</td>
+            </tr>
+            <tr>
+              <td><b>Prime entry</b></td>
+              <td>Slope gain <code>Ga</code> on finite lattice family <code>W(u₀)</code></td>
+              <td><code>p</code>-adic divisibility via Lubin–Tate (Lemma 20.1, <code>m</code> copies)</td>
+              <td>Package local valuation lemma cleanly at small <code>m = x^θ</code></td>
+            </tr>
+            <tr>
+              <td><b>Upper bound</b></td>
+              <td><code>FrameF (S1)</code> + entropy <code>log #W(u₀)</code></td>
+              <td><code>Cov(y) ≤ n(A − mR + L)</code> via Part II flatness + Harris–Labesse</td>
+              <td><b>C9:</b> crude large sieve if Prop 5.2 allows <code>n ≥ c·D</code></td>
+            </tr>
+            <tr>
+              <td><b>Lower bound</b></td>
+              <td><code>LinkDIV (S2)</code> canonical slope</td>
+              <td>Product formula Prop 5.2 / 23.1 + <code>ξ_κ</code> twists (Part IV + BLGGT)</td>
+              <td><b>C1:</b> integral trivial-twist completion (drops <code>ξ_κ</code> &amp; Selmer)</td>
+            </tr>
+            <tr>
+              <td><b>Cancellation</b></td>
+              <td><code>Ga ≤ Main + log #W + losses</code></td>
+              <td>4-line algebraic cancellation of <code>A</code> (Prop 5.3: <code>mR ≤ 8L + 4I₀</code>)</td>
+              <td>Direct RH-independent multiplicity supply (no RH-equivalents)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="atlasFoot">
+      <span>Framing: <b>saphir</b> · Partner seats: Opus (skeleton), Astra &amp; Sol (discipline), Vision (Antigravity)</span>
+      <span id="footReceipt"></span>
+    </footer>
+  </section>
+</main>
+
+<script>const SNAPSHOT = {"credits":{"framing":"saphir","seats":["Opus (skeleton)","Astra & Sol (discipline)","Vision (Antigravity)"],"upstream":"Baiying Liu, arXiv:2611.38136v1 (27 Nov 2026, 603 pp.; following Sernau [65] and Alpöge [3])"},"database":"s6_store","edge_types":["MP_DEPENDS","MP_SIMPLIFIES","MP_CONTRASTS","MP_ELEGANCE_TARGET","MP_VERIFIED_BY","MP_BLACK_BOX"],"edges":[{"dst":"alp_chcore","kind":"MP_DEPENDS","label":"Per-unit family bound feeds ch_top → ch_core","src":"alp_entropy"},{"dst":"alp_chcore","kind":"MP_SIMPLIFIES","label":"One fixed modulus q_0 = 18480 replaces ch_core subgroup averaging","src":"mp_1_target"},{"dst":"alp_entropy","kind":"MP_CONTRASTS","label":"Alpöge pays family entropy log #W(u_0); Sernau/Liu pays zero entropy","src":"alp_framef"},{"dst":"alp_framef","kind":"MP_DEPENDS","label":"S1 + S2 together feed Ga_bound5 in Alpöge's Lean formalization","src":"alp_linkdiv"},{"dst":"alp_framef","kind":"MP_SIMPLIFIES","label":"Single lattice covolume replaces FrameF (S1) family W(u_0)","src":"mp_4_upper"},{"dst":"alp_hn","kind":"MP_CONTRASTS","label":"HN slope_inequality_mean candidate for S1 vs. Liu determinant floor","src":"alp_framef"},{"dst":"alp_linkdiv","kind":"MP_SIMPLIFIES","label":"Product formula Prop 23.1 replaces LinkDIV (S2) canonical slope","src":"mp_6_lower"},{"dst":"el_c1","kind":"MP_ELEGANCE_TARGET","label":"Test C1: trivial-twist integrality dropping Part IV twist machinery","src":"el_c9"},{"dst":"el_c9","kind":"MP_ELEGANCE_TARGET","label":"Test C9: constant-fraction completion replacing sharp Prop 9.3","src":"el_small_m"},{"dst":"el_direct","kind":"MP_ELEGANCE_TARGET","label":"Long-term horizon: direct RH-independent multiplicity supply","src":"el_c1"},{"dst":"el_small_m","kind":"MP_ELEGANCE_TARGET","label":"Audit core at m ≈ B^7 (Re s > 1 − θ) with ceilings slack","src":"mp_8_frontier"},{"dst":"ext_blggt","kind":"MP_BLACK_BOX","label":"Crosses Part IV–V external Galois crystallinity inputs","src":"liu_inj"},{"dst":"ext_blggt","kind":"MP_BLACK_BOX","label":"Selmer bounds import BLGGT (ℓ = 2), Caraiani, & Labesse","src":"liu_hodge"},{"dst":"ext_harris","kind":"MP_BLACK_BOX","label":"External automorphic-Galois black box cluster","src":"ext_blggt"},{"dst":"ext_harris","kind":"MP_BLACK_BOX","label":"Prop 9.4 imports Harris–Labesse [33] packet multiplicity","src":"mp_4_upper"},{"dst":"ext_yamana","kind":"MP_BLACK_BOX","label":"External trace-formula & Rallis inner-product black boxes","src":"ext_harris"},{"dst":"ext_yamana","kind":"MP_BLACK_BOX","label":"Period exchange imports Siegel–Weil [75] & Yamana [77] Rallis formula","src":"liu_prop36"},{"dst":"liu_ceilings","kind":"MP_VERIFIED_BY","label":"Five m² ≲ x B² sites verified against a = xb normalization","src":"mp_2_balance"},{"dst":"liu_hodge","kind":"MP_CONTRASTS","label":"Both carry major unchecked analytic/cohomological weight","src":"liu_part2"},{"dst":"liu_hodge","kind":"MP_DEPENDS","label":"Twist clearing height uses Part IV Prop 32.1 & Appendices C–E","src":"mp_5_order"},{"dst":"liu_hodge","kind":"MP_SIMPLIFIES","label":"Integral trivial twist would bypass ξ_κ & Part IV Selmer bounds","src":"el_c1"},{"dst":"liu_inj","kind":"MP_DEPENDS","label":"Determinant floor requires §41 & Prop 39.1 single-lift injectivity","src":"mp_6_lower"},{"dst":"liu_inj","kind":"MP_DEPENDS","label":"Period exchange nonvanishing supports §41 / Prop 39.1 injectivity","src":"liu_prop36"},{"dst":"liu_part2","kind":"MP_DEPENDS","label":"Prop 5.1 span ≥ (1 − 4/b²) D relies on Prop 9.3 orbital flatness","src":"mp_4_upper"},{"dst":"liu_part2","kind":"MP_SIMPLIFIES","label":"Constant-fraction completion would bypass 115 pp. of Part II","src":"el_c9"},{"dst":"liu_prop36","kind":"MP_DEPENDS","label":"Lift sizes rely on Prop 36.1 (~45 pp.) period-exchange scalar","src":"mp_6_lower"},{"dst":"liu_prop36","kind":"MP_DEPENDS","label":"Part IV clearing heights feed Part V global period estimates","src":"liu_hodge"},{"dst":"mp_1_target","kind":"MP_DEPENDS","label":"R ≤ B^6 / m with m ≈ √x supplies the one-sided target bound","src":"mp_2_balance"},{"dst":"mp_2_balance","kind":"MP_DEPENDS","label":"Exact amplification identity A − mR + … with zero zeros used","src":"mp_3_padic"},{"dst":"mp_2_balance","kind":"MP_DEPENDS","label":"mR ≤ 8L + 4I_0 divides by m ≈ √x to set exponent 1/2","src":"mp_7_cancel"},{"dst":"mp_3_padic","kind":"MP_DEPENDS","label":"Lubin–Tate p-adic divisibility shrinks n lift norms to e^{A − mR + L}","src":"mp_4_upper"},{"dst":"mp_4_upper","kind":"MP_DEPENDS","label":"Acyclic twist selection ξ_κ orders Part IV & §38 inputs for lifts","src":"mp_5_order"},{"dst":"mp_4_upper","kind":"MP_DEPENDS","label":"Upper covolume Cov(y) ≤ n(A − mR + L) enters Prop 5.3","src":"mp_7_cancel"},{"dst":"mp_5_order","kind":"MP_DEPENDS","label":"Completed basis uses acyclic twist nonvanishing from §38","src":"mp_6_lower"},{"dst":"mp_5_order","kind":"MP_VERIFIED_BY","label":"Lean acyclic DAG (PR #1) + 5/5 & 15/15 Lubin–Tate checks","src":"mp_3_padic"},{"dst":"mp_6_lower","kind":"MP_DEPENDS","label":"Product-formula floor D(A − 3L) ≤ Cov(y) + 2DI_0 cancels A","src":"mp_7_cancel"},{"dst":"mp_7_cancel","kind":"MP_DEPENDS","label":"Audit frontier tracks what still must hold behind Prop 5.3","src":"mp_8_frontier"},{"dst":"mp_7_cancel","kind":"MP_ELEGANCE_TARGET","label":"Any shorter multiplicity supply inherits Prop 5.3 cancellation","src":"el_direct"},{"dst":"mp_8_frontier","kind":"MP_BLACK_BOX","label":"Unverified external theorems tracked on the audit frontier","src":"ext_yamana"},{"dst":"target_rh","kind":"MP_DEPENDS","label":"Alpöge chain: ch_core + sigA_le → allChi → riemannHypothesis","src":"alp_chcore"},{"dst":"target_rh","kind":"MP_DEPENDS","label":"One-sided Mellin criterion implies zero-free strip Re s > 1/2","src":"mp_1_target"}],"honesty_notice":"Candidate Proof Walkthrough · NOT a verified proof of RH. Zero RH-equivalents are smuggled in ('Being equivalent isn't enough; it has to be an argument independent of RH' — saphir).","key_prefix":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/","nodes":[{"badge":"checked","elegance_note":"The remaining obligation supplies the product-formula lower bound, upper covolume bound, and multiplicity and scale estimates together for each sufficiently large cutoff in the stated prime class.","evidence":{"links":[{"href":"evidence/liu-assembly-v0.5/PartVIDirichletAP.lean","label":"PartVIDirichletAP.lean — Part VI closure"},{"href":"evidence/liu-assembly-v0.5/PartIItoVInterface.lean","label":"PartIItoVInterface.lean — canonical witness and RH implication"},{"href":"evidence/liu-assembly-v0.5/REPLAY.txt","label":"Assembly v0.5 replay and axiom audit"}],"remaining":"The canonical RH implication takes one open input, PartsIItoVAsymptoticObligation 18480 9239.","title":"Lean evidence · Part VI closure","verified":"The v0.5 assembly discharges both Part VI analytic inputs without RH or GRH assumptions. Its recorded Lean 4.35.0 run replayed all 14 modules and audited 154 declarations using standard axioms only."},"formula":"PartsIItoVAsymptoticObligation 18480 9239 ⇒ RiemannHypothesis","full_weight":"Alpöge proves zero-freeness for every Dirichlet character via ch_core and subgroup averaging over A0; Liu replaces the entire character-box hierarchy with one fixed modulus q_0 = 18480 and a zero-avoiding Markov prime choice d (Prop 46.2).","highlight":true,"id":"mp_1_target","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/mp_1_target","kind":"minimal","label":"One-Sided Prime Target","layout2d":{"full":[0.0,0.0],"highlights":[0.0,0.0]},"ref":"Liu §3.6, §46–47 · Lemma 46.1, Prop 46.2, Thm 1.1","sources":["LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md §2, §3","RH_LIU_SERNAU_ASSEMBLY_v0_5_20261202"],"status":"Part VI closed in Lean. RH conditional on the Parts II–V witness.","step":1,"summary":"For q₀ = 18480 and primes d ≡ 9239 (mod 18480), the Lean assembly proves the Part VI bad-twist power saving and reciprocal-prime divergence used for the one-sided Mellin argument. The canonical theorem derives RH from PartsIItoVAsymptoticObligation 18480 9239.","xyz":[-2.8,0.25,0.15]},{"badge":"partial","elegance_note":"Because any fixed power m = x^θ already pushes the zero-free strip to Re s > 1 − θ, testing the proof at small m ≈ B^7 isolates the amplification and determinant mechanism without the √x ceilings.","formula":"Gain m · Cost m² ≤ x B²  ⇒  m ≈ √x   |   m = x^θ  ⇒  Re s > 1 − θ","full_weight":"The ceiling m² ≲ x B² appears across five separate places in the 603-page PDF: Lemma 7.1 aux prime N (p. 33), crystalline loss (p. 313), numerator test (p. 444), J_ℓ sum (p. 455), and gluing allowance (p. 535).","highlight":true,"id":"mp_2_balance","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/mp_2_balance","kind":"minimal","label":"Amplification Balance","layout2d":{"full":[1.0,0.22],"highlights":[1.0,0.18]},"ref":"Liu §§4–5, 7 · Lemma 7.1, Prop 4.1 (pp. 24–37)","sources":["ALPOGE_SQRT_SUPPLY_v0_1_2_20261201/NOTE.md §4b","LIU_READ_v0_1_20261201/SYNTHESIS.md §2"],"status":"Partial (12/12 finite checks & 5 ceiling sites; Lean witness m >= sqrt(x) open)","step":2,"summary":"The square root is an amplification multiplicity, not cancellation: running m theta lifts multiplies the prime remainder R by m inside a single global norm. Auxiliary prime N and local crystalline costs grow like m² against budget x B², forcing m ≈ √x (and any m = x^θ already gives Re s > 1 − θ).","xyz":[-2.0,0.55,-0.35]},{"badge":"partial","elegance_note":"Can the Lubin–Tate formal group divisibility be packaged into an elementary local valuation lemma at small m, separating arithmetic supply from global automorphy?","formula":"A − mR + 2∑ g_p log p = mk∑J(κ_τ) + m|Φ_a|s_av  (p-adic divisibility, 0 zeros)","full_weight":"Combinatorial half (5/5 exact integer checks) and CM inputs (15/15 Sage 10.9 on 49a1, 121b1, 361a1) pass; §20.3.2 simultaneous constraints and §22.1 Lubin–Tate at √−d remain read-only.","highlight":true,"id":"mp_3_padic","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/mp_3_padic","kind":"minimal","label":"Primes via Lubin–Tate","layout2d":{"full":[2.0,-0.25],"highlights":[2.0,-0.18]},"ref":"Liu §§20.1–20.3 · Lemma 20.1 (pp. 229–245)","sources":["LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md §2, §3, §6"],"status":"Partial (5/5 comb + 15/15 Sage CM + §20.3.2 2/2 + §22.1 2/2; Lean supply witness open)","step":3,"summary":"The prime remainder R enters the lattice norms purely through p-adic divisibility at nonsplit primes p \u003c x_1, using zero facts about zeta zeros. Supersingular Lubin–Tate formal-group exponentials and Frobenius pairings ⟨−p^e⟩ force each prime to divide the lift coefficients m times.","xyz":[-1.2,-0.25,0.45]},{"badge":"partial","elegance_note":"Target C9: if the product-formula floor can absorb a constant fraction of completing vectors instead of 4D/b², a crude large sieve replaces sharp Prop 9.3 and Prop 9.4.","evidence":{"links":[{"href":"https://github.com/hypatiaa/arithmetic-fourier-rh/blob/68065f9caefc22e882b8b3b88b074967dfe24922/proof-atlas/evidence/liu-split-prime-fibre/LiuTopCovectors.lean#L199","label":"LiuTopCovectors — marked column fixed"},{"href":"https://github.com/hypatiaa/arithmetic-fourier-rh/blob/68065f9caefc22e882b8b3b88b074967dfe24922/proof-atlas/evidence/liu-split-prime-fibre/LiuOrbitFibre.lean#L14-L55","label":"LiuOrbitFibre — residue and cutoff mass"},{"href":"https://github.com/hypatiaa/arithmetic-fourier-rh/blob/68065f9caefc22e882b8b3b88b074967dfe24922/proof-atlas/evidence/liu-split-prime-fibre/LiuSplitPrimeFreeness.lean#L145","label":"LiuSplitPrimeFreeness — odd-prime torsion-freeness"},{"href":"https://github.com/hypatiaa/arithmetic-fourier-rh/blob/68065f9caefc22e882b8b3b88b074967dfe24922/proof-atlas/evidence/liu-split-prime-fibre/LiuDefiniteFibre.lean#L77","label":"LiuDefiniteFibre — Bessel-factorized fibre"},{"href":"https://github.com/hypatiaa/arithmetic-fourier-rh/blob/68065f9caefc22e882b8b3b88b074967dfe24922/proof-atlas/evidence/liu-split-prime-fibre/LiuMiddleBlock.lean#L135-L166","label":"LiuMiddleBlock — integral block and inverse"},{"href":"https://github.com/hypatiaa/arithmetic-fourier-rh/blob/68065f9caefc22e882b8b3b88b074967dfe24922/proof-atlas/evidence/liu-split-prime-fibre/LiuGluedLevi.lean#L46","label":"LiuGluedLevi — glued covector congruence"},{"href":"https://github.com/hypatiaa/arithmetic-fourier-rh/blob/68065f9caefc22e882b8b3b88b074967dfe24922/proof-atlas/evidence/liu-split-prime-fibre/README.md","label":"Evidence report and replay logs"}],"remaining":"Open in Liu’s actual adelic model are the degree-one split completion, the closed discrete rational diagonal, the J_H comparison for the actual class representatives, and the normalized charts and cutoffs in equation (35). The measured Poincaré identification and later moment estimates also remain open.","title":"Lean evidence · Proposition 9.1 and equation (35)","verified":"The top-covector estimate fixes the marked column from explicit signed-chart, height, scale, and integrality inputs. Lean proves odd-prime principal matrix torsion-freeness, the integral middle-block and glued-covector calculations, and a same-image fibre cutoff mass ≤ 1, including infinite fibres, from a J_H comparison for distinct representatives, the marked stabilizer condition, and Bessel factorization. The recorded replays use standard axioms only."},"formula":"span ≥ (1 − 4/b²) D ,   ‖σΘ_1 P_g φ‖² ≤ e^{A − mR + L}   ⇒   Cov(y) ≤ n(A − mR + L)","full_weight":"Requires Prop 9.3 sharp second-moment flatness 1 + O(b⁻²) from Part II orbital integrals (pp. 65–183) and Prop 9.4 packet multiplicity via Harris–Labesse [33]. Earlier finite checks cover Prop 9.3, §20.3.2, and Part II (4/4).","highlight":true,"id":"mp_4_upper","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/mp_4_upper","kind":"minimal","label":"Upper Covolume Bound","layout2d":{"full":[3.0,0.3],"highlights":[3.0,0.2]},"ref":"Liu Prop 5.1, Prop 9.3, Prop 9.4 (pp. 30, 65–183)","sources":["LIU_READ_v0_1_20261201/SYNTHESIS.md §3, §4 (C9)","ALPOGE_SQRT_SUPPLY_v0_1_2_20261201/NOTE.md §4b"],"status":"Partial. Abstract marked-column and orbit-fibre lemmas replayed in Lean. Upper-covolume witness open.","step":4,"summary":"Adelic theta lifts produce at least n ≥ (1 − 4/b²)D linearly independent vectors whose archimedean norms shrink exponentially by mR. Multiplying those n short vectors bounds the sublattice covolume Cov(y) from above by n(A − mR + L).","xyz":[-0.4,0.6,0.05]},{"badge":"checked","elegance_note":"Target C1: if completion vectors in Prop 5.2 can be made integral for the trivial twist, the entire ξ_κ twist and Selmer machinery drops out.","formula":"Part IV (ξ_κ, Selmer)  →  §§38.1, 38.3 nonvanishing  →  Prop 28.2  →  §45","full_weight":"While the ordering DAG is Lean-verified acyclic, the underlying Part IV cocycle bounds (§§24.1–24.3), Prop 32.1, and BLGGT/Caraiani crystallinity remain unverified.","highlight":true,"id":"mp_5_order","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/mp_5_order","kind":"minimal","label":"Acyclic Twist Selection","layout2d":{"full":[4.0,-0.3],"highlights":[4.0,-0.2]},"ref":"Liu Prop 28.2 ↔ §38 (pp. 304, 438–452) · PR #1","sources":["LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md §3","LIU_READ_v0_1_20261201/SYNTHESIS.md §4 (C1), §5"],"status":"Encoded DAG Lean-checked (PR #1); object existence separate","step":5,"summary":"Part IV introduces auxiliary twists ξ_κ while §38 uses Part IV nonvanishing inputs, raising a potential circularity flag. Formalizing the parameter and proposition dependency graph in Lean confirms the ordering is strictly acyclic.","xyz":[0.4,-0.35,-0.4]},{"badge":"partial","elegance_note":"The product-formula + Hadamard–Fischer + mixed-Gram determinant step in §45 is already tight; C1 (trivial twist) and C9 (constant-fraction completion) ask how much slack Prop 5.2 actually has.","formula":"∑_v log|det(Y)|_v = 0   ⇒   D(A − 3L) ≤ Cov(y) + 2 D I_0","full_weight":"Depends on §41 & Prop 39.1 single-lift injectivity (read-only), Prop 43.1 terminal period (40/40 checked), Lemma 42.1 (200/200 exact trials), and Prop 44.3 height bounds.","highlight":true,"id":"mp_6_lower","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/mp_6_lower","kind":"minimal","label":"Product-Formula Floor","layout2d":{"full":[5.0,0.25],"highlights":[5.0,0.18]},"ref":"Liu Prop 5.2, Prop 23.1, §45 (pp. 31, 266–268, 545–546)","sources":["LIU_READ_v0_1_20261201/SYNTHESIS.md §3","LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md §3"],"status":"Partial (§39/41 10/10, §40/43.4 10/10, Prop 44.3 5/5; Lean lower-bound witness open)","step":6,"summary":"Completing the n theta-lift vectors to a full D-dimensional basis with at most 4D/b² integral vectors lets the global adelic product formula bound the determinant from below. This supplies the rigid floor D(A − 3L) ≤ Cov(y) + 2 D I_0 without any zero-free hypothesis.","xyz":[1.2,0.45,0.35]},{"badge":"checked","elegance_note":"Direct Multiplicity Supply target: any short, RH-independent construction that puts R into m ≥ √x copies inside a product-formula-bounded lattice inherits this 4-line endgame immediately.","formula":"D(A − 3L) ≤ n(A − mR + L) + 2 D I_0  ⇒  mR ≤ 8L + 4I_0  ⇒  R ≤ B^6 / m","full_weight":"The algebraic cancellation itself is 4 lines; all 603 pages exist only to construct the n vectors (Prop 5.1) and verify the completed basis (Prop 5.2) feeding these two inequalities.","highlight":true,"id":"mp_7_cancel","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/mp_7_cancel","kind":"minimal","label":"Four-Line Cancellation","layout2d":{"full":[6.0,0.0],"highlights":[6.0,-0.05]},"ref":"Liu Prop 5.3, Prop 47.1 (pp. 23, 31)","sources":["ALPOGE_SQRT_SUPPLY_v0_1_2_20261201/NOTE.md §4, §4b","RH_LIU_SERNAU_ASSEMBLY_v0_2_20261202/PartVIClosure.lean","BAI_YING_LIU_2611_38136_LEAN_20261201/CovolumeCancellation.lean"],"status":"Lean-verified algebra (CovolumeCancellation.lean / PartVIClosure.lean, conditional on upper+lower inputs)","step":7,"summary":"Combining the upper covolume bound with the product-formula floor cancels the giant main scale A in four elementary lines (since n ≤ D and A + L ≥ 0). Dividing mR ≤ 8L + 4I_0 ≤ f a B^5 by m ≥ √x immediately yields R ≲ B^6 / m = x^{-1/2 + 6ε}.","xyz":[2.0,0.15,-0.1]},{"badge":"open","elegance_note":"Immediate next audits: §41/Prop 39.1 and Prop 36.1 in parallel; concrete simplification tests: small-m (m ≈ B^7), C1 trivial-twist integrality, and C9 constant-fraction completion.","evidence":{"diagnostic":"The fvlt-fourier v0.11.0 Prop5_2TupleInspector checks supplied, ordered finite coordinates for the §44.1 weighted Gram, return-map, and kernel identities. Liu’s actual Proposition 5.2 tuple Y is existential and its coordinate matrices were unavailable in the fit audit. Each inspector axis is capped at 8, and entries must lie in ℚ(i). Liu’s asymptotic ranks and coefficient fields exceed this scope. The supplied example is synthetic. Provenance and fit audit: Stack Bus #2500; integration record: #2501.","links":[{"href":"evidence/liu-tier-a-b/REPORT.md","label":"Unified Tier A and Tier B replay report"},{"href":"evidence/liu-tier-a-b/NUCLEUS_TIER_A_REPLAY.txt","label":"Tier A kernel and axiom audit"},{"href":"evidence/liu-tier-a-b/UNIFIED_26MOD_TIER_B_CHECK.txt","label":"Tier B kernel and axiom audit"},{"href":"evidence/liu-tier-a-b/SHA256SUMS.txt","label":"Unified replay checksum manifest"},{"href":"evidence/fvlt-fourier-v0.11.0/prop5_2_tuple_inspector.py","label":"Prop5_2TupleInspector v0.11.0 source"}],"open_inputs":["Construct the concrete cuspform family U_g(S) = P_g(S), prove Liu’s Proposition 21.1 local integral conditions, and obtain the unscaled norm lower bound b_p ≥ exp(x^ε).","Establish the actual RT1 local norm tests and period-coordinate identity, with the mixed Gram product formula evaluated on the shared completed tuple.","Prove the concrete automorphic (GC1) and the operator estimate ‖V_i − I‖ ≤ 1/2 for the actual single-lift maps.","Supply the concrete marked Petersson datum with the actual arithmetic-progression remainders for all y ≥ X₀ in the required prime class. This is the eventual witness in PartsIItoVAsymptoticObligation 18480 9239."],"remaining":"The replayed mechanisms take the following concrete inputs as hypotheses or leave them to the global witness.","title":"Unified Lean replay and open Parts II–V inputs","verified":"Lean 4.35.0 kernel replay passed for 26 modules. Tier A accounts for 25 modules and 35 audited declarations, with matching Nucleus and Membrane logs. LiuTierBMechanisms adds six audited declarations covering the abstract colength, clearing, RT1 ratio, first-arrow, GC2, and Gram separation implications. The audit records standard axioms only, zero sorry, and zero RH or GRH assumptions."},"formula":"PartsIItoVAsymptoticObligation 18480 9239 ⇒ RiemannHypothesis","full_weight":"Round-2 audited §40/43.4 & FLAG-B-02 (10/10, FLAG-D-01 p. 527 minor), Prop 21.1/§22.1/Part II (14/14), and Prop 44.3 b_short = 2 x1^2 b^2 (5/5). External black boxes (BLGGT l=2, Harris–Labesse [33], Yamana) remain external.","highlight":true,"id":"mp_8_frontier","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/mp_8_frontier","kind":"minimal","label":"Audit & Elegance Frontier","layout2d":{"full":[7.0,0.0],"highlights":[7.0,0.0]},"ref":"Unified Tier A and Tier B replay · Stack Bus #2500–2501","sources":["LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md §5, §6, §8","LIU_VISION_DEEP_AUDIT_v0_1_20261202/SUMMARY.md","LIU_VISION_ROUND2_AUDIT_AND_ELEGANCE_v0_1_20261202/SUMMARY.md","RH_LIU_TIER_A_B_UNIFIED_REPLAY_v0_1_20261203","fvlt_fourier_mcp_v0_11_0_20261203"],"status":"Open. Unified Lean replay passed. Four concrete Parts II–V inputs remain.","step":8,"summary":"Part VI is closed in Lean. The unified replay covers 26 modules and 41 audited declarations. The canonical RH implication still requires PartsIItoVAsymptoticObligation 18480 9239. The inspector lists the four open inputs to that witness.","xyz":[2.8,-0.1,0.25]},{"badge":"partial","elegance_note":"Condensed in Liu to one fixed modulus q_0 = 18480 and one-sided Mellin positivity (mp_1_target).","formula":"gapA ≤ x^{Cε}·bracket (∀ u ∈ A0)  ⇒  GmA ≤ x^{1/2+(C+3)ε} + SigA ,  m ≤ x^{1/2+ε/2}","full_weight":"Zero hits for ch_core, mollM_norm_le, or character boxes in Liu's 603-page paper; Sernau/Liu bypasses character-box averaging completely.","highlight":false,"id":"alp_chcore","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/alp_chcore","kind":"alpoge_heavy","label":"ch_core & Subgroup A0","layout2d":{"full":[0.55,-1.35],"highlights":[1.0,-1.0]},"ref":"Alpöge · ChCore.lean:343, ExplicitFormulaErrorOfHostConditions.lean:144","sources":["ALPOGE_SQRT_SUPPLY_v0_1_2_20261201/NOTE.md §1, §3, §4"],"status":"Lean statement read","summary":"Alpöge's character-averaging engine over subgroup A0, consuming per-unit bounds from ch_top and controlling the retained SigA error via EAtH. Shares the same m ≤ x^{1/2+ε/2} amplification ceiling.","xyz":[-2.1,-1.25,0.35]},{"badge":"partial","elegance_note":"Eliminated when moving from a lattice family per unit to Liu's single completed lattice basis.","formula":"Ga ≤ Main + log #W(u_0) + K0 + mean Lo + convex_err","full_weight":"Requires tracking rank-gap losses (MeanBoundSecondForm) and finite family cardinalities across every unit u_0.","highlight":false,"id":"alp_entropy","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/alp_entropy","kind":"alpoge_heavy","label":"Family Entropy log #W","layout2d":{"full":[1.65,-1.35],"highlights":[2.0,-1.0]},"ref":"Alpöge · MeanBoundSecondForm.lean:151, LevelOfCongruence.lean:113","sources":["ALPOGE_SQRT_SUPPLY_v0_1_2_20261201/NOTE.md §1, §2"],"status":"Lean glue read","summary":"Averaging over the finite lattice family W(u_0) incurs an explicit family-entropy cost log #W(u_0) plus convex corrections in Ga_bound5. This cost must remain sub-polynomial relative to the prime gain.","xyz":[-1.35,-1.4,-0.15]},{"badge":"partial","elegance_note":"Sernau/Liu eliminates the finite lattice family W(u_0) entirely, using one lattice covolume bound (Prop 5.1) instead of a per-unit family.","formula":"FrameF Fm CH  ⇒  SlopeIneq: mean_slope − log #W − convex_err ≤ μ_CC","full_weight":"Lives inside a 1.2M-declaration Lean formalization with automorphic varieties, Wilson/Dieudonné, and Harder–Narasimhan slope machinery.","highlight":false,"id":"alp_framef","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/alp_framef","kind":"alpoge_heavy","label":"FrameF (S1)","layout2d":{"full":[2.7,-1.35],"highlights":[3.0,-1.0]},"ref":"Alpöge · LossesSmallShares.lean:99, :207 (S1 supply)","sources":["ALPOGE_SQRT_SUPPLY_v0_1_2_20261201/NOTE.md §2, §3"],"status":"Lean statement read (1.2M decls corpus)","summary":"Alpöge's first heavy supply input (S1): a slope inequality over a finite family W(u_0) of lattices per unit u_0. data_SlopeIneq merely transports FrameF into Ga_bound5.","xyz":[-0.6,-1.45,-0.45]},{"badge":"open","elegance_note":"Highlights the structural divergence: Alpöge needs HN polygons over families, whereas Liu only needs one determinant floor.","formula":"Harder–Narasimhan polygon mean slope  ⊢?  FrameF Fm CH","full_weight":"Zero hits for Harder–Narasimhan in Liu's 603-page manuscript; Liu replaces HN polygons with direct Hadamard–Fischer + product-formula determinant bounds.","highlight":false,"id":"alp_hn","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/alp_hn","kind":"alpoge_heavy","label":"HN slope_inequality_mean","layout2d":{"full":[3.8,-1.45],"highlights":[3.5,-1.6]},"ref":"Alpöge · FrameHeightOfDualSlope.lean:421","sources":["ALPOGE_SQRT_SUPPLY_v0_1_2_20261201/NOTE.md §3 (Open)"],"status":"Open (candidate link to FrameF not yet traced)","summary":"Harder–Narasimhan mean slope theorem used in FrameHeightOfDualSlope.lean:421; it is the leading candidate for proving FrameF (S1), though the exact trace from HN to FrameF remains open.","xyz":[0.2,-1.75,-0.6]},{"badge":"partial","elegance_note":"Replaced in Sernau/Liu by Prop 5.2 (product-formula floor on one completed basis) plus Prop 5.3 cancellation.","formula":"LinkDIV Fm Cabs CH  ⇒  μ_CC + h − Fo ≤ Main + errors","full_weight":"Requires automorphic definite-side constructions, evaluation grids, and Count5/SlopesMF/SlopesNF glue across LevelOfCongruence.lean.","highlight":false,"id":"alp_linkdiv","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/alp_linkdiv","kind":"alpoge_heavy","label":"LinkDIV (S2)","layout2d":{"full":[4.9,-1.35],"highlights":[5.0,-1.0]},"ref":"Alpöge · QuadraticLogDerivCongr.lean:580 (S2 supply)","sources":["ALPOGE_SQRT_SUPPLY_v0_1_2_20261201/NOTE.md §2, §3, §4"],"status":"Lean route traced","summary":"Alpöge's second heavy supply input (S2): bounds the canonical lattice slope μ_CC from above by the arithmetic main term. Together with FrameF (S1), this feeds Ga_bound5.","xyz":[1.0,-1.35,0.35]},{"badge":"elegance","elegance_note":"Together with C9, C1 is one of the two shape-changing simplifications identified across all 603 pages.","formula":"Integral completion vectors at ξ_κ = 1  ⇒  Part IV Selmer & twist machinery drops out","full_weight":"Part IV's cocycle bounds, Prop 32.1, BLGGT/Caraiani, and Appendices C–E exist largely to clear denominators caused by non-trivial twists.","highlight":false,"id":"el_c1","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/el_c1","kind":"elegance","label":"C1 Trivial-Twist Obstruction","layout2d":{"full":[5.9,-1.2],"highlights":[5.5,2.3]},"ref":"SYNTHESIS.md §4 (C1), §6 · Reader B4","sources":["LIU_READ_v0_1_20261201/SYNTHESIS.md §4 (C1), §6","LIU_VISION_ROUND2_AUDIT_AND_ELEGANCE_v0_1_20261202/WS_F_ELEGANCE_C9_PROP44_3_STUDY.md"],"status":"Blocked as naively stated (WS-F: xi_kappa = 1 drops -DA in Prop 44.2)","summary":"Setting xi_kappa = 1 sets j_Z = 0, removing -D A from Prop 44.2 and leaving +n A uncancelled (mR \u003c= A + L + 2 I_0). Replacing Part IV requires pre-normalizing Theta_1 by e^{-A/(2D)} while preserving kappa-integrality.","xyz":[1.75,-1.25,-0.75]},{"badge":"elegance","elegance_note":"Directly attacks the ~115-page Part II bottleneck and one of the three major external black boxes.","formula":"Can Prop 5.2 tolerate n ≥ c·D (constant fraction) instead of (1 − 4/b²) D?","full_weight":"Currently Part II's entire precision (1 + O(b⁻²)) exists solely because Prop 5.2 absorbs only O(D/b²) completing vectors.","highlight":false,"id":"el_c9","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/el_c9","kind":"elegance","label":"C9 Large Sieve Replacement","layout2d":{"full":[5.8,1.7],"highlights":[3.5,2.3]},"ref":"SYNTHESIS.md §4 (C9), §6 · Reader B2","sources":["LIU_READ_v0_1_20261201/SYNTHESIS.md §4 (C9), §6","LIU_VISION_ROUND2_AUDIT_AND_ELEGANCE_v0_1_20261202/WS_F_ELEGANCE_C9_PROP44_3_STUDY.md"],"status":"Quantitatively blocked under Prop 44.3 b_short = 2 x1^2 b^2 (WS-F)","summary":"WS-F proved naive constant-fraction C9 (n = c D) FAILS because b_short = 2 x1^2 b^2 is quadratic in b (from b_0 = floor(b) inside M_0, p. 539 & H ~ x^(16+theta) b), dwarfing A_min ~ x^16.5 b. Tightening b_0 -> x^38 cuts b_short to linear ~ x^65 b (relaxing Part II flatness from b^-2 to polynomial x^-48.5), still blocking constant-fraction C9.","xyz":[1.55,1.85,0.3]},{"badge":"elegance","elegance_note":"Strictly excludes RH-equivalents (Riesz, V-cancellation, Franel, B1–B6); only an RH-independent supply of the degree/covolume bound counts as progress.","formula":"Short RH-independent lattice putting R into m ≥ √x copies under product formula","full_weight":"Our tested signed routes (Farey offsets, prime switches, quotient blocks, scalar rung/clock) stalled on character averages or lack a degree bound.","highlight":false,"id":"el_direct","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/el_direct","kind":"elegance","label":"Direct Multiplicity Supply","layout2d":{"full":[7.1,1.0],"highlights":[7.0,1.1]},"ref":"ALPOGE_SQRT_SUPPLY_v0_1_2_20261201/NOTE.md §5","sources":["ALPOGE_SQRT_SUPPLY_v0_1_2_20261201/NOTE.md §5"],"status":"Elegance Target (Open Research Horizon)","summary":"Long-horizon elegance target: construct a direct, elementary arithmetic lattice (avoiding 603 pp. of Shimura/theta machinery and 1.2M Lean decls) where R enters m ≈ √x times inside a quantity bounded by the product formula or a slope inequality.","xyz":[2.75,0.85,0.7]},{"badge":"elegance","elegance_note":"Keeps the full RH-independent mechanism visible without drowning in auxiliary-prime N and gluing optimizations.","formula":"m = x^θ (or m ≈ B^7)  ⇒  Re s > 1 − θ + O(ε)  (five m² ceilings trivially slack)","full_weight":"Any working instance at a tiny power of x is already beyond current analytic number theory, making small-m the cleanest falsification and simplification testbed.","highlight":false,"id":"el_small_m","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/el_small_m","kind":"elegance","label":"Small-m Diagnostic Strip","layout2d":{"full":[6.5,1.1],"highlights":[1.5,1.7]},"ref":"WRITEUP.md §2, §8 · SYNTHESIS.md §2, §6","sources":["LIU_READ_v0_1_20261201/SYNTHESIS.md §2, §6","LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md title, §2"],"status":"Elegance / Audit Probe","summary":"Because any fixed power m = x^θ already yields a new zero-free half-plane Re s > 1 − θ, auditing the smallest nontrivial multiplicity (m ≈ B^7) strips away all √x ceiling estimates and isolates the pure amplification + determinant engine.","xyz":[2.25,1.2,-0.65]},{"badge":"external","elegance_note":"Target C1 asks whether integral trivial-twist completion vectors bypass the Selmer/BLGGT machinery altogether.","formula":"Automorphic → Galois reps + crystallinity at ℓ = 2 → Selmer length bound","full_weight":"Paired with Greenberg–Wiles [25] and Bloch–Kato [15] inside Part IV's twist and clearing-height apparatus.","highlight":false,"id":"ext_blggt","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/ext_blggt","kind":"external","label":"BLGGT ℓ=2 / Caraiani / Labesse","layout2d":{"full":[4.9,-0.6],"highlights":[4.0,1.7]},"ref":"Liu Part IV §28 · Citations [11], [19], [10], [40], [15], [25]","sources":["LIU_READ_v0_1_20261201/SYNTHESIS.md §3","LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md §5","LIU_VISION_DEEP_AUDIT_v0_1_20261202/WS_C_PART4_APPCE_EXT_AUDIT.md"],"status":"External black box (WS-C verified exact invocation [11, Thm 2.1.1] & [14] prismatic match)","summary":"Deep published theorems in modularity, local-global compatibility, and crystallinity (including ell=2) imported in Part IV. WS-C cross-checked all 78 bibliography refs: [11, Thm 2.1.1] is invoked only for Galois attachment & unramified crystallinity (not Thm 4.5.1 modularity lifting), and App. D.2 uses Bhatt-Scholze prismatic F-crystals [14].","xyz":[0.95,-0.95,-1.35]},{"badge":"external","elegance_note":"Target C9: if Prop 5.2 accepts a constant-fraction completion, Prop 9.4 and Harris–Labesse may drop out of the span step.","formula":"D ≤ |G| · 𝔅 · mass  (packet multiplicity excluding vanishing Bessel periods)","full_weight":"The twisted-trace stabilization condition is independent of RH and reportedly settled by Mœglin–Waldspurger [51], though neither paper was verified here.","highlight":false,"id":"ext_harris","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/ext_harris","kind":"external","label":"Harris–Labesse [33]","layout2d":{"full":[2.2,1.85],"highlights":[3.0,1.7]},"ref":"Liu Prop 9.4 · Citations [33], [51] Mœglin–Waldspurger","sources":["LIU_READ_v0_1_20261201/SYNTHESIS.md §3, §4 (C9)","LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md §4, §5","LIU_VISION_DEEP_AUDIT_v0_1_20261202/WS_C_PART4_APPCE_EXT_AUDIT.md"],"status":"External black box (WS_C_F01 pp. 71–73 citation hygiene gap for [33] vs [40])","summary":"Supplies packet-multiplicity upper bounds via base change so non-degenerate forms dominate Prop 9.4. WS-C flagged WS_C_F01 (pp. 71–73): [33] is invoked conditionally without citing [40]/Ngo at the point of use to discharge its Fundamental Lemma assumption.","xyz":[-0.95,2.05,0.6]},{"badge":"external","elegance_note":"Targets C4 & C7: direct local Hecke computation (already done at z = 1) and a clean unitary Rallis reference could replace bulk derivations.","formula":"Siegel–Weil [75] + Yamana [77] Rallis inner product + Gan–Qiu–Takeda [28]","full_weight":"Underpins Props 30.1, 34.1, and 36.1; Prop 30.1 local factors passed 4/4 symbolic checks, while global Yamana/Rallis theorems are accepted as black boxes.","highlight":false,"id":"ext_yamana","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/ext_yamana","kind":"external","label":"Siegel–Weil & Yamana","layout2d":{"full":[4.1,1.85],"highlights":[4.5,1.7]},"ref":"Liu Props 30.1, 34.1, 36.1 · Citations [75], [77], [28], [59]","sources":["LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md §5","LIU_READ_v0_1_20261201/SYNTHESIS.md §3, §4 (C4, C7)"],"status":"External black box (not verified here)","summary":"Convergent-range Siegel–Weil, Yamana regularized Rallis inner-product formulas, and theta-correspondence local/global theorems (Gan–Qiu–Takeda, Paul) powering Part V's lift nonvanishing.","xyz":[0.7,2.15,-0.25]},{"badge":"checked","elegance_note":"Only the cost of the mechanism—never the exponent 1/2—can be improved; at small m = x^θ, all five ceilings are trivially slack.","formula":"m² ≲ x B²  at  (1) aux prime N, (2) crystalline, (3) numerator, (4) J_ℓ, (5) gluing","full_weight":"Every ceiling stems from the normalization a = x b; Hardy's theorem independently confirms no argument can push m past x^{1/2 + O(ε)}.","highlight":false,"id":"liu_ceilings","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/liu_ceilings","kind":"liu_heavy","label":"Five m² ≲ x B² Ceilings","layout2d":{"full":[1.0,1.05],"highlights":[1.0,1.0]},"ref":"Liu pp. 33, 313, 444, 455, 535","sources":["LIU_READ_v0_1_20261201/SYNTHESIS.md §2","ALPOGE_SQRT_SUPPLY_v0_1_2_20261201/NOTE.md §4b"],"status":"Checked (All 5 sites reduce to a = xb)","summary":"Five distinct error budgets across Parts I, IV, and V independently cap the amplification multiplicity at m ≈ √x because auxiliary prime N and local denominators scale quadratically in m.","xyz":[-2.0,1.35,-0.5]},{"badge":"partial","elegance_note":"Targets C6 & C1: replacing Apps A–E.1 with published torsion bounds saves ~34 pages; trivial-twist integrality (C1) could drop most of Part IV.","formula":"Odd-cocycle bound + integral p-adic Hodge crystalline defect ≤ e_ℓ","full_weight":"Also contains delicate p = 2 / det Q ≢ 0 (mod p) appendix steps (pp. 555, 558–559). Appendices A–B.2 rebuild Breuil–Kisin / A_inf lattices unused by the main argument.","highlight":false,"id":"liu_hodge","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/liu_hodge","kind":"liu_heavy","label":"Prop 32.1 & Appendices C–E","layout2d":{"full":[3.85,-0.9],"highlights":[4.0,1.0]},"ref":"Liu Part IV §§24–32 & Appendices A–E (pp. 268–315, 551–603)","sources":["LIU_READ_v0_1_20261201/SYNTHESIS.md §3, §4 (C6), §5","LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md §6","LIU_VISION_DEEP_AUDIT_v0_1_20261202/WS_C_PART4_APPCE_EXT_AUDIT.md"],"status":"Deep-audited (10/10 WS-C script checks on Prop 32.1 & App. C–E; §§27.4, 29.1.2, 30 read-only)","summary":"Part IV Galois-cohomology bounds (Prop 32.1, odd cocycles §§24.1–24.3) and Appendices C–E integral p-adic Hodge theory. WS-C verified 10/10 script checks including ell=2 / p=2 edge cases (Bernoulli-Voronoi X_e, 2 n! wrap-around, E.3 ord_{3L_0}(4) = L_0), leaving §§27.4, 29.1.2, 30 read-only.","xyz":[0.45,-1.05,-0.95]},{"badge":"partial","elegance_note":"Strong quantitative injectivity of the first lift is also preserved in LIU_STRONG_STATEMENTS_RECORD S1–S11 for Landau problems.","formula":"Injectivity of single-lift map into the determinant basis (Y)","full_weight":"Flagged in WRITEUP.md §8 alongside Prop 36.1 as the highest-priority unchecked Part V input feeding the determinant step.","highlight":false,"id":"liu_inj","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/liu_inj","kind":"liu_heavy","label":"§41 & Prop 39.1 Injectivity","layout2d":{"full":[4.85,1.05],"highlights":[5.0,1.0]},"ref":"Liu Part V §41, Prop 39.1","sources":["LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md §6, §7, §8","LIU_VISION_DEEP_AUDIT_v0_1_20261202/WS_A_SEC39_41_AUDIT.md"],"status":"Deep-audited (10/10 WS-A checks, 32 PNGs; FLAG-A1 p. 460 typo resolved)","summary":"Establishes single-lift injectivity into the completed lattice basis (Y) before Prop 5.2. WS-A tested 10/10 matrix/Gaussian/rank identities across 32 PNGs: target identities hold; FLAG-A1 (p. 460) is a sign typo in U(m)-covariance prose that cancels cleanly.","xyz":[1.15,1.4,0.55]},{"badge":"partial","elegance_note":"Target C2 shrinks precision from b⁻⁴ to b⁻² via rank E ≥ (tr E)²/‖E‖²_HS; Target C9 could eliminate sharp Prop 9.3 altogether.","formula":"Second moment flatness = 1 + O(b^{-2})  ⇒  span ≥ (1 − 4/b²) D","full_weight":"Includes §§13–15 (92 finite checks on toy U_2(F_9), U_2(F_25)) plus unread geometric density arguments in §§14.4, 14.7, 15.2, 15.4.1.","highlight":false,"id":"liu_part2","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/liu_part2","kind":"liu_heavy","label":"Part II Orbital Integrals","layout2d":{"full":[2.7,1.05],"highlights":[3.0,1.0]},"ref":"Liu Part II §§9–16 · Prop 9.3 (pp. 65–183)","sources":["LIU_READ_v0_1_20261201/SYNTHESIS.md §3, §4 (C2, C9)","LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md §3, §6","LIU_VISION_ROUND2_AUDIT_AND_ELEGANCE_v0_1_20261202/WS_E_PART2_PROP21_22_AUDIT.md"],"status":"Deep-audited (Part II core 92/92 + Prop 9.3 17+21 + WS-E §§12–15, Prop 21.1, §22.1 14/14)","summary":"Over 115 pages of orbital-integral and second-moment asymptotics proving sharp flatness 1 + O(b⁻²) so that the theta-lift span misses at most 4D/b² dimensions.","xyz":[-0.55,1.45,0.45]},{"badge":"partial","elegance_note":"Targets C4 & C5: citing a uniform unitary-group Rallis inner-product formula and deduplicating the theta-kernel lemma saves ~51 pages.","formula":"Rallis-type exchange scalar ∝ ∏ |L^S(k, ν)|²","full_weight":"One of the two largest unchecked Part V inputs alongside §41/Prop 39.1; includes repeated theta-kernel height/decay lemmas (§§33.1.3, 34.3.1, 36.1.1).","highlight":false,"id":"liu_prop36","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/liu_prop36","kind":"liu_heavy","label":"Prop 36.1 Period Exchange","layout2d":{"full":[3.75,1.05],"highlights":[4.5,1.0]},"ref":"Liu Part V Prop 36.1 (~45 pp.)","sources":["LIU_READ_v0_1_20261201/SYNTHESIS.md §3, §4 (C4, C5)","LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md §6","LIU_VISION_DEEP_AUDIT_v0_1_20261202/WS_B_SEC36_AUDIT.md","LIU_VISION_ROUND2_AUDIT_AND_ELEGANCE_v0_1_20261202/WS_D_FLAGB02_SEC40_43_AUDIT.md"],"status":"Deep-audited (FLAG-B-02 & FLAG-B-01 resolved as expositional omissions by WS-D; p. 427 transposed shape)","summary":"45-page global period-exchange calculation relating theta inner products to L-values away from S. WS-B verified Gauss sums/unfolding (12/15), and Round-2 WS-D (10/10) resolved FLAG-B-02 (pp. 423–424 Theta_small carries (gamma^-1 upsilon^N, upsilon^b), exact under gamma(det g)) and FLAG-B-01 (pp. 396–399 local sign typo; +2 mu_tau holds to 2.19e-15).","xyz":[0.35,1.55,-0.35]},{"badge":"open","elegance_note":"Zero RH-equivalents are treated as progress ('Being equivalent isn't enough; it has to be an argument independent of RH' — saphir).","formula":"∀ s : ℂ, ζ(s) = 0 ∧ 0 \u003c Re s \u003c 1  ⇒  Re s = 1/2","full_weight":"In Proof Atlas, Alpöge's Main.lean closes riemannHypothesis via allChi, while FVLT maps conditional RH-equivalences (Routes B1–B6). Here only RH-independent supply steps are tracked.","highlight":false,"id":"target_rh","key":"mp:1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e/target_rh","kind":"target","label":"RH (Riemann Hypothesis)","layout2d":{"full":[-0.95,0.0],"highlights":[0.0,-0.9]},"ref":"Mathlib · RiemannZeta.lean:185 (Target proposition)","sources":["ALPOGE_SQRT_SUPPLY_v0_1_2_20261201/NOTE.md §5","LIU_VERIFICATION_WRITEUP_v0_1_20261201/WRITEUP.md Rule"],"status":"Target (Candidate walkthrough ONLY — NOT proved here)","summary":"Shared mathematical target. Both Alpöge's Lean formalization and Liu's written proof aim to establish RH via zero-freeness on Re s > 1/2, without smuggling any RH-equivalent criterion.","xyz":[-3.55,0.1,0.1]}],"release":"20261203-v0.4","release_sha256":"1b3053b93732d03ade0074177ed2220e488ef78fa993d14a61ba4bcd5629162e","routes":[{"id":"route_minimal_spine","info":"The 8-stop human-readable core of Baiying Liu's arXiv:2611.38136v1: how prime savings R enter m ≈ √x times by p-adic divisibility, cancel the giant scale A between Prop 5.1 and Prop 5.2, and feed a one-sided Mellin criterion.","kind":"minimal","links":["Set multiplicity m ≈ √x from m vs m² budget","Insert R into m lifts via Lubin–Tate divisibility","Compress n ≥ (1 − 4/b²)D lift norms to e^{A − mR + L}","Verify twist & nonvanishing order is acyclic (Lean DAG)","Complete basis for global product-formula floor D(A − 3L)","Cancel A in 4 lines to get mR ≤ 8L + 4I_0 ⇒ R ≤ B^6/m","Map unchecked core sections, black boxes, and C1/C9 targets"],"steps":["mp_1_target","mp_2_balance","mp_3_padic","mp_4_upper","mp_5_order","mp_6_lower","mp_7_cancel","mp_8_frontier"],"title":"Minimal Proof Spine (8 steps)"},{"id":"route_condensation","info":"How Sernau [65] and Liu [arXiv:2611.38136v1] condense Alpöge's 1.2M-declaration character-box and Harder–Narasimhan family-slope machinery into one fixed modulus and one product-formula cancellation.","kind":"alpoge_heavy","links":["Candidate HN source for FrameF (S1) per-unit lattice family","Averaging over W(u_0) incurs family entropy log #W","S1 + S2 (LinkDIV) combine in Ga_bound5","Unit bounds pass through ch_core subgroup A0 averaging","Liu replaces ch_core character boxes with fixed q_0 = 18480","Liu replaces FrameF family W(u_0) with single Prop 5.1 covolume","Liu replaces LinkDIV (S2) with Prop 5.2 product-formula floor","Prop 5.3 cancels A to yield R ≤ B^6 / m","One-sided Mellin criterion targets RH without RH-equivalents"],"steps":["alp_hn","alp_framef","alp_entropy","alp_linkdiv","alp_chcore","mp_1_target","mp_4_upper","mp_6_lower","mp_7_cancel","target_rh"],"title":"Alpöge -> Sernau/Liu Condensation"},{"id":"route_elegance","info":"Where the 603-page calculation can become genuinely elegant: isolate the core at small m = x^θ, test C9 (crude large sieve) and C1 (trivial twist), and aim for a direct multiplicity supply.","kind":"elegance","links":["Probe core at m ≈ B^7 where all five m² ceilings are slack","C9: ask if Prop 5.2 tolerates c·D span (drops sharp Prop 9.3)","C1: ask if trivial-twist completion is integral (drops ξ_κ)","Seek a direct RH-independent construction putting R into m copies","Any direct supply inherits Prop 5.3's 4-line A-cancellation"],"steps":["mp_8_frontier","el_small_m","el_c9","el_c1","el_direct","mp_7_cancel"],"title":"Elegance & Simplification Targets"},{"id":"route_audit","info":"Honest verification map: separates Lean/script-checked components (~300 finite checks, Part VI, acyclic DAG) from read-only heavy sections (Part II, Prop 36.1, §41, Part IV) and unverified external black boxes.","kind":"liu_heavy","links":["Lean PR #1 confirms Prop 28.2 ↔ §38 choice order is acyclic","Part II orbital integrals: Prop 9.3 checked; §§14.4–15.2 unread","Part IV Prop 32.1, odd cocycles, & Appendices C–E read-only","Part V Prop 36.1 (~45 pp.) period exchange read-only","Part V §41 & Prop 39.1 single-lift injectivity read-only","External Galois crystallinity at ℓ = 2 (BLGGT / Caraiani)","External packet multiplicity (Harris–Labesse [33])","External Siegel–Weil / Yamana Rallis inner product","Complete open audit & elegance ledger"],"steps":["mp_3_padic","mp_5_order","liu_part2","liu_hodge","liu_prop36","liu_inj","ext_blggt","ext_harris","ext_yamana","mp_8_frontier"],"title":"Verification & Audit Frontier"}],"storage_state":"local_dryrun_staged_for_membrane_s6_store","subtitle":"Human-readable 8-step proof walkthrough · Unified Tier A and Tier B replay","title":"Minimal Proof Atlas · Liu (2611.38136v1)","receipt":{"utc":"2026-12-03T12:26:20.837801+00:00","storage_state":"local_dryrun_staged_for_membrane_s6_store","database":"s6_store","snapshotFile":"local_dryrun_snapshot.json","snapshotSha256":"dfc5c29bbae0288f697a4196c978dd875cc106918ffe939e02c6ac5bbe0c535e","nodeCount":26,"edgeCount":41,"routeCount":4}};</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const G = SNAPSHOT;
+const nodes = new Map(G.nodes.map(n => [n.id, n]));
+const routes = G.routes;
+const R = Object.fromEntries(routes.map(r => [r.title, r]));
+
+const colors = {
+  minimal: "#c4efa2",
+  liu_heavy: "#f2a68d",
+  alpoge_heavy: "#94b5ff",
+  elegance: "#ffd580",
+  external: "#c4a5ec",
+  target: "#e8eddf"
+};
+const kinds = {
+  minimal: "Minimal Spine",
+  liu_heavy: "Liu Heavy (603 pp.)",
+  alpoge_heavy: "Alpöge Heavy (1.2M decls)",
+  elegance: "Elegance Target",
+  external: "External Black Box",
+  target: "RH Target (Unproved)"
+};
+const shapes = {
+  minimal: "diamond",
+  liu_heavy: "square",
+  alpoge_heavy: "dot",
+  elegance: "goldring",
+  external: "dot",
+  target: "bull"
+};
+const edgeStyles = {
+  MP_DEPENDS: ["#c4efa2", []],
+  MP_SIMPLIFIES: ["#94b5ff", [6, 4]],
+  MP_CONTRASTS: ["#d9badf", [2, 4]],
+  MP_ELEGANCE_TARGET: ["#ffd580", [5, 4]],
+  MP_VERIFIED_BY: ["#80e0c0", []],
+  MP_BLACK_BOX: ["#ffb477", [6, 4]]
+};
+
+const cv = $("map"), pen = cv.getContext("2d"), stage = $("stage");
+let routeIndex = 0, step = 0, tab = "paths", playing = false, dir = 1, speed = 1, timer = 0, hover = null;
+let layoutMode = "layered"; // "layered" (2D) | "spatial" (3D)
+let scopeMode = "highlights"; // "highlights" | "full"
+let yaw = 0, pitch = 0, scale = 1, panX = 0, panY = 0, mode = "rotate";
+let targetYaw = 0, targetPitch = 0, targetPanX = 0, targetPanY = 0;
+let W = 1, H = 1, drawn = [], view = {}, frameCenterX = 0, frameCenterY = 0;
+let flightStart = 0, flightFrame = 0;
+const ptr = new Map();
+let moved = false, pressed = null, gesture = null;
+
+function layeredView() { return layoutMode === "layered"; }
+function horizontalScale() { return Math.min(1.42, Math.max(1, W / Math.max(1, H) * 0.78)); }
+
+function projection([x, y, z]) {
+  const sx = x * horizontalScale();
+  const a = sx * Math.cos(yaw) + z * Math.sin(yaw);
+  const c = -sx * Math.sin(yaw) + z * Math.cos(yaw);
+  const b = y * Math.cos(pitch) - c * Math.sin(pitch);
+  const d = y * Math.sin(pitch) + c * Math.cos(pitch);
+  return [a, b, d];
+}
+
+function marker(x, y, r, kind, col, isSelected) {
+  pen.beginPath();
+  if (kind === "minimal") {
+    pen.moveTo(x, y - r); pen.lineTo(x + r, y); pen.lineTo(x, y + r); pen.lineTo(x - r, y); pen.closePath();
+  } else if (kind === "liu_heavy") {
+    const s = r * 0.86;
+    pen.rect(x - s, y - s, 2 * s, 2 * s);
+  } else {
+    pen.arc(x, y, r, 0, Math.PI * 2);
+  }
+  if (kind === "elegance") {
+    pen.fillStyle = "#121814";
+    pen.fill();
+    pen.lineWidth = isSelected ? 2.4 : 1.9;
+    pen.strokeStyle = col;
+    pen.stroke();
+  } else {
+    pen.fillStyle = col;
+    pen.fill();
+    if (kind === "target") {
+      pen.lineWidth = 1.6;
+      pen.strokeStyle = "#747c74";
+      pen.stroke();
+    }
+  }
+}
+
+function resetCamera(animate = false) {
+  targetYaw = layeredView() ? 0 : -0.22;
+  targetPitch = layeredView() ? 0 : 0.24;
+  targetPanX = 0;
+  targetPanY = 0;
+  scale = 1;
+  if (!animate) {
+    yaw = targetYaw;
+    pitch = targetPitch;
+    panX = targetPanX;
+    panY = targetPanY;
+  }
+  draw();
+}
+
+function visibleNodesList() {
+  if (scopeMode === "full") return G.nodes;
+  const activeSet = new Set(routes[routeIndex].steps);
+  return G.nodes.filter(n => n.highlight || activeSet.has(n.id));
+}
+
+function nodeCoord(n, wide) {
+  if (layeredView()) {
+    const pt = scopeMode === "full" ? n.layout2d.full : n.layout2d.highlights;
+    const forward = pt[0] * 0.56;
+    const across = pt[1] * 0.58;
+    const depth = 0.04 * Math.sin(pt[0] * 0.7 + pt[1]);
+    return wide ? [forward, across, depth] : [across, forward * 0.9, depth];
+  }
+  return n.xyz;
+}
+
+function drawArrowHead(ax, ay, bx, by, col, alpha) {
+  const dx = bx - ax, dy = by - ay;
+  const len = Math.hypot(dx, dy);
+  if (len < 16) return;
+  const ux = dx / len, uy = dy / len;
+  const tx = bx - ux * 11, ty = by - uy * 11;
+  const px = -uy, py = ux;
+  pen.save();
+  pen.globalAlpha = alpha;
+  pen.fillStyle = col;
+  pen.beginPath();
+  pen.moveTo(tx, ty);
+  pen.lineTo(tx - ux * 7 + px * 3.4, ty - uy * 7 + py * 3.4);
+  pen.lineTo(tx - ux * 7 - px * 3.4, ty - uy * 7 - py * 3.4);
+  pen.closePath();
+  pen.fill();
+  pen.restore();
+}
+
+function draw() {
+  const box = cv.getBoundingClientRect();
+  W = Math.max(1, box.width);
+  H = Math.max(1, box.height);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+  }
+  pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+  pen.clearRect(0, 0, W, H);
+
+  const active = routes[routeIndex];
+  const cur = active.steps[step];
+  const activeIds = new Set(active.steps);
+  const activeStepPairs = new Set();
+  for (let i = 1; i < active.steps.length; i++) {
+    activeStepPairs.add(active.steps[i - 1] + "|" + active.steps[i]);
+    activeStepPairs.add(active.steps[i] + "|" + active.steps[i - 1]);
+  }
+
+  const layered = layeredView();
+  const wide = W >= 660;
+  const visNodes = visibleNodesList();
+  const visSet = new Set(visNodes.map(n => n.id));
+
+  $("mapEyebrow").textContent = (layered ? "2D Layered" : "3D Spatial") + " · " + (scopeMode === "full" ? "Full Theory (26 nodes)" : "Highlights · Minimal Spine");
+  $("mapTitle").textContent = active.title;
+  $("mapStats").textContent = visNodes.length + " of " + G.nodes.length + " nodes · " + G.edges.filter(e => visSet.has(e.src) && visSet.has(e.dst)).length + " typed edges · " + routes.length + " routes";
+  $("layoutHint").textContent = layered
+    ? (wide ? "Progression runs left to right · Fit resets view" : "Progression runs top to bottom · Fit resets view")
+    : "3D Spatial orbit active · Drag to rotate, Shift-drag to pan";
+
+  const titleHeight = $("mapTitle").parentElement.offsetHeight;
+  const headroom = Math.min(H * 0.36, Math.max(76, titleHeight + 24));
+  const roomX = Math.max(40, W - Math.min(120, W * 0.22));
+  const roomY = Math.max(40, H - headroom - 52);
+
+  const locations = new Map();
+  for (const n of visNodes) locations.set(n.id, nodeCoord(n, wide));
+
+  const projected = [...locations.values()].map(p => projection(p));
+  const xs = projected.map(p => p[0]);
+  const ys = projected.map(p => p[1]);
+  const left = Math.min(...xs), right = Math.max(...xs);
+  const top = Math.min(...ys), bottom = Math.max(...ys);
+  const k = scale * Math.min(roomX / Math.max(0.45, right - left), roomY / Math.max(0.45, bottom - top));
+  frameCenterX = W / 2;
+  frameCenterY = (H + headroom - 26) / 2;
+
+  const screen = p => {
+    const [a, b, z] = projection(p);
+    return [
+      frameCenterX + (a - (left + right) / 2) * k + panX,
+      frameCenterY + (b - (top + bottom) / 2) * k + panY,
+      z
+    ];
+  };
+  view = Object.fromEntries([...locations].map(([id, p]) => [id, screen(p)]));
+
+  if (!layered) {
+    pen.save();
+    pen.lineWidth = 0.7;
+    pen.strokeStyle = "#86a99522";
+    for (let t = -3.5; t <= 3.51; t += 0.5) {
+      const p1 = screen([-3.6, t * 0.6, -1.35]), q1 = screen([3.6, t * 0.6, -1.35]);
+      pen.beginPath(); pen.moveTo(p1[0], p1[1]); pen.lineTo(q1[0], q1[1]); pen.stroke();
+      const p2 = screen([t, -2.1, -1.35]), q2 = screen([t, 2.1, -1.35]);
+      pen.beginPath(); pen.moveTo(p2[0], p2[1]); pen.lineTo(q2[0], q2[1]); pen.stroke();
+    }
+    pen.restore();
+  }
+
+  const visEdges = G.edges
+    .filter(e => visSet.has(e.src) && visSet.has(e.dst))
+    .map(e => ({
+      ...e,
+      depth: ((view[e.src]?.[2] ?? 0) + (view[e.dst]?.[2] ?? 0)) / 2
+    }))
+    .sort((a, b) => a.depth - b.depth);
+
+  for (const e of visEdges) {
+    const a = view[e.src], b = view[e.dst];
+    if (!a || !b) continue;
+    const onRoute = activeIds.has(e.src) && activeIds.has(e.dst) && activeStepPairs.has(e.src + "|" + e.dst);
+    const touchesCur = e.src === cur || e.dst === cur || e.src === hover || e.dst === hover;
+    const lit = onRoute || touchesCur;
+    const [col, dash] = edgeStyles[e.kind] || ["#94b5ff", []];
+    pen.save();
+    pen.lineWidth = onRoute ? 2.3 : touchesCur ? 1.8 : 0.95;
+    pen.strokeStyle = col + (onRoute ? "eb" : touchesCur ? "cf" : scopeMode === "highlights" ? "7a" : "3d");
+    pen.setLineDash(dash);
+    pen.beginPath();
+    pen.moveTo(a[0], a[1]);
+    pen.lineTo(b[0], b[1]);
+    pen.stroke();
+    pen.restore();
+    if (lit || visNodes.length <= 12) {
+      drawArrowHead(a[0], a[1], b[0], b[1], col, onRoute ? 0.95 : touchesCur ? 0.85 : 0.55);
+    }
+  }
+
+  if (playing && active.steps[step + dir] && view[cur] && view[active.steps[step + dir]]) {
+    const a = view[cur], b = view[active.steps[step + dir]];
+    const f = Math.min(1, Math.max(0, (performance.now() - flightStart) * speed / 1250));
+    const px = a[0] + (b[0] - a[0]) * f, py = a[1] + (b[1] - a[1]) * f;
+    pen.save();
+    pen.fillStyle = "#ffffff";
+    pen.shadowBlur = 12;
+    pen.shadowColor = colors.minimal;
+    pen.beginPath();
+    pen.arc(px, py, 3.6, 0, Math.PI * 2);
+    pen.fill();
+    pen.restore();
+  }
+
+  drawn = [];
+  const orderedNodes = [...visNodes].sort((a, b) => (view[a.id]?.[2] ?? 0) - (view[b.id]?.[2] ?? 0));
+  for (const n of orderedNodes) {
+    const [x, y, z] = view[n.id];
+    const chosen = n.id === cur || n.id === hover;
+    const lit = activeIds.has(n.id) || n.highlight || scopeMode === "highlights";
+    const baseR = chosen ? 7.4 : n.highlight ? 6.0 : 4.6;
+    const depthScale = layered ? 1 : Math.max(0.82, Math.min(1.28, 1 + z * 0.14));
+    const r = baseR * depthScale;
+    const col = colors[n.kind] || "#c4efa2";
+    if (chosen || n.id === "mp_8_frontier" || n.id === "target_rh") {
+      const halo = pen.createRadialGradient(x, y, 1, x, y, 24);
+      halo.addColorStop(0, col + (chosen ? "55" : "2b"));
+      halo.addColorStop(1, col + "00");
+      pen.fillStyle = halo;
+      pen.fillRect(x - 24, y - 24, 48, 48);
+      if (chosen) {
+        pen.strokeStyle = col + "cc";
+        pen.lineWidth = 1.1;
+        pen.beginPath();
+        pen.arc(x, y, r + 4.5, 0, Math.PI * 2);
+        pen.stroke();
+      }
+    }
+    marker(x, y, r, n.kind, col + (lit || chosen ? "ff" : "70"), chosen);
+    drawn.push({ id: n.id, x, y, r });
+  }
+
+  const labelOrder = [
+    cur,
+    hover,
+    ...active.steps,
+    ...visNodes.filter(n => n.highlight).map(n => n.id),
+    ...visNodes.map(n => n.id)
+  ];
+  const blocks = [];
+  pen.font = "11px 'Segoe UI',system-ui,sans-serif";
+  for (const id of new Set(labelOrder)) {
+    if (!id || !view[id]) continue;
+    const n = nodes.get(id);
+    const [x, y] = view[id];
+    let txt = n.step ? `${n.step}. ${n.label}` : n.label;
+    const maxWidth = Math.min(200, W * 0.36);
+    if (pen.measureText(txt).width + 10 > maxWidth) {
+      while (pen.measureText(txt + "…").width + 10 > maxWidth && txt.length > 2) txt = txt.slice(0, -1);
+      txt += "…";
+    }
+    const w = pen.measureText(txt).width + 10;
+    const offsets = x > W * 0.62 ? [x - w - 9, x + 9] : [x + 9, x - w - 9];
+    let placed = false;
+    for (const dy of [-9, 10, -25, 25, -40, 40]) {
+      const py = y + dy;
+      for (const px of offsets) {
+        const rect = [px, py, w, 17];
+        if (
+          px < 4 || px + w > W - 4 ||
+          py < headroom - 8 || py + 17 > H - 24 ||
+          blocks.some(b => px < b[0] + b[2] + 3 && px + w + 3 > b[0] && py < b[1] + b[3] + 2 && py + 17 + 2 > b[1])
+        ) continue;
+        pen.fillStyle = n.id === cur ? "#162419eb" : "#0e1512dd";
+        pen.fillRect(px, py, w, 17);
+        if (n.id === cur) {
+          pen.strokeStyle = (colors[n.kind] || "#c4efa2") + "99";
+          pen.lineWidth = 1;
+          pen.strokeRect(px, py, w, 17);
+        }
+        pen.fillStyle = n.id === cur ? (colors[n.kind] || "#c4efa2") : (activeIds.has(id) || n.highlight ? "#e2ebe0" : "#b5c1b7");
+        pen.fillText(txt, px + 5, py + 12.5);
+        blocks.push(rect);
+        placed = true;
+        break;
+      }
+      if (placed) break;
+    }
+  }
+}
+
+function animateCameraToTarget() {
+  cancelAnimationFrame(flightFrame);
+  const startTime = performance.now();
+  const sYaw = yaw, sPitch = pitch, sPanX = panX, sPanY = panY;
+  const dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280;
+  function stepAnim(now) {
+    const t = dur === 0 ? 1 : Math.min(1, (now - startTime) / dur);
+    const ease = 1 - Math.pow(1 - t, 3);
+    yaw = sYaw + (targetYaw - sYaw) * ease;
+    pitch = sPitch + (targetPitch - sPitch) * ease;
+    panX = sPanX + (targetPanX - sPanX) * ease;
+    panY = sPanY + (targetPanY - sPanY) * ease;
+    draw();
+    if (t < 1) flightFrame = requestAnimationFrame(stepAnim);
+  }
+  flightFrame = requestAnimationFrame(stepAnim);
+}
+
+function clearTip() { hover = null; $("tip").hidden = true; }
+function nearest(x, y) {
+  let best = null, min = Infinity;
+  for (const q of drawn) {
+    const d = Math.hypot(q.x - x, q.y - y);
+    if (d <= Math.max(12, q.r + 5) && d <= min) { best = q.id; min = d; }
+  }
+  return best;
+}
+
+function tip(e) {
+  const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+  const id = nearest(x, y);
+  if (hover !== id) { hover = id; draw(); }
+  const el = $("tip");
+  if (!id) { el.hidden = true; return; }
+  const n = nodes.get(id);
+  el.replaceChildren();
+  const titleEl = document.createElement("strong");
+  titleEl.textContent = (n.step ? `Step ${n.step} · ` : "") + n.label;
+  const kindEl = document.createElement("small");
+  kindEl.textContent = `${kinds[n.kind]} · ${n.status}`;
+  kindEl.style.color = colors[n.kind];
+  const descEl = document.createElement("span");
+  descEl.textContent = n.summary.split(". ")[0] + ".";
+  el.append(titleEl, kindEl, descEl);
+  el.hidden = false;
+  el.style.left = Math.max(6, Math.min(x + 14, W - el.offsetWidth - 6)) + "px";
+  el.style.top = Math.max(6, Math.min(y + 12, H - el.offsetHeight - 6)) + "px";
+}
+
+function inspector() {
+  const r = routes[routeIndex];
+  const id = r.steps[step];
+  const n = nodes.get(id);
+
+  $("kind").textContent = kinds[n.kind] || n.kind;
+  $("kind").style.color = colors[n.kind] || "var(--our)";
+  const sb = $("statusBadge");
+  sb.textContent = n.status;
+  sb.className = "statusBadge " + (n.badge || "partial");
+
+  $("detailName").textContent = (n.step ? `Step ${n.step}: ` : "") + n.label;
+  $("ident").textContent = `${n.ref}  ·  ArcadeDB key: ${n.key}`;
+  $("formulaBox").textContent = n.formula;
+  $("detailText").textContent = n.summary;
+
+  const incoming = G.edges.filter(e => e.dst === id);
+  const outgoing = G.edges.filter(e => e.src === id);
+  $("inHeading").textContent = `Incoming edges (${incoming.length})`;
+  $("outHeading").textContent = `Outgoing edges (${outgoing.length})`;
+
+  const renderNeighbors = (container, list, isIncoming) => {
+    container.replaceChildren();
+    if (!list.length) {
+      const p = document.createElement("span");
+      p.style.cssText = "font:11px var(--mono);color:var(--muted)";
+      p.textContent = "None in this snapshot";
+      container.append(p);
+      return;
+    }
+    for (const e of list) {
+      const peerId = isIncoming ? e.src : e.dst;
+      const peer = nodes.get(peerId);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "neighborBtn";
+      btn.title = e.label;
+      const topLine = document.createTextNode((isIncoming ? "← " : "→ ") + (peer ? peer.label : peerId));
+      const sub = document.createElement("small");
+      sub.textContent = `${e.kind} · ${e.label}`;
+      btn.append(topLine, sub);
+      btn.onclick = () => selectNode(peerId);
+      container.append(btn);
+    }
+  };
+  renderNeighbors($("inNeighbors"), incoming, true);
+  renderNeighbors($("outNeighbors"), outgoing, false);
+
+  $("fullWeightText").textContent = n.full_weight;
+  $("sourcesText").textContent = "Sources: " + (n.sources || []).join(" · ");
+  $("eleganceText").textContent = n.elegance_note;
+
+  const evidence = n.evidence;
+  const evidenceDrawer = $("evidenceDrawer");
+  evidenceDrawer.hidden = !evidence;
+  evidenceDrawer.open = false;
+  if (evidence) {
+    $("evidenceTitle").textContent = evidence.title;
+    $("evidenceVerified").textContent = evidence.verified;
+    $("evidenceRemaining").textContent = evidence.remaining;
+    const openInputs = $("evidenceOpenInputs");
+    openInputs.hidden = !evidence.open_inputs?.length;
+    openInputs.replaceChildren();
+    for (const input of evidence.open_inputs || []) {
+      const item = document.createElement("li");
+      item.textContent = input;
+      openInputs.append(item);
+    }
+    const diagnostic = $("evidenceDiagnostic");
+    diagnostic.hidden = !evidence.diagnostic;
+    diagnostic.textContent = evidence.diagnostic || "";
+    const links = $("evidenceLinks");
+    links.replaceChildren();
+    for (const {label, href} of evidence.links) {
+      const local = /^evidence\/(liu-assembly-v0\.5|liu-tier-a-b|fvlt-fourier-v0\.11\.0)\/[A-Za-z][A-Za-z0-9_]*\.(lean|txt|md|py)$/.test(href);
+      const pinned = /^https:\/\/github\.com\/hypatiaa\/arithmetic-fourier-rh\/blob\/[0-9a-f]{40}\/proof-atlas\/evidence\/liu-split-prime-fibre\/[A-Za-z][A-Za-z0-9]*\.(lean|md)(#L\d+(-L\d+)?)?$/.test(href);
+      if (!local && !pinned) continue;
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.textContent = label;
+      link.href = href;
+      if (pinned) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      item.append(link);
+      links.append(item);
+    }
+  }
+
+  const sql =
+`-- Query vertex & bidirectional incident edges in ArcadeDB ${G.database}
+SELECT @rid, key, src, dst, kind, label
+FROM (
+  SELECT expand(bothE()) FROM MinimalProofNode
+  WHERE key = '${n.key}'
+)
+ORDER BY kind, src, dst;`;
+  $("sqlQuery").textContent = sql;
+  $("arcadeStateMeta").textContent = `${G.receipt.storage_state} · ${incoming.length} in / ${outgoing.length} out`;
+
+  $("pathNote").textContent = r.info;
+  $("relation").textContent = step < r.steps.length - 1
+    ? `Next → ${nodes.get(r.steps[step + 1]).label} · ${r.links[step]}`
+    : step > 0
+      ? `Previous ← ${nodes.get(r.steps[step - 1]).label} · ${r.links[step - 1]}`
+      : "";
+}
+
+function makeRow(label, kind, tail, sel, fn, number) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "row" + (sel ? " selected" : "");
+  if (sel) b.setAttribute("aria-current", "true");
+  if (number) {
+    const s = document.createElement("span");
+    s.className = "num";
+    s.textContent = number;
+    b.append(s);
+  }
+  const i = document.createElement("i");
+  i.className = shapes[kind] || "dot";
+  if (kind === "external") i.style.background = colors.external;
+  const t = document.createElement("span");
+  t.textContent = label;
+  b.append(i, t);
+  if (tail !== null && tail !== undefined) {
+    const sm = document.createElement("small");
+    sm.textContent = tail;
+    b.append(sm);
+  }
+  b.onclick = fn;
+  $("railList").append(b);
+}
+
+function renderRail() {
+  const l = $("railList"), oldScroll = l.scrollTop;
+  l.replaceChildren();
+  const addGroup = s => {
+    const g = document.createElement("div");
+    g.className = "group";
+    g.textContent = s;
+    l.append(g);
+  };
+  if (tab === "paths") {
+    addGroup("Walkable routes (4)");
+    routes.forEach((r, i) => {
+      makeRow(r.title, r.kind, r.steps.length, routeIndex === i, () => selectRoute(i));
+    });
+    addGroup("Minimal 8-step jump");
+    const spine = routes[0];
+    spine.steps.forEach((id, i) => {
+      const n = nodes.get(id);
+      makeRow(n.label, n.kind, null, routeIndex === 0 && i === step, () => focusNode(0, id), String(i + 1).padStart(2, "0"));
+    });
+  } else {
+    addGroup("Active route · " + routes[routeIndex].title);
+    routes[routeIndex].steps.forEach((id, i) => {
+      const n = nodes.get(id);
+      makeRow(n.label, n.kind, null, i === step, () => { halt(); go(i); }, String(i + 1).padStart(2, "0"));
+    });
+    const otherNodes = G.nodes.filter(n => !routes[routeIndex].steps.includes(n.id));
+    if (otherNodes.length) {
+      addGroup("All other vertices (" + otherNodes.length + ")");
+      otherNodes.forEach(n => {
+        makeRow(n.label, n.kind, null, false, () => selectNode(n.id));
+      });
+    }
+  }
+  l.scrollTop = oldScroll;
+  $("pathsTab").setAttribute("aria-pressed", String(tab === "paths"));
+  $("nodesTab").setAttribute("aria-pressed", String(tab === "nodes"));
+}
+
+function refresh() {
+  const r = routes[routeIndex];
+  $("layeredLayout").setAttribute("aria-pressed", String(layoutMode === "layered"));
+  $("spatialLayout").setAttribute("aria-pressed", String(layoutMode === "spatial"));
+  $("highlightsScope").setAttribute("aria-pressed", String(scopeMode === "highlights"));
+  $("fullScope").setAttribute("aria-pressed", String(scopeMode === "full"));
+  $("trackTitle").textContent = r.title;
+  $("position").textContent = (step + 1) + " / " + r.steps.length;
+  $("scrub").max = r.steps.length - 1;
+  $("scrub").value = step;
+  $("prev").disabled = step === 0;
+  $("next").disabled = step === r.steps.length - 1;
+  inspector();
+  renderRail();
+  draw();
+}
+
+function go(i) {
+  step = Math.max(0, Math.min(routes[routeIndex].steps.length - 1, i));
+  clearTip();
+  if (!layeredView()) {
+    const id = routes[routeIndex].steps[step];
+    const p = nodes.get(id).xyz;
+    targetYaw = Math.max(-0.65, Math.min(0.65, -p[0] * 0.14));
+    targetPitch = Math.max(-0.45, Math.min(0.55, 0.22 + p[1] * 0.08));
+    animateCameraToTarget();
+  }
+  refresh();
+}
+
+function selectRoute(i) {
+  const targetId = routes[i].steps[dir === 1 ? 0 : routes[i].steps.length - 1];
+  focusNode(i, targetId);
+}
+
+function focusNode(i, id) {
+  halt();
+  const changedRoute = routeIndex !== i;
+  routeIndex = i;
+  const n = nodes.get(id);
+  if (n && !n.highlight && scopeMode === "highlights") {
+    scopeMode = "full";
+  }
+  if (changedRoute) {
+    targetYaw = layeredView() ? 0 : -0.22;
+    targetPitch = layeredView() ? 0 : 0.24;
+    scale = 1;
+    targetPanX = 0;
+    targetPanY = 0;
+  }
+  const idx = routes[i].steps.indexOf(id);
+  go(idx >= 0 ? idx : 0);
+}
+
+function selectNode(id) {
+  const n = nodes.get(id);
+  if (!n) return;
+  if (!n.highlight && scopeMode === "highlights") scopeMode = "full";
+  if (routes[routeIndex].steps.includes(id)) {
+    focusNode(routeIndex, id);
+    return;
+  }
+  const ri = routes.findIndex(r => r.steps.includes(id));
+  focusNode(ri >= 0 ? ri : 0, id);
+}
+
+function halt() {
+  clearTimeout(timer);
+  cancelAnimationFrame(flightFrame);
+  playing = false;
+  $("play").textContent = "▶";
+  $("play").setAttribute("aria-label", "Play path");
+  draw();
+}
+
+function schedule() {
+  clearTimeout(timer);
+  flightStart = performance.now();
+  const animate = () => {
+    if (playing) {
+      draw();
+      flightFrame = requestAnimationFrame(animate);
+    }
+  };
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    flightFrame = requestAnimationFrame(animate);
+  }
+  timer = setTimeout(() => {
+    const target = step + dir;
+    if (target < 0 || target >= routes[routeIndex].steps.length) {
+      halt();
+      return;
+    }
+    go(target);
+    schedule();
+  }, 1250 / speed);
+}
+
+function play() {
+  if (playing) { halt(); return; }
+  const end = routes[routeIndex].steps.length - 1;
+  if (step === (dir === 1 ? end : 0)) go(dir === 1 ? 0 : end);
+  playing = true;
+  $("play").textContent = "Ⅱ";
+  $("play").setAttribute("aria-label", "Pause path");
+  refresh();
+  schedule();
+}
+
+$("pathsTab").onclick = () => { tab = "paths"; renderRail(); };
+$("nodesTab").onclick = () => { tab = "nodes"; renderRail(); };
+$("play").onclick = play;
+$("prev").onclick = () => { halt(); go(step - 1); };
+$("next").onclick = () => { halt(); go(step + 1); };
+$("scrub").oninput = e => { halt(); go(+e.target.value); };
+$("speed").onchange = e => { speed = +e.target.value; if (playing) schedule(); };
+$("reverse").onclick = () => {
+  dir = -dir;
+  $("reverse").setAttribute("aria-pressed", String(dir < 0));
+  if (playing) schedule();
+};
+
+$("layeredLayout").onclick = () => {
+  layoutMode = "layered";
+  clearTip();
+  resetCamera(true);
+  animateCameraToTarget();
+  refresh();
+};
+$("spatialLayout").onclick = () => {
+  layoutMode = "spatial";
+  clearTip();
+  resetCamera(true);
+  animateCameraToTarget();
+  refresh();
+};
+$("highlightsScope").onclick = () => {
+  scopeMode = "highlights";
+  clearTip();
+  if (!nodes.get(routes[routeIndex].steps[step])?.highlight) {
+    routeIndex = 0;
+    step = 0;
+  }
+  resetCamera(false);
+  refresh();
+};
+$("fullScope").onclick = () => {
+  scopeMode = "full";
+  clearTip();
+  resetCamera(false);
+  refresh();
+};
+
+function zoom(f, x = W / 2, y = H / 2) {
+  const z = Math.min(8, Math.max(0.28, scale * f));
+  const ratio = z / scale;
+  panX = (panX + frameCenterX - x) * ratio + x - frameCenterX;
+  panY = (panY + frameCenterY - y) * ratio + y - frameCenterY;
+  scale = z;
+  clearTip();
+  draw();
+}
+
+$("zoomIn").onclick = () => zoom(1.25);
+$("zoomOut").onclick = () => zoom(0.8);
+$("fit").onclick = () => { resetCamera(true); animateCameraToTarget(); };
+document.querySelectorAll("[data-mode]").forEach(b => {
+  b.onclick = () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  };
+});
+
+cv.oncontextmenu = e => e.preventDefault();
+cv.onwheel = e => {
+  e.preventDefault();
+  const b = cv.getBoundingClientRect();
+  zoom(Math.exp(-Math.sign(e.deltaY) * 0.11), e.clientX - b.left, e.clientY - b.top);
+};
+function fingers() {
+  const [a, b] = [...ptr.values()];
+  return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
+}
+cv.onpointerdown = e => {
+  if (!ptr.size) { moved = false; pressed = { x: e.clientX, y: e.clientY }; }
+  ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  cv.setPointerCapture(e.pointerId);
+  if (ptr.size === 2) { moved = true; gesture = fingers(); }
+  cv.style.cursor = "grabbing";
+  clearTip();
+};
+cv.onpointermove = e => {
+  if (!ptr.has(e.pointerId)) { tip(e); return; }
+  const old = ptr.get(e.pointerId), dx = e.clientX - old.x, dy = e.clientY - old.y;
+  ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pressed && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) > 3) moved = true;
+  if (ptr.size === 2 && gesture) {
+    const g = fingers();
+    panX += g.x - gesture.x; panY += g.y - gesture.y;
+    const b = cv.getBoundingClientRect();
+    zoom(g.d / Math.max(1, gesture.d), g.x - b.left, g.y - b.top);
+    gesture = g;
+    return;
+  }
+  if (!moved) return;
+  if (mode === "pan" || e.shiftKey || (e.buttons & 6)) {
+    panX += dx; panY += dy;
+  } else {
+    yaw += dx * 0.008; pitch += dy * 0.008;
+  }
+  draw();
+};
+cv.onpointerup = e => {
+  const b = cv.getBoundingClientRect();
+  ptr.delete(e.pointerId);
+  gesture = null;
+  if (!moved && pressed) {
+    const id = nearest(e.clientX - b.left, e.clientY - b.top);
+    if (id) selectNode(id);
+  }
+  if (!ptr.size) { pressed = null; cv.style.cursor = "grab"; }
+};
+cv.onpointercancel = () => { ptr.clear(); gesture = null; moved = true; pressed = null; cv.style.cursor = "grab"; };
+cv.onpointerleave = () => { clearTip(); draw(); };
+cv.onkeydown = e => {
+  const k = e.key;
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "+", "=", "-", "Home", " "].includes(k)) return;
+  e.preventDefault();
+  if (k === " ") play();
+  else if (k === "Home") { resetCamera(true); animateCameraToTarget(); }
+  else if (k === "+" || k === "=") zoom(1.2);
+  else if (k === "-") zoom(1 / 1.2);
+  else {
+    const dx = k === "ArrowLeft" ? -1 : k === "ArrowRight" ? 1 : 0;
+    const dy = k === "ArrowUp" ? -1 : k === "ArrowDown" ? 1 : 0;
+    if (e.shiftKey || mode === "pan") { panX += dx * 18; panY += dy * 18; }
+    else { yaw += dx * 0.12; pitch += dy * 0.12; }
+    draw();
+  }
+};
+
+$("copySqlBtn").onclick = async () => {
+  const text = $("sqlQuery").textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    $("copySqlBtn").textContent = "Copied";
+    setTimeout(() => { $("copySqlBtn").textContent = "Copy SQL"; }, 1200);
+  } catch {
+    $("copySqlBtn").textContent = "Copy manually";
+  }
+};
+
+// Amplification Balance Explorer (theta slider 0.05..0.50)
+const ceilingSites = [
+  "p. 33 · Aux prime N",
+  "p. 313 · Crystalline loss",
+  "p. 444 · Numerator test",
+  "p. 455 · J_ℓ sum",
+  "p. 535 · Gluing allowance"
+];
+function updateTheta() {
+  const theta = Number($("thetaSlider").value);
+  $("thetaVal").textContent = theta.toFixed(2);
+  $("stripReadout").textContent = "Re s > " + (1 - theta).toFixed(2);
+  $("multReadout").textContent = `m = x^${theta.toFixed(2)} · m² = x^${(2 * theta).toFixed(2)}`;
+  const atFull = theta >= 0.495;
+  $("regimeReadout").textContent = atFull ? "RH ceiling (m² ~ x)" : "Small-m slack (all 5 ceilings slack)";
+  $("ceilingTags").replaceChildren(...ceilingSites.map(label => {
+    const span = document.createElement("span");
+    span.className = "ceilingTag " + (atFull ? "tight" : "slack");
+    span.textContent = label + (atFull ? " [tight]" : " [slack]");
+    return span;
+  }));
+}
+$("thetaSlider").oninput = updateTheta;
+
+// Covolume Cancellation Bar (n/D presets 1, 0.75, 0.50)
+function setCovPreset(nd) {
+  document.querySelectorAll(".presetBtn").forEach(b => {
+    b.setAttribute("aria-pressed", String(Number(b.dataset.nd) === nd));
+  });
+  const upperPct = Math.round(nd * 74);
+  const lowerPct = 70;
+  $("covUpperFill").style.width = upperPct + "%";
+  $("covLowerFill").style.width = lowerPct + "%";
+  if (nd === 1) {
+    $("covUpperFill").style.background = "var(--our)";
+    $("covUpperVal").textContent = "n≈D ⇒ A − mR + L";
+    $("covLowerVal").textContent = "D(A − 3L) − 2DI₀";
+    $("covDiagnostic").textContent = "n/D = 1.00 (4/b² slack): A cancels cleanly in 4 lines → mR ≤ 8L + 4I₀ → R ≤ B^6 / m.";
+  } else {
+    $("covUpperFill").style.background = "var(--elegance)";
+    $("covUpperVal").textContent = `${nd.toFixed(2)}·D(A − mR + L)`;
+    $("covLowerVal").textContent = "D(A − 3L) − 2DI₀";
+    $("covDiagnostic").textContent = `C9 Probe (n/D = ${nd.toFixed(2)}): ${(1 - nd).toFixed(2)}·D·A remains uncancelled unless completing vectors drop A by ${(1 - nd).toFixed(2)}·D — testing whether crude large sieve suffices.`;
+  }
+}
+document.querySelectorAll(".presetBtn").forEach(b => {
+  b.onclick = () => setCovPreset(Number(b.dataset.nd));
+});
+
+const staged = G.receipt.storage_state.includes("dryrun");
+$("source").textContent = staged ? "ArcadeDB s6_store (dryrun staged)" : "ArcadeDB s6_store verified";
+$("source").title = `${G.receipt.nodeCount} nodes · ${G.receipt.edgeCount} edges · SHA-256 ${G.receipt.snapshotSha256.slice(0, 12)}…`;
+$("footReceipt").textContent = `DB: ${G.database} · ${G.receipt.snapshotFile} · sha256:${G.receipt.snapshotSha256.slice(0, 16)}… · ${G.receipt.nodeCount} nodes / ${G.receipt.edgeCount} edges`;
+
+new ResizeObserver(draw).observe(stage);
+updateTheta();
+setCovPreset(1);
+resetCamera(false);
+refresh();
+function openFrontier() {
+  if (location.hash !== "#frontier") return;
+  focusNode(0, routes[0].steps.at(-1));
+  $("evidenceDrawer").open = true;
+}
+window.addEventListener("hashchange", openFrontier);
+openFrontier();
+</script>
+</body>
+</html>

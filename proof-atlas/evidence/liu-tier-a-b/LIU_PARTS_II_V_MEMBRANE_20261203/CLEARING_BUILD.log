@@ -1,0 +1,5 @@
+0e010b40fdc2974f9f8c364716fdf10b21f4b83f7adfe456dc7a3232a55195a3  LiuClearingMatrix.lean
+'LiuCompletion.clear_one_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.clear_finite_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.clear_finite_rows_with_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay PASS LiuClearingMatrix

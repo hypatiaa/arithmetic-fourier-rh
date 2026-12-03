@@ -1,0 +1,9 @@
+Compiling LiuTierBMechanisms on extended Tier A
+4dd75b5ae098eded7fdebcdf0c9f97c853b5144dbb9a226cfbd7ad5f687c005b  LiuTierBMechanisms.lean
+'LiuTierBMechanisms.hecke_product_colength_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierBMechanisms.clear_submodule_via_ambient_smith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierBMechanisms.rt1_period_ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierBMechanisms.first_arrow_injective_of_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierBMechanisms.gc2_from_gc1_and_nonzero_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierBMechanisms.gram_pairing_separation_iff' depends on axioms: [propext]
+Kernel replay PASS LiuTierBMechanisms

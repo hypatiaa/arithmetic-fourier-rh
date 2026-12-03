@@ -1,0 +1,42 @@
+{
+  "generated_utc": "2026-12-03T06:53:12Z",
+  "tools_verified": [
+    "fvlt-fourier v0.6.0 (gram_pairing)",
+    "sage-nucleus (Sage 10.9 via SageEvaluator)",
+    "wolfram-nucleus (WolframLanguageEvaluator)",
+    "pennylane-nucleus (PennyLane 0.45.1 via PennyLaneEvaluator)"
+  ],
+  "sage_probes": {
+    "probe2a_siegel_weil_gf": [
+      {"q": 2, "s": 4, "n": 2, "verified_cases": 12},
+      {"q": 2, "s": 5, "n": 2, "verified_cases": 12},
+      {"q": 3, "s": 4, "n": 2, "verified_cases": 12},
+      {"q": 3, "s": 5, "n": 2, "verified_cases": 12}
+    ],
+    "probe2b_prop94": [
+      {"m_list": [1, 2], "r": 3, "odd_r": true, "kottwitz_sign": -1, "arch_signs": [1, 1, 1, 1]},
+      {"m_list": [2, 3], "r": 5, "odd_r": true, "kottwitz_sign": -1, "arch_signs": [1, 1, 1, 1, 1, 1]},
+      {"m_list": [1, 2, 2], "r": 5, "odd_r": true, "kottwitz_sign": 1, "arch_signs": [1, 1, 1, 1, 1, 1]},
+      {"m_list": [1, 3], "r": 4, "odd_r": false, "kottwitz_sign": 1, "arch_signs": [1, -1, 1, -1, 1]}
+    ],
+    "probe2c_prop710": {
+      "c_B": "5/363",
+      "cleared_exponents": {"3": "-14/15", "5": "-1/6", "11": "0"},
+      "all_cleared": true
+    }
+  },
+  "wolfram_probes": {
+    "kottwitz_all_true": true,
+    "vandermonde_identity": true,
+    "odd_rank_sign": "1",
+    "even_rank_counterexample_r4_a1": -1,
+    "siegel_weil_strict_range_integers": true,
+    "prop710_L_margin_limit": "1",
+    "prop47_1_remainder_split": "True"
+  },
+  "pennylane_probes": {
+    "localized_D6": {"hs_avg": 2.0, "mixed_lhs": 12.0, "dimX_sq": 16, "mixed_ratio": 0.75, "min_sval_sq": 1.0, "svals": [1.0, 1.0, 1.0, 1.0]},
+    "delocalized_circuit_D6": {"hs_avg": 2.3328147303397024, "mixed_lhs": 13.996888382038215, "dimX_sq": 16, "mixed_ratio": 0.8748055238773884, "min_sval_sq": 0.16111386050230317, "svals": [1.0, 1.0, 0.896979, 0.40139]},
+    "delocalized_circuit_D8_full": {"hs_avg": 2.3328147303397024, "mixed_lhs": 18.66251784271762, "dimX_sq": 16, "mixed_ratio": 1.1664073651698512, "min_sval_sq": 0.9999999999999993, "svals": [1.0, 1.0, 1.0, 1.0]}
+  }
+}

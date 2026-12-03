@@ -1,0 +1,12 @@
+68c67bcd5e624e3e9de5620d8c869ce06afc126947897c5a8daa2c9a8b80ebd8  LiuCompletionSupport.lean
+'LiuCompletion.conjugate_pair_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.eventually_liu_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.factorization_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.dyadic_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.rt3_prime_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.common_clearing_of_projected_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.prime_independent_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.archimedean_clearing_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.chain_zero_kernel_of_return' does not depend on any axioms
+'LiuCompletion.shared_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay PASS LiuCompletionSupport
