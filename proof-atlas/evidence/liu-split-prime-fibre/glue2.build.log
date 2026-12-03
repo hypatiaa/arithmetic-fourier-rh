@@ -1,0 +1,2 @@
+'LiuWitt.gluedLevi_z_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuWitt.exists_dvd_covector_of_integral_glued_z' depends on axioms: [propext, Classical.choice, Quot.sound]
