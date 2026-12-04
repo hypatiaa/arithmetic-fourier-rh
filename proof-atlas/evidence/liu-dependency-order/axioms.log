@@ -1,0 +1,4 @@
+'LiuDependencyOrder.edges_forward' does not depend on any axioms
+'LiuDependencyOrder.no_twist_feeds_hypotheses' does not depend on any axioms
+'LiuDependencyOrder.acyclic' does not depend on any axioms
+'LiuDependencyOrder.prop28_2_not_after_twist' depends on axioms: [propext]
