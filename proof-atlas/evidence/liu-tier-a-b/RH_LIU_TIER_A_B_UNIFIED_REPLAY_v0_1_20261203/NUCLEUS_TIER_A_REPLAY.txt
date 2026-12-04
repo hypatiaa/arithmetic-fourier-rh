@@ -1,0 +1,131 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Verified.olean 34bc69a105f1084ee8b6c77119632bae8c17f22669b36c84dcd5743172fff649
+Checked staged source CyclotomicFibreReduction da09618702e187e1f090bb30f124276de45bb1f6027673a4e843df205bf1f044
+Checked staged source CovolumeCancellation a1aadd113f95b1772b613544318bb0c0e4bfd255db57a3cc95c4ffe36cc0f4f5
+Checked staged source OneSidedMellinBridge 4c8b3610b084d63278bf6a16384d2a0182073fee3f8dedc60663a6d2e785b32e
+Checked staged source PrimeSwitch c04b67d77e4a1f943847e0aed5889a44d374446b0cc64fd3ec7839d8e5f8fd15
+Checked staged source QuotientInterior 268ba7a17566696c74d9ba62318be86b403dfcea8fe578a1d58b73c39ec9cce3
+Checked staged source FiniteHurstTransfer b4bca0ba4f1f626f28dcc11ef2ca3af3db6fe0ab254472524b9660316478177f
+Checked staged source CrystalBridge 09be0284432a0026e184cd57349f8f1f17ba761d9485e095269f40bc7313d6ab
+Checked staged source LiuSpineHoles e908478853af2cf701886519c0707ad54d3a26652fadb6796cb93b319d4eab14
+Checked staged source SquareRootCancellationRoutes 88fd622747a992b8c776e042a8b3d1cf23b416a5f450fa0a6de2c8d02be325b8
+Checked staged source MainAssembly 4d4b6ac9ea0040ee84c8ee1429781a2474c7ca1ca7a3fe7a3f475cac036dbdc3
+Checked staged source PatchWorkspace 8ab398ea888662b38bb1b7cbefdcd59097258131fa03ed7cd2e6a04d6621f132
+Checked staged source PartVIClosure b52289b051eea216cc7f8363aab9b80a30cb0f0637610153f6372b1f9d2b98eb
+Checked staged source EllipticPrimeRoles 2cefba572ae88290d7725d17462a0486e88dd8ac68ab8ef37ff493c78cdc09c8
+Checked staged source PartVIMellinAndBox 4625f9c6d8986286829090a64edb5146b6732db46576821c2675e50e66375599
+Checked staged source PartVIAnalyticBridge 8b7a1aa29be3c64963a9714394c380c58e7295dbfe7e3a3f08791d527cefce36
+Checked staged source PartVIProp46_2_Theta cb8a75add9fff7dc2df4cab4ba5e89bbd15383ee5c3b2bc99194938ed303f7f7
+Checked staged source PartVIProp46_2_ThreeLines 219f58a76b0c129405b6eabae5aadd64900419a20256de3c0039734dc50a2fe2
+Checked staged source PartVIProp46_2_MeanSquare c345b939b2d07565c7a167e1789a4435a1e72043862b1a32d7cf7259f958ac04
+Checked staged source PartVIProp46_2 c7b5cafd6c813ceb69f49108b08ad1f29ffde318dafa98312e58a13da28d723d
+Checked staged source PartVIDirichletAP 563510a484c1a07fa4a52c6da7b853197807c5568449b4f8e7492a7e3231955e
+Checked staged source PartIItoVInterface 9a4cdd54415f9a1d3e2cf31a76d0fdd6ab7561c5bd1853c928ed1caf2bb5634d
+Checked staged source LiuSpan 4c3f76fb085838664141cfd8e170d2a699401061d5ab99e75d3e430d7b35dcd0
+Checked staged source LiuMomentBridge b5c431b9cee3ea681ed83a1594fd5153a6ae60be6db9061983aa88111a610c92
+Checked staged source Prop22_1Bridge c21678eefcb035a750227e94211be942c234d7ec73de1fe64ee03165ba3d7694
+Checked staged source LiuSiegelWeilLocal 94fd7d6ac4d5ef54aa72804c1d86b5dcafaf67329003bcfcedde9c1aee618346
+Checked staged source LiuProp9_4DiscreteSeries b1ab67231232ec6ad37a7a6b8050fea668014f83ff72c9d00957e116ad9f980d
+Checked staged source Prop7_10Normalization f2de030bd888f2b9a1591423c5b8722fcfa149bfc2ed91d4cf4da8302cfb2493
+Checked staged source LiuPadicCartanLocal 65e8636f3e635eb6a4a9d03a67c3f63afac44a6681cc766544e6314c3c9211b5
+Checked staged source LiuOperatorSymmetry 676faaf14da4ae1f6bbfd2ca35cc1bd47ea242a639d6f23de4c3bfec42c08007
+Checked staged source LiuScaleBudgetFeasibility 2d6bcbbd31092e8d581a6d87f0daae0f7cbf4913e3c580c62563204e019dbfc0
+Compiling adapter source LiuCompletionSupport 91cf20b739d8e2ff613e303b3552a478c300800ec01f18b8d2f7acd015b07aea
+'LiuCompletion.conjugate_pair_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.eventually_liu_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.factorization_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.dyadic_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.rt3_prime_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.common_clearing_of_projected_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.prime_independent_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.archimedean_clearing_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.chain_zero_kernel_of_return' does not depend on any axioms
+'LiuCompletion.shared_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.weighted_prime_charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.log_det_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.conjugatedLift_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.conjugatedLift_clearingScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.localAbs_clearingScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.conjugatedLift_norm_sq_of_prop7_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.tupleClearing_of_prop7_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling adapter source LiuClearingMatrix 3c6ff7e75c0d839a53b0d3533367f3a97684aeaa3c2dbe56b29c695a707d08a4
+'LiuCompletion.clear_one_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.clear_finite_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.clear_finite_rows_with_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.map_metric_gram_mixed_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.LogAbs.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.det_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.det_clearingBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.det_cleared_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.det_mem_of_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.cleared_det_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.LogProductFormula.nonnegative_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.prop23_product_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.localClearing_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.shared_tuple_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.arch_log_of_mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.map_completedGram_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.completed_tuple_product_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.proposition5_2_on_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.conjugate_pair_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.eventually_liu_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.factorization_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.dyadic_log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.rt3_prime_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.common_clearing_of_projected_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.prime_independent_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.archimedean_clearing_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.chain_zero_kernel_of_return' does not depend on any axioms
+'LiuCompletion.shared_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.weighted_prime_charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.log_det_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.conjugatedLift_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.conjugatedLift_clearingScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.localAbs_clearingScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.conjugatedLift_norm_sq_of_prop7_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.tupleClearing_of_prop7_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.clear_one_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.clear_finite_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuCompletion.clear_finite_rows_with_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.map_metric_gram_mixed_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.LogAbs.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.det_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.det_clearingBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.det_cleared_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.det_mem_of_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.cleared_det_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.LogProductFormula.nonnegative_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.MixedGram.prop23_product_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.localClearing_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.shared_tuple_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.arch_log_of_mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.map_completedGram_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.completed_tuple_product_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuTierA.proposition5_2_on_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit PASS 35
+Kernel replay PASS LiuSpineHoles
+Kernel replay PASS SquareRootCancellationRoutes
+Kernel replay PASS MainAssembly
+Kernel replay PASS PatchWorkspace
+Kernel replay PASS PartVIClosure
+Kernel replay PASS EllipticPrimeRoles
+Kernel replay PASS PartVIMellinAndBox
+Kernel replay PASS PartVIAnalyticBridge
+Kernel replay PASS PartVIProp46_2_Theta
+Kernel replay PASS PartVIProp46_2_ThreeLines
+Kernel replay PASS PartVIProp46_2_MeanSquare
+Kernel replay PASS PartVIProp46_2
+Kernel replay PASS PartVIDirichletAP
+Kernel replay PASS PartIItoVInterface
+Kernel replay PASS LiuSpan
+Kernel replay PASS LiuMomentBridge
+Kernel replay PASS Prop22_1Bridge
+Kernel replay PASS LiuSiegelWeilLocal
+Kernel replay PASS LiuProp9_4DiscreteSeries
+Kernel replay PASS Prop7_10Normalization
+Kernel replay PASS LiuPadicCartanLocal
+Kernel replay PASS LiuOperatorSymmetry
+Kernel replay PASS LiuScaleBudgetFeasibility
+Kernel replay PASS LiuCompletionSupport
+Kernel replay PASS LiuClearingMatrix

@@ -1,0 +1,92 @@
+=== Lean version ===
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+=== SHA256 inputs ===
+4ef4c9f491841765c5d897ac59855c7cf23ab4fc2e13ba4d8249375e655b8580  LiuFirstArrowWordBound.lean
+50947c0209f227c7ad79ef9ae174ba19f12b1d0fc12fe6edb2af7b6567c047ed  LiuLatticeReconstruction.lean
+85c5aae8641486b774fb7804153bde2f26aed9b25a461f654c79a79a303da76b  LiuFirstArrowGramClosure.lean
+9ec5fa8c1e5ca8d3ebaa5c51ec6074ef64c1efc22ae1b0d5d6182c384248a537  LiuSiegelWeilSchurStageC.lean
+=== Compile LiuFirstArrowWordBound.lean ===
+'LiuFirstArrow.tsum_wordWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrow.chosenWord_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrow.chosenWord_operator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Compile LiuLatticeReconstruction.lean ===
+'LiuLatticeReconstruction.intersection_enlarge_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.split_dual_intersection_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.split_pair_index_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.dual_enlarge_bidual_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.split_pair_index_drop_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.split_pair_exists_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.card_1d_subspaces_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.split_enlargements_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.kneserNeighbor_selfDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.kneserNeighbor_index_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.selfDual_exists_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.trace_kernel_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.selfDual_neighbor_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.lattice_word_reconstruction_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuLatticeReconstruction.spherical_return_operator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuLatticeReconstruction.liu_half_norm_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Compile LiuFirstArrowGramClosure.lean ===
+'LiuFirstArrowGramClosure.exists_unit_norm_vector_of_selfDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuFirstArrowGramClosure.exists_unit_vector_of_selfDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrowGramClosure.hermitian_integral_orthonormal_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuFirstArrowGramClosure.selfDual_unitary_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrowGramClosure.kneserNeighbor_unitary_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrowGramClosure.heisenberg_vacuum_overlap_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrowGramClosure.heisenberg_vacuum_overlap_pos_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrowGramClosure.wordWeight_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrowGramClosure.lattice_word_reconstruction_power_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuFirstArrowGramClosure.lagrangian_graph_of_snd_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrowGramClosure.lagrangian_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrowGramClosure.nongraph_functional_vanishes_of_character_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuFirstArrowGramClosure.nongraph_schrodinger_trace_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuFirstArrowGramClosure.formal_degree_projection_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrowGramClosure.end_to_end_first_arrow_coercivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrowGramClosure.esymm_eq_of_pow_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrowGramClosure.monic_poly_eq_of_pow_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuFirstArrowGramClosure.prod_eq_of_pow_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Compile LiuSiegelWeilSchurStageC.lean ===
+'LiuSiegelWeilSchurStageC.siegel_weil_strict_range_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuSiegelWeilSchurStageC.doubled_seminorm_rapid_decay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuSiegelWeilSchurStageC.finite_graph_sum_unfolding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuSiegelWeilSchurStageC.finite_doubling_theta_seesaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuSiegelWeilSchurStageC.schurProjector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuSiegelWeilSchurStageC.schur_projector_self_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuSiegelWeilSchurStageC.schur_projector_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuSiegelWeilSchurStageC.archimedean_schur_formal_degree_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuSiegelWeilSchurStageC.neumann_series_invertible_of_norm_le_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuSiegelWeilSchurStageC.finite_orbit_product_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuSiegelWeilSchurStageC.real_convolution_vanishes_of_lift_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuSiegelWeilSchurStageC.liu_18480_9239_arith' depends on axioms: [propext]
+'LiuSiegelWeilSchurStageC.liu_sec37_no_neg_power_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuSiegelWeilSchurStageC.liu_sec37_trinomial_legendre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuSiegelWeilSchurStageC.liu_sec43_tp9_completion_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuSiegelWeilSchurStageC.liu_sec43_node_covariance_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuSiegelWeilSchurStageC.liu_sec43_square_rank_and_neg_count' depends on axioms: [propext, Quot.sound]
+'LiuSiegelWeilSchurStageC.prop47_1_integer_remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuSiegelWeilSchurStageC.prop47_1_integer_to_real_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== leanchecker replay ===
+leanchecker PASS LiuFirstArrowWordBound
+leanchecker PASS LiuLatticeReconstruction
+leanchecker PASS LiuFirstArrowGramClosure
+leanchecker PASS LiuSiegelWeilSchurStageC

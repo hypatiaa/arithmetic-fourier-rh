@@ -1,0 +1,4 @@
+'LiuPetersson.compact_marked_stabilizer_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuPetersson.equal_class_and_identity_of_middle_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuPetersson.fibre_mass_of_middle_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuPetersson.fibre_mass_of_bessel_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,35 @@
+=== COMPILE 27TH MODULE ===
+1ba061dec0640958176d60177cb978e75f3252fc95b3cdcd7725c9a2ec7c7d6a  LiuDoublingSeesawFinite.lean
+'LiuDoublingSeesaw.finite_doubling_seesaw_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuDoublingSeesaw.point_support_gives_identity_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuDoublingSeesaw.convolution_perturbation_bound_of_offdiag_l1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuDoublingSeesaw.first_arrow_injective_of_finite_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay PASS LiuSpineHoles
+Kernel replay PASS SquareRootCancellationRoutes
+Kernel replay PASS MainAssembly
+Kernel replay PASS PatchWorkspace
+Kernel replay PASS PartVIClosure
+Kernel replay PASS EllipticPrimeRoles
+Kernel replay PASS PartVIMellinAndBox
+Kernel replay PASS PartVIAnalyticBridge
+Kernel replay PASS PartVIProp46_2_Theta
+Kernel replay PASS PartVIProp46_2_ThreeLines
+Kernel replay PASS PartVIProp46_2_MeanSquare
+Kernel replay PASS PartVIProp46_2
+Kernel replay PASS PartVIDirichletAP
+Kernel replay PASS PartIItoVInterface
+Kernel replay PASS LiuSpan
+Kernel replay PASS LiuMomentBridge
+Kernel replay PASS Prop22_1Bridge
+Kernel replay PASS LiuSiegelWeilLocal
+Kernel replay PASS LiuProp9_4DiscreteSeries
+Kernel replay PASS Prop7_10Normalization
+Kernel replay PASS LiuPadicCartanLocal
+Kernel replay PASS LiuOperatorSymmetry
+Kernel replay PASS LiuScaleBudgetFeasibility
+Kernel replay PASS LiuCompletionSupport
+Kernel replay PASS LiuClearingMatrix
+Kernel replay PASS LiuTierBMechanisms
+Kernel replay PASS LiuDoublingSeesawFinite

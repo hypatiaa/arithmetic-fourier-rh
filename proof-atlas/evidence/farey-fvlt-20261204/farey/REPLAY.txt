@@ -1,0 +1,30 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+25b6b49f5b1e14a170dfcae5d6c82fc98a6cc746bdb6fbc745dc7fa4fd2aeb60  TwistedCount.lean
+21070618b634f6dfab1f7332c9bb0b71460a81784a6dabcaf83b46ab5eed24ee  CompositeTransform.lean
+1088d34e2c6784673a2c9b404e627e9159739ce5404fad78d99641a80b7a53a8  CompositeSectors.lean
+4c572d099735fb3f30ce5664dbae7556016e56552c7efcfefecedc437fc5e680  CompositeEnergy.lean
+9328669388dc75740b923a0f9ea1cc245581962db07d16d75c1b3f8a6b1228f8  CompositeTwists.lean
+e3349e713f442d50898e700ae0fc1cba4930a33ecad0f74425d864d2179018f9  FareyBlock.lean
+'FareyComposite.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.all_components_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.rankError_eq_mertens_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coefficient_eq_mertens_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.floorError_eq_residueWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coefficient_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coefficient_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coefficient_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.row_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.unit_row_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coefficient_row_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coefficient_eq_reduced_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.jointEnergy_eq_reduced_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coefficient_eq_sector_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.jointEnergy_eq_sector_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.nonprincipal_even_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.principal_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.jointEnergy_eq_odd_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.sectorAmplitude_eq_twists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.block_eq_odd_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+3ae99435241572b9e009e3190ce27d43a45f544de8020af9170ef2e2ac918160  Audit.lean

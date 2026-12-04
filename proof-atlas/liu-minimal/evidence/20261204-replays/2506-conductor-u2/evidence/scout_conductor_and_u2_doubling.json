@@ -1,0 +1,493 @@
+{
+  "suite1_coset_sums_and_cm_base": {
+    "cyclotomic_q12_base": {
+      "E": "Q(zeta_12)",
+      "F0": "Q(sqrt(3))",
+      "disc_E": 144,
+      "disc_F0": 12,
+      "norm_rel_disc_formula": "disc(E) / disc(F0)^2 = 144 / 12^2 = 1 (unramified at every finite place)",
+      "inert_above_2_qw": 4,
+      "inert_above_3_qw": 9
+    },
+    "gl2_q4_d5_exact_fraction": "2339/6076",
+    "gl2_split_rows": [
+      {
+        "q": 4,
+        "d": 5,
+        "exact_closed_sum": 0.38495720868992755,
+        "direct_trunc_12_sum": 0.38495720868394695,
+        "truncation_tail_diff": 5.9806049002020245e-12,
+        "liu_single_step_bound": 0.3125,
+        "liu_geom_eta_over_1m_eta": 0.45454545454545453,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      },
+      {
+        "q": 5,
+        "d": 5,
+        "exact_closed_sum": 0.24804279953798605,
+        "direct_trunc_12_sum": 0.2480427995379182,
+        "truncation_tail_diff": 6.786238238021269e-14,
+        "liu_single_step_bound": 0.2146625258399798,
+        "liu_geom_eta_over_1m_eta": 0.2733379380241318,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      },
+      {
+        "q": 7,
+        "d": 5,
+        "exact_closed_sum": 0.13431113520269067,
+        "direct_trunc_12_sum": 0.1343111352026903,
+        "truncation_tail_diff": 3.608224830031759e-16,
+        "liu_single_step_bound": 0.12341697077852318,
+        "liu_geom_eta_over_1m_eta": 0.1407932468053072,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      },
+      {
+        "q": 9,
+        "d": 5,
+        "exact_closed_sum": 0.08714905917703122,
+        "direct_trunc_12_sum": 0.08714905917703118,
+        "truncation_tail_diff": 4.163336342344337e-17,
+        "liu_single_step_bound": 0.0823045267489712,
+        "liu_geom_eta_over_1m_eta": 0.08968609865470852,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      },
+      {
+        "q": 13,
+        "d": 5,
+        "exact_closed_sum": 0.047470521328543305,
+        "direct_trunc_12_sum": 0.04747052132854336,
+        "truncation_tail_diff": 5.551115123125783e-17,
+        "liu_single_step_bound": 0.045951495545285256,
+        "liu_geom_eta_over_1m_eta": 0.04816473725468369,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      },
+      {
+        "q": 17,
+        "d": 5,
+        "exact_closed_sum": 0.03087254630931994,
+        "direct_trunc_12_sum": 0.030872546309319935,
+        "truncation_tail_diff": 3.469446951953614e-18,
+        "liu_single_step_bound": 0.030212050177536285,
+        "liu_geom_eta_over_1m_eta": 0.03115325384592283,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      },
+      {
+        "q": 25,
+        "d": 5,
+        "exact_closed_sum": 0.016842037943296907,
+        "direct_trunc_12_sum": 0.016842037943296903,
+        "truncation_tail_diff": 3.469446951953614e-18,
+        "liu_single_step_bound": 0.01664,
+        "liu_geom_eta_over_1m_eta": 0.016921575008135372,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      },
+      {
+        "q": 4,
+        "d": 12,
+        "exact_closed_sum": 0.002445106545948472,
+        "direct_trunc_12_sum": 0.002445106545948471,
+        "truncation_tail_diff": 8.673617379884035e-19,
+        "liu_single_step_bound": 0.00244140625,
+        "liu_geom_eta_over_1m_eta": 0.0024473813020068525,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      },
+      {
+        "q": 5,
+        "d": 12,
+        "exact_closed_sum": 0.0007683769924961072,
+        "direct_trunc_12_sum": 0.0007683769924961072,
+        "truncation_tail_diff": 0.0,
+        "liu_single_step_bound": 0.000768,
+        "liu_geom_eta_over_1m_eta": 0.0007685902773329917,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      },
+      {
+        "q": 7,
+        "d": 12,
+        "exact_closed_sum": 0.00013601003910451096,
+        "direct_trunc_12_sum": 0.00013601003910451096,
+        "truncation_tail_diff": 0.0,
+        "liu_single_step_bound": 0.0001359977560370254,
+        "liu_geom_eta_over_1m_eta": 0.0001360162539423461,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      },
+      {
+        "q": 9,
+        "d": 12,
+        "exact_closed_sum": 3.763449155697442e-05,
+        "direct_trunc_12_sum": 3.763449155697441e-05,
+        "truncation_tail_diff": 6.776263578034403e-21,
+        "liu_single_step_bound": 3.763352846317841e-05,
+        "liu_geom_eta_over_1m_eta": 3.763494479894471e-05,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      },
+      {
+        "q": 13,
+        "d": 12,
+        "exact_closed_sum": 5.800957430254866e-06,
+        "direct_trunc_12_sum": 5.800957430254865e-06,
+        "truncation_tail_diff": 8.470329472543003e-22,
+        "liu_single_step_bound": 5.800933908924095e-06,
+        "liu_geom_eta_over_1m_eta": 5.8009675599535175e-06,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      },
+      {
+        "q": 17,
+        "d": 12,
+        "exact_closed_sum": 1.4914525201313007e-06,
+        "direct_trunc_12_sum": 1.4914525201313009e-06,
+        "truncation_tail_diff": 2.117582368135751e-22,
+        "liu_single_step_bound": 1.491450941062043e-06,
+        "liu_geom_eta_over_1m_eta": 1.4914531654912703e-06,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      },
+      {
+        "q": 25,
+        "d": 12,
+        "exact_closed_sum": 2.1299203274913012e-07,
+        "direct_trunc_12_sum": 2.129920327491301e-07,
+        "truncation_tail_diff": 2.6469779601696886e-23,
+        "liu_single_step_bound": 2.12992e-07,
+        "liu_geom_eta_over_1m_eta": 2.1299204536560174e-07,
+        "exact_below_half": true,
+        "exact_below_liu_geom": true
+      }
+    ],
+    "u2_nonsplit_f4": {
+      "q_v": 2,
+      "q_w": 4,
+      "total_P1_F4_lines": 5,
+      "isotropic_lines_found": 3,
+      "exact_a1_neighbors": 6,
+      "liu_upper_bound_neighbors": 10,
+      "exact_within_liu_bound": true,
+      "a1_weight_d5_exact_frac": "3/16",
+      "a1_weight_U2_d5_frac": "3/512",
+      "a1_weight_U2_d12_frac": "3/8388608"
+    },
+    "passed": true
+  },
+  "suite2_sec44_1_cancellation_and_audit": {
+    "cases": [
+      {
+        "r": 1,
+        "t": 5,
+        "m": 3,
+        "q": 4,
+        "lhs_equals_rhs_equals_Fw_pow_m": true,
+        "Fw_exact_if_small": "4095/4096"
+      },
+      {
+        "r": 2,
+        "t": 10,
+        "m": 2,
+        "q": 4,
+        "lhs_equals_rhs_equals_Fw_pow_m": true,
+        "Fw_exact_if_small": "verified_exact_Fraction"
+      },
+      {
+        "r": 1,
+        "t": 5,
+        "m": 4,
+        "q": 5,
+        "lhs_equals_rhs_equals_Fw_pow_m": true,
+        "Fw_exact_if_small": "15624/15625"
+      },
+      {
+        "r": 2,
+        "t": 10,
+        "m": 3,
+        "q": 7,
+        "lhs_equals_rhs_equals_Fw_pow_m": true,
+        "Fw_exact_if_small": "verified_exact_Fraction"
+      },
+      {
+        "r": 1,
+        "t": 5,
+        "m": 3,
+        "q": 9239,
+        "lhs_equals_rhs_equals_Fw_pow_m": true,
+        "Fw_exact_if_small": "verified_exact_Fraction"
+      }
+    ],
+    "conductor_dependence_audit": [
+      {
+        "quantity": "V_i - I / R_j - I (operator perturbation)",
+        "source": "\u00a7\u00a734.2.2, 40.2.3 (pp. 381-382, 479-480)",
+        "depends_on_twist_conductor_xi": false,
+        "verified_status": "uniform_operator_bound_<1/2_closed_from_q_w>=4",
+        "note": "Omitting support S only removes local factors; for q_w>=4 exact GL_2 & U_2 sums stay strictly below 1/2."
+      },
+      {
+        "quantity": "B_xi, w_0, c_Q(xi), C_xi",
+        "source": "\u00a7\u00a734.2.1, 44.1 (pp. 380, 530, 533)",
+        "depends_on_twist_conductor_xi": true,
+        "verified_status": "exact_cancellations_proved_in_Lean_prop44_1_and_parabolic_index",
+        "note": "F_w factors cancel identically across the m-fold chain-to-single determinant ratio Z_xi / prod Z_j(xi)."
+      },
+      {
+        "quantity": "C_i, A_j, d_lambda^{-1}||p_lambda P||^2 (archimedean scalars)",
+        "source": "\u00a7\u00a734.1-34.2, 43.1, 44.1 (pp. 378-384, 529, 533)",
+        "depends_on_twist_conductor_xi": false,
+        "verified_status": "positivity_formalized_for_abstract_schur_projector; real_analytic_evaluation_open",
+        "note": "Explicit global evaluation on Liu's concrete archimedean discrete-series P and Siegel-Weil Phi_{g,g'} remains open."
+      },
+      {
+        "quantity": "rho_j(xi) = H_j(xi_j)/H_j(1) and Prop 44.3 C9 bottleneck",
+        "source": "\u00a7\u00a738.6, 44.2-44.3 (pp. 534-540) & WS-F Round-2 Audit",
+        "depends_on_twist_conductor_xi": true,
+        "verified_status": "quantitatively_blocked_for_constant_fraction_C9; requires_global_large_sieve_input",
+        "note": "Real RH closure still depends on uniform global prime-in-AP remainder bounds (PartsIItoVAsymptoticObligation 18480 9239)."
+      }
+    ],
+    "passed": true
+  },
+  "suite3_u2_hermitian_genus_theta_lift": {
+    "group": "U(2) over Q(i), principal even Hermitian genus of discriminant D=11",
+    "classes": [
+      [
+        2,
+        [
+          -1,
+          0
+        ],
+        6
+      ],
+      [
+        4,
+        [
+          -2,
+          -1
+        ],
+        4
+      ]
+    ],
+    "automorphism_orders_wk": [
+      8,
+      12
+    ],
+    "genus_mass": "5/24",
+    "petersson_metric_diag": [
+      "1/8",
+      "1/12"
+    ],
+    "T_pi5": [
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "T_pi13": [
+      [
+        10,
+        4
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "petersson_self_adjoint_5_and_13": true,
+    "cuspidal_vec": [
+      2,
+      -3
+    ],
+    "cuspidal_WU_norm_sq": "5/4",
+    "T_pi5_cusp_eigenvalue": 1,
+    "T_pi13_cusp_eigenvalue": 4,
+    "theta_L1_0_to_14": [
+      1,
+      0,
+      4,
+      0,
+      4,
+      0,
+      8,
+      0,
+      20,
+      0,
+      16,
+      0,
+      32,
+      0,
+      16
+    ],
+    "theta_L2_0_to_14": [
+      1,
+      0,
+      0,
+      0,
+      12,
+      0,
+      12,
+      0,
+      12,
+      0,
+      12,
+      0,
+      24,
+      0,
+      24
+    ],
+    "theta_cusp_lift_scale": "1",
+    "theta_cusp_lift_matches_f11_q2n_1_to_15": true,
+    "siegel_weil_genus_avg_0_to_10": [
+      "1",
+      "0",
+      "12/5",
+      "0",
+      "36/5",
+      "0",
+      "48/5",
+      "0",
+      "84/5",
+      "0",
+      "72/5"
+    ],
+    "passed": true
+  },
+  "suite4_prop5_2_u2_inspector": {
+    "u2_v_minus_i_petersson_norm": "11/25",
+    "res_pos_u2_2d": {
+      "route": "Liu v1 Propositions 5.1\u20135.2, \u00a734.2 and \u00a744.1 (p. 530)",
+      "tuple_adapter": "LiuTierA.shared_tuple_completion",
+      "conditional_theorem": "LiuTierBMechanisms.first_arrow_injective_of_perturbation",
+      "source_sha256": {
+        "LiuTupleCompletionAdapter.lean": "216a0cae2c629d3c52fb57511380479e9e2ac814e70a4f51d3c80b2ac8c77163",
+        "LiuTierBMechanisms.lean": "4dd75b5ae098eded7fdebcdf0c9f97c853b5144dbb9a226cfbd7ad5f687c005b"
+      },
+      "coordinate_free_test": {
+        "declaration": "FVLT.LiuFirstArrow.weighted_iff_return_at",
+        "source": "LiuFirstArrowPairing.lean",
+        "scope": "For fixed y and all source x, given the adjoint identity and nonzero w0 and B_xi, the weighted Gram identity is equivalent to B_i y = C_i/(w0 B_xi) V_i y. Liu derives this return from Gram in section 44.1; using it as evidence requires an independent derivation."
+      },
+      "actual_first_arrow": "open",
+      "obligations": {
+        "hGram": "w0 B_xi <A_i x,A_i y> = C_i <x,V_i y>, for all x,y in W",
+        "hc": "C_i / B_xi is nonzero at the chosen twist and embedding",
+        "hV": "||V_i y - y|| <= ||y||/2 for all y in W",
+        "hB": "<x,B_i y> = <A_i x,A_i y> for all x,y in W"
+      },
+      "section": "https://arxiv.org/pdf/2611.38136v1#page=530",
+      "standing": "Finite tests on caller-supplied pairings at one identification. The pinned package supplies an existential tuple and no evaluated Petersson pairs.",
+      "first_observation": "Choose one actual marked lift y and one source test vector x. At the same twist and embedding, independently evaluate <A_i x,A_i y> and <x,V_i y>, and identify w0, B_xi and C_i.",
+      "context": {
+        "tuple": "Rank-2 definite U(2) over Q(i), D=11 even genus {L1, L2}",
+        "arrow": "first_arrow_U2_A = I + (1/30)*T_{2+i}",
+        "twist": "p=5 split prime pi=2+i, s0=1/2",
+        "embedding": "U(2) Petersson metric diag(1/8, 1/12)",
+        "source": "Exact Z[i] neighbor classification and theta lift on Scout"
+      },
+      "missing_for_weighted_test": [],
+      "weighted_gram": {
+        "status": "equal_on_supplied_pairs",
+        "checked": 16,
+        "missing_pairs": [],
+        "first_difference": null
+      },
+      "adjoint_return": {
+        "status": "equal_on_supplied_pairs",
+        "checked": 16,
+        "missing_pairs": [],
+        "first_difference": null
+      },
+      "scaled_return": {
+        "status": "equal_on_supplied_pairs",
+        "checked": 16,
+        "missing_pairs": [],
+        "first_difference": null
+      }
+    },
+    "res_neg_unweighted": {
+      "route": "Liu v1 Propositions 5.1\u20135.2, \u00a734.2 and \u00a744.1 (p. 530)",
+      "tuple_adapter": "LiuTierA.shared_tuple_completion",
+      "conditional_theorem": "LiuTierBMechanisms.first_arrow_injective_of_perturbation",
+      "source_sha256": {
+        "LiuTupleCompletionAdapter.lean": "216a0cae2c629d3c52fb57511380479e9e2ac814e70a4f51d3c80b2ac8c77163",
+        "LiuTierBMechanisms.lean": "4dd75b5ae098eded7fdebcdf0c9f97c853b5144dbb9a226cfbd7ad5f687c005b"
+      },
+      "coordinate_free_test": {
+        "declaration": "FVLT.LiuFirstArrow.weighted_iff_return_at",
+        "source": "LiuFirstArrowPairing.lean",
+        "scope": "For fixed y and all source x, given the adjoint identity and nonzero w0 and B_xi, the weighted Gram identity is equivalent to B_i y = C_i/(w0 B_xi) V_i y. Liu derives this return from Gram in section 44.1; using it as evidence requires an independent derivation."
+      },
+      "actual_first_arrow": "open",
+      "obligations": {
+        "hGram": "w0 B_xi <A_i x,A_i y> = C_i <x,V_i y>, for all x,y in W",
+        "hc": "C_i / B_xi is nonzero at the chosen twist and embedding",
+        "hV": "||V_i y - y|| <= ||y||/2 for all y in W",
+        "hB": "<x,B_i y> = <A_i x,A_i y> for all x,y in W"
+      },
+      "section": "https://arxiv.org/pdf/2611.38136v1#page=530",
+      "standing": "Finite tests on caller-supplied pairings at one identification. The pinned package supplies an existential tuple and no evaluated Petersson pairs.",
+      "first_observation": "Choose one actual marked lift y and one source test vector x. At the same twist and embedding, independently evaluate <A_i x,A_i y> and <x,V_i y>, and identify w0, B_xi and C_i.",
+      "context": {
+        "tuple": "Negative control: unweighted metric I_2 on U(2) D=11 genus",
+        "arrow": "first_arrow_U2_A = I + (1/30)*T_{2+i}",
+        "twist": "p=5 split prime pi=2+i",
+        "embedding": "WRONG metric I_2 (omits |Aut| = 8, 12)",
+        "source": "Negative control omitting U(2) stabilizer masses"
+      },
+      "missing_for_weighted_test": [],
+      "weighted_gram": {
+        "status": "unequal_on_supplied_pair",
+        "checked": 4,
+        "missing_pairs": [],
+        "first_difference": {
+          "x": "L1",
+          "y": "L1",
+          "lhs": [
+            "233/30",
+            "0"
+          ],
+          "rhs": [
+            "581/75",
+            "0"
+          ]
+        }
+      },
+      "adjoint_return": {
+        "status": "unequal_on_supplied_pair",
+        "checked": 4,
+        "missing_pairs": [],
+        "first_difference": {
+          "x": "L1",
+          "y": "L1",
+          "lhs": [
+            "233/180",
+            "0"
+          ],
+          "rhs": [
+            "581/450",
+            "0"
+          ]
+        }
+      },
+      "scaled_return": {
+        "status": "equal_on_supplied_pairs",
+        "checked": 4,
+        "missing_pairs": [],
+        "first_difference": null
+      }
+    },
+    "passed": true
+  },
+  "all_passed": true
+}

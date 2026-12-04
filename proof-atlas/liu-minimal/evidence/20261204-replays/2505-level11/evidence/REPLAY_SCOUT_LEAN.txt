@@ -1,0 +1,68 @@
+﻿=== Host & Lean version ===
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+=== SHA256 inputs ===
+3afc004e879ac31e9f143e26822669a61898aeeaf31d06c00cff8626296c5b14  VirasoroOccupation.lean
+cf845bb8ee6c753cecd11e10c9828c619202bbd96112b9d6848d7437d0edb615  VirasoroEnergyRecurrence.lean
+779448fd144c0790cbc1159ac7701dcc33ff580143174db7458f393ee21a204c  VirasoroHilbertDomain.lean
+c682ad4dc586de359da44e76e04be918bf9eb3460817c68ce0e43543b02af963  DirectedLadder.lean
+a18f9928fe396d232f73adf949fc6726eccea567a3eb5da24972d8609fd7adde  LiuFirstArrowPairing.lean
+bd12eea3f89e4d7b8e504921634eb2edb939692b0a1ca798080e9f5fc5fcf393  AxiomAudit.lean
+=== Compile VirasoroOccupation.lean ===
+'FVLT.VirasoroHilbert.occupationEnergy_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.occupationEnergy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.occupationWeight_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.oscillator_adjoint_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Compile VirasoroEnergyRecurrence.lean ===
+'FVLT.VirasoroHilbert.square_opNorm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.raising_norm_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.linear_bound_from_paired_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Compile VirasoroHilbertDomain.lean ===
+'FVLT.VirasoroHilbert.dense_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.smooth_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.twice_act_memℓp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.isClosed_mode_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.hilbertMode_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Compile DirectedLadder.lean ===
+=== Compile LiuFirstArrowPairing.lean ===
+'FVLT.LiuFirstArrow.weighted_iff_return_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== AxiomAudit.lean ===
+'FVLT.VirasoroHilbert.occupationEnergy_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.occupationEnergy_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.occupationEnergy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.occupationWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.occupationWeight_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.oscillator_adjoint_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.square_opNorm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.raising_norm_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.linear_bound_from_paired_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.energyWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.smooth_of_finite_energy_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.moment_zero_memℓp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.dense_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.moment_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.smooth_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.twice_act_memℓp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.isClosed_mode_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.bracket_from_finite_energy_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.VirasoroHilbert.hilbertMode_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DirectedLadder.odd_seed_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DirectedLadder.propagate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DirectedLadder.no_odd_eigenrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DirectedLadder.old_row_leak' depends on axioms: [propext, Quot.sound]
+'FVLT.DirectedLadder.directed_edge_unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DirectedLadder.old_row_two_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DirectedLadder.shortcut_square' depends on axioms: [propext]
+'FVLT.DirectedLadder.endpoint_reciprocity' depends on axioms: [propext, Quot.sound]
+'FVLT.DirectedLadder.commutator_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DirectedLadder.contraction_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DirectedLadder.tail_square_reciprocity' depends on axioms: [propext, Quot.sound]
+'FVLT.DirectedLadder.reciprocal_error_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DirectedLadder.bulk_floor_exceeds_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.LiuFirstArrow.weighted_iff_return_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== leanchecker replay ===
+leanchecker PASS VirasoroOccupation
+leanchecker PASS VirasoroEnergyRecurrence
+leanchecker PASS VirasoroHilbertDomain
+leanchecker PASS DirectedLadder
+leanchecker PASS LiuFirstArrowPairing

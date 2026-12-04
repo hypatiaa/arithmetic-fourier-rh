@@ -1,0 +1,21 @@
+=== Host & Lean version ===
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+=== SHA256 inputs ===
+2b7a75164f92e482cf65a2b2879368f4ba97209817da7e362c4df69ad1063be9  LiuArchimedeanBargmannJacobi.lean
+=== Compile LiuArchimedeanBargmannJacobi.lean ===
+'LiuArchimedeanBargmannJacobi.liu_sec34_1_bargmann_sqrt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuArchimedeanBargmannJacobi.liu_sec34_1_int_threshold_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuArchimedeanBargmannJacobi.liu_sec34_1_diag_sign_conj_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuArchimedeanBargmannJacobi.liu_sec34_1_minor_weight_symmetry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuArchimedeanBargmannJacobi.liu_sec34_1_sun_double_avg_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuArchimedeanBargmannJacobi.liu_sec12_7_bottom_weight_dominant' depends on axioms: [propext, Quot.sound]
+'LiuArchimedeanBargmannJacobi.liu_sec34_1_su11_radial_tail_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+=== leanchecker replay ===
+leanchecker PASS LiuArchimedeanBargmannJacobi

@@ -1,0 +1,4 @@
+'LiuPetersson.ringOfIntegers_eq_zero_of_all_embeddings_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuPetersson.integral_pairing_eq_of_small_difference' depends on axioms: [propext, Classical.choice, Quot.sound]

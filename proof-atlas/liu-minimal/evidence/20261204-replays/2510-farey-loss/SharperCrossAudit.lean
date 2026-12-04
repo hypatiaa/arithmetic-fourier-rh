@@ -1,0 +1,19 @@
+import SharperCrossBounds
+
+#print axioms FareyComposite.twist_eq_unit_residueMass
+#print axioms FareyComposite.twist_eq_phi_mul_conj_coeff
+#print axioms FareyComposite.odd_twist_energy_eq_residue_l2
+#print axioms FareyComposite.coefficient_mulConv
+#print axioms FareyComposite.coefficient_dirConv
+#print axioms FareyComposite.odd_cross_abs_le_sum_abs_cross
+#print axioms FareyComposite.odd_cross_abs_le_sum_amp
+#print axioms FareyComposite.cross_sq_le_shared_fibre_energy
+#print axioms FareyComposite.sharedSectorEnergy_eq_fibre_conv
+#print axioms FareyComposite.shared_fibre_bound_le_common_twist
+#print axioms FareyComposite.shared_fibre_bound_le_imbalance
+#print axioms FareyComposite.sharedSectorEnergy_le_odd_sector_energy
+#print axioms FareyComposite.cross_sq_le_coupled_conv_energy
+#print axioms FareyComposite.coupledWeightEnergy_eq_conv
+#print axioms FareyComposite.coupledTwistEnergy_eq_conv
+#print axioms FareyComposite.cross_sq_le_weight_sup_l2_twist
+#print axioms FareyComposite.cross_sq_le_min_sharper_bounds

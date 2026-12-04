@@ -1,0 +1,56 @@
+=== Lean version ===
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+=== Mathlib commit ===
+56a005855ea17e0b0958f73ec801ae140b0a1679
+=== SHA256 pinned upstream Lean inputs ===
+25b6b49f5b1e14a170dfcae5d6c82fc98a6cc746bdb6fbc745dc7fa4fd2aeb60  TwistedCount.lean
+21070618b634f6dfab1f7332c9bb0b71460a81784a6dabcaf83b46ab5eed24ee  CompositeTransform.lean
+1088d34e2c6784673a2c9b404e627e9159739ce5404fad78d99641a80b7a53a8  CompositeSectors.lean
+4c572d099735fb3f30ce5664dbae7556016e56552c7efcfefecedc437fc5e680  CompositeEnergy.lean
+9328669388dc75740b923a0f9ea1cc245581962db07d16d75c1b3f8a6b1228f8  CompositeTwists.lean
+e3349e713f442d50898e700ae0fc1cba4930a33ecad0f74425d864d2179018f9  FareyBlock.lean
+c49389a7494bba73176a8332d4fc223a1ff73e1852516450382605ba8f8dabad  ConductorSupport.lean
+deaadaf8141b118db602e9dd53b56456fa4a9e3469db882bc179c4f1cece328c  SectorInterference.lean
+460c50f72418effe15b565fbbe445129599531f94e4e455850e5f4763a42bced  CommonLevel.lean
+8606a007a201d7a1043bc91dba990bd3c18f70bc4bab88ed7a8bcef90f3ddd33  FibreMoment.lean
+4a68dd554f56087c8c06a648a050c83e64b935738da207333161e58752c2b651  FibreEnergy.lean
+5c9c2b3a79e5f4206b0dd94d761255891a6042cbc91b74004a72a075e00e060d  CommonTwistBound.lean
+98d68e58e3df3c394b8fe22d58b5a66eac2ec3dfc7710956d211450e4d5767e3  ResidueImbalance.lean
+=== Compile & leanchecker upstream chain ===
+leanchecker PASS upstream/TwistedCount
+leanchecker PASS upstream/CompositeTransform
+leanchecker PASS upstream/CompositeSectors
+leanchecker PASS upstream/CompositeEnergy
+leanchecker PASS upstream/CompositeTwists
+leanchecker PASS upstream/FareyBlock
+leanchecker PASS upstream/ConductorSupport
+leanchecker PASS upstream/SectorInterference
+leanchecker PASS upstream/CommonLevel
+leanchecker PASS upstream/FibreMoment
+leanchecker PASS upstream/FibreEnergy
+leanchecker PASS upstream/CommonTwistBound
+leanchecker PASS upstream/ResidueImbalance
+=== SHA256 additive deliverable Lean files ===
+e60cd5a39e9139eef088d06d16bc652b8ee8c880112874745062e036e67ac0db  SharperCrossBounds.lean
+af0cac98b2d9936641558e1c6c8d33d82b1e53b8edb80172dbeef523aca7c077  SharperCrossAudit.lean
+=== Compile SharperCrossBounds.lean ===
+=== leanchecker replay SharperCrossBounds ===
+leanchecker PASS SharperCrossBounds
+=== Axiom audit (SharperCrossAudit.lean) ===
+'FareyComposite.twist_eq_unit_residueMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.twist_eq_phi_mul_conj_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.odd_twist_energy_eq_residue_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coefficient_mulConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coefficient_dirConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.odd_cross_abs_le_sum_abs_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.odd_cross_abs_le_sum_amp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.cross_sq_le_shared_fibre_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.sharedSectorEnergy_eq_fibre_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.shared_fibre_bound_le_common_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.shared_fibre_bound_le_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.sharedSectorEnergy_le_odd_sector_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.cross_sq_le_coupled_conv_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coupledWeightEnergy_eq_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coupledTwistEnergy_eq_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.cross_sq_le_weight_sup_l2_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.cross_sq_le_min_sharper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

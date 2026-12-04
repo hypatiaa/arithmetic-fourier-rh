@@ -1,0 +1,11 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'LiuPetersson.geom_sum_one_add_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuPetersson.principal_matrix_prime_power_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuPetersson.principal_padic_matrix_unit_eq_one_of_finite_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
