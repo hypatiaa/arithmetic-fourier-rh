@@ -712,6 +712,10 @@ affce585fe4b30bc91805744e54bf1da7bf9eaa26be260cbb5788d51cf3dc8d3  proof-atlas/li
 9a4cdd54415f9a1d3e2cf31a76d0fdd6ab7561c5bd1853c928ed1caf2bb5634d  proof-atlas/liu-minimal/evidence/liu-assembly-v0.5/PartIItoVInterface.lean
 563510a484c1a07fa4a52c6da7b853197807c5568449b4f8e7492a7e3231955e  proof-atlas/liu-minimal/evidence/liu-assembly-v0.5/PartVIDirichletAP.lean
 d19a0a8f14858f5db4b6f5d4d47cea419cfab5f468e6de47b7bf2d209f4e1e16  proof-atlas/liu-minimal/evidence/liu-assembly-v0.5/REPLAY.txt
+1ba061dec0640958176d60177cb978e75f3252fc95b3cdcd7725c9a2ec7c7d6a  proof-atlas/liu-minimal/evidence/liu-finite-doubling/LiuDoublingSeesawFinite.lean
+0b8d0be1522f878bf49768280ac34292684500532e2f7d16555a6bcb722a959a  proof-atlas/liu-minimal/evidence/liu-finite-doubling/REPLAY_27MOD.txt
+2e79705dbf418e3a645690cff2edc32f7c5652325de87a5d69a67ac8d6a5b542  proof-atlas/liu-minimal/evidence/liu-finite-doubling/REPORT.md
+46e8b434fb10db76380a0763e8a3b0a19d5989b33d401a85bbcd8dcde81a0be6  proof-atlas/liu-minimal/evidence/liu-finite-doubling/SHA256SUMS.txt
 3fe8966cdfdf227f823631035a445cee92255d8c0d7913805fe66be94bed4f17  proof-atlas/liu-minimal/evidence/liu-tier-a-b/NUCLEUS_TIER_A_BASE_REPLAY.txt
 7dc8406c60b728d35835d302d12cc97f085cd0b7e9f02795da5034fa5f2d5981  proof-atlas/liu-minimal/evidence/liu-tier-a-b/NUCLEUS_TIER_A_REPLAY.txt
 ea7d71c60a73a4988d9ef858cc3d24d75eff6ecea804b1a631cf1759961aeac2  proof-atlas/liu-minimal/evidence/liu-tier-a-b/README.md
@@ -719,7 +723,7 @@ ea7d71c60a73a4988d9ef858cc3d24d75eff6ecea804b1a631cf1759961aeac2  proof-atlas/li
 f583db73b72d396e49983ec1f692fe8a241542ce5426dce1d496d46ab0b85b0f  proof-atlas/liu-minimal/evidence/liu-tier-a-b/SHA256SUMS.txt
 9c95735aed131fed64ee11c3c43d14b9066e337b5ecf7ae424f42a5d21cdc86b  proof-atlas/liu-minimal/evidence/liu-tier-a-b/UNIFIED_26MOD_TIER_B_CHECK.txt
 9874cd87caf499c4e90447e4fc12342055b0b2ce3654be9a06c241828df3b9c5  proof-atlas/liu-minimal/evidence/liu-tier-a-b/verify_unified.py
-2e6e9d8b95c95e44ca13f1006210afea6670cc6aa3f04e9f3ea2090e421bd85a  proof-atlas/liu-minimal/index.html
+47eaf9854df5330aed977867f0094a879475a0840d7abf2e941e745e1fdfd680  proof-atlas/liu-minimal/index.html
 8783ed3ee13838ba136da42c83d41e60f2dea64c874f1807fa81333b2672db3b  proof-atlas/square-root-cancellation/averaged-mobius/AVERAGED_MOBIUS_BAND.md
 07002e35d9557566d56ec009cc652d1a1fa84dbac82a48a554b7f0b23d606c66  proof-atlas/square-root-cancellation/averaged-mobius/FareyGramObstruction.md
 3635948047ac85342f78f60a5f87bcfa85f9c8c86192780b7ee745e04eddc086  proof-atlas/square-root-cancellation/averaged-mobius/SmallDivisorProduct.lean
