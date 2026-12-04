@@ -1,0 +1,21 @@
+=== Host & Lean version ===
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+=== SHA256 inputs ===
+1af708a5b4fe95c2fb8be10e9fd427165a8d5cb7773f185cd9e58ff8eb65b49f  LiuConductorAndU2Doubling.lean
+=== Compile LiuConductorAndU2Doubling.lean ===
+'LiuConductorU2Doubling.liu_sec40_split_orbit_bound_lt_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuConductorU2Doubling.liu_sec40_nonsplit_orbit_bound_lt_third' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuConductorU2Doubling.liu_sec34_single_step_bound_lt_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuConductorU2Doubling.liu_sec44_1_parabolic_index_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuConductorU2Doubling.liu_sec44_1_gc1_gc2_chain_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuConductorU2Doubling.liu_sec44_1_gc2_nonvanishing_forces_u_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiuConductorU2Doubling.liu_sec44_1_prop44_1_det_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== leanchecker replay ===
+leanchecker PASS LiuConductorAndU2Doubling

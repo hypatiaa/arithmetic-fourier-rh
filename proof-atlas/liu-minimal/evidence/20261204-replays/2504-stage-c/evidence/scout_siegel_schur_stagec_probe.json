@@ -1,0 +1,83 @@
+{
+  "suite_1_siegel_weil_unfolding": {
+    "cases_tested": 3,
+    "max_err": 6.1010759350204984e-12,
+    "all_passed": true,
+    "cases": [
+      {
+        "case": "Z/12Z, Gamma = <4> (order 3)",
+        "m": 12,
+        "gamma_order": 3,
+        "unfolding_err": 1.850687635408088e-12,
+        "theta_seesaw_err": 1.8331451766013172e-12
+      },
+      {
+        "case": "Z/20Z, Gamma = <5> (order 4)",
+        "m": 20,
+        "gamma_order": 4,
+        "unfolding_err": 3.6450773090749405e-12,
+        "theta_seesaw_err": 6.1010759350204984e-12
+      },
+      {
+        "case": "F_4-scale cyclic m=18, Gamma = <6> (order 3)",
+        "m": 18,
+        "gamma_order": 3,
+        "unfolding_err": 5.990511598485566e-13,
+        "theta_seesaw_err": 1.850687635408088e-12
+      }
+    ]
+  },
+  "suite_2_schur_projector_and_neumann": {
+    "s3_idempotence_err": 5.551115123125783e-17,
+    "s3_selfadjoint_err": 0.0,
+    "s3_schur_integral_lhs": 0.5633333333333332,
+    "s3_schur_integral_rhs": 0.5633333333333332,
+    "s3_schur_integral_err": 0.0,
+    "su2_d1_quadrature": 0.3320312499999998,
+    "su2_d1_exact": 0.3333333333333333,
+    "su2_d1_quadrature_err": 0.0013020833333335369,
+    "neumann_frob_norm_T": 0.23345235059857505,
+    "neumann_60term_inv_err": 1.3444106938820255e-17,
+    "all_passed": true
+  },
+  "suite_3_sec37_and_sec43_exact": {
+    "arith_18480_9239_ok": true,
+    "smallest_5_primes_9239_mod_18480": [
+      9239,
+      46199,
+      64679,
+      138599,
+      230999
+    ],
+    "primes_tested": 50,
+    "exponents_tested_per_prime": 100,
+    "no_neg_power_one_mod_18480_ok": true,
+    "trinomial_legendre_triples": 10000,
+    "trinomial_legendre_ok": true,
+    "max_trinomial_carry_excess": 23,
+    "all_passed": true
+  },
+  "suite_4_prop47_integer_to_real": {
+    "q0": 18480,
+    "phi_q0": 3840,
+    "y_max": 150000,
+    "eps": 0.005,
+    "t_exp": -0.47,
+    "all_passed": true,
+    "records": [
+      {
+        "prime_d": 9239,
+        "S_at_YMAX": 55.568041265314996,
+        "nonzero_1_mod_q0_prime_powers": 5,
+        "max_integer_to_real_jump_identity_err": 1.1106688501599042e-19
+      },
+      {
+        "prime_d": 46199,
+        "S_at_YMAX": 32.33561559903084,
+        "nonzero_1_mod_q0_prime_powers": 5,
+        "max_integer_to_real_jump_identity_err": 5.2662453698188507e-20
+      }
+    ]
+  },
+  "all_suites_passed": true
+}

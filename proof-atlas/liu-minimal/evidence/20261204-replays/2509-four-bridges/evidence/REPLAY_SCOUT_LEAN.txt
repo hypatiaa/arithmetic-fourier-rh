@@ -1,0 +1,31 @@
+=== Lean version ===
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+=== SHA256 inputs ===
+f653a6fc3c706356c8014453d446129a3e277999dfe413e1e12443c122390218  DivisorHelixFactorization.lean
+4959605736536453324f8a3dfd0048f5c3d902e2dca2a15e4ac42369cc03dfcb  SuperclassConductorBridge.lean
+9f879f7baab6eaf5564b43ecf5e8348aeff085f799c3223608a1e76276e3060f  CompositeFareyCharacterEnergy.lean
+97cdb487f7c4c01dfbb4c9ea8dc075581aac1cf762e64428c6ef46efdf28ca29  LiuConcreteU2FirstArrowInstance.lean
+44570badd407000b4ac6ac4e4e5e1459ce34a4fcc6b1838413f4b75ce1a947a1  AxiomAudit.lean
+=== Compile DivisorHelixFactorization.lean ===
+=== Compile SuperclassConductorBridge.lean ===
+=== Compile CompositeFareyCharacterEnergy.lean ===
+=== Compile LiuConcreteU2FirstArrowInstance.lean ===
+=== Axiom audit ===
+'FVLT.DivisorHelix.P97_z_eq_weightedHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DivisorHelix.hasse_cover_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.DivisorHelix.closure_cannot_label_moebius_30_900' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SuperclassConductor.superclassProj_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SuperclassConductor.superclassProj_image_Hq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SuperclassConductor.innerN_ramanujanSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.SuperclassConductor.phase_loss_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CompositeFarey.composite_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CompositeFarey.charCoeff_changeLevel_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CompositeFarey.sector_interference_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.CompositeFarey.sol_N40_q8_chi4_fixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.LiuConcreteU2.u2_exact_gram_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.LiuConcreteU2.u2_first_arrow_closure_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== leanchecker replay ===
+leanchecker PASS DivisorHelixFactorization
+leanchecker PASS SuperclassConductorBridge
+leanchecker PASS CompositeFareyCharacterEnergy
+leanchecker PASS LiuConcreteU2FirstArrowInstance

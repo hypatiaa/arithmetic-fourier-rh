@@ -1,0 +1,539 @@
+{
+  "suite1_level11_f11": {
+    "n_max": 150,
+    "first_30_coeffs": {
+      "1": 1,
+      "2": -2,
+      "3": -1,
+      "4": 2,
+      "5": 1,
+      "6": 2,
+      "7": -2,
+      "8": 0,
+      "9": -2,
+      "10": -2,
+      "11": 1,
+      "12": -2,
+      "13": 4,
+      "14": 4,
+      "15": -1,
+      "16": -4,
+      "17": -2,
+      "18": 4,
+      "19": 0,
+      "20": 2,
+      "21": 2,
+      "22": -2,
+      "23": -1,
+      "24": 0,
+      "25": -4,
+      "26": -8,
+      "27": 5,
+      "28": -4,
+      "29": 0,
+      "30": 2
+    },
+    "prime_coeffs_up_to_53": {
+      "2": -2,
+      "3": -1,
+      "5": 1,
+      "7": -2,
+      "11": 1,
+      "13": 4,
+      "17": -2,
+      "19": 0,
+      "23": -1,
+      "29": 0,
+      "31": 7,
+      "37": 3,
+      "41": -8,
+      "43": -6,
+      "47": 8,
+      "53": -6
+    },
+    "multiplicativity_pairs_checked": 577,
+    "multiplicativity_failures": [],
+    "prime_square_checks_count": 5,
+    "prime_square_failures": [],
+    "ramanujan_primes_checked": 35,
+    "ramanujan_all_ok": true,
+    "passed": true
+  },
+  "suite2_brandt_B11_petersson": {
+    "algebra": "B_{11,infty} = (-1, -11 / Q)",
+    "O1_basis": [
+      [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "1/2",
+        "0",
+        "1/2",
+        "0"
+      ],
+      [
+        "0",
+        "1/2",
+        "0",
+        "1/2"
+      ]
+    ],
+    "O2_basis": [
+      [
+        "1/2",
+        "5/4",
+        "0",
+        "3/4"
+      ],
+      [
+        "0",
+        "3/2",
+        "0",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "1"
+      ]
+    ],
+    "I2_basis": [
+      [
+        "3/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1",
+        "1/2",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "1"
+      ]
+    ],
+    "disc_O1": 121,
+    "w1": 2,
+    "w2": 3,
+    "eichler_mass_1_over_w1_plus_1_over_w2": "5/6",
+    "expected_eichler_mass_p_minus_1_over_12": "5/6",
+    "petersson_metric_diag": [
+      "1/2",
+      "1/3"
+    ],
+    "petersson_sym_all_1_to_30": true,
+    "eisenstein_vec": [
+      1,
+      1
+    ],
+    "eisenstein_petersson_norm_sq": "5/6",
+    "eisenstein_all_1_to_30_ok": true,
+    "cuspidal_vec": [
+      2,
+      -3
+    ],
+    "cuspidal_petersson_norm_sq": "5",
+    "cuspidal_matches_f11_all_1_to_30": true,
+    "hecke_brandt_commute_all_pairs_up_to_30": true,
+    "brandt_sample": {
+      "1": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "2": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "3": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "5": [
+        [
+          4,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "7": [
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          2
+        ]
+      ],
+      "11": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "13": [
+        [
+          10,
+          4
+        ],
+        [
+          6,
+          8
+        ]
+      ]
+    },
+    "passed": true
+  },
+  "suite3_prop5_2_tuple_inspector": {
+    "brand_2d_v_minus_i_petersson_norm": "129/400",
+    "res_2d": {
+      "route": "Liu v1 Propositions 5.1\u20135.2, \u00a734.2 and \u00a744.1 (p. 530)",
+      "tuple_adapter": "LiuTierA.shared_tuple_completion",
+      "conditional_theorem": "LiuTierBMechanisms.first_arrow_injective_of_perturbation",
+      "source_sha256": {
+        "LiuTupleCompletionAdapter.lean": "216a0cae2c629d3c52fb57511380479e9e2ac814e70a4f51d3c80b2ac8c77163",
+        "LiuTierBMechanisms.lean": "4dd75b5ae098eded7fdebcdf0c9f97c853b5144dbb9a226cfbd7ad5f687c005b"
+      },
+      "coordinate_free_test": {
+        "declaration": "FVLT.LiuFirstArrow.weighted_iff_return_at",
+        "source": "LiuFirstArrowPairing.lean",
+        "scope": "For fixed y and all source x, given the adjoint identity and nonzero w0 and B_xi, the weighted Gram identity is equivalent to B_i y = C_i/(w0 B_xi) V_i y. Liu derives this return from Gram in section 44.1; using it as evidence requires an independent derivation."
+      },
+      "actual_first_arrow": "open",
+      "obligations": {
+        "hGram": "w0 B_xi <A_i x,A_i y> = C_i <x,V_i y>, for all x,y in W",
+        "hc": "C_i / B_xi is nonzero at the chosen twist and embedding",
+        "hV": "||V_i y - y|| <= ||y||/2 for all y in W",
+        "hB": "<x,B_i y> = <A_i x,A_i y> for all x,y in W"
+      },
+      "section": "https://arxiv.org/pdf/2611.38136v1#page=530",
+      "standing": "Finite tests on caller-supplied pairings at one identification. The pinned package supplies an existential tuple and no evaluated Petersson pairs.",
+      "first_observation": "Choose one actual marked lift y and one source test vector x. At the same twist and embedding, independently evaluate <A_i x,A_i y> and <x,V_i y>, and identify w0, B_xi and C_i.",
+      "context": {
+        "tuple": "B_{11,infty} Brandt module M_2(O_1,O_2) toy pairing",
+        "arrow": "first_arrow_toy_A = I + (1/20)*B(2)",
+        "twist": "s0 = 1/2 (level 11 weight 2 cuspidal + Eisenstein)",
+        "embedding": "Q-rational Petersson W_pet = diag(1/2, 1/3)",
+        "source": "Direct Brandt lattice point enumeration on B_{11,infty}"
+      },
+      "missing_for_weighted_test": [],
+      "weighted_gram": {
+        "status": "equal_on_supplied_pairs",
+        "checked": 16,
+        "missing_pairs": [],
+        "first_difference": null
+      },
+      "adjoint_return": {
+        "status": "equal_on_supplied_pairs",
+        "checked": 16,
+        "missing_pairs": [],
+        "first_difference": null
+      },
+      "scaled_return": {
+        "status": "equal_on_supplied_pairs",
+        "checked": 16,
+        "missing_pairs": [],
+        "first_difference": null
+      }
+    },
+    "res_cusp": {
+      "route": "Liu v1 Propositions 5.1\u20135.2, \u00a734.2 and \u00a744.1 (p. 530)",
+      "tuple_adapter": "LiuTierA.shared_tuple_completion",
+      "conditional_theorem": "LiuTierBMechanisms.first_arrow_injective_of_perturbation",
+      "source_sha256": {
+        "LiuTupleCompletionAdapter.lean": "216a0cae2c629d3c52fb57511380479e9e2ac814e70a4f51d3c80b2ac8c77163",
+        "LiuTierBMechanisms.lean": "4dd75b5ae098eded7fdebcdf0c9f97c853b5144dbb9a226cfbd7ad5f687c005b"
+      },
+      "coordinate_free_test": {
+        "declaration": "FVLT.LiuFirstArrow.weighted_iff_return_at",
+        "source": "LiuFirstArrowPairing.lean",
+        "scope": "For fixed y and all source x, given the adjoint identity and nonzero w0 and B_xi, the weighted Gram identity is equivalent to B_i y = C_i/(w0 B_xi) V_i y. Liu derives this return from Gram in section 44.1; using it as evidence requires an independent derivation."
+      },
+      "actual_first_arrow": "open",
+      "obligations": {
+        "hGram": "w0 B_xi <A_i x,A_i y> = C_i <x,V_i y>, for all x,y in W",
+        "hc": "C_i / B_xi is nonzero at the chosen twist and embedding",
+        "hV": "||V_i y - y|| <= ||y||/2 for all y in W",
+        "hB": "<x,B_i y> = <A_i x,A_i y> for all x,y in W"
+      },
+      "section": "https://arxiv.org/pdf/2611.38136v1#page=530",
+      "standing": "Finite tests on caller-supplied pairings at one identification. The pinned package supplies an existential tuple and no evaluated Petersson pairs.",
+      "first_observation": "Choose one actual marked lift y and one source test vector x. At the same twist and embedding, independently evaluate <A_i x,A_i y> and <x,V_i y>, and identify w0, B_xi and C_i.",
+      "context": {
+        "tuple": "B_{11,infty} 1D f_11 cuspidal line Q*v_cusp",
+        "arrow": "first_arrow_cusp_A = B(2) + 5*I (eigenvalue a_2+5 = 3)",
+        "twist": "trivial central character on S_2(Gamma_0(11))",
+        "embedding": "Q-rational Petersson <v_cusp, v_cusp>_Pet = 5",
+        "source": "Exact Brandt matrix B(2) and q-expansion f_11(q)"
+      },
+      "missing_for_weighted_test": [],
+      "weighted_gram": {
+        "status": "equal_on_supplied_pairs",
+        "checked": 1,
+        "missing_pairs": [],
+        "first_difference": null
+      },
+      "adjoint_return": {
+        "status": "equal_on_supplied_pairs",
+        "checked": 1,
+        "missing_pairs": [],
+        "first_difference": null
+      },
+      "scaled_return": {
+        "status": "equal_on_supplied_pairs",
+        "checked": 1,
+        "missing_pairs": [],
+        "first_difference": null
+      }
+    },
+    "res_neg_unweighted_metric": {
+      "route": "Liu v1 Propositions 5.1\u20135.2, \u00a734.2 and \u00a744.1 (p. 530)",
+      "tuple_adapter": "LiuTierA.shared_tuple_completion",
+      "conditional_theorem": "LiuTierBMechanisms.first_arrow_injective_of_perturbation",
+      "source_sha256": {
+        "LiuTupleCompletionAdapter.lean": "216a0cae2c629d3c52fb57511380479e9e2ac814e70a4f51d3c80b2ac8c77163",
+        "LiuTierBMechanisms.lean": "4dd75b5ae098eded7fdebcdf0c9f97c853b5144dbb9a226cfbd7ad5f687c005b"
+      },
+      "coordinate_free_test": {
+        "declaration": "FVLT.LiuFirstArrow.weighted_iff_return_at",
+        "source": "LiuFirstArrowPairing.lean",
+        "scope": "For fixed y and all source x, given the adjoint identity and nonzero w0 and B_xi, the weighted Gram identity is equivalent to B_i y = C_i/(w0 B_xi) V_i y. Liu derives this return from Gram in section 44.1; using it as evidence requires an independent derivation."
+      },
+      "actual_first_arrow": "open",
+      "obligations": {
+        "hGram": "w0 B_xi <A_i x,A_i y> = C_i <x,V_i y>, for all x,y in W",
+        "hc": "C_i / B_xi is nonzero at the chosen twist and embedding",
+        "hV": "||V_i y - y|| <= ||y||/2 for all y in W",
+        "hB": "<x,B_i y> = <A_i x,A_i y> for all x,y in W"
+      },
+      "section": "https://arxiv.org/pdf/2611.38136v1#page=530",
+      "standing": "Finite tests on caller-supplied pairings at one identification. The pinned package supplies an existential tuple and no evaluated Petersson pairs.",
+      "first_observation": "Choose one actual marked lift y and one source test vector x. At the same twist and embedding, independently evaluate <A_i x,A_i y> and <x,V_i y>, and identify w0, B_xi and C_i.",
+      "context": {
+        "tuple": "Negative control: unweighted Euclidean inner product I_2",
+        "arrow": "first_arrow_toy_A = I + (1/20)*B(2)",
+        "twist": "s0 = 1/2",
+        "embedding": "WRONG metric I_2 (omits stabilizer weights w1=2, w2=3)",
+        "source": "Negative control omitting Brandt Petersson metric"
+      },
+      "missing_for_weighted_test": [],
+      "weighted_gram": {
+        "status": "unequal_on_supplied_pair",
+        "checked": 4,
+        "missing_pairs": [],
+        "first_difference": {
+          "x": "e1",
+          "y": "e1",
+          "lhs": [
+            "27/4",
+            "0"
+          ],
+          "rhs": [
+            "1341/200",
+            "0"
+          ]
+        }
+      },
+      "adjoint_return": {
+        "status": "unequal_on_supplied_pair",
+        "checked": 4,
+        "missing_pairs": [],
+        "first_difference": {
+          "x": "e1",
+          "y": "e1",
+          "lhs": [
+            "9/8",
+            "0"
+          ],
+          "rhs": [
+            "447/400",
+            "0"
+          ]
+        }
+      },
+      "scaled_return": {
+        "status": "equal_on_supplied_pairs",
+        "checked": 4,
+        "missing_pairs": [],
+        "first_difference": null
+      }
+    },
+    "passed": true
+  },
+  "suite4_virasoro_directed_ladder": {
+    "first_only_rows": [
+      {
+        "K": 9,
+        "norm_G": 0.7869993724827604,
+        "err_G_minus_C": 0.23970854943251785,
+        "bound_8_over_19": 0.42105263157894735,
+        "far_endpoint_T2_reciprocity_diff": 0.0,
+        "ok": true
+      },
+      {
+        "K": 21,
+        "norm_G": 0.7869993724844276,
+        "err_G_minus_C": 0.2397085611695084,
+        "bound_8_over_19": 0.42105263157894735,
+        "far_endpoint_T2_reciprocity_diff": 0.0,
+        "ok": true
+      },
+      {
+        "K": 45,
+        "norm_G": 0.7869993724844276,
+        "err_G_minus_C": 0.23970856116950834,
+        "bound_8_over_19": 0.42105263157894735,
+        "far_endpoint_T2_reciprocity_diff": 0.0,
+        "ok": true
+      },
+      {
+        "K": 99,
+        "norm_G": 0.7869993724844275,
+        "err_G_minus_C": 0.23970856116950834,
+        "bound_8_over_19": 0.42105263157894735,
+        "far_endpoint_T2_reciprocity_diff": 0.0,
+        "ok": true
+      },
+      {
+        "K": 123,
+        "norm_G": 0.7869993724844276,
+        "err_G_minus_C": 0.2397085611695084,
+        "bound_8_over_19": 0.42105263157894735,
+        "far_endpoint_T2_reciprocity_diff": 0.0,
+        "ok": true
+      },
+      {
+        "K": 128,
+        "norm_G": 0.7869993724844276,
+        "err_G_minus_C": 0.2397085611695084,
+        "bound_8_over_19": 0.42105263157894735,
+        "far_endpoint_T2_reciprocity_diff": 0.0,
+        "ok": true
+      }
+    ],
+    "bulk_rows": [
+      {
+        "K": 9,
+        "norm_Tb": 1.6513780482049358,
+        "norm_comm": 0.6727005586935889,
+        "comm_lower_bound": 0.20367854575299127,
+        "sqrt_20_over_1083": 0.13589415249850587,
+        "target_budget_3_over_32": 0.09375,
+        "comm_u5_entry1_err": 0.0,
+        "ok": true
+      },
+      {
+        "K": 21,
+        "norm_Tb": 1.888697962601081,
+        "norm_comm": 0.6727005586935889,
+        "comm_lower_bound": 0.17808579561529198,
+        "sqrt_20_over_1083": 0.13589415249850587,
+        "target_budget_3_over_32": 0.09375,
+        "comm_u5_entry1_err": 0.0,
+        "ok": true
+      },
+      {
+        "K": 45,
+        "norm_Tb": 1.9903595277327515,
+        "norm_comm": 0.6727005586935889,
+        "comm_lower_bound": 0.16898970997965182,
+        "sqrt_20_over_1083": 0.13589415249850587,
+        "target_budget_3_over_32": 0.09375,
+        "comm_u5_entry1_err": 0.0,
+        "ok": true
+      },
+      {
+        "K": 99,
+        "norm_Tb": 2.0356411092025044,
+        "norm_comm": 0.6727005586935889,
+        "comm_lower_bound": 0.16523063806594335,
+        "sqrt_20_over_1083": 0.13589415249850587,
+        "target_budget_3_over_32": 0.09375,
+        "comm_u5_entry1_err": 0.0,
+        "ok": true
+      },
+      {
+        "K": 123,
+        "norm_Tb": 2.0425423302323793,
+        "norm_comm": 0.6727005586935889,
+        "comm_lower_bound": 0.16467236657392947,
+        "sqrt_20_over_1083": 0.13589415249850587,
+        "target_budget_3_over_32": 0.09375,
+        "comm_u5_entry1_err": 0.0,
+        "ok": true
+      },
+      {
+        "K": 128,
+        "norm_Tb": 2.0438281770677373,
+        "norm_comm": 0.6727005586935889,
+        "comm_lower_bound": 0.16456876518326177,
+        "sqrt_20_over_1083": 0.13589415249850587,
+        "target_budget_3_over_32": 0.09375,
+        "comm_u5_entry1_err": 0.0,
+        "ok": true
+      }
+    ],
+    "mcp_virasoro_first_modes_bin7": 14,
+    "mcp_virasoro_hilbert_tail": "1/16384",
+    "mcp_virasoro_directed_k21": {
+      "cutoff": 21,
+      "first_slot_X2_cyclic": true,
+      "bulk_old_q_T_squared_X2": "3/64",
+      "bulk_first_target_error_floor_squared": "20/1083"
+    },
+    "passed": true
+  },
+  "all_passed": true
+}
