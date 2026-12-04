@@ -1,0 +1,36 @@
+=== COMPILE 28TH MODULE ===
+be0b081c6c237830cd3cdf75687cbe390097b6a3487e9e589cacb98f71b4e004  LiuWall3DoublingRT1.lean
+'LiuWall3.geometric_word_series_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuWall3.geometric_tail_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuWall3.hilbert_doubling_lower_bound_and_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuWall3.adjoint_return_commutes_of_equivariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuWall3.cyclotomic_h_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiuWall3.selmer_normalized_length_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay PASS LiuSpineHoles
+Kernel replay PASS SquareRootCancellationRoutes
+Kernel replay PASS MainAssembly
+Kernel replay PASS PatchWorkspace
+Kernel replay PASS PartVIClosure
+Kernel replay PASS EllipticPrimeRoles
+Kernel replay PASS PartVIMellinAndBox
+Kernel replay PASS PartVIAnalyticBridge
+Kernel replay PASS PartVIProp46_2_Theta
+Kernel replay PASS PartVIProp46_2_ThreeLines
+Kernel replay PASS PartVIProp46_2_MeanSquare
+Kernel replay PASS PartVIProp46_2
+Kernel replay PASS PartVIDirichletAP
+Kernel replay PASS PartIItoVInterface
+Kernel replay PASS LiuSpan
+Kernel replay PASS LiuMomentBridge
+Kernel replay PASS Prop22_1Bridge
+Kernel replay PASS LiuSiegelWeilLocal
+Kernel replay PASS LiuProp9_4DiscreteSeries
+Kernel replay PASS Prop7_10Normalization
+Kernel replay PASS LiuPadicCartanLocal
+Kernel replay PASS LiuOperatorSymmetry
+Kernel replay PASS LiuScaleBudgetFeasibility
+Kernel replay PASS LiuCompletionSupport
+Kernel replay PASS LiuClearingMatrix
+Kernel replay PASS LiuTierBMechanisms
+Kernel replay PASS LiuDoublingSeesawFinite
+Kernel replay PASS LiuWall3DoublingRT1
