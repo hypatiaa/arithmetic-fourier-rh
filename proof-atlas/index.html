@@ -54,6 +54,7 @@ header{position:sticky;top:0;z-index:10}
 .pairBoxes small,#towerFocus small,#perspective li small{display:block;color:var(--muted);font:11px var(--mono)}
 .pairBoxes a,#towerFocus>a{display:block;color:var(--our);font-size:15px;text-underline-offset:3px;overflow-wrap:anywhere}
 .pairBoxes section:first-child a,#towerLevels a{color:var(--orig)}.pairBoxes span{font-size:12px;color:var(--muted)}
+.pairBoxes .perspectiveSource{display:block;margin-top:3px;font-size:12px}
 #perspective details{font-size:13px}#perspective li{margin:6px 0}#perspective li a{color:var(--our)}
 #towerLevels{border-left:2px solid #7194b0;margin:12px 0;padding-left:12px;display:grid;gap:5px}
 .towerLevel{display:flex;gap:12px;align-items:baseline;font-size:13px;flex-wrap:wrap}.towerLevel span{color:var(--muted)}
@@ -424,6 +425,33 @@ function perspectiveLink(text,mode,walk,id){
  };
  return a;
 }
+function leanSource(node){
+ for(const href of [node.url,...(node.relatedLinks||[]).map(([,url])=>url)]){
+   if(!href)continue;
+   const url=new URL(href,document.baseURI);
+   const local=(url.protocol==="file:"&&location.protocol==="file:")||
+     ((url.protocol==="http:"||url.protocol==="https:")&&url.origin===location.origin);
+   if(url.pathname.endsWith(".lean")&&(url.protocol==="https:"||local)){
+     return href;
+   }
+ }
+ return "";
+}
+function perspectiveSource(node,label,fallback=false){
+ const source=leanSource(node),href=source||(fallback?node.url:"");
+ if(!href){
+   const span=makeEl("span","Lean source unavailable");
+   span.className="perspectiveSource";
+   return span;
+ }
+ const a=makeEl("a",source?label:"Node evidence ↗");
+ a.className="perspectiveSource";
+ a.href=href;
+ a.target="_blank";
+ a.rel="noopener noreferrer";
+ if(node.ref)a.title=node.ref;
+ return a;
+}
 function renderPerspectives(){
  const panel=$("perspective");panel.hidden=overview;
  const nav=$("towerNav");
@@ -434,12 +462,16 @@ function renderPerspectives(){
  const {walk,id}=towerMode?surface:{walk:active.title,id:current};
  nav.href=perspectiveURL("tower",walk,id);
  const [level,landmark,join]=G.tower.locations[id];
- const [title,formula,desc]=G.tower.levels[level];
+ const [title,formula,desc,,levelExample]=G.tower.levels[level];
  const trail=towerTrail(id);
  const boxes=makeEl("div");boxes.className="pairBoxes";
  const bird=makeEl("section"),frog=makeEl("section");
- bird.append(makeEl("small","Bird · factorial tower"),perspectiveLink(title,"tower",walk,id),makeEl("span",formula));
- frog.append(makeEl("small","Frog · surface walk"),perspectiveLink(nodes.get(id).label,"surface",walk,id),makeEl("span",walk));
+ const mappedBird=nodes.get(towerMode?current:(join||landmark)),frogNode=nodes.get(id);
+ const birdNode=leanSource(mappedBird)?mappedBird:nodes.get(levelExample);
+ bird.append(makeEl("small","Bird · factorial tower"),perspectiveLink(title,"tower",walk,id),makeEl("span",formula),
+   perspectiveSource(birdNode,birdNode.id===(towerMode?current:id)?"Lean source ↗":"Tower landmark Lean ↗"));
+ frog.append(makeEl("small","Frog · surface walk"),perspectiveLink(frogNode.label,"surface",walk,id),makeEl("span",walk),
+   perspectiveSource(frogNode,frogNode.kind==="open"?"Lean statement ↗":"Lean source ↗",true));
  boxes.append(bird,frog);
  const detail=makeEl("details"),sum=makeEl("summary",
    join===id?"Shared atlas node on Alpöge’s path":join?"Trace to Alpöge’s path · "+(trail.length-1)+" walk steps":"Tower placement only · separate walk");
