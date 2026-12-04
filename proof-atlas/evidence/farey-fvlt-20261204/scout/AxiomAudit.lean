@@ -1,0 +1,18 @@
+import DivisorHelixFactorization
+import SuperclassConductorBridge
+import CompositeFareyCharacterEnergy
+import LiuConcreteU2FirstArrowInstance
+
+#print axioms FVLT.DivisorHelix.P97_z_eq_weightedHeight
+#print axioms FVLT.DivisorHelix.hasse_cover_step
+#print axioms FVLT.DivisorHelix.closure_cannot_label_moebius_30_900
+#print axioms FVLT.SuperclassConductor.superclassProj_idempotent
+#print axioms FVLT.SuperclassConductor.superclassProj_image_Hq
+#print axioms FVLT.SuperclassConductor.innerN_ramanujanSum
+#print axioms FVLT.SuperclassConductor.phase_loss_dimension
+#print axioms FVLT.CompositeFarey.composite_parseval
+#print axioms FVLT.CompositeFarey.charCoeff_changeLevel_lift
+#print axioms FVLT.CompositeFarey.sector_interference_two
+#print axioms FVLT.CompositeFarey.sol_N40_q8_chi4_fixture
+#print axioms FVLT.LiuConcreteU2.u2_exact_gram_identity
+#print axioms FVLT.LiuConcreteU2.u2_first_arrow_closure_instance

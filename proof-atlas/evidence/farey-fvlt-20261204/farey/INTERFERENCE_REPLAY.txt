@@ -1,0 +1,25 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+TwistedCount.lean: OK
+CompositeTransform.lean: OK
+CompositeSectors.lean: OK
+CompositeEnergy.lean: OK
+CompositeTwists.lean: OK
+FareyBlock.lean: OK
+Audit.lean: OK
+c49389a7494bba73176a8332d4fc223a1ff73e1852516450382605ba8f8dabad  ConductorSupport.lean
+deaadaf8141b118db602e9dd53b56456fa4a9e3469db882bc179c4f1cece328c  SectorInterference.lean
+'FareyComposite.sector_eq_zero_of_no_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coefficient_eq_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.primitive_single_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.sector_pair_zero_of_no_common_conductor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coefficient_sq_le_sectorBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.block_le_sectorBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coefficient_sectorSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.coefficient_oddPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.crossEnergy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.odd_cross_eq_unit_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.odd_sector_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.odd_conductor_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyComposite.odd_cross_zero_of_small_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+9913b5f37a0eb8bd185c44ca1403833e9d4c37880d64a87a526ff22ee0068e32  InterferenceAudit.lean

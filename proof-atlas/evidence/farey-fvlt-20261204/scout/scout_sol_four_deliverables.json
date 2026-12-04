@@ -1,0 +1,166 @@
+{
+  "all_pass": true,
+  "suites_passed": 4,
+  "suites_total": 4,
+  "suite_1_divisor_helix": {
+    "pass": true,
+    "atoms_checked": [
+      12,
+      30,
+      60,
+      360,
+      720,
+      900
+    ],
+    "total_divisors_checked": 107,
+    "total_covers_checked": 198,
+    "max_height_err": 0.0,
+    "max_omega_err": 0,
+    "max_hasse_disp_err": 2.2887833992611187e-16,
+    "apex_witnesses": {
+      "30": {
+        "sorted_primes": [
+          2,
+          3,
+          5
+        ],
+        "exponents": [
+          1,
+          1,
+          1
+        ],
+        "apex_xyz": [
+          0.0,
+          -3.3306690738754696e-16,
+          1.5
+        ],
+        "apex_radius": 3.3306690738754696e-16,
+        "apex_defect_sq": 1.1093356479670479e-31,
+        "moebius": -1
+      },
+      "900": {
+        "sorted_primes": [
+          2,
+          3,
+          5
+        ],
+        "exponents": [
+          2,
+          2,
+          2
+        ],
+        "apex_xyz": [
+          1.850371707708594e-16,
+          1.1102230246251565e-16,
+          2.0
+        ],
+        "apex_radius": 2.1578856830463123e-16,
+        "apex_defect_sq": 4.6564706210962496e-32,
+        "moebius": 0
+      },
+      "720": {
+        "sorted_primes": [
+          2,
+          3,
+          5
+        ],
+        "exponents": [
+          4,
+          2,
+          1
+        ],
+        "apex_xyz": [
+          0.8618033988749898,
+          0.38713896593059466,
+          1.9666666666666668
+        ],
+        "apex_radius": 0.9447654085826253,
+        "apex_defect_sq": 0.8925816772542949,
+        "moebius": 0
+      }
+    }
+  },
+  "suite_2_superclass_conductor": {
+    "pass": true,
+    "phase_loss_N_range": "1..120 and 720",
+    "max_phase_loss_err": 0,
+    "phase_loss_samples": {
+      "12": {
+        "tau": 6,
+        "phase_loss": 6,
+        "N_minus_tau": 6
+      },
+      "30": {
+        "tau": 8,
+        "phase_loss": 22,
+        "N_minus_tau": 22
+      },
+      "60": {
+        "tau": 12,
+        "phase_loss": 48,
+        "N_minus_tau": 48
+      },
+      "120": {
+        "tau": 16,
+        "phase_loss": 104,
+        "N_minus_tau": 104
+      },
+      "720": {
+        "tau": 30,
+        "phase_loss": 690,
+        "N_minus_tau": 690
+      }
+    },
+    "spectral_atoms": [
+      12,
+      24,
+      30,
+      36,
+      40,
+      60
+    ],
+    "max_idem_err": 5.551115123125783e-17,
+    "max_proj_err": 1.1212383308262494e-13,
+    "max_ortho_err": 1.792932515596789e-12
+  },
+  "suite_3_composite_farey": {
+    "pass": true,
+    "max_parseval_err": 2.220446049250313e-16,
+    "max_lift_err": 6.804363002006077e-16,
+    "composite_cases_checked": 14,
+    "sol_N40_q8_chi4_fixture": {
+      "D40_exact": {
+        "1": "-5/4",
+        "3": "1/4",
+        "5": "-1/4",
+        "7": "5/4"
+      },
+      "by_gcd": {
+        "1": "1/4",
+        "2": "-1",
+        "4": "0",
+        "8": "0"
+      },
+      "grouped_coeff": "-3/4",
+      "grouped_sq": "9/16",
+      "ungrouped_sq": "17/16",
+      "interference_2Re": "-1/2",
+      "chi8_coeff": "-1/2",
+      "chi8_sq": "1/4",
+      "parseval_avg_sq": "13/16"
+    }
+  },
+  "suite_4_liu_concrete_u2": {
+    "pass": true,
+    "symmetrization_err": 8.881784197001252e-16,
+    "eigenpair_err": 2.220446049250313e-16,
+    "U_sq_minus_I_eq_T_pert_err": 6.938893903907228e-17,
+    "op_norm_T_pert": 0.21000000000000002,
+    "eta": 0.25,
+    "eta_over_1_minus_eta": 0.3333333333333333,
+    "max_gram_err": 7.105427357601002e-15,
+    "min_coercivity_ratio": 1.0336111111111115,
+    "expected_min_ratio_3721_over_3600": 1.033611111111111,
+    "scope_boundary": "Concrete finite-rank D=11 U(2) pairing instance verified; global infinite-dimensional U(m,m)/U(n) first-arrow estimate remains open."
+  }
+}
