@@ -10,9 +10,11 @@ The proof uses the cosine form of the functional equation to combine the exponen
 
 The terms \(n=1,2\) were also certified for each of the actual off-line short sums. The proof uses the common phase \(e^{-it\log 2}\) and exact rational comparisons for the powers \(2^{-61/50}\) and \(2^{11/50}\). The two resulting prefix disks have radius \(10^{-13}\). [Prefix replay](FirstSamplePrefix.lean)
 
-## Exact first remaining certificate
+## The four input disks
 
-All four missing numerical inputs are now exposed as separate disks of radius \(10^{-13}\):
+The [full grid replay](FIRST_SAMPLE_SCOUT_GRIDS.md) has closed both contour-grid inputs below. The final assembly now takes only the direct and reflected full short-sum disks.
+
+The four-input reduction uses disks of radius \(10^{-13}\):
 
 | Lean input | Finite quantity | Rational center |
 | --- | --- | --- |
@@ -21,6 +23,6 @@ All four missing numerical inputs are now exposed as separate disks of radius \(
 | `firstDirectGridDisk` | Direct 1,537-node grid | \(-0.000000022189571400723464-0.000000007334113232380817i\) |
 | `firstReflectedGridDisk` | Reflected 1,537-node grid | \(-5.6885946686430066-1.8801983950206365i\) |
 
-The first certificate is the full direct disk, whose first unchecked part starts at \(n=3\). The finite accumulation certificate must control rounding across the full range. The reflected sum and both grid disks have the same outstanding status. Sage ball evaluations still provide the numerical reference values. [Full short-sum balls](FIRST_SAMPLE_SCOUT_FINITE_SAGE.log) · [Grid balls](FIRST_SAMPLE_SCOUT_SAGE.log)
+The original Scout finite replay checked the short-sum prefixes through \(n=2\). The full direct and reflected sums still need certificates that control rounding across the entire range. The later grid replay has verified both contour-grid disks. The Sage balls supply independent numerical reference values. [Full short-sum balls](FIRST_SAMPLE_SCOUT_FINITE_SAGE.log) · [Grid balls](FIRST_SAMPLE_SCOUT_SAGE.log)
 
-Lean verifies all rational centers and the norm arithmetic used to combine the four disks with the certified \(\chi(s_0)\) and Euler factor. The theorem `firstSampleBox_of_four_disks` goes directly from these certificates to the original box. The four new modules passed Scout target-module kernel replay. All seven audited theorems use only Lean’s three standard axioms. The theorem still requires the four finite disks. No RH or GRH assumptions enter. [Exact finite assembly](FirstSampleFiniteArithmetic.lean) · [Scout replay](FIRST_SAMPLE_SCOUT_FINITE.log)
+Lean verifies all rational centers and the norm arithmetic used to combine the four disks with the certified \(\chi(s_0)\) and Euler factor. The theorem `firstSampleBox_of_four_disks` goes directly from these certificates to the original box. The four modules passed Scout target-module kernel replay. All seven audited theorems use only Lean’s three standard axioms. The later theorem `firstSampleBox_of_shortSumDisks` supplies both grid premises. No RH or GRH assumptions enter. [Exact finite assembly](FirstSampleFiniteArithmetic.lean) · [Scout replay](FIRST_SAMPLE_SCOUT_FINITE.log)

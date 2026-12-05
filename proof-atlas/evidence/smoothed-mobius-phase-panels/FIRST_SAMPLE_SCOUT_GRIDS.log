@@ -1,0 +1,61 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+af5c233dc3916fb515e39cd8c3902b1c7615c2bf
+56a005855ea17e0b0958f73ec801ae140b0a1679
+7239c27957adba5aea85314fe041fe6a0953730e9220bef2d178a7bf3d7c9141  FirstSampleGridExp.lean
+6eff72341e64d3232df528f355169680017135094ecc82aaa57f2302ff965c1e  FirstSampleGridFormula.lean
+6aa1df36be8ac9bbf43084ead21928e0edac18322c10359f31fba8506f963657  FirstSampleGridBlocks.lean
+f7ce789fef04795b89ca4b455d04b8dddd55b70db647054c2d369e13452e5da1  FirstSampleGridAssembly.lean
+04624150abaac0eee07fb518bcafeea1ae1822876e76df76f2ae3d70485bee6d  FirstSampleGridOuter.lean
+ed2538ef5aa9a75a1f2ca5b2fa1780985eaf39227156697727c73c0c4e9daf87  FirstSampleGridPilot.lean
+c2563285ec5c84b772b4ae23b94857838fc05150739bd643ee5608cadf6d9894  FirstSampleDirectGrid.lean
+3b5f11f4db3def4ec8019e985861d8a9de42a550e027f3d4a49118c48245699d  FirstSampleReflectedGrid.lean
+e26b37b51f61e1cd2785cb648fa215619348d81cda93d346ee642bf23a8f432e  FirstSampleTwoGridDisks.lean
+b1c11d1c5b1b4b409a7a183efa46eed05dfd43e1b2f757e3cd6448c16061c39a  FirstSampleGridAudit.lean
+Building FirstSampleTwoGridDisks
+Building FirstSampleGridAudit
+'FVLT.PhaseAwarePanels.FirstSample.exp_near_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.Grid.gridRow_eq_scaledContour' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.Grid.direct_central_grid_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.Grid.reflected_central_grid_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.Grid.gridRange_outer_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.Grid.contourGrid_of_range_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.Grid.direct.certifiedGridDisk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.Grid.reflected.certifiedGridDisk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.firstSampleBothGridDisks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_shortSumDisks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Starting sequential replay FirstSampleGridExp
+replaying FirstSampleGridExp
+Starting sequential replay FirstSampleGridFormula
+replaying FirstSampleGridFormula
+Starting sequential replay FirstSampleGridBlocks
+replaying FirstSampleGridBlocks
+Starting sequential replay FirstSampleGridAssembly
+replaying FirstSampleGridAssembly
+Starting sequential replay FirstSampleGridOuter
+replaying FirstSampleGridOuter
+Starting sequential replay FirstSampleGridPilot
+replaying FirstSampleGridPilot
+Starting sequential replay FirstSampleDirectGrid
+replaying FirstSampleDirectGrid
+Starting sequential replay FirstSampleReflectedGrid
+replaying FirstSampleReflectedGrid
+Starting sequential replay FirstSampleTwoGridDisks
+replaying FirstSampleTwoGridDisks
+Target-module kernel replay PASS

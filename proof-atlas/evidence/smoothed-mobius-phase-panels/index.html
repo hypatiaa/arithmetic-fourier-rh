@@ -36,12 +36,13 @@ a{color:#c8eaa8;text-underline-offset:.2em}h1,h2{line-height:1.15}section{margin
 </ul>
 </section>
 <section id="first-sample" aria-labelledby="first-sample-title">
-<h2 id="first-sample-title">First sample from four finite disks</h2>
-<p>Scout replayed the contour and endpoint bounds, a complex enclosure for the functional-equation factor χ(<var>s</var>₀) with radius 3 × 10<sup>−21</sup>, and the <var>n</var> = 1, 2 prefixes of both Riemann–Siegel sums. The theorem <code>firstSampleBox_of_four_disks</code> assembles the original first sample box from four numerical inputs.</p>
-<p>The box still needs Lean enclosures for the full direct and reflected sums through 691,008 and both 1,537-node contour grids. The next unchecked term of the direct sum is <var>n</var> = 3. Sage supplies independent complex-ball values for these finite quantities. The Lean derivation uses no RH or GRH assumption.</p>
+<h2 id="first-sample-title">Both first-sample contour grids checked</h2>
+<p>Lean verifies both exact 1,537-node contour grids with enclosures of radius 10<sup>−13</sup>. Scout also replayed the contour and endpoint bounds, a complex enclosure for the functional-equation factor χ(<var>s</var>₀) with radius 3 × 10<sup>−21</sup>, and the <var>n</var> = 1, 2 prefixes of both Riemann–Siegel sums.</p>
+<p>The theorem <code>firstSampleBox_of_shortSumDisks</code> gives the first sample box from the direct and reflected short-sum disks. Both full sums through 691,008 still need Lean enclosures. Sage supplies independent complex-ball values. The Lean derivation uses no RH or GRH assumption.</p>
 <ul>
-<li><a href="../../index.html#mobius-first-sample">First-sample proof node</a> · <a href="FIRST_SAMPLE_SCOUT_FINITE.md">Four disks and their exact centers</a> · <a href="FIRST_SAMPLE_EVIDENCE.md">Replay scope</a></li>
-<li><a href="https://github.com/hypatiaa/FVLT/blob/869590c94b84258b59093923caec3880944812a9/Lean/projects/smoothed-mobius-phase-panels/FirstSampleFiniteArithmetic.lean#L120">Pinned Lean assembly</a> · <a href="FIRST_SAMPLE_SCOUT_FINITE.log">Scout finite replay</a> · <a href="FIRST_SAMPLE_SCOUT_ENDPOINT.log">Scout endpoint replay</a></li>
+<li><a href="../../index.html#mobius-first-sample">First-sample proof node</a> · <a href="FIRST_SAMPLE_SCOUT_GRIDS.md">Grid certificates and remaining inputs</a> · <a href="FIRST_SAMPLE_EVIDENCE.md">Replay scope</a></li>
+<li><a href="https://github.com/hypatiaa/FVLT/blob/d7f9608f162e892ac29a43293fcf5fcf2e5ac23f/Lean/projects/smoothed-mobius-phase-panels/FirstSampleTwoGridDisks.lean#L10">Pinned grid theorem</a> · <a href="https://github.com/hypatiaa/FVLT/blob/d7f9608f162e892ac29a43293fcf5fcf2e5ac23f/Lean/projects/smoothed-mobius-phase-panels/FirstSampleTwoGridDisks.lean#L13">Pinned two-input theorem</a> · <a href="FIRST_SAMPLE_SCOUT_GRIDS.log">Scout grid replay</a></li>
+<li><a href="https://github.com/hypatiaa/FVLT/blob/869590c94b84258b59093923caec3880944812a9/Lean/projects/smoothed-mobius-phase-panels/FirstSampleFiniteArithmetic.lean#L120">Earlier four-input theorem</a> · <a href="FIRST_SAMPLE_SCOUT_FINITE.log">Scout finite replay</a> · <a href="FIRST_SAMPLE_SCOUT_ENDPOINT.log">Scout endpoint replay</a></li>
 <li><a href="FIRST_SAMPLE_SCOUT_FINITE_SAGE.log">Sage direct and reflected sums</a> · <a href="FIRST_SAMPLE_SCOUT_SAGE.log">Sage contour grids</a></li>
 </ul>
 </section>
