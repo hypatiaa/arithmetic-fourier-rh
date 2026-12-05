@@ -1,0 +1,20 @@
+.eq26-audit-panel {
+  display: grid;
+  gap: .55rem;
+  padding: .85rem clamp(.8rem, 2vw, 1.5rem);
+  border-block-end: 1px solid #31453a;
+  border-inline-start: 3px solid #a4d5ae;
+  background: #19251e;
+  color: #e1ede4;
+  line-height: 1.45;
+}
+
+.eq26-audit-panel :is(h2, p) { margin: 0; }
+.eq26-audit-panel h2 { font-size: clamp(1rem, 2vw, 1.15rem); }
+.eq26-audit-panel p { font-size: .875rem; }
+.eq26-audit-panel .eq26-audit-heading,
+.eq26-audit-panel .eq26-audit-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; }
+.eq26-audit-panel a { color: #c9e9c4; text-underline-offset: .2em; }
+.eq26-audit-panel a:focus-visible { outline: 2px solid #c9e9c4; outline-offset: 4px; }
+.eq26-audit-open { color: #f5bc8a; font-weight: 700; }
+.eq26-audit-verified { color: #bce3b8; font-weight: 700; }

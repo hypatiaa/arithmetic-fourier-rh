@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equation (26) integration audit · Proof Atlas</title>
+  <link rel="stylesheet" href="audit.css">
+  <style>
+    :root { color-scheme: dark; background: #101713; color: #e1ede4; font: 100%/1.55 system-ui, sans-serif; }
+    body { margin: 0; }
+    header, main { max-width: 70ch; margin-inline: auto; padding-inline: 1rem; }
+    header { padding-block: 1rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
+    main { padding-block-end: 2rem; }
+    h1 { line-height: 1.15; font-size: clamp(1.6rem, 5vw, 2.4rem); }
+    h2 { font-size: 1.2rem; }
+    section { border-top: 1px solid #31453a; margin-block: 1.5rem; }
+    a { color: #c9e9c4; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #c9e9c4; outline-offset: 4px; }
+    li + li { margin-block-start: .8rem; }
+    code { color: #bce3b8; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Proof Atlases">
+      <a href="../../index.html#liu-eq26-floor-assembly">← Full Proof Atlas</a>
+      <a href="../../liu-minimal/index.html#liu-marked-fibre">Minimal Proof Atlas</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Equation (26) integration audit</h1>
+    <div class="eq26-audit-panel">
+      <p><strong class="eq26-audit-verified">Replayed</strong> The fixed-place completions are unramified quadratic over the real completions. The integral trace chart preserves the original mass-one Haar measures.</p>
+      <p><strong class="eq26-audit-open">Open</strong> Put the local gauges and orbit sections into Liu’s original marked frame to supply <code>hlocal</code> and obtain <var>h<sub>ν</sub></var>.</p>
+    </div>
+    <section>
+      <h2>Where the checked pieces meet</h2>
+      <ol>
+        <li><strong>Local fields and Haar.</strong> Lean proves the completed degree and uniformizer comparison, builds an integral trace basis, and checks the trace measure and pivot modulus. <a href="https://github.com/hypatiaa/FVLT/blob/46276070ba2ea1ee7eec10d89ed2983deb1cc1bf/Lean/projects/liu-eq26-haar/RH_LIU_FIXED_COMPLETION_EQ26_20261205/ActualFixedTrace.lean#L42">Fixed-place Lean</a></li>
+        <li><strong>Orbit sections and gauges.</strong> The split and fixed factors already have total Borel sections in the Hermitian-lift model. The unit-pivot gauges are constructed separately. The next Lean declaration must transport both into the same marked matrix model and show that the chosen gauges have the prescribed normalization there. <a href="https://github.com/hypatiaa/FVLT/blob/46276070ba2ea1ee7eec10d89ed2983deb1cc1bf/Lean/projects/liu-eq26-haar/RH_LIU_ACTUAL_TOP_FLOOR_EQ26_20261205/UnitPivotPlaces.lean">Local chart Lean</a></li>
+        <li><strong>Semilocal floor.</strong> <code>compactCompletionUnitPivotTopFloor</code> already supplies compactness of the integer rings. Its <code>hlocal</code> input asks for a sigma-finite measure in each marked fibre, with the chart law, a null pivot exception, and right invariance. <a href="https://github.com/hypatiaa/FVLT/blob/46276070ba2ea1ee7eec10d89ed2983deb1cc1bf/Lean/projects/liu-eq26-haar/RH_LIU_FIXED_COMPLETION_EQ26_20261205/CompactCompletionTopFloor.lean#L42">Exact open input in Lean</a></li>
+      </ol>
+    </section>
+    <section>
+      <h2>What remains for equation (26)</h2>
+      <p>After the floor is assembled, match its fixed-last-entry disintegration to the original marked weighted density, including the factor <var>N</var><sup>−<var>f</var></sup>. Then prove the global rank-one Weil mean for that same marked test and normalization.</p>
+    </section>
+    <section>
+      <h2>Replay record</h2>
+      <p>The integration audit checked existing kernel receipts for 1,408 declarations across 73 modules. The fixed-place package accounts for 182 of those declarations. The local proofs use no RH or GRH hypotheses. Equation (26) remains open.</p>
+      <p><a href="https://github.com/hypatiaa/FVLT/blob/46276070ba2ea1ee7eec10d89ed2983deb1cc1bf/Lean/projects/liu-eq26-haar/RH_LIU_FIXED_COMPLETION_EQ26_20261205/INTEGRATION.md">Full dependency audit on GitHub</a> · <a href="https://github.com/hypatiaa/FVLT/tree/46276070ba2ea1ee7eec10d89ed2983deb1cc1bf/Lean/projects/liu-eq26-haar/RH_LIU_FIXED_COMPLETION_EQ26_20261205/evidence">Pinned kernel receipts</a></p>
+    </section>
+  </main>
+</body>
+</html>
