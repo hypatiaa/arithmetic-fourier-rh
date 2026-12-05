@@ -1,0 +1,12 @@
+module
+
+public import FirstSampleShortSumBatch
+meta import FirstSampleShortSumBatch
+import ShortSum000001To524289
+import ShortSum524289To691009
+
+open FVLT.PhaseAwarePanels.FirstSampleShortSum
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+
+paired_short_sum_theorem paired1To691009 := joinPairedShortSumNear% 1 524289 691009 paired1To524289 paired524289To691009

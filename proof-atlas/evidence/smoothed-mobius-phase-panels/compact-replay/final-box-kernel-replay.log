@@ -1,0 +1,9 @@
+Kernel checked 1 target declarations with exported imports
+Target-module kernel replay PASS: ShortSum000001To691009
+target replay elapsed=2.12 s peak RSS=2504804 KiB
+Kernel checked 1 target declarations with exported imports
+Target-module kernel replay PASS: AuditShortSum000001To691009
+target replay elapsed=1.90 s peak RSS=2505228 KiB
+Kernel checked 1 target declarations with exported imports
+Target-module kernel replay PASS: FirstSampleCompactFinal
+target replay elapsed=2.11 s peak RSS=2801360 KiB

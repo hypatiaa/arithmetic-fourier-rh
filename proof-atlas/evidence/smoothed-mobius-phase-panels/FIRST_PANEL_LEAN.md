@@ -8,7 +8,10 @@ The replay uses the actual Sage boxes rounded outward to ten decimal places. Lea
 
 The cap for the nonconstant sum is \(0.137441\). With \(M=5\cdot10^{10}\) and \(q=3/8\), the geometric Taylor and alias error is at most \(0.0001\). These imply \(|L(s)|\ge0.5879\) on the panel **given the Taylor representation, coefficient envelope, and boxes**. The conditional reciprocal bound is \(10000/5879\). The Sage projection certificate used a different enclosure and reported \(|L(s)|>0.5788765\). Both are finite bounds for the same panel. [Exact exported coefficient and sample boxes](first-phase-panel-boxes.json) · [Sage exporter](export-first-phase-panel-sage.py)
 
-## First missing lemma for an end-to-end Lean certificate
+## The first sample input
+
+The original panel module states the point-evaluation obligation below. The subsequent Scout replay proves this one point; the other point enclosures and the coefficient transfer remain open. [Final point certificate and replay](FIRST_SAMPLE_SCOUT_SHORTSUM.md)
+
 
 **firstSampleBox** is the first missing evaluation lemma at index zero. Lean identifies the point exactly as \(s_0=61/50+i(H-7/4)\). The obligation is
 
@@ -17,4 +20,4 @@ The cap for the nonconstant sum is \(0.137441\). With \(M=5\cdot10^{10}\) and \(
 0.0541364782\le\Im L(s_0)\le0.0541364783 .
 \]
 
-Sage obtains these intervals from complex ball evaluation at the actual point. The Lean module states them as a proposition and supplies no proof of it. An end-to-end proof still needs a verified high-height evaluator, or another rigorous Lean derivation of the sample bounds, then the certified DFT step that feeds those values into the coefficient boxes and the analytic coefficient envelope. The mathematical statement at the panel depends on these inputs. The uniform cancellation problem remains open. [First sample and the final panel theorem](FirstPhasePanel.lean) · [Baseline root-of-unity and Taylor bridge](SmoothedMobiusPhasePanels.lean) · [FLINT high-height evaluation](https://flintlib.org/doc/acb_dirichlet/index.html#the-riemann-siegel-formula)
+Sage obtains these intervals from complex ball evaluation at the actual point. The Lean module states them as a proposition and delegates its proof to the subsequent first-sample replay. An end-to-end panel proof still needs the other sample bounds, the certified DFT step that feeds all sample values into the coefficient boxes, and the analytic coefficient envelope. The mathematical statement at the panel depends on these inputs. The uniform cancellation problem remains open. [First sample and the final panel theorem](FirstPhasePanel.lean) · [Baseline root-of-unity and Taylor bridge](SmoothedMobiusPhasePanels.lean) · [FLINT high-height evaluation](https://flintlib.org/doc/acb_dirichlet/index.html#the-riemann-siegel-formula)

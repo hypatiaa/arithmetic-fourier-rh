@@ -1,0 +1,5 @@
+module
+import FirstSampleCompactCompose
+import ShortSum000001To001025
+#print axioms FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_compact_short_sums
+#print axioms paired1To1025

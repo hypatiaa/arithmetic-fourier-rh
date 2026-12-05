@@ -8,6 +8,9 @@ Lean rewrites the actual slanted integrands on the rational nodes. The arctangen
 
 The two sets of **512 central nodes** are checked in four blocks each. For the outer nodes with \(2\le |w|\le6\), Lean sharpens the Gaussian phase estimate to at most \(-44\), which bounds each omitted integrand by \(10^{-17}\). This controls all outer rows together without needing individual interval evaluations. It then restores the trapezoidal half weights at the endpoints and scales the sum by \((1+i)/128\). The resulting theorem controls the original exact finite grid. [Outer phase and sum bound](FirstSampleGridOuter.lean) · [Grid assembly](FirstSampleGridAssembly.lean)
 
-## What remains
+## From the grids to the short sums
 
-`firstSampleBox_of_shortSumDisks` requires only the direct and reflected 691,008-term Riemann–Siegel sums. The complex \(\chi(s_0)\), both contour grid disks, the analytic quadrature error, and the final error propagation are proved in Lean. The full paired short-sum certificate is built separately in compact, resumable blocks. No RH or GRH hypothesis enters the grid or final conditional theorems. [Two-input theorem](FirstSampleTwoGridDisks.lean)
+The theorem below is the two-input reduction at the grid stage. The subsequent Scout replay verifies both full short-sum inputs. [Final point certificate and replay](FIRST_SAMPLE_SCOUT_SHORTSUM.md)
+
+
+`firstSampleBox_of_shortSumDisks` requires only the direct and reflected 691,008-term Riemann–Siegel sums. The complex \(\chi(s_0)\), both contour grid disks, the analytic quadrature error, and the final error propagation are proved in Lean. The full paired short-sum certificate was built separately in compact, resumable blocks. No RH or GRH hypothesis enters the grid or final conditional theorems. [Two-input theorem](FirstSampleTwoGridDisks.lean)
