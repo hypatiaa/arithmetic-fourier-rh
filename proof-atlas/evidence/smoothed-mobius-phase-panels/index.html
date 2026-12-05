@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Phase-aware Möbius panels · Proof Atlas</title>
+<style>
+body{background:#101513;color:#e5eadf;font:1rem/1.6 system-ui;max-width:58rem;margin:auto;padding:2rem 1rem;overflow-wrap:anywhere}
+a{color:#c8eaa8;text-underline-offset:.2em}h1,h2{line-height:1.15}section{margin-block:2rem}nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem}li{margin:.35rem 0}
+</style>
+</head>
+<body>
+<nav aria-label="Proof Atlas">
+<a href="../../index.html#smoothed-mobius-phase-panels">Full Proof Atlas</a>
+<a href="../../liu-minimal/index.html#frontier">Minimal Liu Proof Atlas</a>
+<a href="../../square-root-cancellation/index.html#smoothed-mobius-phase-panels">Square-root cancellation collection</a>
+</nav>
+<h1>Phase-aware Möbius panels</h1>
+<p>For the principal character modulo 3, the exponentially smoothed Möbius sum uses the reciprocal of <var>L</var>(<var>s</var>, χ₀) = (1 − 3<sup>−<var>s</var></sup>) ζ(<var>s</var>). A positive lower bound on the signed projection of a local Taylor polynomial, after accounting for its approximation error, controls this reciprocal.</p>
+<section id="lean" aria-labelledby="lean-title">
+<h2 id="lean-title">Lean bridge</h2>
+<p>The formal bridge gives the root-of-unity filter, bounds the folded Taylor remainder, and proves the reciprocal estimate under the stated Taylor representation, coefficient envelope, and phase inequality. The module also proves reflection and the two centered principal parts of the completed zeta function. All 15 public theorems passed target-module kernel replay on Nucleus with Lean 4.35.0 and Mathlib <code>56a00585</code>. The audit reports only <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.</p>
+<ul>
+<li><a href="https://github.com/hypatiaa/FVLT/blob/1c658f46350972f835475910bf57826357ac1172/Lean/projects/smoothed-mobius-phase-panels/SmoothedMobiusPhasePanels.lean">Pinned Lean source</a> · <a href="SmoothedMobiusPhasePanels.lean">Source mirror</a> · <a href="PhasePanelsAxiomAudit.lean">Axiom audit source</a> · <a href="PHASE_PANELS_NUCLEUS_REPLAY.log">Nucleus kernel and axiom replay</a></li>
+<li><a href="SMOOTHED_MOBIUS_PHASE_AWARE_LEAN.md">Lean statements and replay scope</a></li>
+</ul>
+</section>
+<section id="first-panel" aria-labelledby="first-panel-title">
+<h2 id="first-panel-title">First panel in Lean</h2>
+<p>With <var>H</var> = 3,000,175,332,800, for 0.9 ≤ Re <var>s</var> ≤ 1 and <var>H</var> − 2 ≤ Im <var>s</var> ≤ <var>H</var> − 3/2, Lean derives |<var>L</var>(<var>s</var>, χ₀)| ≥ 0.5879 and the reciprocal bound 10000/5879, given the Sage coefficient boxes, the Taylor representation, and the coefficient envelope. Lean checks the panel geometry and the arithmetic of the exported rational boxes. All seven public theorems passed the Nucleus kernel replay with only the standard axioms.</p>
+<p>The first missing evaluation lemma is <code>firstSampleBox</code>. It asks Lean to verify the complex value enclosure at <var>s</var> = 61/50 + <var>i</var>(<var>H</var> − 7/4). The end-to-end certificate still needs the point enclosures, their transfer to the coefficient boxes, and the analytic coefficient envelope.</p>
+<ul>
+<li><a href="FIRST_PANEL_LEAN.md">First-panel theorem and remaining inputs</a> · <a href="https://github.com/hypatiaa/FVLT/blob/c28b992e586cd25f04008d87fa5eda3603ae2381/Lean/projects/smoothed-mobius-phase-panels/FirstPhasePanel.lean">Pinned Lean source</a> · <a href="FirstPhasePanel.lean">Source mirror</a> · <a href="FirstPhasePanelAudit.lean">Axiom audit source</a> · <a href="FIRST_PANEL_NUCLEUS_REPLAY.log">Nucleus replay</a></li>
+<li><a href="first-phase-panel-boxes.json">Exact sample and coefficient boxes</a> · <a href="export-first-phase-panel-sage.py">Sage box exporter</a></li>
+</ul>
+</section>
+<section id="sage" aria-labelledby="sage-title">
+<h2 id="sage-title">Finite Sage certificate</h2>
+<p>At <var>H</var> = 3,000,175,332,800, complex ball arithmetic checks the rectangle 0.9 ≤ Re <var>s</var> ≤ 1, <var>H</var> − 2 ≤ Im <var>s</var> ≤ <var>H</var> + 2. On the narrower band from <var>H</var> + 9/32 to <var>H</var> + 5/16, the checks reach Re <var>s</var> = 0.500000001. A separate Hardy sign bracket proves the existence of a zero on the critical-line boundary of the next column.</p>
+<p>The four-height-unit rectangle is used in the finite square-root bound for the smoothed sum through <var>X</var> ≤ exp(9,547,980,023,984). The sample enclosures, rectangle coverage, sign bracket, and contour estimate use Sage evidence. The estimates use no RH or GRH hypothesis. The uniform cancellation bound remains open.</p>
+<ul>
+<li><a href="smoothed-phase-aware-sage.py">Sage replay script</a> · <a href="smoothed-phase-aware-sage.json">Panel and contour receipt</a></li>
+</ul>
+</section>
+<p><a href="SHA256SUMS.txt">Evidence checksums</a></p>
+</body>
+</html>

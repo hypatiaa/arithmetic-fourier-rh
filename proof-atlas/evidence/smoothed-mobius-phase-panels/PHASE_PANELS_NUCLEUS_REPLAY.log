@@ -1,0 +1,27 @@
+Nucleus target-module kernel replay
+Toolchain leanprover/lean4:v4.35.0
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Command leanchecker --verbose SmoothedMobiusPhasePanels
+Scope new declarations with pinned imports reused
+Exit code 0
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+4c542bbc2f9b645840ee673286a316aa6e91b52809afa92aa5e939bbbf991cf0  SmoothedMobiusPhasePanels.lean
+'FVLT.PhaseAwarePanels.norm_lower_of_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.reciprocal_of_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.circle_average_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.norm_tsum_le_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.norm_taylorTail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.norm_aliasTail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.norm_sample_remainder_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.norm_series_sub_folded_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.principalThree_reciprocal_of_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.principalThree_reciprocal_of_folded_series' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.centeredCompleted_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.centeredCompleted_principal_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.centeredCompleted_entire_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.centeredCompleted_residue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.centeredCompleted_residue_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SmoothedMobiusPhasePanels
+Target-module kernel replay PASS

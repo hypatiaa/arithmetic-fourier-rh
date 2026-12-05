@@ -1,0 +1,16 @@
+import SmoothedMobiusPhasePanels
+#print axioms FVLT.PhaseAwarePanels.norm_lower_of_phase
+#print axioms FVLT.PhaseAwarePanels.reciprocal_of_phase
+#print axioms FVLT.PhaseAwarePanels.circle_average_filter
+#print axioms FVLT.PhaseAwarePanels.norm_tsum_le_geometric
+#print axioms FVLT.PhaseAwarePanels.norm_taylorTail_le
+#print axioms FVLT.PhaseAwarePanels.norm_aliasTail_le
+#print axioms FVLT.PhaseAwarePanels.norm_sample_remainder_le
+#print axioms FVLT.PhaseAwarePanels.norm_series_sub_folded_le
+#print axioms FVLT.PhaseAwarePanels.principalThree_reciprocal_of_phase
+#print axioms FVLT.PhaseAwarePanels.principalThree_reciprocal_of_folded_series
+#print axioms FVLT.PhaseAwarePanels.centeredCompleted_neg
+#print axioms FVLT.PhaseAwarePanels.centeredCompleted_principal_parts
+#print axioms FVLT.PhaseAwarePanels.centeredCompleted_entire_remainder
+#print axioms FVLT.PhaseAwarePanels.centeredCompleted_residue_pos
+#print axioms FVLT.PhaseAwarePanels.centeredCompleted_residue_neg

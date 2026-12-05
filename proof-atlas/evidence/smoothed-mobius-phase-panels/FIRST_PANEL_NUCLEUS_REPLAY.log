@@ -1,0 +1,21 @@
+Nucleus target-module kernel replay
+Lean 4.35.0; Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Scope FirstPhasePanel and pinned imports reused
+Exit code 0
+
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+5f9054a375c86ef779d95c157024d58e31ca91ed89a0bfd1b61496caa4f48eda  FirstPhasePanel.lean
+4c542bbc2f9b645840ee673286a316aa6e91b52809afa92aa5e939bbbf991cf0  SmoothedMobiusPhasePanels.lean
+'FVLT.PhaseAwarePanels.FirstPanel.samplePoint_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstPanel.scaled_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstPanel.weighted_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstPanel.constant_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstPanel.nonconstant_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstPanel.firstPanel_lower_of_replayed_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstPanel.firstPanel_reciprocal_of_replayed_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying FirstPhasePanel
+Target-module kernel replay PASS

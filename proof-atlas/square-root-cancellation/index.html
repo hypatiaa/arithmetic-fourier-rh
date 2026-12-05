@@ -40,6 +40,7 @@ footer{margin-top:1.8rem;padding-block:1rem;border-top:1px solid var(--line)}
 <li><a href="#shell-correlations">Signed shell</a></li>
 <li><a href="#farey">Farey and character energy</a></li>
 <li><a href="#energy">Conductor energy and rosette</a></li>
+<li><a href="#smoothed-mobius-phase-panels">Phase-aware Möbius panels</a></li>
 <li><a href="#lean-catalogue">Lean catalogue</a></li>
 </ul></nav>
 </div>
@@ -105,6 +106,13 @@ footer{margin-top:1.8rem;padding-block:1rem;border-top:1px solid var(--line)}
 <li><h3>All-character and principal specializations</h3><p><span class="proved mark">Lean and upstream input.</span> Follow the imported theorem to the twisted and untwisted bands, then inspect the checked converse that also takes AxiomMath’s rational GRH predicate as input.</p><div class="sources"><a href="../index.html#bird-band">All-character attachment</a><a href="../index.html#surface?walk=Twisted-band+equivalence&amp;node=equiv">Twisted-band equivalence walk</a><a href="../index.html#surface?walk=C1%E2%80%93C4+converse&amp;node=c2">C1–C4 converse walk</a><a href="../index.html#axiommath-band">AxiomMath to FVLT bands</a><a href="https://github.com/hypatiaa/FVLT/blob/8370e7a4e1fb87caf50404b767b7d9af6c3eec19/Lean/projects/farey-joint-433/Compose.lean#L22">Imported-proof composition</a><a href="https://github.com/hypatiaa/FVLT/blob/8370e7a4e1fb87caf50404b767b7d9af6c3eec19/Lean/projects/farey-character-bridge/CrystalBridgeConverse.lean#L10-L15">FVLT converse Lean</a></div></li>
 <li><h3>Seven-eighths input and the remaining strip</h3><p><span class="proved mark">Lean and upstream input.</span> The checked strip consequences feed prime-phase and conductor energy. The independent square-root criteria remain open.</p><div class="sources"><a href="../index.html#siegel-zeros">Real-zero interface</a><a href="../index.html#quasi-allchi">The remaining strip</a><a href="../index.html#quasi-energy">Energy at 7/4</a><a href="../index.html#surface?walk=Prime-phase+attachment&amp;node=norm">Prime-phase attachment</a><a href="https://github.com/hypatiaa/FVLT/blob/426753ecdefb9098f4cff58df1b44384b04fd667/Lean/projects/zero-free-atlas-bridge/FourierMap.lean#L19">Fixed-strip map Lean</a></div></li>
 </ol>
+</section>
+<section id="smoothed-mobius-phase-panels" aria-labelledby="smoothed-mobius-phase-panels-title">
+<h2 id="smoothed-mobius-phase-panels-title">Phase-aware Möbius panels</h2>
+<p><span class="proved mark">Lean.</span> A signed phase lower bound for a folded Taylor polynomial controls the reciprocal of the principal-character L-function modulo 3 once the sample remainder is bounded.</p>
+<p><span class="proved mark">Lean with numerical inputs.</span> On the first panel, the replayed theorem gives |L| ≥ 0.5879 from the Sage coefficient boxes, the Taylor representation, and the coefficient envelope. The verified point evaluation <code>firstSampleBox</code> is still open.</p>
+<p><span class="finite mark">Sage.</span> Complex ball arithmetic checks the high-height rectangles used in a finite cutoff for the exponentially smoothed sum. The uniform signed-band estimate remains open.</p>
+<div class="sources"><a href="../index.html#smoothed-mobius-phase-panels">Walk the Lean bridge</a><a href="../evidence/smoothed-mobius-phase-panels/index.html#first-panel">First-panel Lean replay</a><a href="../evidence/smoothed-mobius-phase-panels/index.html#sage">Sage panel data</a></div>
 </section>
 <section id="lean-catalogue" aria-labelledby="lean-catalogue-title">
 <h2 id="lean-catalogue-title">Pinned Lean theorem catalogue</h2>
