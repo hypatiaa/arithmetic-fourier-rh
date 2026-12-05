@@ -1,0 +1,9 @@
+import FirstSampleFiniteArithmetic
+
+#print axioms FVLT.PhaseAwarePanels.FirstSample.chi_stirling_product
+#print axioms FVLT.PhaseAwarePanels.FirstSample.chi_stirling_model_error
+#print axioms FVLT.PhaseAwarePanels.FirstSample.first_sample_chi_complex_disk
+#print axioms FVLT.PhaseAwarePanels.FirstSample.direct_first_two_terms
+#print axioms FVLT.PhaseAwarePanels.FirstSample.reflected_first_two_terms
+#print axioms FVLT.PhaseAwarePanels.FirstSample.firstSampleFiniteDisk_of_four_disks
+#print axioms FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_four_disks

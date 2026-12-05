@@ -29,10 +29,20 @@ a{color:#c8eaa8;text-underline-offset:.2em}h1,h2{line-height:1.15}section{margin
 <section id="first-panel" aria-labelledby="first-panel-title">
 <h2 id="first-panel-title">First panel in Lean</h2>
 <p>With <var>H</var> = 3,000,175,332,800, for 0.9 ≤ Re <var>s</var> ≤ 1 and <var>H</var> − 2 ≤ Im <var>s</var> ≤ <var>H</var> − 3/2, Lean derives |<var>L</var>(<var>s</var>, χ₀)| ≥ 0.5879 and the reciprocal bound 10000/5879, given the Sage coefficient boxes, the Taylor representation, and the coefficient envelope. Lean checks the panel geometry and the arithmetic of the exported rational boxes. All seven public theorems passed the Nucleus kernel replay with only the standard axioms.</p>
-<p>The first missing evaluation lemma is <code>firstSampleBox</code>. It asks Lean to verify the complex value enclosure at <var>s</var> = 61/50 + <var>i</var>(<var>H</var> − 7/4). The end-to-end certificate still needs the point enclosures, their transfer to the coefficient boxes, and the analytic coefficient envelope.</p>
+<p>The first point-evaluation obligation is <code>firstSampleBox</code> at <var>s</var> = 61/50 + <var>i</var>(<var>H</var> − 7/4). The end-to-end certificate still needs the point enclosures, their transfer to the coefficient boxes, and the analytic coefficient envelope. <a href="#first-sample">See the checked first-sample reduction</a>.</p>
 <ul>
 <li><a href="FIRST_PANEL_LEAN.md">First-panel theorem and remaining inputs</a> · <a href="https://github.com/hypatiaa/FVLT/blob/c28b992e586cd25f04008d87fa5eda3603ae2381/Lean/projects/smoothed-mobius-phase-panels/FirstPhasePanel.lean">Pinned Lean source</a> · <a href="FirstPhasePanel.lean">Source mirror</a> · <a href="FirstPhasePanelAudit.lean">Axiom audit source</a> · <a href="FIRST_PANEL_NUCLEUS_REPLAY.log">Nucleus replay</a></li>
 <li><a href="first-phase-panel-boxes.json">Exact sample and coefficient boxes</a> · <a href="export-first-phase-panel-sage.py">Sage box exporter</a></li>
+</ul>
+</section>
+<section id="first-sample" aria-labelledby="first-sample-title">
+<h2 id="first-sample-title">First sample from four finite disks</h2>
+<p>Scout replayed the contour and endpoint bounds, a complex enclosure for the functional-equation factor χ(<var>s</var>₀) with radius 3 × 10<sup>−21</sup>, and the <var>n</var> = 1, 2 prefixes of both Riemann–Siegel sums. The theorem <code>firstSampleBox_of_four_disks</code> assembles the original first sample box from four numerical inputs.</p>
+<p>The box still needs Lean enclosures for the full direct and reflected sums through 691,008 and both 1,537-node contour grids. The next unchecked term of the direct sum is <var>n</var> = 3. Sage supplies independent complex-ball values for these finite quantities. The Lean derivation uses no RH or GRH assumption.</p>
+<ul>
+<li><a href="../../index.html#mobius-first-sample">First-sample proof node</a> · <a href="FIRST_SAMPLE_SCOUT_FINITE.md">Four disks and their exact centers</a> · <a href="FIRST_SAMPLE_EVIDENCE.md">Replay scope</a></li>
+<li><a href="https://github.com/hypatiaa/FVLT/blob/869590c94b84258b59093923caec3880944812a9/Lean/projects/smoothed-mobius-phase-panels/FirstSampleFiniteArithmetic.lean#L120">Pinned Lean assembly</a> · <a href="FIRST_SAMPLE_SCOUT_FINITE.log">Scout finite replay</a> · <a href="FIRST_SAMPLE_SCOUT_ENDPOINT.log">Scout endpoint replay</a></li>
+<li><a href="FIRST_SAMPLE_SCOUT_FINITE_SAGE.log">Sage direct and reflected sums</a> · <a href="FIRST_SAMPLE_SCOUT_SAGE.log">Sage contour grids</a></li>
 </ul>
 </section>
 <section id="sage" aria-labelledby="sage-title">

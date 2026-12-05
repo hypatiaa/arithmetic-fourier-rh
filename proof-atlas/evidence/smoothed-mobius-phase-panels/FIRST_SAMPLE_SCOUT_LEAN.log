@@ -1,0 +1,32 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+af5c233dc3916fb515e39cd8c3902b1c7615c2bf
+56a005855ea17e0b0958f73ec801ae140b0a1679
+e3f90c76e7977e6426e1a4bb7f4ceb20ebd8cbdc2e7c086d9a64730ac52eba72  FirstSampleContour.lean
+9b8cf3a960634067688cb750d4d8eacc2710fcf33414e61699b0e0c985875dc3  FirstSampleQuadrature.lean
+f13781ee1780c408840b00da4354c6e4f5c004884c86c157a56bc52526ec5222  FirstSampleContourAudit.lean
+Building FirstSampleContour
+Building FirstSampleQuadrature
+Building FirstSampleContourAudit
+'FVLT.PhaseAwarePanels.FirstSampleContour.crossing_phase_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleContour.sample_phase_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleContour.sample_contour_integrand_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleContour.sample_contour_truncation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleContour.first_sample_both_truncations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleContour.first_sample_combined_truncation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleQuadrature.scaled_grid_integral_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying FirstSampleQuadrature
+replaying FirstSampleContour
+Target-module kernel replay PASS

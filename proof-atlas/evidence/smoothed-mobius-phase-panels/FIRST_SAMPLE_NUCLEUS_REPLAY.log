@@ -1,0 +1,28 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+af5c233dc3916fb515e39cd8c3902b1c7615c2bf
+56a005855ea17e0b0958f73ec801ae140b0a1679
+71b7ebabe45adf28d88389a150c2f076a9787b59ab7beb3bb6d5da06932637a3  FirstSampleAnalytic.lean
+176a21416cf8ca66d42eb34d6a9ba16588f42892216ead88788d51987142b913  FirstSampleEulerFactor.lean
+dd65a91ff2a4441aefe0fcb3a5cf4f8bd0cc797fecc5db7424e0ce3148134aa0  FirstSampleProofAudit.lean
+'FVLT.PhaseAwarePanels.FirstSample.sample_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.sample_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.rsN_square_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.zeta_eq_rsMain_add_rsTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.firstSample_eq_rs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_rs_enclosures' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.firstSample_em_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_em_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.eulerThree_firstSample_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_zetaSampleBox' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying FirstSampleEulerFactor
+replaying FirstSampleAnalytic
+Target-module kernel replay PASS

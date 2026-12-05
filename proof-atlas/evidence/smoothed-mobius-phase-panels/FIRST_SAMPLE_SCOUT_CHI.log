@@ -1,0 +1,38 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+af5c233dc3916fb515e39cd8c3902b1c7615c2bf
+16a8986210e61636b13d58cec400e8c467441b70
+9f3bb53916b9d6fa05b7777389e1844f82b1c9a6
+56a005855ea17e0b0958f73ec801ae140b0a1679
+ed501c6781ef629f1f040d187d79cfe5e1512d7a751c178945817d5985985e4d  FirstSampleChi.lean
+452486e0bf9fca4fd75fde4a42ac8b296140e0bb7eed5224160d991104ac2ebe  FirstSampleGridReduction.lean
+3093d869f8123d092dcd75a0cee02a0915c8a4ae349fad8a1d21437a52dc5ae2  FirstSampleChiAudit.lean
+71b7ebabe45adf28d88389a150c2f076a9787b59ab7beb3bb6d5da06932637a3  FirstSampleAnalytic.lean
+Building FirstSampleChi
+Building FirstSampleGridReduction
+Building FirstSampleChiAudit
+'FVLT.PhaseAwarePanels.FirstSampleChi.first_sample_chi_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleChi.first_sample_chi_norm_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleChi.first_sample_weighted_contour_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.sample_eq_direct_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.sample_eq_reflected_sample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.chi_s₀_norm_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.chi_s₀_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.firstSample_weighted_grid_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_finiteDisk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying FirstSampleGridReduction
+replaying FirstSampleChi
+replaying FirstSampleAnalytic
+Target-module kernel replay PASS

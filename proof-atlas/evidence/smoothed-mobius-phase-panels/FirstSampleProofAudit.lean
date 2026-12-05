@@ -1,0 +1,13 @@
+import FirstSampleEulerFactor
+
+#print axioms FVLT.PhaseAwarePanels.FirstSample.sample_re
+#print axioms FVLT.PhaseAwarePanels.FirstSample.sample_im
+#print axioms FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_disk
+#print axioms FVLT.PhaseAwarePanels.FirstSample.rsN_square_bounds
+#print axioms FVLT.PhaseAwarePanels.FirstSample.zeta_eq_rsMain_add_rsTail
+#print axioms FVLT.PhaseAwarePanels.FirstSample.firstSample_eq_rs
+#print axioms FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_rs_enclosures
+#print axioms FVLT.PhaseAwarePanels.FirstSample.firstSample_em_error
+#print axioms FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_em_value
+#print axioms FVLT.PhaseAwarePanels.FirstSample.eulerThree_firstSample_box
+#print axioms FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_zetaSampleBox

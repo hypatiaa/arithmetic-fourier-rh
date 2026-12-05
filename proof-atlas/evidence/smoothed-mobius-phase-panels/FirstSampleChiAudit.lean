@@ -1,0 +1,12 @@
+import FirstSampleGridReduction
+
+#print axioms FVLT.PhaseAwarePanels.FirstSampleChi.first_sample_chi_norm_le_one
+#print axioms FVLT.PhaseAwarePanels.FirstSampleChi.first_sample_chi_norm_bound
+#print axioms FVLT.PhaseAwarePanels.FirstSampleChi.first_sample_weighted_contour_error
+
+#print axioms FVLT.PhaseAwarePanels.FirstSample.sample_eq_direct_sample
+#print axioms FVLT.PhaseAwarePanels.FirstSample.sample_eq_reflected_sample
+#print axioms FVLT.PhaseAwarePanels.FirstSample.chi_s₀_norm_le_one
+#print axioms FVLT.PhaseAwarePanels.FirstSample.chi_s₀_norm_bound
+#print axioms FVLT.PhaseAwarePanels.FirstSample.firstSample_weighted_grid_error
+#print axioms FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_finiteDisk

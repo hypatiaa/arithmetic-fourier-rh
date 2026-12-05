@@ -1,0 +1,32 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+af5c233dc3916fb515e39cd8c3902b1c7615c2bf
+56a005855ea17e0b0958f73ec801ae140b0a1679
+d23a795e2a123da5a4bf3d7fa995a3542b3156b4edefea5cbaafb3fe1e2e12b9  FirstSampleChiStirling.lean
+0811b807bcaca9588d54d673b900d39d76b9e5379f253c5cf5e971a19e9206f8  FirstSampleChiNumeric.lean
+b6790273866da4a7043ce70b8c19ccb254200d41cf7ff2f7363bfa8e434e4bd8  FirstSamplePrefix.lean
+9967ea0b022f1a482b8d22d9969cc37bb33c3f46c9fc109a858b0b5868b75f8e  FirstSampleFiniteArithmetic.lean
+96b709d6391d12d096138374651a7a174c3cb2de69cc2e7c67cf0f6ccd0c4914  FirstSampleFiniteArithmeticAudit.lean
+Building FirstSampleChiStirling
+Building FirstSampleChiNumeric
+Building FirstSamplePrefix
+Building FirstSampleFiniteArithmetic
+Building FirstSampleFiniteArithmeticAudit
+'FVLT.PhaseAwarePanels.FirstSample.chi_stirling_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.chi_stirling_model_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.first_sample_chi_complex_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.direct_first_two_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.reflected_first_two_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.firstSampleFiniteDisk_of_four_disks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSample.firstSampleBox_of_four_disks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying FirstSampleFiniteArithmetic
+replaying FirstSamplePrefix
+replaying FirstSampleChiNumeric
+replaying FirstSampleChiStirling
+Target-module kernel replay PASS

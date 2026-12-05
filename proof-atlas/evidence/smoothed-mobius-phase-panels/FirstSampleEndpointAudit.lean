@@ -1,0 +1,13 @@
+import FirstSampleEndpoint
+
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDisk.principal_integrand_disk_bound
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDisk.principal_integrand_endpoint_disk_bound
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDerivative.sample_scaled_cauchy
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDerivative.first_sample_both_order48
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDerivative.first_sample_both_integral_remainders
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDerivative.exact_first_sample_grid
+#print axioms FVLT.PhaseAwarePanels.FirstSampleEndpoint.sample_scaled_endpoint_correction
+#print axioms FVLT.PhaseAwarePanels.FirstSampleEndpoint.first_sample_both_endpoint_corrections
+#print axioms FVLT.PhaseAwarePanels.FirstSampleEndpoint.sample_contour_grid_error
+#print axioms FVLT.PhaseAwarePanels.FirstSampleEndpoint.first_sample_both_contour_grid_errors
+#print axioms FVLT.PhaseAwarePanels.FirstSampleEndpoint.first_sample_combined_grid_error

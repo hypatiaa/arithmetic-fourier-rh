@@ -1,0 +1,10 @@
+import FirstSampleContour
+import FirstSampleQuadrature
+
+#print axioms FVLT.PhaseAwarePanels.FirstSampleContour.crossing_phase_coefficient
+#print axioms FVLT.PhaseAwarePanels.FirstSampleContour.sample_phase_le
+#print axioms FVLT.PhaseAwarePanels.FirstSampleContour.sample_contour_integrand_tail
+#print axioms FVLT.PhaseAwarePanels.FirstSampleContour.sample_contour_truncation
+#print axioms FVLT.PhaseAwarePanels.FirstSampleContour.first_sample_both_truncations
+#print axioms FVLT.PhaseAwarePanels.FirstSampleContour.first_sample_combined_truncation
+#print axioms FVLT.PhaseAwarePanels.FirstSampleQuadrature.scaled_grid_integral_remainder

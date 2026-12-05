@@ -1,0 +1,49 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+af5c233dc3916fb515e39cd8c3902b1c7615c2bf
+56a005855ea17e0b0958f73ec801ae140b0a1679
+07b612867e17894057cad0e5514c454487e8344e6200ec5096c4835db0a6cae0  FirstSampleDisk.lean
+c5cee4f957ae8ac45030cb62c8401fd1752cafee373882f41933c62a7a9480dc  FirstSampleDerivative.lean
+4d6ba46f94b923eabcc6682d024bfc26759d8df0a6af752af786184775217bc3  FirstSampleEndpoint.lean
+cd9c2e150ca83c84b55e5a04043c8460e8019260cebcc2d61ad417e46987ac8e  FirstSampleEndpointAudit.lean
+Building FirstSampleDisk
+Building FirstSampleDerivative
+Building FirstSampleEndpoint
+Building FirstSampleEndpointAudit
+'FVLT.PhaseAwarePanels.FirstSampleDisk.principal_integrand_disk_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDisk.principal_integrand_endpoint_disk_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDerivative.sample_scaled_cauchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDerivative.first_sample_both_order48' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDerivative.first_sample_both_integral_remainders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDerivative.exact_first_sample_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleEndpoint.sample_scaled_endpoint_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleEndpoint.first_sample_both_endpoint_corrections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleEndpoint.sample_contour_grid_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleEndpoint.first_sample_both_contour_grid_errors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleEndpoint.first_sample_combined_grid_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying FirstSampleEndpoint
+replaying FirstSampleDerivative
+replaying FirstSampleDisk
+Target-module kernel replay PASS

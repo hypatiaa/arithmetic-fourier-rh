@@ -1,0 +1,49 @@
+scout
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+af5c233dc3916fb515e39cd8c3902b1c7615c2bf
+56a005855ea17e0b0958f73ec801ae140b0a1679
+9c7d270d5fdab9d27e353e4b8b268a24173465f97faf5801e696f1b1aac2f9fe  FirstSampleDisk.lean
+a56573e7283a8d7dbbe5f87ab8d4aa30b5ca996206f59c7dff2a7b0f4774c5d7  FirstSampleDerivative.lean
+6302887099f6ff9c97a7c400aa4243c2cd0805c39de6bf752f84a17194e370f9  FirstSampleDerivativeAudit.lean
+Building FirstSampleDisk
+Building FirstSampleDerivative
+Building FirstSampleDerivativeAudit
+'FVLT.PhaseAwarePanels.FirstSampleDisk.diskLine_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDisk.diskLine_re_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDisk.disk_sine_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDisk.exponent_derivative_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDisk.principal_integrand_disk_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDisk.integrand_eq_principal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDisk.principal_integrand_analyticAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDerivative.scaledComplex_ofReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDerivative.scaledContour_iteratedDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDerivative.scaledContour_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDerivative.sample_scaled_order48' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDerivative.first_sample_both_order48' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDerivative.first_sample_both_integral_remainders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstSampleDerivative.exact_first_sample_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying FirstSampleDerivative
+replaying FirstSampleDisk
+Target-module kernel replay PASS

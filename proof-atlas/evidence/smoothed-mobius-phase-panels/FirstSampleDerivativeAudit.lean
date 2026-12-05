@@ -1,0 +1,17 @@
+import FirstSampleDerivative
+
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDisk.diskLine_ofReal
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDisk.diskLine_re_pos
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDisk.disk_sine_lower
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDisk.exponent_derivative_bound
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDisk.principal_integrand_disk_bound
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDisk.integrand_eq_principal
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDisk.principal_integrand_analyticAt
+
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDerivative.scaledComplex_ofReal
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDerivative.scaledContour_iteratedDeriv
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDerivative.scaledContour_hasDerivAt
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDerivative.sample_scaled_order48
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDerivative.first_sample_both_order48
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDerivative.first_sample_both_integral_remainders
+#print axioms FVLT.PhaseAwarePanels.FirstSampleDerivative.exact_first_sample_grid
