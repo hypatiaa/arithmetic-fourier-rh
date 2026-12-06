@@ -25,6 +25,13 @@ The uniform joint Hall estimate remains open. No RH or GRH assumptions enter.</p
 <tr><th scope="row">500,000,000 · two anchors</th><td>97</td><td>97</td><td>−3,774</td><td>−3,677</td></tr></tbody>
 </table></div>
 <p>At the tight cut the full-graph witness adds 198 outside positives and 168 fresh neighbors to the saved interior. The resulting Hall deficiency is 3,031 against an allowance of 3,926.</p>
+<section id="joint-hall-collars">
+<h2>Joint Hall charge at the collars</h2>
+<p>Lean proves the exact prefix test for nested collar neighborhoods, including after reserving shared negatives. The exclusive supply bound controls the loss from that reservation. No RH or GRH assumptions enter.</p>
+<p>At the tight cutoff, rank 8 contributes −8 after claiming shared neighbors. The remaining rank-6 collar prefix contributes 38. The joint charge is 30. At 500 million the corresponding charge is −278 + 346 = 68.</p>
+<p>The prefix optimization reproduces the joint charge at eight saved cuts with their core and other ranks fixed. The Möbius counts come from the finite Scout run.</p>
+<p><a href="../../index.html#surface?walk=Joint+Hall+charge+%C2%B7+collar+prefixes&amp;node=hallCollarPrefix">Walk the collar proof</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/CollarPrefix.lean#L66">Nested prefix theorem</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/ExclusiveSupply.lean#L25">Exclusive supply theorem</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/CollarPrefix.lean#L77">Joined bound</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/SCOUT_COLLAR_LEAN.log">Scout kernel replay</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/README.md">Report and exact counts</a></p>
+</section>
 <h2 class="open">Open joint estimate</h2>
 <p>Bound the interior charge, the worst exterior union, and the omitted demand together at every cutoff. The two-anchor witnesses show why the strip can have a shortage while the combined charge has credit.</p>
 <p><a href="https://github.com/hypatiaa/FVLT/blob/ff3e6d66349949c038e219a7ebef555ed279320d/Lean/projects/square-root-cancellation/interval-union/MOBIUS_BAND_REPLAY.md">Full report, source comparison, and replay commands</a></p>

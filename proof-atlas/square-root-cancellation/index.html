@@ -41,6 +41,7 @@ footer{margin-top:1.8rem;padding-block:1rem;border-top:1px solid var(--line)}
 <li><a href="#farey">Farey and character energy</a></li>
 <li><a href="#energy">Conductor energy and rosette</a></li>
 <li><a href="#smoothed-mobius-phase-panels">Phase-aware Möbius panels</a></li>
+<li><a href="#joint-hall-collars">Joint Hall charge</a></li>
 <li><a href="#mobius-interval-union">Möbius interval-union recurrence</a></li>
 <li><a href="#policy3-hall-sweep">Reverse rank-10 exchange</a></li>
 <li><a href="#lean-catalogue">Lean catalogue</a></li>
@@ -72,6 +73,11 @@ The finite Scout run used regenerated Möbius signs and exact neighbor counts.
 The uniform joint Hall estimate remains open. No RH or GRH assumptions enter.</p>
 <p>At X = 259,573,633 the saved pool had maximum excess 0. The worst strip-containing union had excess −272. The two-anchor control had a shortage of 81 and joint excess −2,639.</p>
 <div class="sources"><a href="../evidence/mobius-interval-union/index.html">See the replayed cuts and open estimate</a><a href="https://github.com/hypatiaa/FVLT/blob/ff3e6d66349949c038e219a7ebef555ed279320d/Lean/projects/square-root-cancellation/interval-union/IntervalUnionRecurrence.lean#L112">Exact recurrence in Lean</a> · <a href="https://github.com/hypatiaa/FVLT/blob/ff3e6d66349949c038e219a7ebef555ed279320d/Lean/projects/square-root-cancellation/interval-union/IntervalUnionBand.lean#L36">Running scan in Lean</a> · <a href="https://github.com/hypatiaa/FVLT/blob/ff3e6d66349949c038e219a7ebef555ed279320d/Lean/projects/square-root-cancellation/interval-union/SCOUT_BAND_LEAN.log">Scout kernel and band replay</a></div>
+</section>
+<section id="joint-hall-collars">
+<h2>Joint Hall charge at the collars</h2>
+<p><span class="proved mark">Lean and finite evidence.</span> Lean proves the exact prefix test for nested collar neighborhoods, including after reserving shared negatives. The exclusive supply bound controls the loss from that reservation. No RH or GRH assumptions enter. The eight finite Scout cuts include the 30-shell charge at 259,573,633 and the 68-shell charge at 500 million. A uniform estimate for the summed charges remains open.</p>
+<div class="sources"><a href="../evidence/mobius-interval-union/index.html#joint-hall-collars">Finite Scout evidence</a><a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/CollarPrefix.lean#L66">Nested prefix theorem</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/ExclusiveSupply.lean#L25">Exclusive supply theorem</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/CollarPrefix.lean#L77">Joined bound</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/SCOUT_COLLAR_LEAN.log">Scout kernel replay</a></div>
 </section>
 <section id="five-switch" aria-labelledby="five-switch-title">
 <h2 id="five-switch-title">Prime switches, endpoint packing, and the common interior</h2>
