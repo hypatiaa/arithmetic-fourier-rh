@@ -1,0 +1,76 @@
+Building modular copy of PanelChiStirling
+Building modular copy of PanelComplexFactors
+'FVLT.PhaseAwarePanels.FirstPanel.PanelBatch.euler_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstPanel.PanelBatch.chi_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building modular copy of FirstPanelDFT
+'FVLT.PhaseAwarePanels.FirstPanel.sampleDFT_eq_folded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building modular copy of FirstPanelSampleTransfer
+'FVLT.PhaseAwarePanels.FirstPanel.sampleDFT_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.PhaseAwarePanels.FirstPanel.firstPanel_reciprocal_of_sample_disks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Building modular copy of FirstPanelRecordedBudget
+FirstPanelRecordedBudget.lean:56:4: warning: Private declaration `mid` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+FirstPanelRecordedBudget.lean:56:15: warning: Private declaration `sampleScale` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+FirstPanelRecordedBudget.lean:56:29: warning: Private declaration `mid` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+FirstPanelRecordedBudget.lean:56:40: warning: Private declaration `sampleScale` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+FirstPanelRecordedBudget.lean:159:43: warning: Private declaration `modelDFT` accessed publicly; this is allowed only because the `backward.privateInPublic` option is enabled. 
+
+Disable `backward.privateInPublic.warn` to silence this warning.
+'FVLT.PhaseAwarePanels.FirstPanel.firstPanel_reciprocal_of_recorded_disks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Building modular copy of PanelBatchAssembly
+'FVLT.PhaseAwarePanels.FirstPanel.PanelBatch.panel_of_shared_disks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Building modular copy of PanelMomentEvaluation
+'FVLT.PhaseAwarePanels.FirstPanel.PanelBatch.moment_model_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Building modular copy of PanelMomentToSums
+'FVLT.PhaseAwarePanels.FirstPanel.PanelBatch.complete_sum_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Building modular copy of PanelIntegratedFinal
+'FVLT.PhaseAwarePanels.FirstPanel.PanelBatch.everySampleDisk_certified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FVLT.PhaseAwarePanels.FirstPanel.PanelBatch.firstPhasePanel_certified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Kernel checked 42 target declarations with exported imports
+Target-module kernel replay PASS: PanelSampleAnchors
+elapsed_seconds=2.61 peak_rss_kib=2874532
+Kernel checked 180 target declarations with exported imports
+Target-module kernel replay PASS: PanelComplexFactors
+elapsed_seconds=4.50 peak_rss_kib=3005944
+Kernel checked 40 target declarations with exported imports
+Target-module kernel replay PASS: PanelBatchAssembly
+elapsed_seconds=3.80 peak_rss_kib=2930192
+Kernel checked 53 target declarations with exported imports
+Target-module kernel replay PASS: PanelMomentEvaluation
+elapsed_seconds=8.40 peak_rss_kib=3462212
+Kernel checked 7 target declarations with exported imports
+Target-module kernel replay PASS: PanelMomentToSums
+elapsed_seconds=2.77 peak_rss_kib=2967896
+Kernel checked 8 target declarations with exported imports
+Target-module kernel replay PASS: PanelGridFinal
+elapsed_seconds=2.38 peak_rss_kib=2845028
+Kernel checked 186 target declarations with exported imports
+Target-module kernel replay PASS: PanelSharedMomentDisks
+elapsed_seconds=3.33 peak_rss_kib=2907032
+Kernel checked 2 target declarations with exported imports
+Target-module kernel replay PASS: PanelIntegratedFinal
+elapsed_seconds=2.24 peak_rss_kib=2892952
+fd06c32cae7cb1a4930fcd5cf0596bacacc594957d161d005da40371fd91c492  PanelIntegratedFinal.lean
+2b78a0c3a747224feb3eaf71c4469279c650c7fdf22153795be81cef2b5a2f6b  PanelIntegratedFinal.olean
+492a396900f923abbe7946db766dc72a1ef8cc703b62863f17c12e7b801c89bb  PanelIntegratedFinal.olean.private

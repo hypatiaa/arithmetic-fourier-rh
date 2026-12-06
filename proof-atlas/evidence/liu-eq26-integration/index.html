@@ -32,14 +32,14 @@
     <h1>Equation (26) integration audit</h1>
     <div class="eq26-audit-panel">
       <p><strong class="eq26-audit-verified">Replayed</strong> The fixed-place completions are unramified quadratic over the real completions. The integral trace chart preserves the original mass-one Haar measures.</p>
-      <p><strong class="eq26-audit-open">Open</strong> Put the local gauges and orbit sections into Liu’s original marked frame to supply <code>hlocal</code> and obtain <var>h<sub>ν</sub></var>.</p>
+      <p><strong class="eq26-audit-verified">Replayed</strong> Lean constructs integral trace-one choices and local chart witnesses in Liu’s original marked matrix model, at both split and fixed places. The floor adapter uses the mass-one stabilizer Haar. The terminal weighted pushforward and the global rank-one Weil mean remain open. <a href="https://github.com/hypatiaa/FVLT/blob/3863bde783ea58a7ac80cefaa20d41fd9fd1ab8e/Lean/projects/liu-eq26-haar/RH_LIU_MARKED_FRAME_EQ26_20261205/ActualMarkedOrbitFamily.lean#L142">Marked-frame Lean</a>.</p>
     </div>
     <section>
       <h2>Where the checked pieces meet</h2>
       <ol>
         <li><strong>Local fields and Haar.</strong> Lean proves the completed degree and uniformizer comparison, builds an integral trace basis, and checks the trace measure and pivot modulus. <a href="https://github.com/hypatiaa/FVLT/blob/46276070ba2ea1ee7eec10d89ed2983deb1cc1bf/Lean/projects/liu-eq26-haar/RH_LIU_FIXED_COMPLETION_EQ26_20261205/ActualFixedTrace.lean#L42">Fixed-place Lean</a></li>
-        <li><strong>Orbit sections and gauges.</strong> The split and fixed factors already have total Borel sections in the Hermitian-lift model. The unit-pivot gauges are constructed separately. The next Lean declaration must transport both into the same marked matrix model and show that the chosen gauges have the prescribed normalization there. <a href="https://github.com/hypatiaa/FVLT/blob/46276070ba2ea1ee7eec10d89ed2983deb1cc1bf/Lean/projects/liu-eq26-haar/RH_LIU_ACTUAL_TOP_FLOOR_EQ26_20261205/UnitPivotPlaces.lean">Local chart Lean</a></li>
-        <li><strong>Semilocal floor.</strong> <code>compactCompletionUnitPivotTopFloor</code> already supplies compactness of the integer rings. Its <code>hlocal</code> input asks for a sigma-finite measure in each marked fibre, with the chart law, a null pivot exception, and right invariance. <a href="https://github.com/hypatiaa/FVLT/blob/46276070ba2ea1ee7eec10d89ed2983deb1cc1bf/Lean/projects/liu-eq26-haar/RH_LIU_FIXED_COMPLETION_EQ26_20261205/CompactCompletionTopFloor.lean#L42">Exact open input in Lean</a></li>
+        <li><strong>Orbit sections and gauges.</strong> The split and fixed factors already have total Borel sections in the Hermitian-lift model. The unit-pivot gauges are constructed separately. The marked-frame replay transports both branches into the original matrix model. The chart laws and witnesses are chosen together, with explicit split and fixed-place measure-map equalities. <a href="https://github.com/hypatiaa/FVLT/blob/46276070ba2ea1ee7eec10d89ed2983deb1cc1bf/Lean/projects/liu-eq26-haar/RH_LIU_ACTUAL_TOP_FLOOR_EQ26_20261205/UnitPivotPlaces.lean">Local chart Lean</a></li>
+        <li><strong>Semilocal floor.</strong> <code>compactCompletionUnitPivotTopFloor</code> already supplies compactness of the integer rings. Its <code>hlocal</code> input asks for a sigma-finite measure in each marked fibre, with the chart law, a null pivot exception, and right invariance. <a href="https://github.com/hypatiaa/FVLT/blob/46276070ba2ea1ee7eec10d89ed2983deb1cc1bf/Lean/projects/liu-eq26-haar/RH_LIU_FIXED_COMPLETION_EQ26_20261205/CompactCompletionTopFloor.lean#L42">Floor interface in Lean</a></li>
       </ol>
     </section>
     <section>
@@ -48,7 +48,8 @@
     </section>
     <section>
       <h2>Replay record</h2>
-      <p>The integration audit checked existing kernel receipts for 1,408 declarations across 73 modules. The fixed-place package accounts for 182 of those declarations. The local proofs use no RH or GRH hypotheses. Equation (26) remains open.</p>
+      <p><a href="ActualMarkedOrbitFamily.lean">Local Lean source</a> · <a href="ActualMarkedOrbitFamily.kernel.json">Local kernel receipt</a> · <a href="https://github.com/hypatiaa/FVLT/blob/3863bde783ea58a7ac80cefaa20d41fd9fd1ab8e/Lean/projects/liu-eq26-haar/RH_LIU_MARKED_FRAME_EQ26_20261205/REPORT.md">Full marked-frame package</a> · <a href="https://github.com/hypatiaa/FVLT/blob/3863bde783ea58a7ac80cefaa20d41fd9fd1ab8e/Lean/projects/liu-eq26-haar/RH_LIU_MARKED_FRAME_EQ26_20261205/MarkedFamilyAssembly.lean#L152">Floor adapter</a></p>
+      <p>The marked-frame package adds 12 target-module replays covering 280 declarations. The earlier integration audit recorded 1,408 declarations across 73 modules. The local proofs use no RH or GRH hypotheses. Equation (26) remains open.</p>
       <p><a href="https://github.com/hypatiaa/FVLT/blob/46276070ba2ea1ee7eec10d89ed2983deb1cc1bf/Lean/projects/liu-eq26-haar/RH_LIU_FIXED_COMPLETION_EQ26_20261205/INTEGRATION.md">Full dependency audit on GitHub</a> · <a href="https://github.com/hypatiaa/FVLT/tree/46276070ba2ea1ee7eec10d89ed2983deb1cc1bf/Lean/projects/liu-eq26-haar/RH_LIU_FIXED_COMPLETION_EQ26_20261205/evidence">Pinned kernel receipts</a></p>
     </section>
   </main>

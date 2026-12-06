@@ -28,10 +28,11 @@ a{color:#c8eaa8;text-underline-offset:.2em}h1,h2{line-height:1.15}section{margin
 </section>
 <section id="first-panel" aria-labelledby="first-panel-title">
 <h2 id="first-panel-title">First panel in Lean</h2>
-<p>With <var>H</var> = 3,000,175,332,800, for 0.9 ≤ Re <var>s</var> ≤ 1 and <var>H</var> − 2 ≤ Im <var>s</var> ≤ <var>H</var> − 3/2, Lean derives |<var>L</var>(<var>s</var>, χ₀)| ≥ 0.5879 and the reciprocal bound 10000/5879, given the Sage coefficient boxes, the Taylor representation, and the coefficient envelope. Lean checks the panel geometry and the arithmetic of the exported rational boxes. All seven public theorems passed the Nucleus kernel replay with only the standard axioms.</p>
-<p>Lean now proves <code>firstSampleBox</code> at <var>s</var> = 61/50 + <var>i</var>(<var>H</var> − 7/4). An end-to-end panel certificate still needs the other point enclosures, the transfer from those values to the coefficient boxes, and the analytic coefficient envelope. <a href="#first-sample">See the checked point enclosure</a>.</p>
+<p>Scout replayed all 36 sample disks and firstPhasePanel_certified. For H = 3,000,175,332,800, ζ(s) is nonzero and |1/L(s, χ₀)| ≤ 10000/5879 throughout 0.9 ≤ Re(s) ≤ 1 and H − 2 ≤ Im(s) ≤ H − 3/2.</p>
+<p>Lean propagates the 36 actual sample disks through the folded DFT and Cauchy envelope. Scout replayed 518 declarations across eight target modules using their exported imports. The larger numerical certificate shards are retained on Scout.</p>
 <ul>
-<li><a href="FIRST_PANEL_LEAN.md">First-panel theorem and remaining inputs</a> · <a href="https://github.com/hypatiaa/FVLT/blob/c28b992e586cd25f04008d87fa5eda3603ae2381/Lean/projects/smoothed-mobius-phase-panels/FirstPhasePanel.lean">Pinned Lean source</a> · <a href="FirstPhasePanel.lean">Source mirror</a> · <a href="FirstPhasePanelAudit.lean">Axiom audit source</a> · <a href="FIRST_PANEL_NUCLEUS_REPLAY.log">Nucleus replay</a></li>
+<li><a href="https://github.com/hypatiaa/FVLT/blob/3863bde783ea58a7ac80cefaa20d41fd9fd1ab8e/Lean/projects/smoothed-mobius-phase-panels/FIRST_PANEL_SHARED_REPLAY_20261205/PanelIntegratedFinal.lean#L19">Integrated Lean theorem</a> · <a href="PanelIntegratedFinal.lean">Local Lean source</a> · <a href="finish-panel.log">Scout kernel replay</a> · <a href="https://github.com/hypatiaa/FVLT/blob/3863bde783ea58a7ac80cefaa20d41fd9fd1ab8e/Lean/projects/smoothed-mobius-phase-panels/FIRST_PANEL_SHARED_REPLAY_20261205/REPORT.md">Build report</a></li>
+<li><a href="FIRST_PANEL_LEAN.md">Earlier conditional theorem</a> · <a href="https://github.com/hypatiaa/FVLT/blob/c28b992e586cd25f04008d87fa5eda3603ae2381/Lean/projects/smoothed-mobius-phase-panels/FirstPhasePanel.lean">Pinned Lean source</a> · <a href="FirstPhasePanel.lean">Source mirror</a> · <a href="FirstPhasePanelAudit.lean">Axiom audit source</a> · <a href="FIRST_PANEL_NUCLEUS_REPLAY.log">Nucleus replay</a></li>
 <li><a href="first-phase-panel-boxes.json">Exact sample and coefficient boxes</a> · <a href="export-first-phase-panel-sage.py">Sage box exporter</a></li>
 </ul>
 </section>
@@ -43,7 +44,7 @@ a{color:#c8eaa8;text-underline-offset:.2em}h1,h2{line-height:1.15}section{margin
 <li>Imaginary part [0.0541364782, 0.0541364783]</li>
 </ul>
 <p>The proof uses both complete 691,008-term Riemann–Siegel sums, both 1,537-node contour grids, the contour and endpoint bounds, and the checked complex functional-equation factor. The paired sums used 1,350 checked leaf blocks and 1,349 checked joins. The theorem uses no RH or GRH hypothesis.</p>
-<p>This certificate covers one sample point. The full Lean panel, the strip, the uniform cancellation bound, and RH remain open.</p>
+<p>This point certificate is also available separately. The strip, the uniform cancellation bound, and RH remain open.</p>
 <ul>
 <li><a href="https://github.com/hypatiaa/FVLT/blob/a052cc06cb3bbd97066f43c0012ed90483e4370d/Lean/projects/smoothed-mobius-phase-panels/compact-replay/FirstSampleCompactFinal.lean#L5">Pinned Lean theorem</a> · <a href="compact-replay/final-box-kernel-replay.log">Independent Scout target replay</a> · <a href="compact-replay/final-box-lean.log">Axiom report</a></li>
 <li><a href="../../index.html#mobius-first-sample">First-sample proof node</a> · <a href="FIRST_SAMPLE_SCOUT_SHORTSUM.md">Paired short-sum construction and exact replay</a> · <a href="FIRST_SAMPLE_EXACT_BOX_SHA256.txt">Exact source and receipt manifest</a></li>
