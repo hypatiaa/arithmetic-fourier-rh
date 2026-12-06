@@ -187,7 +187,7 @@ header .source{margin-left:0}
   <div id="layoutModes" class="layoutModes" role="group" aria-label="Graph layout">
     <button id="layeredLayout" type="button" aria-pressed="true">Layered</button>
     <button id="spatialLayout" type="button" aria-pressed="false">Spatial</button>
-    <button id="allGraphNodes" type="button" aria-pressed="false">All nodes</button>
+    <button id="allGraphNodes" type="button" aria-pressed="true">All nodes</button>
   </div>
   <div class="camera"><button data-mode="rotate" aria-label="Rotate camera" title="Rotate camera" aria-pressed="true">⟳</button><button data-mode="pan" aria-label="Pan camera" title="Pan camera" aria-pressed="false">✥</button><b></b><button id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button id="fit" aria-label="Fit map" title="Fit map">⛶</button></div>
 </div>
@@ -385,7 +385,7 @@ const R=Object.fromEntries(routes.map(r=>[r.title,r]));
 const cv=$("map"), pen=cv.getContext("2d"), stage=$("stage");
 let routeIndex=0, step=0, overview=true, tab="paths", playing=false, dir=1, speed=1, timer=0, hover=null;
 let yaw=0,pitch=0,scale=1,panX=0,panY=0,mode="rotate",W=1,H=1,drawn=[], view={};
-let layoutMode="layered", allLayerNodes=false;
+let layoutMode="layered", allLayerNodes=true;
 const layeredView=()=>layoutMode==="layered"&&!towerMode;
 const overviewMap=()=>G.overviewLayout[allLayerNodes?"full":"highlights"];
 let frameCenterX=0,frameCenterY=0;
