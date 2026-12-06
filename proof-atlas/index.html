@@ -116,6 +116,9 @@ header .source{margin-left:0}
 #finiteBandEvidence{max-width:74ch;margin:12px 0;padding:8px 12px;border-inline-start:2px solid var(--our);background:#18221c}#finiteBandEvidence h3{font-size:14px;margin:0}#finiteBandEvidence .evidence{display:flex;gap:5px 12px;flex-wrap:wrap}#finiteBandEvidence .evidence a{margin-left:0}
 </style>
 <link rel="stylesheet" href="atlas-search.css">
+<link rel="stylesheet" href="est-reader.css">
+<script src="est-catalog.js"></script>
+<script src="est-reader.js"></script>
 </head>
 <body><header><div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-34 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(34 20 20)"/><path d="M20 4v32"/></g><circle cx="20" cy="20" r="3" fill="currentColor"/></svg><b>Proof Atlas</b></div><span class="crumb">/</span><span>Riemann hypothesis</span><nav class="homeNav" aria-label="Atlas navigation"><a id="towerNav" href="#bird">Tower</a><a id="minimalSpineNav" href="liu-minimal/">Minimal spine</a><a id="atlasHome" href="#all">← All paths</a><a id="fvltHome" href="https://hypatiaa.github.io/FVLT/">FVLT home</a></nav><span class="source" id="source"></span></header>
 <main><div class="atlas-search" id="atlas-search"></div><aside class="rail"><div class="railhead"><div class="eyebrow">Navigation</div><h1>Proof paths</h1></div><div class="tabs" role="group" aria-label="Navigation"><button id="pathsTab" aria-pressed="true">Paths</button><button id="stepsTab" aria-pressed="false">Steps</button></div><div id="railList"></div><div class="key"><span><i class="dot"></i>Original proof</span><span><i class="square"></i>Baiying Liu (2611.38136)</span><span><i class="dot" style="background:#c4a5ec"></i>OpenAI source</span><span><i class="dot" style="background:#93d2df"></i>AxiomMath source</span><span><i class="diamond"></i>Our work</span><span><i class="ring"></i>Open estimate</span><span><i class="comparison"></i>Statement comparison</span></div></aside>
@@ -201,7 +204,7 @@ header .source{margin-left:0}
 <section id="perspective" aria-label="Bird and frog views" hidden></section><div class="transport"><button id="play" class="play" aria-label="Play path" title="Play or pause">▶</button><button id="prev" aria-label="Previous step" title="Previous step">‹</button><button id="next" aria-label="Next step" title="Next step">›</button><div class="track"><div><b id="trackTitle"></b><span id="position"></span></div><input type="range" id="scrub" min="0" value="0" aria-label="Path position"></div><button id="reverse" title="Reverse playback" aria-label="Reverse playback" aria-pressed="false">⇄</button><select id="speed" aria-label="Playback speed" title="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
 <nav class="workspaceNav" aria-label="Browse the proof topics"><a href="#topicIndex">Browse proof topics ↓</a></nav>
 <section class="routeContext" aria-label="Selected route"><span class="eyebrow">Selected route</span><p id="pathNote"></p><div id="relation"></div><select id="otherPaths" aria-label="Other paths through this node" hidden></select></section>
-<section class="inspector" aria-label="Selected declaration"><div class="detailHead"><span class="eyebrow">Inspector</span><span id="kind"></span></div><h2 id="detailName"></h2><code id="ident"></code><p id="detailText"></p><section id="finiteBandEvidence" aria-labelledby="finiteBandTitle" hidden><h3 id="finiteBandTitle">Finite-range evidence</h3><p id="finiteBandBound"></p><p id="finiteInteriorBound"></p><p id="finiteBandScope"></p><div id="finiteBandLinks" class="evidence"></div></section><div class="evidence"><span id="reference"></span><span id="links"></span></div><section id="cutoffPanel" hidden aria-label="Exact conductor changes"><label for="cutoffX">Cutoff X</label> <input id="cutoffX" type="range" min="1" max="60" value="6"> <output id="cutoffValue" for="cutoffX">6</output><div class="cutoffScroll"><table><caption>Conductors changed at this step</caption><thead><tr><th>q</th><th>Previous amplitude</th><th>Incoming step</th><th>Cross term</th><th>Squared step</th><th>Energy change</th></tr></thead><tbody id="cutoffRows"></tbody></table></div><p id="cutoffTotals"></p></section><details id="snippet"><summary>Lean excerpt</summary><pre id="lean"></pre></details></section>
+<section class="inspector" aria-label="Selected declaration"><div class="detailHead"><span class="eyebrow">Inspector</span><span id="kind"></span></div><h2 id="detailName"></h2><code id="ident"></code><p id="detailText"></p><section id="est-reading" aria-label="Plain technical English" tabindex="-1" hidden></section><section id="finiteBandEvidence" aria-labelledby="finiteBandTitle" hidden><h3 id="finiteBandTitle">Finite-range evidence</h3><p id="finiteBandBound"></p><p id="finiteInteriorBound"></p><p id="finiteBandScope"></p><div id="finiteBandLinks" class="evidence"></div></section><div class="evidence"><span id="reference"></span><span id="links"></span></div><section id="cutoffPanel" hidden aria-label="Exact conductor changes"><label for="cutoffX">Cutoff X</label> <input id="cutoffX" type="range" min="1" max="60" value="6"> <output id="cutoffValue" for="cutoffX">6</output><div class="cutoffScroll"><table><caption>Conductors changed at this step</caption><thead><tr><th>q</th><th>Previous amplitude</th><th>Incoming step</th><th>Cross term</th><th>Squared step</th><th>Energy change</th></tr></thead><tbody id="cutoffRows"></tbody></table></div><p id="cutoffTotals"></p></section><details id="snippet"><summary>Lean excerpt</summary><pre id="lean"></pre></details></section>
 <section id="rosetteClock" aria-labelledby="rosTitle">
   <div class="rosHead"><h2 id="rosTitle">The turning rosette</h2>
     <label>Cutoff X <select id="rosCut"><option>9</option><option selected>12</option><option>18</option><option>25</option><option>30</option></select></label></div>
@@ -885,6 +888,7 @@ function inspector(){
  $("kind").textContent=n.statusLabel||kinds[n.kind];$("kind").style.color=colors[n.kind];$("detailName").textContent=n.label;
  $("ident").textContent=n.id==="variantHat"? "GlobalTheory.EisM.hat_char_props · FVLT variant":n.id==="RH"?"RiemannHypothesis":n.code?n.code.split("\n")[0].split(/[\s({:]+/).slice(1,2)[0]:n.id;
  $("detailText").textContent=n.desc||"";
+ AtlasEST.show(n);
  $("finiteBandEvidence").hidden=!n.finiteBand;
  if(n.finiteBand){
    $("finiteBandBound").textContent=n.finiteBand.band;
@@ -1231,6 +1235,22 @@ const entries={
   clusters:["Farey cluster estimate","anchorGap"]
 };
 function openEntry(){
+  if(location.hash==="#est-library"){
+    // Old test bookmarks now open a theorem directly in the existing inspector.
+    history.replaceState(null,"","#est?node=piff");
+    openEntry();
+    return;
+  }
+  if(location.hash.startsWith("#est?")){
+    const id=new URLSearchParams(location.hash.slice(5)).get("node");
+    const route=routes.findIndex(r=>r.steps.includes(id));
+    if(route>=0 && AtlasEST.has(id)){
+      tab="paths"; focusNode(route,id);
+      $("est-reading").focus({preventScroll:true});
+      $("est-reading").scrollIntoView({block:"center"});
+    }
+    return;
+  }
   if(!location.hash || location.hash==="#all"){showOverview();return}
   if(location.hash==="#bird-lean"||location.hash==="#bird-liu"){
     const target=location.hash.slice(1);
@@ -1254,6 +1274,7 @@ function openEntry(){
 }
 $("topicIndex").addEventListener("click",event=>{
   const topic=event.target.closest("a[href^='#']");
+  if(topic?.hash.startsWith("#est?")){if(topic.hash===location.hash){event.preventDefault();openEntry()}return}
   if(!topic || event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
   event.preventDefault();
   if(location.hash!==topic.hash)history.pushState(null,"",topic.hash);
@@ -1432,6 +1453,6 @@ new ResizeObserver(draw).observe(stage);refresh();openEntry();
 <script src="atlas-search.js"></script>
 <script>
 AtlasSearch.mount($("atlas-search"), {nodes: G.nodes, routes,
-  nodeHref: (id, walk) => perspectiveURL("surface", walk, id)});
+  nodeHref: (id, walk) => AtlasEST.has(id) ? "#est?"+new URLSearchParams({node:id}) : perspectiveURL("surface", walk, id)});
 </script>
 </body></html>

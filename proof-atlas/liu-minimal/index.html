@@ -269,6 +269,9 @@ footer.atlasFoot{
 </style>
 
 <link rel="stylesheet" href="../atlas-search.css">
+<link rel="stylesheet" href="../est-reader.css">
+<script src="../est-catalog.js"></script>
+<script src="../est-reader.js"></script>
 </head>
 <body>
 <header>
@@ -394,7 +397,7 @@ footer.atlasFoot{
       <h2 id="detailName"></h2>
       <code id="ident"></code>
       <div class="formulaBox" id="formulaBox"></div>
-      <p id="detailText"></p>
+      <p id="detailText"></p><section id="est-reading" aria-label="Plain technical English" tabindex="-1" hidden></section>
 
       <div class="neighborsWrap" aria-label="Adjacent graph vertices">
         <div class="neighborCol">
@@ -576,7 +579,11 @@ The uniform joint Hall estimate remains open. No RH or GRH assumptions enter. Th
 const $ = id => document.getElementById(id);
 const G = SNAPSHOT;
 const nodes = new Map(G.nodes.map(n => [n.id, n]));
-const routes = G.routes;
+// Standalone vertices still need a selection when opened from search or the graph.
+const onRoute = new Set(G.routes.flatMap(r => r.steps));
+const routes = G.routes.concat(G.nodes.filter(n => !onRoute.has(n.id)).map(n => ({
+  id: "inspect_" + n.id, title: n.label, kind: n.kind, steps: [n.id], links: [], info: n.summary,
+})));
 const R = Object.fromEntries(routes.map(r => [r.title, r]));
 
 const colors = {
@@ -970,6 +977,7 @@ function inspector() {
   $("ident").textContent = `${n.ref}  ·  ArcadeDB key: ${n.key}`;
   $("formulaBox").textContent = n.formula;
   $("detailText").textContent = n.summary;
+  AtlasEST.show(n, true);
 
   const incoming = G.edges.filter(e => e.dst === id);
   const outgoing = G.edges.filter(e => e.src === id);
@@ -1487,7 +1495,7 @@ openFrontier();
 <script src="../atlas-search-evidence.js"></script>
 <script src="../atlas-search.js"></script>
 <script>
-AtlasSearch.mount($("atlas-search"), {nodes: G.nodes, routes, evidencePrefix: "../",
+AtlasSearch.mount($("atlas-search"), {nodes: G.nodes, routes, small: true, evidencePrefix: "../",
   nodeHref: id => "#node?" + new URLSearchParams({id})});
 </script>
 </body>

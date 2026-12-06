@@ -1,0 +1,14 @@
+#est-reading {margin:1rem 0;padding:.9rem 1rem;border-inline-start:3px solid var(--our,currentColor);background:rgba(144,172,132,.08);overflow-wrap:anywhere;}
+#est-reading h3 {margin:0 0 .5rem;font-size:1rem;}
+#est-reading p {margin:.45rem 0;line-height:1.55;max-width:76ch;}
+#est-reading summary {cursor:pointer;padding:.45rem 0;}
+#est-reading pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88em;}
+#est-reading a {display:block;width:fit-content;margin-top:.55rem;color:var(--our,currentColor);}
+#est-reading h4 {margin:.65rem 0 .25rem;}
+
+#est-reading label {display:block;margin:.75rem 0;}
+#est-reading select {display:block;max-width:100%;width:100%;min-width:0;font:inherit;}
+#est-reading .est-comparison {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem 1.5rem;align-items:start;}
+#est-reading .est-comparison section {min-width:0;}
+#est-reading .est-comparison h4 {margin:0 0 .4rem;}
+#est-reading .est-comparison pre {display:block;margin:.45rem 0;max-width:100%;}

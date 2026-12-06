@@ -1,0 +1,95 @@
+/* Offline theorem readings stay in the inspector that owns the selection. */
+const AtlasEST = (() => {
+  const {records, full, minimal, notes} = ESTCatalog;
+  function el(tag, text) {
+    const item = document.createElement(tag);
+    if (text !== undefined) item.textContent = text;
+    return item;
+  }
+  function keys(id, small) { return (small ? minimal : full)[id] || []; }
+  function searchable(id, small) {
+    return [small ? notes[id] : "", ...keys(id,small).flatMap(k => {
+      const r = records[k]; return [r.name, ...r.paragraphs];
+    })];
+  }
+  function searchEntries(node, small) {
+    return keys(node.id, small).map(key => {
+      const r = records[key];
+      const query = new URLSearchParams(small ? {id: node.id} : {node: node.id});
+      query.set("theorem", key);
+      return {title: r.name, kind: "Lean theorem", href: (small ? "#node?" : "#est?") + query,
+              parts: [node.label || node.id, ...r.paragraphs, r.signature]};
+    });
+  }
+  function compare(r, small) {
+    const d=el("section");
+    d.append(el("h4","Lean statement"),el("pre",r.signature));
+    if (r.scope?.length) {
+      const context=el("details");
+      context.append(el("summary","Variables and assumptions declared in this section"),el("pre",r.scope.join("\n")));
+      d.append(context);
+    }
+    if (r.translation) {
+      d.append(el("p","Lean "+r.leanVersion+" replayed this declaration."));
+      const audit=el("details");
+      audit.append(el("summary","Show compiler details"),el("pre",r.translation));
+      d.append(audit);
+    } else {
+      d.append(el("small", r.method==="Lean syntax" ? "EST reading from the Lean source signature. Lean parsed the statement." : "EST reading from the source signature. Mathematical notation follows the declaration."));
+    }
+    if (r.sourceNote) d.append(el("p",r.sourceNote));
+    else {
+      const a=el("a",r.source.startsWith("https:")?"Open the pinned Lean source ↗":"Open Lean source ↗");
+      a.href=(small && !r.source.startsWith("https:") ? "../" : "") + r.source;
+      a.target="_blank";a.rel="noopener noreferrer";d.append(a);
+    }
+    return d;
+  }
+  function show(node, small=false) {
+    const host=document.getElementById("est-reading");
+    const ids=keys(node.id,small);
+    const query=new URLSearchParams(location.hash.split("?")[1] || "");
+    const preferred=query.get("node")===node.id || query.get("id")===node.id ? query.get("theorem") : "";
+    const identity=[small,node.id,preferred||""].join("/");
+    if (host.dataset.selection===identity) return;
+    host.dataset.selection=identity;
+    delete host.dataset.theorem;
+    host.replaceChildren();host.hidden=!ids.length && !(small && notes[node.id]);
+    if (host.hidden) return;
+    if (small) host.append(el("h3","This step in plain English"),el("p",notes[node.id]));
+    if (!ids.length) return;
+    const body=el("div");
+    const choices = ids.map(k=>records[k].name);
+    function render(k) {
+      const r=records[k];
+      body.replaceChildren();
+      const english=el("section");
+      english.append(el("h4","Plain English"));
+      for (const p of r.paragraphs) english.append(el("p",p));
+      const columns=el("div");
+      columns.className="est-comparison";
+      columns.append(english,compare(r,small));
+      body.append(el("h3",r.name),columns);
+      host.dataset.theorem=k;
+    }
+    if (ids.length>1) {
+      const label=el("label","Read a theorem ");
+      const select=el("select");
+      for(const [i,k] of ids.entries()) {
+        const r=records[k], extra=choices.indexOf(r.name)!==choices.lastIndexOf(r.name);
+        select.add(new Option(r.name+(extra?" · "+r.source.split("/").at(-1): ""),k));
+      }
+      select.value=ids.includes(preferred)?preferred:ids[0];
+      select.onchange=()=>{
+        const q=new URLSearchParams(small ? {id:node.id} : {node:node.id});
+        q.set("theorem",select.value);
+        history.replaceState(null,"",(small?"#node?":"#est?")+q);
+        host.dataset.selection=[small,node.id,select.value].join("/");
+        render(select.value);
+      };
+      label.append(select);host.append(label);
+    }
+    render(ids.includes(preferred)?preferred:ids[0]);host.append(body);
+  }
+  return {show,searchable,searchEntries,has:id=>!!full[id]?.length};
+})();

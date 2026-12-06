@@ -28,7 +28,7 @@ const AtlasSearch = (() => {
     return (start ? "…" : "") + trimmed + (start + 155 < part.length ? "…" : "");
   }
 
-  function mount(root, {nodes, routes, nodeHref, evidencePrefix = ""}) {
+  function mount(root, {nodes, routes, nodeHref, evidencePrefix = "", small = false}) {
     const routeByNode = new Map();
     for (const route of routes) {
       for (const id of route.steps) if (!routeByNode.has(id)) routeByNode.set(id, route.title);
@@ -41,11 +41,12 @@ const AtlasSearch = (() => {
         title: node.label || node.id,
         href,
         kind: "Proof step",
-        parts: pieces([node.desc, node.summary, node.status, node.ref, node.code,
+        parts: pieces([AtlasEST.searchable(node.id,small), node.desc, node.summary, node.status, node.ref, node.code,
                        node.formula, node.evidence, node.relatedLinks, node.id, route]),
       }];
     });
-    const entries = graphEntries.concat((window.ATLAS_EVIDENCE_SEARCH || []).map(entry => ({
+    const declarations = nodes.flatMap(node => AtlasEST.searchEntries(node, small));
+    const entries = graphEntries.concat(declarations, (window.ATLAS_EVIDENCE_SEARCH || []).map(entry => ({
       title: entry.title,
       href: evidencePrefix + entry.href,
       kind: entry.kind,
