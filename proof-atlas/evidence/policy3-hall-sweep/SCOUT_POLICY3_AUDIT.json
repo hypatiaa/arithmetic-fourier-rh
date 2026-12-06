@@ -1,0 +1,35 @@
+{
+  "interval": [
+    170000000,
+    250000000
+  ],
+  "cutoffs": 80000001,
+  "inherited_passes": 79852133,
+  "old_failures_under_policy3": {
+    "pass": 147868,
+    "fail": 0,
+    "undecided": 0
+  },
+  "new_passes": 80000001,
+  "first_failure": null,
+  "verified_retest_blocks": [
+    {
+      "interval": [
+        179851282,
+        179940622
+      ],
+      "certified_weight_at_most": 12426,
+      "certified_budget_at_least": 13410,
+      "slack_at_least": 984
+    },
+    {
+      "interval": [
+        201651602,
+        201753678
+      ],
+      "certified_weight_at_most": 13358,
+      "certified_budget_at_least": 14200,
+      "slack_at_least": 842
+    }
+  ]
+}

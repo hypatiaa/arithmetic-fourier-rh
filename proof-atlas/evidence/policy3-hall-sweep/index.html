@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Reverse rank-10 exchange · Proof Atlas</title>
+<style>
+:root{color-scheme:dark;background:#101312;color:#edf1ea;font:16px/1.55 "Segoe UI",system-ui,sans-serif;--line:#3b4a3e;--muted:#b9c5ba;--green:#c4efa2;--amber:#ffb477}
+*{box-sizing:border-box}body{margin:0}header{border-bottom:1px solid var(--line);background:#151b17}nav,main{max-width:66rem;margin:auto;padding-inline:clamp(1rem,5vw,3rem)}nav{display:flex;gap:.4rem 1.15rem;align-items:center;flex-wrap:wrap;padding-block:.85rem}main{padding-block:clamp(1.5rem,5vw,4rem)}
+h1,h2,p{margin:0}h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.08;letter-spacing:-.045em}h2{font-size:clamp(1.35rem,4vw,1.9rem);letter-spacing:-.025em}p{margin-top:.7rem;color:var(--muted);max-width:74ch}strong{color:#edf1ea}section{margin-top:2rem}
+a{color:var(--green);text-underline-offset:.2em}a:hover{color:#e5ffd2}a:focus-visible{outline:2px solid var(--amber);outline-offset:4px}sup{line-height:0}.formula{white-space:nowrap}
+.status{margin-top:1rem;color:var(--green);font-weight:650}.open{color:var(--amber);font-weight:650}.table-scroll{overflow-x:auto;margin-top:.8rem;border:1px solid var(--line);border-radius:.45rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:.6rem .75rem;text-align:left;white-space:nowrap}thead{background:#1c271f}td{border-top:1px solid var(--line)}.number{text-align:right}.sources{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-top:.7rem}.sources a{display:inline-flex;align-items:center;min-height:2rem}
+</style>
+</head>
+<body>
+<header><nav aria-label="Proof Atlas"><a href="../../index.html#missing">Proof Atlas</a><a href="../../square-root-cancellation/index.html">Square-root cancellation</a><a href="../../liu-minimal/index.html">Minimal Liu atlas</a></nav></header>
+<main>
+<h1>Reverse rank-10 exchange</h1>
+<p class="status">Finite Scout certificate · 80,000,001 cutoffs passed</p>
+<p>Adding the directed <strong>10 → 8</strong> exchange gives positive rank-10 shells access to negative rank-8 shells. The existing 8 → 10 exchange stays in place. At radius <span class="formula">1.151√X</span>, the absolute unmatched weight meets the budget <span class="formula">⌊√X⌋</span> at every integer cutoff from <strong>170,000,000 to 250,000,000</strong>, inclusive.</p>
+
+<section aria-labelledby="witness-title">
+<h2 id="witness-title">Two exact matching witnesses</h2>
+<div class="table-scroll" tabindex="0" aria-label="Exact matching witness table">
+<table><thead><tr><th scope="col">Cutoff</th><th scope="col" class="number">Before 10 → 8</th><th scope="col" class="number">With 10 → 8</th><th scope="col" class="number">Budget</th></tr></thead><tbody>
+<tr><th scope="row">179,851,282</th><td class="number">13,412</td><td class="number">11,884</td><td class="number">13,410</td></tr>
+<tr><th scope="row">201,677,873</th><td class="number">14,428</td><td class="number">13,124</td><td class="number">14,201</td></tr>
+</tbody></table>
+</div>
+<p>At the first failure, all 556 previously isolated positive rank-10 shells gain eligible neighbors. The optimum gains 382 matches overall. An independent segmented Möbius sieve replayed both Hall witnesses using the actual signs.</p>
+</section>
+
+<section aria-labelledby="coverage-title">
+<h2 id="coverage-title">Complete interval coverage</h2>
+<p>The 79,852,133 earlier passing cutoffs retain their matches when the new edge is added. Scout certified the 147,868 earlier failures in two containing spans. The conservative margins apply throughout each span, including its earlier passes.</p>
+<div class="table-scroll" tabindex="0" aria-label="Certified interval margins">
+<table><thead><tr><th scope="col">Retested span</th><th scope="col" class="number">Residual at most</th><th scope="col" class="number">Budget at least</th><th scope="col" class="number">Slack at least</th></tr></thead><tbody>
+<tr><th scope="row">179,851,282–179,940,622</th><td class="number">12,426</td><td class="number">13,410</td><td class="number">984</td></tr>
+<tr><th scope="row">201,651,602–201,753,678</th><td class="number">13,358</td><td class="number">14,200</td><td class="number">842</td></tr>
+</tbody></table>
+</div>
+<p><strong>Zero failures and zero undecided cutoffs</strong> remain in the requested interval. The sweep uses no RH or GRH assumptions.</p>
+<div class="sources"><a href="REPORT.md">Written report</a><a href="POLICY3_RANGES.tsv">Cutoff verdicts</a><a href="SCOUT_POLICY3_AUDIT.json">Count and margin audit</a><a href="SCOUT_POLICY3_RECEIPTS.tar.gz">Scout replay archive</a></div>
+</section>
+
+<section aria-labelledby="lean-title">
+<h2 id="lean-title">Matching preservation in Lean</h2>
+<p>Lean proves that every valid earlier matching remains valid after the new edge is added. A matching and an equally sized vertex cover certify optimality. Lean also proves that the weighted unmatched count bounds the absolute signed band sum. The Scout sweep supplies the arithmetic graph and the finite cutoff certificates.</p>
+<div class="sources"><a href="https://github.com/hypatiaa/FVLT/blob/ee699270ae735b883ba4990bad83c368c62ef58b/Lean/projects/square-root-cancellation/rank-transport/Policy3Hall.lean#L59">Matching preservation</a><a href="https://github.com/hypatiaa/FVLT/blob/ee699270ae735b883ba4990bad83c368c62ef58b/Lean/projects/square-root-cancellation/rank-transport/Policy3Hall.lean#L111">Optimality and signed bound</a><a href="https://github.com/hypatiaa/FVLT/blob/ee699270ae735b883ba4990bad83c368c62ef58b/Lean/projects/square-root-cancellation/rank-transport/REPLAY.txt">Lean kernel replay</a></div>
+</section>
+
+<section aria-labelledby="frontier-title">
+<h2 id="frontier-title">Uniform cancellation</h2>
+<p><span class="open">Open.</span> The Scout run supplies finite matching certificates. For the independent RH route, we still need an estimate of the signed Möbius band at every sufficiently large cutoff and every positive exponent loss.</p>
+<div class="sources"><a href="../../index.html#missing">Open band estimate</a><a href="../../square-root-cancellation/index.html#policy3-hall-sweep">Matching and cancellation evidence</a></div>
+</section>
+</main>
+</body>
+</html>
