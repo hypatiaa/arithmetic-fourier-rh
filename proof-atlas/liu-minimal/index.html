@@ -268,6 +268,7 @@ footer.atlasFoot{
 }
 </style>
 
+<link rel="stylesheet" href="../atlas-search.css">
 </head>
 <body>
 <header>
@@ -295,7 +296,7 @@ footer.atlasFoot{
   <a href="#policy3-hall-sweep" style="color:var(--our)">Rank-shell transport · finite sweep</a>
 </header>
 
-<main>
+<main><div class="atlas-search" id="atlas-search"></div>
   <aside class="rail" aria-label="Navigation rail">
     <div class="railhead">
       <div class="eyebrow">Navigation</div>
@@ -1429,6 +1430,15 @@ setCovPreset(1);
 resetCamera(false);
 refresh();
 function openFrontier() {
+  if (location.hash.startsWith("#node?")) {
+    const id = new URLSearchParams(location.hash.slice(6)).get("id");
+    if (routes.some(route => route.steps.includes(id))) {
+      selectNode(id);
+      $("evidenceDrawer").open = true;
+      document.querySelector(".inspector").scrollIntoView({block: "start"});
+    }
+    return;
+  }
   if (location.hash === "#liu-marked-fibre") {
     const route = routes.findIndex(item => item.title === "Liu · Marked norm fibre and equation (26)");
     if (route >= 0) {
@@ -1444,6 +1454,12 @@ function openFrontier() {
 }
 window.addEventListener("hashchange", openFrontier);
 openFrontier();
+</script>
+<script src="../atlas-search-evidence.js"></script>
+<script src="../atlas-search.js"></script>
+<script>
+AtlasSearch.mount($("atlas-search"), {nodes: G.nodes, routes, evidencePrefix: "../",
+  nodeHref: id => "#node?" + new URLSearchParams({id})});
 </script>
 </body>
 </html>
