@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Alpöge’s Lean exports · Proof Atlas</title>
+<style>
+body{background:#101513;color:#e5eadf;font:1rem/1.6 system-ui;max-width:58rem;margin:auto;padding:2rem 1rem;overflow-wrap:anywhere}
+a{color:#c8eaa8;text-underline-offset:.2em}h1,h2{line-height:1.2}section{margin-block:2rem}nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+</style>
+</head>
+<body>
+<nav aria-label="Proof Atlas"><a href="../../index.html">Full Proof Atlas</a><a href="../../liu-minimal/index.html#alpoge-lean-exports">Minimal Liu Proof Atlas</a></nav>
+<h1>Alpöge’s Lean exports</h1>
+<p>The five declarations below are the public exports of the pinned Alpöge formalization. Their source links identify the Lean statement and its immediate proof supplier.</p>
+<section aria-labelledby="riemannHypothesis">
+<h2 id="riemannHypothesis"><code>riemannHypothesis</code></h2>
+<p>Mathlib’s Riemann hypothesis.</p>
+<p>The export uses <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Supplements/Kernels/MainTheorems.lean#L9"><code>rhOfAll</code></a>. <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Main.lean#L4">Pinned Lean export</a></p>
+</section>
+<section aria-labelledby="riemannZeta_eq_zero_re">
+<h2 id="riemannZeta_eq_zero_re"><code>riemannZeta_eq_zero_re</code></h2>
+<p>Every zero of ζ has real part 1/2 after excluding the negative even integers and s = 1.</p>
+<p>The export uses <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Supplements/Kernels/MainTheorems.lean#L9"><code>rhOfAll</code></a>. <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Main.lean#L6">Pinned Lean export</a> · <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Statements.lean#L3-L4">Exact Lean statement</a> · <a href="../../index.html#surface?walk=Zeta+%C2%B7+explicit+zero+statement&amp;node=riemannZeta_eq_zero_re">Proof-body walk</a></p>
+</section>
+<section aria-labelledby="LFunction_ne_zero_of_half_lt_re">
+<h2 id="LFunction_ne_zero_of_half_lt_re"><code>LFunction_ne_zero_of_half_lt_re</code></h2>
+<p>For every nonzero modulus N and Dirichlet character χ modulo N, L(χ,s) is nonzero when Re(s) > 1/2 and either χ is nonprincipal or s ≠ 1.</p>
+<p>The export uses <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Supplements/Kernels/MainTheorems.lean#L7"><code>allChi</code></a>. <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Main.lean#L8">Pinned Lean export</a> · <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Statements.lean#L6-L8">Exact Lean statement</a> · <a href="../../index.html#surface?walk=Dirichlet+L+%C2%B7+right-half-plane+nonvanishing&amp;node=LFunction_ne_zero_of_half_lt_re">Proof-body walk</a></p>
+</section>
+<section aria-labelledby="LFunction_eq_zero_re">
+<h2 id="LFunction_eq_zero_re"><code>LFunction_eq_zero_re</code></h2>
+<p>For every nonzero modulus N and Dirichlet character χ modulo N, any zero with 0 < Re(s) < 1 has Re(s) = 1/2.</p>
+<p>The export uses <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Supplements/Kernels/MainTheorems.lean#L15-L16"><code>claimAll.2.1</code></a>. Its strip proof is <code>Claim.strip allChi</code>. <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Main.lean#L10">Pinned Lean export</a> · <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Statements.lean#L10-L12">Exact Lean statement</a> · <a href="../../index.html#surface?walk=Dirichlet+L+%C2%B7+all-character+critical+strip&amp;node=LFunction_eq_zero_re">Proof-body walk</a></p>
+</section>
+<section aria-labelledby="LFunction_eq_zero_re_of_isPrimitive">
+<h2 id="LFunction_eq_zero_re_of_isPrimitive"><code>LFunction_eq_zero_re_of_isPrimitive</code></h2>
+<p>For every nonzero modulus N and primitive Dirichlet character χ modulo N, any zero with 0 < Re(s) < 1 has Re(s) = 1/2.</p>
+<p>The export uses <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Supplements/Kernels/MainTheorems.lean#L11-L13"><code>critAll</code></a>. Its strip proof is <code>Formalism.VW.critLine allChi</code>. <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Main.lean#L12">Pinned Lean export</a> · <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Statements.lean#L14-L16">Exact Lean statement</a> · <a href="../../index.html#surface?walk=Dirichlet+L+%C2%B7+primitive-character+critical+strip&amp;node=LFunction_eq_zero_re_of_isPrimitive">Proof-body walk</a></p>
+</section>
+</body>
+</html>
