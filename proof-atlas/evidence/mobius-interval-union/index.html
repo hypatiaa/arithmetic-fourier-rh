@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Möbius interval-union recurrence · Proof Atlas</title>
+<style>
+:root{color-scheme:dark}body{background:#101312;color:#e9ede7;font:16px/1.55 system-ui;margin:0 auto;padding:1.5rem;max-width:54rem}a{color:#c4efa2}h1,h2{line-height:1.2}.table{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:.55rem .65rem;border-bottom:1px solid #303731;text-align:left}caption{text-align:left;color:#acb9ad}.open{color:#ffb477}nav a{margin-right:1rem}
+</style>
+</head>
+<body>
+<nav><a href="../../index.html">Proof Atlas</a><a href="../../liu-minimal/index.html#mobius-interval-union">Minimal Atlas</a><a href="../../square-root-cancellation/index.html#mobius-interval-union">Square-root cancellation</a></nav>
+<main>
+<h1>Möbius interval-union recurrence</h1>
+<p>Lean proves exact optimization over legal interval unions and the running-max update.
+The finite Scout run used regenerated Möbius signs and exact neighbor counts.
+The uniform joint Hall estimate remains open. No RH or GRH assumptions enter.</p>
+<p><a href="../../index.html#surface?walk=M%C3%B6bius+band+%C2%B7+exact+interval-union+recurrence&amp;node=hallUnionOpt">Walk the recurrence in the 3D atlas</a> · <a href="https://github.com/hypatiaa/FVLT/blob/ff3e6d66349949c038e219a7ebef555ed279320d/Lean/projects/square-root-cancellation/interval-union/IntervalUnionRecurrence.lean#L112">Exact recurrence in Lean</a> · <a href="https://github.com/hypatiaa/FVLT/blob/ff3e6d66349949c038e219a7ebef555ed279320d/Lean/projects/square-root-cancellation/interval-union/IntervalUnionBand.lean#L36">Running scan in Lean</a> · <a href="https://github.com/hypatiaa/FVLT/blob/ff3e6d66349949c038e219a7ebef555ed279320d/Lean/projects/square-root-cancellation/interval-union/SCOUT_BAND_LEAN.log">Scout kernel and band replay</a></p>
+<h2>Scout checkpoints</h2>
+<div class="table"><table>
+<caption>Maximum excess at radius 1.151√X. The unrestricted mode admits the empty union.</caption>
+<thead><tr><th scope="col">Cutoff and interior</th><th scope="col">Unrestricted</th><th scope="col">Strip required</th><th scope="col">Interior</th><th scope="col">Combined</th></tr></thead>
+<tbody><tr><th scope="row">259,573,633 · saved</th><td>0</td><td>−272</td><td>3,001</td><td>3,001</td></tr>
+<tr><th scope="row">259,573,633 · two anchors</th><td>81</td><td>81</td><td>−2,720</td><td>−2,639</td></tr>
+<tr><th scope="row">500,000,000 · two anchors</th><td>97</td><td>97</td><td>−3,774</td><td>−3,677</td></tr></tbody>
+</table></div>
+<p>At the tight cut the full-graph witness adds 198 outside positives and 168 fresh neighbors to the saved interior. The resulting Hall deficiency is 3,031 against an allowance of 3,926.</p>
+<h2 class="open">Open joint estimate</h2>
+<p>Bound the interior charge, the worst exterior union, and the omitted demand together at every cutoff. The two-anchor witnesses show why the strip can have a shortage while the combined charge has credit.</p>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/ff3e6d66349949c038e219a7ebef555ed279320d/Lean/projects/square-root-cancellation/interval-union/MOBIUS_BAND_REPLAY.md">Full report, source comparison, and replay commands</a></p>
+</main>
+</body>
+</html>

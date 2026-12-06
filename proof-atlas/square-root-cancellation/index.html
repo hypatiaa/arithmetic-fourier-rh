@@ -41,6 +41,7 @@ footer{margin-top:1.8rem;padding-block:1rem;border-top:1px solid var(--line)}
 <li><a href="#farey">Farey and character energy</a></li>
 <li><a href="#energy">Conductor energy and rosette</a></li>
 <li><a href="#smoothed-mobius-phase-panels">Phase-aware Möbius panels</a></li>
+<li><a href="#mobius-interval-union">Möbius interval-union recurrence</a></li>
 <li><a href="#policy3-hall-sweep">Reverse rank-10 exchange</a></li>
 <li><a href="#lean-catalogue">Lean catalogue</a></li>
 </ul></nav>
@@ -63,6 +64,14 @@ footer{margin-top:1.8rem;padding-block:1rem;border-top:1px solid var(--line)}
 <p>The uniform signed Möbius estimate remains open. The sweep uses no RH or GRH assumptions.</p>
 <div class="sources"><a href="../evidence/policy3-hall-sweep/index.html">Read the sweep and both exact witnesses</a><a href="../evidence/policy3-hall-sweep/SCOUT_POLICY3_RECEIPTS.tar.gz">Scout replay archive</a><a href="../index.html#missing" class="open-link">Open band estimate</a></div>
 </div>
+</section>
+<section id="mobius-interval-union">
+<h2>Möbius interval-union recurrence</h2>
+<p><span class="proved mark">Lean and finite Scout replay.</span> Lean proves exact optimization over legal interval unions and the running-max update.
+The finite Scout run used regenerated Möbius signs and exact neighbor counts.
+The uniform joint Hall estimate remains open. No RH or GRH assumptions enter.</p>
+<p>At X = 259,573,633 the saved pool had maximum excess 0. The worst strip-containing union had excess −272. The two-anchor control had a shortage of 81 and joint excess −2,639.</p>
+<div class="sources"><a href="../evidence/mobius-interval-union/index.html">See the replayed cuts and open estimate</a><a href="https://github.com/hypatiaa/FVLT/blob/ff3e6d66349949c038e219a7ebef555ed279320d/Lean/projects/square-root-cancellation/interval-union/IntervalUnionRecurrence.lean#L112">Exact recurrence in Lean</a> · <a href="https://github.com/hypatiaa/FVLT/blob/ff3e6d66349949c038e219a7ebef555ed279320d/Lean/projects/square-root-cancellation/interval-union/IntervalUnionBand.lean#L36">Running scan in Lean</a> · <a href="https://github.com/hypatiaa/FVLT/blob/ff3e6d66349949c038e219a7ebef555ed279320d/Lean/projects/square-root-cancellation/interval-union/SCOUT_BAND_LEAN.log">Scout kernel and band replay</a></div>
 </section>
 <section id="five-switch" aria-labelledby="five-switch-title">
 <h2 id="five-switch-title">Prime switches, endpoint packing, and the common interior</h2>
