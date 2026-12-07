@@ -395,7 +395,7 @@ const shapes={kernel:"dot",comparison:"comparison",axiommath:"dot",external:"dot
 const R=Object.fromEntries(routes.map(r=>[r.title,r]));
 const cv=$("map"), pen=cv.getContext("2d"), stage=$("stage");
 let routeIndex=0, step=0, overview=true, tab="paths", playing=false, dir=1, speed=1, timer=0, hover=null;
-let yaw=0,pitch=0,scale=1,panX=0,panY=0,mode="rotate",W=1,H=1,drawn=[], view={};
+let yaw=0,pitch=0,scale=1,panX=0,panY=0,mode="rotate",W=1,H=1,drawn=[],drawnLabels=[],view={};
 let layoutMode="layered", allLayerNodes=true, showNodeNames=true, routeHighlighted=false;
 const layeredView=()=>layoutMode==="layered"&&!towerMode;
 const overviewMap=()=>G.overviewLayout[allLayerNodes?"full":"highlights"];
@@ -850,7 +850,7 @@ function draw(){
   pen.setLineDash(e.summary?[7,3]:isGap?[5,5]:comparison?[1.5,4]:[]);pen.beginPath();pen.moveTo(a[0],a[1]);pen.lineTo(b[0],b[1]);pen.stroke();
  }
  }
- pen.setLineDash([]);drawn=[];
+ pen.setLineDash([]);drawn=[];drawnLabels=[];
  const order=visible.map(id=>nodes.get(id)).sort((a,b)=>view[a.id][2]-view[b.id][2]);
   for(const n of order){const [x,y,z]=view[n.id],chosen=((!overview||routeHighlighted)&&n.id===cur)||n.id===hover,lit=(overview&&!routeHighlighted)||activeIds.has(n.id),major=anchors.has(n.id);
    const minor=routeHighlighted&&activeIds.has(n.id)?4.8:map?(allLayerNodes?2.5:4.4):3.6;
@@ -893,7 +893,7 @@ function draw(){
     for(const px of offsets){
      const rect=[px,py,w,16];
      if(px<3||px+w>W-2||py<headroom-10||py+16>H-2||blocks.some(b=>px<b[0]+b[2]&&px+w>b[0]&&py<b[1]+b[3]&&py+16>b[1]))continue;
-     pen.fillStyle="#0e1512df";pen.fillRect(...rect);pen.fillStyle=id===cur?colors[n.kind]:"#d8e2da";pen.fillText(txt,px+5,py+12);blocks.push(rect);placed=true;break;
+     pen.fillStyle="#0e1512df";pen.fillRect(...rect);pen.fillStyle=id===cur?colors[n.kind]:"#d8e2da";pen.fillText(txt,px+5,py+12);blocks.push(rect);drawnLabels.push({id,rect});placed=true;break;
     }
     if(placed)break;
    }
@@ -902,7 +902,8 @@ function draw(){
 function clearTip(){hover=null;$("tip").hidden=true}
 function nearest(x,y){
  let best=null,min=Infinity;for(const q of drawn){const d=Math.hypot(q.x-x,q.y-y);if(d<=Math.max(10,q.r+4)&&d<=min){best=q.id;min=d}}
- return best
+ return best||drawnLabels.find(({rect:[left,top,width,height]})=>
+   x>=left&&x<=left+width&&y>=top&&y<=top+height)?.id||null;
 }
 function tip(e){
  const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,id=nearest(x,y);
@@ -1063,7 +1064,7 @@ function renderRail(){
 }
 function refresh(){
  document.body.classList.toggle("atlas-overview",overview);
- $("pathGestureHint").textContent=overview?"Double-click a node for path view":"Double-click anywhere on the map for All paths";
+ $("pathGestureHint").textContent=overview?"Double-click a node for path view":"Double-click a node to highlight it and its path on All paths";
  document.body.classList.toggle("atlas-route-highlight",overview&&routeHighlighted);
  $("birdView").hidden=overview || !towerMode;
  $("rosetteClock").hidden=!(overview || routes[routeIndex].title===rosettePath);
@@ -1115,8 +1116,17 @@ function highlightRoute(i,id){
 }
 function toggleNodePath(id){
  lastNodeClick=null;
- if(!overview){$("atlasHome").click();return}
  const current=routes[routeIndex];
+ if(!overview){
+  const surfaceRoute=R[surface?.walk];
+  const route=surfaceRoute?.steps.includes(id)?surfaceRoute:current;
+  const selection={walk:route.title,node:route.steps.includes(id)?id:current.steps[step]};
+  const state={...history.state,proofAtlasOverview:selection};
+  if(location.hash==="#all")history.replaceState(state,"","#all");
+  else history.pushState(state,"","#all");
+  showOverview(selection);
+  return;
+ }
  const route=current.steps.includes(id)?current:R[surface?.walk]||routes.find(r=>r.steps.includes(id));
  navigatePerspective("path",route.title,id);
 }
@@ -1172,13 +1182,15 @@ cv.onpointerup=e=>{
  const previous=lastNodeClick, now=performance.now();
  const sameType=previous?.type===e.pointerType;
  const sameNode=id&&sameType&&previous.id===id;
- mouseDoubleNode=sameNode&&e.pointerType==="mouse"?id:null;
+ const nearby=click&&sameType&&Math.hypot(e.clientX-previous.x,e.clientY-previous.y)<=16;
+ // Selecting on the first click can move the label before the second click.
+ const pathNode=inPath&&nearby&&previous.inPath?previous.id||id:id;
+ mouseDoubleNode=e.pointerType==="mouse"?(inPath?pathNode:sameNode?id:null):null;
  lastNodeClick=click&&(id||inPath)?{id,inPath,type:e.pointerType,time:now,x:e.clientX,y:e.clientY}:null;
  if(!ptr.size){pressed=null;cv.style.cursor="grab"}
  if(!click)return;
- if(e.pointerType!=="mouse"&&sameType&&(sameNode||(inPath&&previous.inPath))&&now-previous.time<=450&&
-   Math.hypot(e.clientX-previous.x,e.clientY-previous.y)<=16){
-   toggleNodePath(id);return;
+ if(e.pointerType!=="mouse"&&nearby&&(sameNode||(inPath&&previous.inPath))&&now-previous.time<=450){
+   toggleNodePath(pathNode);return;
  }
  if(id)selectNode(id);
 };
@@ -1364,7 +1376,9 @@ function openEntry(){
     }
     return;
   }
-  if(!location.hash || location.hash==="#all"){showOverview();return}
+  if(!location.hash || location.hash==="#all"){
+    showOverview(location.hash==="#all"?history.state?.proofAtlasOverview:null);return
+  }
   if(["#bird-lean","#bird-liu","#alpoge-square-root"].includes(location.hash)){
     const target=location.hash.slice(1);
     if(!towerMode)openPerspective(perspectiveURL("tower","Character averaging",G.tower.spine[0]).slice(1));
@@ -1402,12 +1416,24 @@ for(const a of document.querySelectorAll("#birdView a[href^='#']")){
   a.addEventListener("click",()=>{if(a.hash===location.hash)openEntry()});
 }
 window.addEventListener("hashchange",openEntry);
-function showOverview(){
- halt();clearTip();overview=true;routeHighlighted=false;towerMode=false;surface=null;tab="paths";resetCamera();refresh();
+function showOverview(selection){
+ halt();clearTip();overview=true;routeHighlighted=false;towerMode=false;surface=null;tab="paths";
+ const i=selection?routes.findIndex(r=>r.title===selection.walk&&r.steps.includes(selection.node)):-1;
+ if(i>=0){
+  routeIndex=i;step=routes[i].steps.indexOf(selection.node);routeHighlighted=true;allLayerNodes=true;
+ }
+ resetCamera();refresh();
  $("railList").scrollTop=0;$("railList").scrollLeft=0;
  window.scrollTo(0,0);
 }
-$("atlasHome").addEventListener("click",()=>{if(location.hash==="#all")showOverview()});
+$("atlasHome").addEventListener("click",()=>{
+ if(location.hash!=="#all")return;
+ if(history.state?.proofAtlasOverview){
+  const state={...history.state};delete state.proofAtlasOverview;
+  history.replaceState(state,"","#all");
+ }
+ showOverview();
+});
 new ResizeObserver(draw).observe(stage);refresh();openEntry();
 </script><script>// The picker ring at integer tick s has phase exp(pi i (n-1)s/n).
 // The arithmetic clock has positive winding exp(2 pi i s/n).
