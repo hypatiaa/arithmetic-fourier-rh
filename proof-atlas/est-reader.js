@@ -23,7 +23,9 @@ const AtlasEST = (() => {
   }
   function compare(r, small) {
     const d=el("section");
-    d.append(el("h4","Lean statement"),el("pre",r.signature));
+    const kind = r.kind;
+    const label = kind && !["theorem","lemma","axiom"].includes(kind) ? "Lean " + kind : "Lean statement";
+    d.append(el("h4",label),el("pre",r.signature));
     if (r.scope?.length) {
       const context=el("details");
       context.append(el("summary","Variables and assumptions declared in this section"),el("pre",r.scope.join("\n")));
@@ -35,8 +37,9 @@ const AtlasEST = (() => {
       audit.append(el("summary","Show compiler details"),el("pre",r.translation));
       d.append(audit);
     } else {
-      d.append(el("small", r.method==="Lean syntax" ? "EST reading from the Lean source signature. Lean parsed the statement." : "EST reading from the source signature. Mathematical notation follows the declaration."));
+      d.append(el("small", r.method==="Lean syntax" ? "EST reading from the pinned Lean source. Lean checked the source syntax." : "EST reading from the source signature. Mathematical notation follows the declaration."));
     }
+    if (r.proofStatus) d.append(el("p",r.proofStatus));
     if (r.sourceNote) d.append(el("p",r.sourceNote));
     else {
       const a=el("a",r.source.startsWith("https:")?"Open the pinned Lean source ↗":"Open Lean source ↗");
@@ -44,6 +47,24 @@ const AtlasEST = (() => {
       a.target="_blank";a.rel="noopener noreferrer";d.append(a);
     }
     return d;
+  }
+  function readingColumns(r, small) {
+    const english=el("section");
+    english.append(el("h4","Plain English"));
+    for (const paragraph of r.paragraphs) english.append(el("p",paragraph));
+    const columns=el("div");
+    columns.className="est-comparison";
+    columns.append(english,compare(r,small));
+    return columns;
+  }
+  function showRelated(host, fullNodeIds) {
+    for (const id of fullNodeIds) {
+      for (const key of keys(id,false)) {
+        const r=records[key], item=el("details");
+        item.append(el("summary",r.name),readingColumns(r,true));
+        host.append(item);
+      }
+    }
   }
   function show(node, small=false) {
     const host=document.getElementById("est-reading");
@@ -63,13 +84,7 @@ const AtlasEST = (() => {
     function render(k) {
       const r=records[k];
       body.replaceChildren();
-      const english=el("section");
-      english.append(el("h4","Plain English"));
-      for (const p of r.paragraphs) english.append(el("p",p));
-      const columns=el("div");
-      columns.className="est-comparison";
-      columns.append(english,compare(r,small));
-      body.append(el("h3",r.name),columns);
+      body.append(el("h3",r.name),readingColumns(r,small));
       host.dataset.theorem=k;
     }
     if (ids.length>1) {
@@ -91,5 +106,5 @@ const AtlasEST = (() => {
     }
     render(ids.includes(preferred)?preferred:ids[0]);host.append(body);
   }
-  return {show,searchable,searchEntries,has:id=>!!full[id]?.length};
+  return {show,showRelated,searchable,searchEntries,has:id=>!!full[id]?.length};
 })();

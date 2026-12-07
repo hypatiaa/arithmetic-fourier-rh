@@ -270,8 +270,8 @@ footer.atlasFoot{
 
 <link rel="stylesheet" href="../atlas-search.css">
 <link rel="stylesheet" href="../est-reader.css">
-<script src="../est-catalog.js"></script>
-<script src="../est-reader.js"></script>
+<script src="../est-catalog.js?v=20261207-pinned"></script>
+<script src="../est-reader.js?v=20261207-pinned"></script>
 </head>
 <body>
 <header>
@@ -296,6 +296,7 @@ footer.atlasFoot{
   <a href="../evidence/fock-degreewise/index.html" style="color:var(--our)">Completed Fock projection</a>
   <a href="../evidence/hook-rh/index.html#covolume" style="color:var(--our)">Hook-RH covolume comparison</a>
   <a href="../evidence/hook-rh/index.html#mellin" style="color:var(--our)">Hook-RH Mellin Lean</a>
+  <a href="#hook-rh-readings" style="color:var(--our)">Hook-RH Lean and English</a>
   <a href="../evidence/smoothed-mobius-phase-panels/index.html#joined-panels" style="color:var(--our)">Two adjacent rectangles · Lean replay</a>
   <a href="../index.html#tensor-mean-width" style="color:var(--our)">Mean-width transfer</a>
   <a href="#alpoge-lean-exports" style="color:var(--our)">Alpöge’s Lean exports</a>
@@ -565,6 +566,12 @@ The uniform joint Hall estimate remains open. No RH or GRH assumptions enter. Th
         <h3>Joint Hall charge at the collars</h3>
         <p>Lean proves the exact prefix test for nested collar neighborhoods, including after reserving shared negatives. The exclusive supply bound controls the loss from that reservation. No RH or GRH assumptions enter. The eight finite Scout cuts include the 30-shell charge at 259,573,633 and the 68-shell charge at 500 million. A uniform estimate for the summed charges remains open.</p>
         <p><a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/CollarPrefix.lean#L66">Nested prefix theorem</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/ExclusiveSupply.lean#L25">Exclusive supply theorem</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/CollarPrefix.lean#L77">Joined bound</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/SCOUT_COLLAR_LEAN.log">Scout kernel replay</a> · <a href="../evidence/mobius-interval-union/index.html#joint-hall-collars">Finite Scout evidence</a></p>
+      </article>
+
+      <article class="labCard" id="hook-rh-readings" aria-labelledby="hook-rh-readings-heading">
+        <h3 id="hook-rh-readings-heading">Hook-RH Lean and English</h3>
+        <p>Read the Fock hook identity, the mixed Gram determinant, and the related Mellin statements alongside their pinned Lean declarations.</p>
+        <div id="hook-rh-est"></div>
       </article>
 
       <article class="labCard" id="policy3-hall-sweep" aria-labelledby="policy3-hall-heading">
@@ -1473,6 +1480,9 @@ $("source").textContent = staged ? "ArcadeDB s6_store (dryrun staged)" : "Arcade
 $("source").title = `${G.receipt.nodeCount} nodes · ${G.receipt.edgeCount} edges · SHA-256 ${G.receipt.snapshotSha256.slice(0, 12)}…`;
 $("footReceipt").textContent = `DB: ${G.database} · ${G.receipt.snapshotFile} · sha256:${G.receipt.snapshotSha256.slice(0, 16)}… · ${G.receipt.nodeCount} nodes / ${G.receipt.edgeCount} edges`;
 
+AtlasEST.showRelated($("hook-rh-est"),[
+  "hook-rh-fischer","hook-rh-giambelli","hook-rh-weighted-gamma","hook-rh-covolume-open"
+]);
 new ResizeObserver(draw).observe(stage);
 updateTheta();
 setCovPreset(1);
