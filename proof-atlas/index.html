@@ -60,7 +60,7 @@ header{position:sticky;top:0;z-index:10}
 .towerLevel{display:flex;gap:12px;align-items:baseline;font-size:13px;flex-wrap:wrap}.towerLevel span{color:var(--muted)}
 .towerLevel[aria-current]{box-shadow:inset 3px 0 var(--our);padding-left:8px}.towerLevel[data-level="between"]{border-top:1px dashed #61726a;padding-top:6px}
 #towerFocus{border-block:1px solid var(--line);padding:8px 0;margin:10px 0}#towerFocus select{max-width:100%}
-#birdView,#bird-lean,#bird-liu,#perspective,#liu-ab-evidence{scroll-margin-top:64px}
+#birdView,#bird-lean,#bird-liu,#alpoge-square-root,#perspective,#liu-ab-evidence{scroll-margin-top:64px}
 .towerLevel[data-level="between"]{margin-inline-start:12px;border-top:0;border-inline-start:1px dashed var(--muted);padding:3px 8px;font-style:italic}
 #birdView{background:#141d18;border-bottom:1px solid var(--line);padding:16px clamp(14px,2vw,26px);line-height:1.45}
 #birdView h2{font-size:22px;font-weight:550}#birdView h3{font-size:15px;margin:0}
@@ -146,9 +146,12 @@ header .source{margin-left:0}
       </ol>
     </nav>
   </section>
-  <details><summary>What supplies the saving?</summary>
+  <details id="alpoge-square-root" tabindex="-1"><summary>What supplies Alpöge’s square-root estimate?</summary>
     <p>Theta lifts supply a reciprocity row and an automorphic window. The definite-side construction supplies evaluation grids and covolume bounds. The slope and division estimates bound the excess for each covered unit. Character averaging retains a second term, SigA. A separate estimate controls it before the window inequality enters the zero-free argument.</p>
     <p><a href="#rest">Reciprocity row</a> · <a href="#div-count5">Division and counting</a> · <a href="#slope-gap">Excess bound</a> · <a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/SOURCE.md">Source audit of the junction and its suppliers ↗</a></p>
+    <p><strong>Character orthogonality.</strong> For positive weights with the stated cutoff, <code>ch_balance</code> rewrites <code>ASK − MAIN</code> as <code>De</code>, an expression in smoothed, von Mangoldt-weighted character remainders. The averaging proof in <code>ch_core</code> takes the real part and sums over the subgroup. <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChBalance.lean#L200"><code>ch_balance</code> ↗</a> · <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean#L309"><code>ch_core uses ch_balance</code> ↗</a></p>
+    <p><strong>The scale of the saving.</strong> <code>ch_core</code> takes a one-sided bound on <code>gapA</code> at every covered unit as an input. After subgroup averaging, the left side carries <code>m</code>, the number of lifts. The size-window calculation uses <code>m ≥ x^(1/2−ε)</code> and <code>aE ≤ 2xb</code>, so <code>x ≤ x^(1/2+ε)·m</code>. This controls the leading error after division by the family-size factor. The other window inequalities control the remaining errors. <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean#L343-L353"><code>gapA hypothesis</code> ↗</a> · <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LipschitzWeightAndMinimum.lean#L507-L528"><code>proposition_size_bound</code> ↗</a></p>
+    <p><strong>The output and the FVLT question.</strong> <code>ch_core</code> leaves the extra term <code>SigA</code>. Under <code>EAtH</code> and <code>CoreAtH</code>, <code>core_gm</code> uses a separate <code>sigA_le</code> estimate to bound <code>Λ.Gm x</code> by <code>x^(1/2+(eD+eL+7)ε)</code> for sufficiently large <code>x</code>. A direct FVLT transfer still needs a uniform comparison with the signed Möbius band. The established composition goes through <code>allChi</code>. <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/PrimitiveCosets/SigALe.lean#L38-L42"><code>sigA_le</code> ↗</a> · <a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean#L12-L17"><code>core_gm</code> ↗</a> · <a href="#bird-band">Walk the established composition</a></p>
   </details>
   <section id="bird-liu" aria-labelledby="birdLiuTitle" tabindex="-1">
     <h3 id="birdLiuTitle">Baiying Liu (Bird view, <code>arXiv:2611.38136v1</code>) vs. Alpöge vs. FVLT</h3>
@@ -262,7 +265,7 @@ header .source{margin-left:0}
 <h3>Original proof and FVLT attachments</h3>
 <ul>
 <li><a href="#bird">Bird&rsquo;s-eye view</a></li>
-<li><a href="#bird-lean">Bird-view Lean sources (Alpöge)</a></li>
+<li><a href="#bird-lean">Bird-view Lean sources (Alpöge)</a> · <a href="#alpoge-square-root">Automorphic square-root estimate</a></li>
 <li><a href="#bird-liu">Baiying Liu global Bird view (2611.38136)</a></li>
 <li><a href="#liu-ab-evidence">Liu replay and four open inputs</a></li>
 <li><a href="liu-minimal/#frontier">Minimal Liu Proof Atlas</a></li>
@@ -1252,9 +1255,10 @@ function openEntry(){
     return;
   }
   if(!location.hash || location.hash==="#all"){showOverview();return}
-  if(location.hash==="#bird-lean"||location.hash==="#bird-liu"){
+  if(["#bird-lean","#bird-liu","#alpoge-square-root"].includes(location.hash)){
     const target=location.hash.slice(1);
     if(!towerMode)openPerspective(perspectiveURL("tower","Character averaging",G.tower.spine[0]).slice(1));
+    if(target==="alpoge-square-root")$(target).open=true;
     $(target).focus({preventScroll:true});
     $(target).scrollIntoView({block:"start"});
     return;
@@ -1279,7 +1283,7 @@ $("topicIndex").addEventListener("click",event=>{
   event.preventDefault();
   if(location.hash!==topic.hash)history.pushState(null,"",topic.hash);
   openEntry();
-  if(!["#bird-lean","#bird-liu","#liu-ab-evidence"].includes(topic.hash)){
+  if(!["#bird-lean","#bird-liu","#alpoge-square-root","#liu-ab-evidence"].includes(topic.hash)){
     $("workspace").focus({preventScroll:true});
     window.scrollTo(0,0);
   }
