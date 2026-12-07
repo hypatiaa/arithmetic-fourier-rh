@@ -191,7 +191,7 @@ header .source{margin-left:0}
     <p><a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/GEMINI.md">Gemini’s controls ↗</a> · <a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/KERNEL.md">Kernel receipts ↗</a> · <a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/OFFSETS.md">Written offset proof ↗</a></p>
   </details>
 </section>
-<div class="stage" id="stage"><canvas id="map" tabindex="0" aria-label="Interactive dependency map. Click a node to highlight its path. Double-click to open just that path or return to All paths from a path. Arrow keys rotate, plus and minus zoom. Use the steps list to select a declaration."></canvas><div class="maptitle"><span class="eyebrow">3D dependency map</span><h2 id="mapTitle">All paths</h2><div id="mapStats"></div><div id="layoutHint"></div></div><div id="tip" role="tooltip" hidden></div><div class="guides"><span class="axes">XYZ</span> Click a node to highlight <em>·</em> <span id="pathGestureHint">Double-click for path view</span> <em>·</em> Pan mode or Shift-drag to pan <em>·</em> Scroll to zoom</div></div>
+<div class="stage" id="stage"><canvas id="map" tabindex="0" aria-label="Interactive dependency map. Click a node to highlight its path. Double-click a node to open its path. In a path view, double-click anywhere on the map to return to All paths. Arrow keys rotate, plus and minus zoom. Use the steps list to select a declaration."></canvas><div class="maptitle"><span class="eyebrow">3D dependency map</span><h2 id="mapTitle">All paths</h2><div id="mapStats"></div><div id="layoutHint"></div></div><div id="tip" role="tooltip" hidden></div><div class="guides"><span class="axes">XYZ</span> Click a node to highlight <em>·</em> <span id="pathGestureHint">Double-click for path view</span> <em>·</em> Pan mode or Shift-drag to pan <em>·</em> Scroll to zoom</div></div>
 <div class="mapControls">
   <div id="layoutModes" class="layoutModes" role="group" aria-label="Graph layout">
     <button id="layeredLayout" type="button" aria-pressed="true">Layered</button>
@@ -1060,7 +1060,7 @@ function renderRail(){
 }
 function refresh(){
  document.body.classList.toggle("atlas-overview",overview);
- $("pathGestureHint").textContent=overview?"Double-click for path view":"Double-click for All paths";
+ $("pathGestureHint").textContent=overview?"Double-click a node for path view":"Double-click anywhere on the map for All paths";
  document.body.classList.toggle("atlas-route-highlight",overview&&routeHighlighted);
  $("birdView").hidden=overview || !towerMode;
  $("rosetteClock").hidden=!(overview || routes[routeIndex].title===rosettePath);
@@ -1163,21 +1163,25 @@ cv.onpointermove=e=>{if(!ptr.has(e.pointerId)){tip(e);return}const old=ptr.get(e
 cv.onpointerup=e=>{
  const b=cv.getBoundingClientRect();
  ptr.delete(e.pointerId);gesture=null;
- const id=!moved&&pressed&&e.button===0?nearest(e.clientX-b.left,e.clientY-b.top):null;
+ const click=!moved&&pressed&&e.button===0;
+ const inPath=!overview;
+ const id=click?nearest(e.clientX-b.left,e.clientY-b.top):null;
  const previous=lastNodeClick, now=performance.now();
- const sameNode=id&&previous?.id===id&&previous.type===e.pointerType;
+ const sameType=previous?.type===e.pointerType;
+ const sameNode=id&&sameType&&previous.id===id;
  mouseDoubleNode=sameNode&&e.pointerType==="mouse"?id:null;
- lastNodeClick=id?{id,type:e.pointerType,time:now,x:e.clientX,y:e.clientY}:null;
+ lastNodeClick=click&&(id||inPath)?{id,inPath,type:e.pointerType,time:now,x:e.clientX,y:e.clientY}:null;
  if(!ptr.size){pressed=null;cv.style.cursor="grab"}
- if(!id)return;
- if(sameNode&&e.pointerType!=="mouse"&&now-previous.time<=450&&
+ if(!click)return;
+ if(e.pointerType!=="mouse"&&sameType&&(sameNode||(inPath&&previous.inPath))&&now-previous.time<=450&&
    Math.hypot(e.clientX-previous.x,e.clientY-previous.y)<=16){
    toggleNodePath(id);return;
  }
- selectNode(id);
+ if(id)selectNode(id);
 };
 cv.ondblclick=e=>{
- if(e.button===0&&mouseDoubleNode){const id=mouseDoubleNode;mouseDoubleNode=null;toggleNodePath(id)}
+ const id=mouseDoubleNode;mouseDoubleNode=null;
+ if(e.button===0&&!moved&&(!overview||id))toggleNodePath(id);
 };
 cv.onpointercancel=e=>{
  ptr.delete(e.pointerId);gesture=null;moved=true;pressed=null;lastNodeClick=null;mouseDoubleNode=null;
