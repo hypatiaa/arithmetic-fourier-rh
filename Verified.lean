@@ -563,11 +563,11 @@ theorem pointwise_lower_bound {u : ℝ} (hu : 0 < u) (hu1 : u ≤ 1) :
 
 theorem density_continuousOn {δ : ℝ} (hδ : 0 < δ) :
     ContinuousOn density (Icc δ 1) := by
-  apply ContinuousOn.inv₀
-  · fun_prop
-  · intro u hu
-    have : 0 < u := lt_of_lt_of_le hδ hu.1
-    positivity
+  have hden : Continuous (fun u : ℝ => (1 + u) ^ 2 * u) := by fun_prop
+  apply hden.continuousOn.inv₀
+  intro u hu
+  have hu0 : 0 < u := lt_of_lt_of_le hδ hu.1
+  exact (mul_pos (pow_pos (add_pos zero_lt_one hu0) 2) hu0).ne'
 
 theorem truncatedMass_lower_bound {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
     (1 / 4 : ℝ) * Real.log (1 / δ) ≤ truncatedMass δ := by
@@ -1502,8 +1502,10 @@ private theorem truncate (u R : ℝ) (hR : 0 ≤ R) (k g G : ℝ → ℂ)
     by_cases hy : 0 < y
     · by_cases hyR : y ≤ R
       · rw [indicator_of_mem (show y ∈ Set.Ioc (0:ℝ) R from ⟨hy, hyR⟩), hpos y hy]
-      · rw [indicator_of_notMem (fun h => hyR h.2), hk y (lt_of_not_ge hyR), zero_mul]
-    · rw [indicator_of_notMem (fun h => hy h.1), hneg y (le_of_not_gt hy), mul_zero]
+      · rw [indicator_of_notMem (fun (h : y ∈ Set.Ioc (0 : ℝ) R) => hyR h.2),
+          hk y (lt_of_not_ge hyR), zero_mul]
+    · rw [indicator_of_notMem (fun (h : y ∈ Set.Ioc (0 : ℝ) R) => hy h.1),
+        hneg y (le_of_not_gt hy), mul_zero]
   rw [he, integral_indicator measurableSet_Ioc, intervalIntegral.integral_of_le hR]
 
 theorem logTest_transfers (u b : ℝ) (z z₀ : ℂ) {ρ dρ ddρ : ℝ → ℂ}
@@ -4083,7 +4085,8 @@ theorem thetaTail_exponential : ∃ p C : ℝ, 0 < p ∧ 0 ≤ C ∧
   obtain ⟨R, hR⟩ := eventually_atTop.mp h₀
   let A : ℝ → ℝ := fun x => ‖evenKernel 0 x - 1‖ * Real.exp (p*x)
   have hA : ContinuousOn A (Set.Icc (1 : ℝ) (max R 1)) := by
-    exact (((continuousOn_evenKernel 0).mono (fun x hx => zero_lt_one.trans_le hx.1)).sub
+    exact (((continuousOn_evenKernel 0).mono
+      (fun x (hx : x ∈ Set.Icc (1 : ℝ) (max R 1)) => zero_lt_one.trans_le hx.1)).sub
       continuousOn_const).norm.mul (by fun_prop)
   obtain ⟨C₁, h₁⟩ := isCompact_Icc.bddAbove_image hA
   let C := max (max C₀ C₁) 0
@@ -5083,7 +5086,8 @@ private theorem strip_bound {a b : ℝ} {s : ℂ} (ha : a ≤ s.re) (hb : s.re �
           (le_add_of_nonneg_left (Real.rpow_nonneg hx.le _))
     rw [← mul_add]
     exact mul_le_mul hkernel hpow (Real.rpow_nonneg hx.le _) (Real.exp_pos _).le
-  · rw [indicator_of_notMem (fun h => hn h.2), norm_zero]
+  · rw [indicator_of_notMem (fun (h : x ∈ Ioc (0 : ℝ) (n : ℝ)) => hn h.2),
+      norm_zero]
     positivity
 
 theorem gammaSeq_tendstoLocallyUniformlyOn :
@@ -5306,7 +5310,7 @@ theorem zetaSubproduct_locally_uniform (A : Set RepeatedZetaZero) :
   apply hasProdLocallyUniformlyOn_of_forall_compact isOpen_univ
   intro K _ hK
   obtain ⟨u, hu, hb⟩ := zetaFactor_majorant_on_compact K hK
-  have h := (hu.subtype A).hasProdUniformlyOn_one_add
+  have h := (hu.subtype (fun i => i ∈ A)).hasProdUniformlyOn_one_add
     (f := fun (i : A) s => zetaFactor i.val s-1) hK
     (.of_forall fun i s hs => hb i.val s hs)
     (fun i => ((zetaFactor_differentiable i.val).continuous.sub continuous_const).continuousOn)
@@ -5358,7 +5362,7 @@ theorem zetaSubproduct_compl_ne_zero (r : NontrivialZetaZero) :
   obtain ⟨u, hu, hb⟩ := zetaFactor_majorant_on_compact {r.val} isCompact_singleton
   let A := (zeroFiber r)ᶜ
   have hm : Summable (fun i : A => ‖zetaFactor i.val r.val-1‖) :=
-    (hu.subtype A).of_nonneg_of_le (fun _ => norm_nonneg _) (fun i => hb i.val _ (Set.mem_singleton _))
+    (hu.subtype (fun i => i ∈ A)).of_nonneg_of_le (fun _ => norm_nonneg _) (fun i => hb i.val _ (Set.mem_singleton _))
   have he (a : ℂ) : 1+(a-1)=a := by ring
   have hz (i : A) : 1+(zetaFactor i.val r.val-1) ≠ 0 := by
     rw [he]
@@ -5934,7 +5938,7 @@ theorem circleAverage_log_norm_nonneg_of_one {f : ℂ → ℂ} (hf : ∀ z, Anal
     (h0 : f 0 = 1) {R : ℝ} (hR : 0 < R) :
     0 ≤ circleAverage (fun s => Real.log ‖f s‖) 0 R := by
   have ha : AnalyticOnNhd ℂ f (closedBall (0:ℂ) |R|) := fun s _ => hf s
-  rw [ha.circleAverage_log_norm hR.ne' (h0.trans_ne one_ne_zero), h0, norm_one,
+  rw [ha.circleAverage_log_norm (h0.trans_ne one_ne_zero), h0, norm_one,
     Real.log_one, add_zero]
   apply finsum_nonneg
   intro u
@@ -6978,7 +6982,9 @@ theorem completedDirichlet_logDeriv_euler {N : ℕ} [NeZero N] (χ : DirichletCh
           have hlin : DifferentiableAt ℂ (fun u : ℂ => u+1) w := by fun_prop
           simpa only [Function.comp_def] using (differentiableAt_gammaReal_pos hp).comp w hlin⟩
   have heq : completedLFunction χ =ᶠ[𝓝 s] (LFunction χ * gammaFactor χ) := by
-    filter_upwards [((isOpen_lt continuous_const Complex.continuous_re).mem_nhds hs)] with w hw
+    have hopen : IsOpen {w : ℂ | (1 : ℝ) < w.re} :=
+      isOpen_lt continuous_const Complex.continuous_re
+    filter_upwards [hopen.mem_nhds hs] with w hw
     have hpos : 0 < w.re := by change 1 < w.re at hw; linarith
     have hn : w ≠ 0 := fun h => by simpa [h] using hpos
     exact ((eq_div_iff (hgf w hpos).1).mp (LFunction_eq_completed_div_gammaFactor χ w (.inl hn))).symm
@@ -7168,7 +7174,8 @@ theorem exp_bound_above_one {f : ℝ → ℝ} {p : ℝ} (hp : 0 < p)
   obtain ⟨R,hR⟩ := eventually_atTop.mp hC₀
   let g := fun x => ‖f x‖ * Real.exp (p*x)
   have hcont : ContinuousOn g (Set.Icc (1:ℝ) (max R 1)) :=
-    (hf.mono (fun x hx => zero_lt_one.trans_le hx.1)).norm.mul
+    (hf.mono (fun x (hx : x ∈ Set.Icc (1 : ℝ) (max R 1)) =>
+      zero_lt_one.trans_le hx.1)).norm.mul
       ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn)
   obtain ⟨C₁,hC₁⟩ := isCompact_Icc.bddAbove_image hcont
   let C := max (max C₀ C₁) 0
@@ -7718,7 +7725,7 @@ theorem subproduct_locally_uniform (A : Set D.RepeatedZero) :
   apply hasProdLocallyUniformlyOn_of_forall_compact isOpen_univ
   intro K _ hK
   obtain ⟨u, hu, hb⟩ := D.factor_majorant_on_compact K hK
-  have h := (hu.subtype A).hasProdUniformlyOn_one_add
+  have h := (hu.subtype (fun i => i ∈ A)).hasProdUniformlyOn_one_add
     (f := fun (i : A) s => D.factor i.val s-1) hK
     (.of_forall fun i s hs => hb i.val s hs)
     (fun i => ((D.factor_differentiable i.val).continuous.sub continuous_const).continuousOn)
@@ -7770,7 +7777,7 @@ theorem subproduct_compl_ne_zero (r : D.Zero) :
   obtain ⟨u, hu, hb⟩ := D.factor_majorant_on_compact {r.val} isCompact_singleton
   let A := (D.fiber r)ᶜ
   have hm : Summable (fun i : A => ‖D.factor i.val r.val-1‖) :=
-    (hu.subtype A).of_nonneg_of_le (fun _ => norm_nonneg _) (fun i => hb i.val _ (Set.mem_singleton _))
+    (hu.subtype (fun i => i ∈ A)).of_nonneg_of_le (fun _ => norm_nonneg _) (fun i => hb i.val _ (Set.mem_singleton _))
   have he (a : ℂ) : 1+(a-1)=a := by ring
   have hz (i : A) : 1+(D.factor i.val r.val-1) ≠ 0 := by
     rw [he]
@@ -9618,7 +9625,7 @@ theorem spectrum_coefficients_zero_of_germ {ι : Type*} (rho b : ι → ℂ)
   have hkV : rho k ∈ V := fun ⟨i,hi⟩ => i.property (hinj hi)
   have hfa' (R : ℝ) : {i | b' i ≠ 0 ∧ ‖rho' i‖ ≤ R}.Finite :=
     (hfinite' R).subset (fun _ h => h.2)
-  have hs' : Summable (fun i => ‖b' i‖/‖rho' i‖^2) := hs.subtype Kᶜ
+  have hs' : Summable (fun i => ‖b' i‖/‖rho' i‖^2) := hs.subtype (fun i => i ∈ Kᶜ)
   let rem := spectrum rho' b' z₀
   have hr : AnalyticAt ℂ rem (rho k) :=
     spectrum_analyticOnNhd rho' b' z₀ hfa' hs' hV
@@ -9638,7 +9645,8 @@ theorem spectrum_coefficients_zero_of_germ {ι : Type*} (rho b : ι → ℂ)
       simp [K]
     change (∑' i, f i) = f k + ∑' i : ↥(Kᶜ), f i.val
     have hboth : (∑' i : K, f i.val) + (∑' i : ↥(Kᶜ), f i.val) = ∑' i, f i :=
-      (hsum.subtype K).tsum_add_tsum_compl (hsum.subtype Kᶜ)
+      (hsum.subtype (fun i => i ∈ K)).tsum_add_tsum_compl
+        (hsum.subtype (fun i => i ∈ Kᶜ))
     rw [hleft] at hboth
     exact hboth.symm
   have h0 : G =ᶠ[nhdsWithin (rho k) ({rho k}ᶜ : Set ℂ)] (fun _ => 0) := by
@@ -13087,7 +13095,9 @@ private theorem mangoldt_integrand_integrable {X h : ℝ} (hX : 0 < X) (hh : 0 <
     have hz : riemannZeta s ≠ 0 := riemannZeta_ne_zero_of_one_le_re hs.le
     have hs1 : s ≠ 1 := fun he => by simp [he] at hs
     have hls : LSeries mangoldtCoeff =ᶠ[nhds s] fun z => -deriv riemannZeta z / riemannZeta z := by
-      filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds hs] with z hz'
+      have hopen : IsOpen {z : ℂ | (1 : ℝ) < z.re} :=
+        isOpen_lt continuous_const Complex.continuous_re
+      filter_upwards [hopen.mem_nhds hs] with z hz'
       exact ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div hz'
     have hzA := analyticOn_riemannZeta s hs1
     have hL := (hzA.deriv.neg.div hzA hz).congr hls.symm
@@ -13341,7 +13351,9 @@ def stripWeight (a b s : ℝ) (x : ℝ) : ℝ :=
 theorem stripWeight_continuous (a b s : ℝ) : Continuous (stripWeight a b s) := by
   unfold stripWeight
   apply Continuous.mul
-  · fun_prop
+  · have ha : Continuous (fun x : ℝ => Real.exp (2 * a * x)) := by fun_prop
+    have hb : Continuous (fun x : ℝ => Real.exp (2 * b * x)) := by fun_prop
+    exact ha.max hb
   · apply continuous_iff_continuousAt.mpr
     intro x
     let F := fun y : ℝ => 1+|y|^2
@@ -13381,11 +13393,10 @@ theorem compensatedDensity_continuous : ContinuousOn compensatedDensity (Ioi 0) 
       exact Real.exp_lt_exp.mpr (by have : 0 < x := hx; linarith)
     exact sub_ne_zero.mpr (ne_of_gt hp)
   have hr : ContinuousOn realPlaceKernel (Ioi 0) := by
-    unfold realPlaceKernel
-    apply ContinuousOn.div
-    · fun_prop
-    · fun_prop
-    · exact hn
+    have hnum : Continuous (fun x : ℝ => Real.exp (-x / 2)) := by fun_prop
+    have hden : Continuous (fun x : ℝ => 1 - Real.exp (-2 * x)) :=
+      continuous_const.sub (Real.continuous_exp.comp (continuous_const.mul continuous_id))
+    exact hnum.continuousOn.div hden.continuousOn hn
   have hrc := Complex.continuous_ofReal.continuousOn.comp hr (mapsTo_univ _ _)
   have hp : Continuous (fun x : ℝ => Complex.exp ((1/2:ℂ)*(x:ℂ))) := by fun_prop
   have hm : Continuous (fun x : ℝ => Complex.exp ((-1/2:ℂ)*(x:ℂ))) := by fun_prop
@@ -14195,8 +14206,8 @@ theorem scaleTest_pairing {f : ℝ → ℂ} (hf : ∀ x ≤ 0, f x = 0)
     ring
   simp_rw [he]
   rw [integral_const_mul]
-  congr 1
-  exact integral_sub_right_eq_self (fun x : ℝ => Complex.exp ((w+1/2)*(x:ℂ))*f x) T
+  exact congrArg (fun u : ℂ => Complex.exp ((w - 1/2) * (T : ℂ)) * u)
+    (integral_sub_right_eq_self (fun x : ℝ => Complex.exp ((w+1/2)*(x:ℂ))*f x) T)
 
 theorem prime_scaled_test_eq (T : ℝ) (f : ℝ → ℂ) :
     (∑' n : ℕ, halfWeight n*scaleTest T f (Real.log n)) =
@@ -19207,7 +19218,7 @@ theorem prime_error_weighted_integrable {s : ℂ} (hs : 1<s.re) : IntegrableOn (
       (integrableOn_Ioi_cpow_of_lt
         (show (-(s+1)).re < -1 by simp [Complex.add_re]; linarith) (by norm_num : (0:ℝ)<1)).aestronglyMeasurable
   · filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
-    have hx0 : 0<x := lt_trans (by norm_num) hx
+    have hx0 : 0<x := lt_trans (by norm_num : (0 : ℝ) < 1) hx
     rw [norm_mul,Complex.norm_real,Real.norm_eq_abs,Complex.norm_cpow_eq_rpow_re_of_pos hx0,
       Complex.neg_re,Complex.add_re,Complex.one_re]
     have h := mul_le_mul_of_nonneg_right (real_prime_error_linear hx0.le)
@@ -19242,7 +19253,7 @@ theorem prime_error_euler_integral {s : ℂ} (hs : 1<s.re) :
   have hsplit (x : ℝ) (hx : x∈Set.Ioi (1:ℝ)) :
       ChebyshevCriterion.psi x*(x:ℂ)^(-(s+1)) =
         (realPrimeError x:ℂ)*(x:ℂ)^(-(s+1))+(x:ℂ)^(-s) := by
-    have hx0 : 0<x := lt_trans (by norm_num) hx
+    have hx0 : 0<x := lt_trans (by norm_num : (0 : ℝ) < 1) hx
     have he : (x:ℂ)*(x:ℂ)^(-(s+1)) = (x:ℂ)^(-s) := by
       calc
         _ = (x:ℂ)^(1:ℂ)*(x:ℂ)^(-(s+1)) := by rw [Complex.cpow_one]
@@ -20782,7 +20793,8 @@ theorem spectral_majorant {a b h : ℝ} (hab : a ≤ b) (hh : 0 < h)
           (Filter.Eventually.of_forall fun x => norm_nonneg _)).trans (shell_curvature_mass hh a b)) (Real.exp_pos _).le
   have hI : (∫ x in Ioi (0:ℝ), E x*(f x:ℂ)) = ∫ x in (0:ℝ)..3, E x*(f x:ℂ) := by
     rw [intervalIntegral.integral_of_le (by norm_num : (0:ℝ) ≤ 3)]
-    apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioi (fun x hx => hx.1)
+    apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioi
+      (Set.Ioc_subset_Ioi_self : Ioc (0 : ℝ) 3 ⊆ Ioi 0)
     intro x hx
     have hx3 : 3 < x := by by_contra! e; exact hx.2 ⟨hx.1,e⟩
     simp [f,shell_right hab hh (hb.trans hx3).le]
@@ -20790,7 +20802,7 @@ theorem spectral_majorant {a b h : ℝ} (hab : a ≤ b) (hh : 0 < h)
       (analyticOrderNatAt riemannZeta r.val:ℂ) * ∫ x in (0:ℝ)..3, E x*(f x:ℂ) := by
     rw [← hI]
     unfold compactZeroTerm
-    congr 1
+    refine congrArg (fun u : ℂ => (analyticOrderNatAt riemannZeta r.val : ℂ) * u) ?_
     apply setIntegral_congr_fun measurableSet_Ioi
     intro x _
     simp only [scaleTest,Complex.ofReal_zero,sub_zero,← mul_assoc,← Complex.exp_add,E,z]
@@ -23896,7 +23908,7 @@ theorem power_from_doubling_difference (f : ℝ → ℂ) {θ A B : ℝ}
     nlinarith only [h,he]
   have hInd (n : ℕ) : ∀ x : ℝ, 1≤x → ⌊x⌋₊=n → ‖f x‖≤C*x^θ := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro x hx hn
       by_cases hx2 : x<2
       · exact (hbase x hx hx2).trans (hCbase.trans (le_mul_of_one_le_right hC (Real.one_le_rpow hx hθ.le)))
@@ -27625,7 +27637,8 @@ theorem spectral_first_majorant {a b h : ℝ} (hab : a ≤ b) (hh : 0 < h)
         exact mul_le_mul_of_nonneg_left (shell_variation hh) (Real.exp_pos _).le
   have hI : (∫ x in Ioi (0:ℝ), E x*(f x:ℂ)) = ∫ x in (0:ℝ)..3, E x*(f x:ℂ) := by
     rw [intervalIntegral.integral_of_le (by norm_num : (0:ℝ) ≤ 3)]
-    apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioi (fun x hx => hx.1)
+    apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioi
+      (Set.Ioc_subset_Ioi_self : Ioc (0 : ℝ) 3 ⊆ Ioi 0)
     intro x hx
     have hx3 : 3 < x := by by_contra! e; exact hx.2 ⟨hx.1,e⟩
     simp [f,shell_right hab hh (hb.trans hx3).le]
@@ -27633,7 +27646,7 @@ theorem spectral_first_majorant {a b h : ℝ} (hab : a ≤ b) (hh : 0 < h)
       (analyticOrderNatAt riemannZeta r.val:ℂ) * ∫ x in (0:ℝ)..3, E x*(f x:ℂ) := by
     rw [← hI]
     unfold compactZeroTerm
-    congr 1
+    refine congrArg (fun u : ℂ => (analyticOrderNatAt riemannZeta r.val : ℂ) * u) ?_
     apply setIntegral_congr_fun measurableSet_Ioi
     intro x _
     simp only [scaleTest,Complex.ofReal_zero,sub_zero,← mul_assoc,← Complex.exp_add,E,z]
@@ -32450,8 +32463,12 @@ theorem zero_free_of_one_sided_fourier_scalar (B : ℕ) {a σ C : ℝ}
     (analyticAt_id.sub analyticAt_const).mul (fourierEulerFactor_analytic B s (ha.trans_lt hs))
   have h2 : (2:ℂ)∈H := by change a<(2:ℂ).re; norm_num; linarith
   have hnear : P =ᶠ[𝓝 (2:ℂ)] R := by
-    filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
-      (show 1<(2:ℂ).re by norm_num)] with s hs
+    have hopen : IsOpen {z : ℂ | (1 : ℝ) < z.re} :=
+      isOpen_lt continuous_const Complex.continuous_re
+    have htwo : (2 : ℂ) ∈ {z : ℂ | (1 : ℝ) < z.re} := by
+      change (1 : ℝ) < (2 : ℂ).re
+      norm_num
+    filter_upwards [hopen.mem_nhds htwo] with s hs
     have hs1 : s≠1 := by intro he; change 1<s.re at hs; simp [he] at hs
     have hReg : regularizedZeta s≠0 := by
       rw [(regularizedZeta_germ hs1).eq_of_nhds]
@@ -32734,7 +32751,7 @@ theorem compact_zero_term_conjugate {f : ℝ → ℂ}
     (starRingEnd ℂ) (compactZeroTerm f r)=compactZeroTerm f (conjugateZeroEquiv r) := by
   unfold compactZeroTerm
   rw [map_mul,map_natCast,conjugateZeroEquiv_order,←integral_conj]
-  congr 1
+  refine congrArg (fun u : ℂ => (analyticOrderNatAt riemannZeta r.val : ℂ) * u) ?_
   apply integral_congr_ae
   exact Filter.Eventually.of_forall (fun x => by
     simp only [show (1/2:ℂ)=((1/2:ℝ):ℂ) by norm_num,map_mul,←Complex.exp_conj,map_sub,
@@ -33238,8 +33255,10 @@ def rieszError (x : ℝ) : ℝ := x⁻¹ * ∫ t in Set.Ioc (1 : ℝ) x, realPri
 
 theorem rieszError_measurable : Measurable rieszError := by
   let D := {p : ℝ × ℝ | 1 < p.2 ∧ p.2 ≤ p.1}
-  have hD : MeasurableSet D := (measurableSet_lt measurable_const measurable_snd).inter
-    (measurableSet_le measurable_snd measurable_fst)
+  have hD : MeasurableSet D := by
+    change MeasurableSet ({p : ℝ × ℝ | (1 : ℝ) < p.2} ∩ {p : ℝ × ℝ | p.2 ≤ p.1})
+    exact (measurableSet_lt measurable_const measurable_snd).inter
+      (measurableSet_le measurable_snd measurable_fst)
   have hm := ((real_prime_error_measurable.comp measurable_snd).indicator hD).stronglyMeasurable
   have h := (hm.integral_prod_right' (ν := (volume : Measure ℝ))).measurable
   have hi (x : ℝ) : (∫ t : ℝ, D.indicator (fun p => realPrimeError p.2) (x,t)) =
@@ -33290,10 +33309,10 @@ private theorem kernel_integrable {s : ℂ} (hs : 1 < s.re) :
   · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
     change Integrable ((Ioi t).indicator (fun x : ℝ => (realPrimeError t : ℂ) * (x : ℂ)^(-(s+2)))) _
     rw [integrable_indicator_iff measurableSet_Ioi,IntegrableOn,tail_measure ht]
-    exact (integrableOn_Ioi_cpow_of_lt hq (lt_trans (by norm_num) ht)).const_mul _
+    exact (integrableOn_Ioi_cpow_of_lt hq (lt_trans (by norm_num : (0 : ℝ) < 1) ht)).const_mul _
   · apply ((prime_error_weighted_integrable hs).norm.div_const (s.re+1)).congr
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
-    have ht0 : 0 < t := lt_trans (by norm_num) ht
+    have ht0 : 0 < t := lt_trans (by norm_num : (0 : ℝ) < 1) ht
     have he (x : ℝ) : ‖kernel s (t,x)‖ = (Ioi t).indicator
         (fun x : ℝ => ‖(realPrimeError t:ℂ)‖ * ‖(x:ℂ)^(-(s+2))‖) x := by
       by_cases h : t < x <;> simp [kernel,Set.indicator,Set.mem_Ioi,h]
@@ -33327,7 +33346,7 @@ theorem riesz_error_mellin {s : ℂ} (hs : 1 < s.re) :
   apply setIntegral_congr_fun measurableSet_Ioi
   intro t ht
   dsimp only
-  rw [kernel_tail s ht,integral_Ioi_cpow_of_lt (by simp; linarith) (lt_trans (by norm_num) ht)]
+  rw [kernel_tail s ht,integral_Ioi_cpow_of_lt (by simp; linarith) (lt_trans (by norm_num : (0 : ℝ) < 1) ht)]
   rw [show -(s+2)+1 = -(s+1) by ring]
   rw [div_neg,neg_div,neg_neg]
   ring

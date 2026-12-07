@@ -958,8 +958,8 @@ theorem D_eq_mertens_sum {B : ℕ} (hB : 1 ≤ B) (X : ℕ) (ω : ℕ → ℝ) :
         · by_cases hmR : m.Coprime R
           · have hmem : b * m ∈ Finset.Ioc 0 (X / d) := Finset.mem_Ioc.mpr ⟨Nat.mul_pos hb_pos hm_pos, hbm_le⟩
             rw [Finset.sum_eq_single (b * m)]
-            · simp [hmR, hbm_le]
-            · intro k _ hkne; simp [hmR, hkne.symm]
+            · simp [hbm_le]
+            · intro k _ hkne; simp [hkne.symm]
             · intro hk_nmem; exact absurd hmem hk_nmem
           · simp [hmR]
         · have hzero : ∀ k ∈ Finset.Ioc 0 (X / d),
@@ -1133,7 +1133,7 @@ private lemma single_prime_phiLocal_inner {p : ℕ} (hp : p.Prime) (a b : ℕ) :
       simpa [mul_assoc] using norm_exp_I_mul_real ((m : ℝ) * t)]
   by_cases ha : a = 0 <;> by_cases hb : b = 0
   · subst ha; subst hb
-    simp [phiLocal, measure_univ]
+    simp [phiLocal]
   · subst ha
     have hbpos : 0 < b := Nat.pos_of_ne_zero hb
     have hfun : (fun t : ℝ => phiLocal p 0 t * starRingEnd ℂ (phiLocal p b t)) =
@@ -1438,7 +1438,7 @@ theorem Z_eq_sum_Psi {n : ℕ} (hn : n ≠ 0) (ω : ℕ → ℝ) :
         have heq : (Complex.exp (Complex.I * (((m + 1 : ℕ) : ℂ)) * (ω p : ℂ))) = phasor p ω ^ (m + 1) := by
           unfold phasor; rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
         have heq0 : (Complex.exp (Complex.I * (m : ℂ) * (ω p : ℂ))) = phasor p ω ^ m := by
-          unfold phasor; rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
+          unfold phasor; rw [← Complex.exp_nat_mul]; congr 1; ring
         have hp_ne : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hprime.ne_zero
         rw [heq, heq0]
         field_simp [hp_ne]
