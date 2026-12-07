@@ -191,7 +191,7 @@ header .source{margin-left:0}
     <p><a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/GEMINI.md">Gemini’s controls ↗</a> · <a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/KERNEL.md">Kernel receipts ↗</a> · <a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/OFFSETS.md">Written offset proof ↗</a></p>
   </details>
 </section>
-<div class="stage" id="stage"><canvas id="map" tabindex="0" aria-label="Interactive dependency map. Click a node to highlight its path. Double-click to open just that path. Arrow keys rotate, plus and minus zoom. Use the steps list to select a declaration."></canvas><div class="maptitle"><span class="eyebrow">3D dependency map</span><h2 id="mapTitle">All paths</h2><div id="mapStats"></div><div id="layoutHint"></div></div><div id="tip" role="tooltip" hidden></div><div class="guides"><span class="axes">XYZ</span> Click a node to highlight <em>·</em> Double-click for path view <em>·</em> Pan mode or Shift-drag to pan <em>·</em> Scroll to zoom</div></div>
+<div class="stage" id="stage"><canvas id="map" tabindex="0" aria-label="Interactive dependency map. Click a node to highlight its path. Double-click to open just that path or return to All paths from a path. Arrow keys rotate, plus and minus zoom. Use the steps list to select a declaration."></canvas><div class="maptitle"><span class="eyebrow">3D dependency map</span><h2 id="mapTitle">All paths</h2><div id="mapStats"></div><div id="layoutHint"></div></div><div id="tip" role="tooltip" hidden></div><div class="guides"><span class="axes">XYZ</span> Click a node to highlight <em>·</em> <span id="pathGestureHint">Double-click for path view</span> <em>·</em> Pan mode or Shift-drag to pan <em>·</em> Scroll to zoom</div></div>
 <div class="mapControls">
   <div id="layoutModes" class="layoutModes" role="group" aria-label="Graph layout">
     <button id="layeredLayout" type="button" aria-pressed="true">Layered</button>
@@ -1060,6 +1060,7 @@ function renderRail(){
 }
 function refresh(){
  document.body.classList.toggle("atlas-overview",overview);
+ $("pathGestureHint").textContent=overview?"Double-click for path view":"Double-click for All paths";
  document.body.classList.toggle("atlas-route-highlight",overview&&routeHighlighted);
  $("birdView").hidden=overview || !towerMode;
  $("rosetteClock").hidden=!(overview || routes[routeIndex].title===rosettePath);
@@ -1109,7 +1110,9 @@ function highlightRoute(i,id){
  routeIndex=i;step=routes[i].steps.indexOf(id);routeHighlighted=true;
  refresh();
 }
-function openNodePath(id){
+function toggleNodePath(id){
+ lastNodeClick=null;
+ if(!overview){$("atlasHome").click();return}
  const current=routes[routeIndex];
  const route=current.steps.includes(id)?current:R[surface?.walk]||routes.find(r=>r.steps.includes(id));
  navigatePerspective("path",route.title,id);
@@ -1169,12 +1172,12 @@ cv.onpointerup=e=>{
  if(!id)return;
  if(sameNode&&e.pointerType!=="mouse"&&now-previous.time<=450&&
    Math.hypot(e.clientX-previous.x,e.clientY-previous.y)<=16){
-   lastNodeClick=null;openNodePath(id);return;
+   toggleNodePath(id);return;
  }
  selectNode(id);
 };
 cv.ondblclick=e=>{
- if(e.button===0&&mouseDoubleNode){const id=mouseDoubleNode;mouseDoubleNode=null;openNodePath(id)}
+ if(e.button===0&&mouseDoubleNode){const id=mouseDoubleNode;mouseDoubleNode=null;toggleNodePath(id)}
 };
 cv.onpointercancel=e=>{
  ptr.delete(e.pointerId);gesture=null;moved=true;pressed=null;lastNodeClick=null;mouseDoubleNode=null;
