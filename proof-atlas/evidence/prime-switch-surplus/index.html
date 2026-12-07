@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Prime-switch signed surplus · Proof Atlas</title>
+  <style>
+    :root { color-scheme:dark; background:#101714; color:#e3eee8; font:16px/1.6 system-ui,sans-serif; }
+    body { max-width:52rem; margin:0 auto; padding:1.5rem 1.4rem 3rem; }
+    a { color:#a9efbe; text-underline-offset:0.15em; } h1,h2 { line-height:1.2; }
+    h2 { margin-top:1.9rem; } code { background:#1c2822; padding:0.1rem 0.3rem; overflow-wrap:anywhere; }
+    table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+    th,td { border-bottom:1px solid #38463f; text-align:right; padding:0.35rem; }
+    th:first-child,td:first-child { text-align:left; } .table { overflow:auto; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Atlas navigation"><a href="../../#path?walk=Endpoint+packing+and+the+signed+surplus&amp;node=psSurplus">Full atlas · endpoint packing</a> · <a href="../../liu-minimal/#prime-switch-surplus">Minimal atlas</a></nav>
+  <main>
+    <h1>Prime-switch endpoint packing and signed surplus</h1>
+    <p>With a valid pairing of strictly disjoint opposite-sign smooth labels, Lean checks <code>V(X) = E(X) + U(X) + L(X)</code>. Complete interior pairs cancel. At the integer ceiling of √X the surviving endpoint term obeys <code>|E(X)| ≤ (3/2)√X</code>.</p>
+    <h2>What the transfer gives</h2>
+    <p>For any schedule y(X) and pairing family valid at that threshold for every X ≥ 1, bounds of order X^(1/2+ε) for U + L and V are equivalent. Lean also checks the real/natural cutoff transfer, the square-shell offset bound, and equivalence with the square-shell mean.</p>
+    <p>The published principal-window theorem supplies the band bound. Its application joins two separately checked packages in writing, on Lean 4.33.1 and Lean 4.35.0, with no RH or GRH hypothesis. The independent signed surplus and signed quotient bounds remain open.</p>
+    <h2>Finite measurements at X = 73,791,943</h2>
+    <p>The signed surplus stays near −2,739 in these rows, while the sum of the two separate magnitudes varies substantially. The measurements establish the numerical loss at these cutoffs.</p>
+    <div class="table"><table>
+      <thead><tr><th>y</th><th>E</th><th>U</th><th>L</th><th>U + L</th><th>|U| + |L|</th></tr></thead>
+      <tbody>
+        <tr><td>31</td><td>-9</td><td>-9,073</td><td>6,343</td><td>-2,730</td><td>15,416</td></tr>
+        <tr><td>47</td><td>20</td><td>-1,433</td><td>-1,326</td><td>-2,759</td><td>2,759</td></tr>
+        <tr><td>97</td><td>46</td><td>102,362</td><td>-105,147</td><td>-2,785</td><td>207,509</td></tr>
+        <tr><td>199</td><td>39</td><td>259,360</td><td>-262,138</td><td>-2,778</td><td>521,498</td></tr>
+        <tr><td>503</td><td>-25</td><td>134,967</td><td>-137,681</td><td>-2,714</td><td>272,648</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Lean and finite replay</h2>
+    <ul>
+      <li><a href="https://github.com/hypatiaa/FVLT/blob/0e7e99b561a1f56677f480f00b3ef162d50fd5ef/Lean/projects/square-root-cancellation/prime-switch/EndpointSurplusBound.lean#L329">Exact signed decomposition</a> · <a href="https://github.com/hypatiaa/FVLT/blob/0e7e99b561a1f56677f480f00b3ef162d50fd5ef/Lean/projects/square-root-cancellation/prime-switch/EndpointSurplusBound.lean#L482">Endpoint bound</a></li>
+      <li><a href="https://github.com/hypatiaa/FVLT/blob/0e7e99b561a1f56677f480f00b3ef162d50fd5ef/Lean/projects/square-root-cancellation/prime-switch/EndpointSurplusBound.lean#L560">Surplus and band equivalence</a> · <a href="https://github.com/hypatiaa/FVLT/blob/0e7e99b561a1f56677f480f00b3ef162d50fd5ef/Lean/projects/square-root-cancellation/prime-switch/EndpointSurplusBound.lean#L606">Real and natural cutoffs</a></li>
+      <li><a href="https://github.com/hypatiaa/FVLT/blob/0e7e99b561a1f56677f480f00b3ef162d50fd5ef/Lean/projects/square-root-cancellation/prime-switch/EndpointSurplusBound.lean#L712">Square-shell offset</a> · <a href="https://github.com/hypatiaa/FVLT/blob/0e7e99b561a1f56677f480f00b3ef162d50fd5ef/Lean/projects/square-root-cancellation/prime-switch/EndpointSurplusBound.lean#L804">Square-shell mean equivalence</a></li>
+      <li><a href="https://github.com/hypatiaa/FVLT/blob/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window/PrincipalBand.lean#L10-L18">Separate principal-window band theorem</a></li>
+      <li><a href="https://github.com/hypatiaa/FVLT/blob/0e7e99b561a1f56677f480f00b3ef162d50fd5ef/Lean/projects/square-root-cancellation/prime-switch/SCOUT_LEAN_REPLAY.log">Scout compiler, kernel, and axiom replay</a> · <a href="https://github.com/hypatiaa/FVLT/blob/0e7e99b561a1f56677f480f00b3ef162d50fd5ef/Lean/projects/square-root-cancellation/prime-switch/evidence.json">24 exact evidence rows</a> · <a href="https://github.com/hypatiaa/FVLT/blob/0e7e99b561a1f56677f480f00b3ef162d50fd5ef/Lean/projects/square-root-cancellation/prime-switch/README.md">Reproduction and scope</a></li>
+    </ul>
+  </main>
+</body>
+</html>
