@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Squarefree band clipping · Proof Atlas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<style>
+:root{color-scheme:dark;background:#101714;color:#e3eee8;font:16px/1.55 system-ui,sans-serif}
+body{max-width:52rem;margin:auto;padding:1.4rem 1.2rem 3rem} h1,h2,h3{line-height:1.22} h3,p{margin:.45rem 0}
+a{color:#a9efbe;text-underline-offset:.16em} ol{border-inline-start:1px solid #55705e;padding-inline-start:1.45rem}
+li{padding:.35rem 0 .8rem} .checked h3{color:#c4efa2} .open h3{color:#ffb477} .written h3{color:#d9badf}
+code{overflow-wrap:anywhere} table{width:100%;border-collapse:collapse} td,th{text-align:right;padding:.25rem;border-bottom:1px solid #496050}
+.table{overflow:auto}
+</style></head><body>
+<nav><a href="../../#path?walk=FVLT%E2%80%93IAS+%C2%B7+squarefree+faces&amp;node=clipBand">Full atlas walk</a> ·
+<a href="../../liu-minimal/#node?id=clipBand&amp;route=route_ias_faces">Minimal atlas walk</a></nav>
+<main><h1>Squarefree clipping of the actual Möbius band</h1>
+<p>The FVLT–IAS recurrence sums complete squarefree intervals. The original dyadic band retains only incomparable vertices.
+Scout checked the exact clipping and signed partition in Lean 4.35.0. The two quantitative estimates below are written proofs.
+No RH or GRH hypothesis enters.</p>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/e48a29d1685b2bab83324629d7c16975a069ac57/Lean/projects/square-root-cancellation/squarefree-band-clipping/SCOUT_REPLAY.log">Scout strict replay</a> · <a href="https://github.com/hypatiaa/FVLT/blob/e48a29d1685b2bab83324629d7c16975a069ac57/Lean/projects/square-root-cancellation/squarefree-band-clipping/REPORT.md">Written report and proof details</a> ·
+<a href="https://github.com/hypatiaa/FVLT/blob/8031aeb03383b579b5dda2d9d195e3d7d5f488ce/Lean/projects/ias-toric-fourier-transport/SquarefreeFaces.lean#L202">FVLT–IAS interval theorem</a> · <a href="https://github.com/hypatiaa/FVLT/blob/8031aeb03383b579b5dda2d9d195e3d7d5f488ce/Lean/projects/ias-toric-fourier-transport/JOINED_REPLAY.txt">Separate joined Nucleus replay</a> ·
+<a href="https://github.com/hypatiaa/FVLT/blob/adfb00586e67cda9dc54fec7f189a7b80c6f0b37/Lean/projects/garcia-pair-count/CoprimeSquarefree.lean#L172">García squarefree count</a></p>
+<ol><li class="checked">
+        <h3>Band divisibility antichain · Lean checked</h3><p>In the actual coprime-to-six band X/2 < q ≤ X, two members comparable by divisibility are equal.</p><p><code>q,r ∈ Iₓ and q | r imply q = r</code></p>
+        <p><a href="https://github.com/hypatiaa/FVLT/blob/e48a29d1685b2bab83324629d7c16975a069ac57/Lean/projects/square-root-cancellation/squarefree-band-clipping/SquarefreeBandClip.lean#L19">Lean checked</a> · <a href="../../#path?walk=FVLT%E2%80%93IAS+%C2%B7+squarefree+faces&amp;node=clipBand">Full graph node</a> ·
+        <a href="../../liu-minimal/#node?id=clipBand&amp;route=route_ias_faces">Minimal graph node</a></p></li><li class="checked">
+        <h3>Clipped row antichain · Lean checked</h3><p>Fix a core m. The divisors d of its wheel with md in the band are an antichain under divisibility.</p><p><code>md, me ∈ Iₓ and d | e imply d = e</code></p>
+        <p><a href="https://github.com/hypatiaa/FVLT/blob/e48a29d1685b2bab83324629d7c16975a069ac57/Lean/projects/square-root-cancellation/squarefree-band-clipping/SquarefreeBandClip.lean#L43">Lean checked</a> · <a href="../../#path?walk=FVLT%E2%80%93IAS+%C2%B7+squarefree+faces&amp;node=clipRows">Full graph node</a> ·
+        <a href="../../liu-minimal/#node?id=clipRows&amp;route=route_ias_faces">Minimal graph node</a></p></li><li class="checked">
+        <h3>Singleton row in the band · Lean checked</h3><p>For a nonzero wheel and a core m already in the band, the only surviving divisor multiplier is one.</p><p><code>m ∈ Iₓ implies clippedMultipliers X B m = {1}</code></p>
+        <p><a href="https://github.com/hypatiaa/FVLT/blob/e48a29d1685b2bab83324629d7c16975a069ac57/Lean/projects/square-root-cancellation/squarefree-band-clipping/SquarefreeBandClip.lean#L56">Lean checked</a> · <a href="../../#path?walk=FVLT%E2%80%93IAS+%C2%B7+squarefree+faces&amp;node=clipSingleton">Full graph node</a> ·
+        <a href="../../liu-minimal/#node?id=clipSingleton&amp;route=route_ias_faces">Minimal graph node</a></p></li><li class="checked">
+        <h3>Exact signed core partition · Lean checked</h3><p>For a squarefree wheel, Lean regroups the actual Möbius band over cores coprime to 6B. The sign μ(m) remains attached to the signed clipped-divisor sum.</p><p><code>V(X) = Σ_{m≤X, (m,6B)=1} μ(m) W_B(X/m)</code></p>
+        <p><a href="https://github.com/hypatiaa/FVLT/blob/e48a29d1685b2bab83324629d7c16975a069ac57/Lean/projects/square-root-cancellation/squarefree-band-clipping/SquarefreeBandClip.lean#L76">Lean checked</a> · <a href="../../#path?walk=FVLT%E2%80%93IAS+%C2%B7+squarefree+faces&amp;node=clipPartition">Full graph node</a> ·
+        <a href="../../liu-minimal/#node?id=clipPartition&amp;route=route_ias_faces">Minimal graph node</a></p></li><li class="written">
+        <h3>Small-core mass bound · Written proof</h3><p>The clipped subsets form an antichain. The permutation count gives a central-binomial bound for each row. For every fixed A and ε > 0, a wheel B ≤ X^A gives small-core absolute mass O_{A,ε}(X^(1/2+ε)).</p><p><code>Σ_{m≤√X} |μ(m) W_B(X/m)| ≪_{A,ε} X^(1/2+ε)</code></p>
+        <p><a href="https://github.com/hypatiaa/FVLT/blob/e48a29d1685b2bab83324629d7c16975a069ac57/Lean/projects/square-root-cancellation/squarefree-band-clipping/REPORT.md#the-small-core-bound-is-uniform">Written proof</a> · <a href="../../#path?walk=FVLT%E2%80%93IAS+%C2%B7+squarefree+faces&amp;node=clipSmallCore">Full graph node</a> ·
+        <a href="../../liu-minimal/#node?id=clipSmallCore&amp;route=route_ias_faces">Minimal graph node</a></p></li><li class="written">
+        <h3>Absolute mass stays nearly linear · Written proof</h3><p>Squarefree singleton cores coprime to 6B retain mass one. García’s count implies a uniform lower bound ≫_{A,η} X^(1−η) on the large-core absolute mass for B ≤ X^A, 0 < η < 1/4 and sufficiently large X.</p><p><code>Σ_{m>√X} |μ(m) W_B(X/m)| ≫_{A,η} X^(1−η)</code></p>
+        <p><a href="https://github.com/hypatiaa/FVLT/blob/e48a29d1685b2bab83324629d7c16975a069ac57/Lean/projects/square-root-cancellation/squarefree-band-clipping/REPORT.md#the-large-core-obstruction-is-nearly-linear">Written proof</a> · <a href="../../#path?walk=FVLT%E2%80%93IAS+%C2%B7+squarefree+faces&amp;node=clipAbsLower">Full graph node</a> ·
+        <a href="../../liu-minimal/#node?id=clipAbsLower&amp;route=route_ias_faces">Minimal graph node</a></p></li><li class="open">
+        <h3>Signed large-core cancellation · Independent estimate open</h3><p>Control the signed sum over m>√X, with the actual Möbius sign μ(m) and each clipped-wheel weight. For polynomially bounded wheels, the written small-core estimate makes this equivalent to the square-root-scale bound on the original band.</p><p><code>|Σ_{m>√X, (m,6B)=1} μ(m) W_B(X/m)| ≪_{A,ε} X^(1/2+ε)</code></p>
+        <p><a href="https://github.com/hypatiaa/FVLT/blob/e48a29d1685b2bab83324629d7c16975a069ac57/Lean/projects/square-root-cancellation/squarefree-band-clipping/REPORT.md">Independent estimate open</a> · <a href="../../#path?walk=FVLT%E2%80%93IAS+%C2%B7+squarefree+faces&amp;node=clipSignedLarge">Full graph node</a> ·
+        <a href="../../liu-minimal/#node?id=clipSignedLarge&amp;route=route_ias_faces">Minimal graph node</a></p></li></ol>
+<h2>Exact checks at X = 73,791,943</h2>
+<p>The actual signed band sum is −2,739 for all three wheels. These finite checks illustrate the distinction between absolute and signed mass.</p>
+<div class="table"><table><thead><tr><th>Wheel B</th><th>Absolute grouped mass</th><th>Small-core sum</th><th>Large-core sum</th></tr></thead>
+<tbody><tr><td>5,005</td><td>11,215,059</td><td>-34</td><td>-2,705</td></tr><tr><td>665</td><td>11,144,953</td><td>0</td><td>-2,739</td></tr><tr><td>37,182,145</td><td>10,984,977</td><td>-4,412</td><td>1,673</td></tr></tbody></table></div>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/e48a29d1685b2bab83324629d7c16975a069ac57/Lean/projects/square-root-cancellation/squarefree-band-clipping/check-output.csv">Exact CSV</a> · <a href="https://github.com/hypatiaa/FVLT/blob/e48a29d1685b2bab83324629d7c16975a069ac57/Lean/projects/square-root-cancellation/squarefree-band-clipping/check_band.py">Integer checker</a> · <a href="https://github.com/hypatiaa/FVLT/blob/e48a29d1685b2bab83324629d7c16975a069ac57/Lean/projects/square-root-cancellation/squarefree-band-clipping/check_small.sage">Sage cross-check</a></p>
+</main></body></html>
