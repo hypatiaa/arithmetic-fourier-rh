@@ -1,5 +1,6 @@
 name = "ArithmeticFourierRH"
 defaultTargets = ["ArithmeticFourierRH", "StatementPins"]
+allowNonModules = true
 
 # The proofs were compiled and replayed with maxHeartbeats = 800000.
 [leanOptions]
@@ -19,3 +20,36 @@ roots = ["Verified", "CoherentEnergyMeasure", "CoherentEnergyRHBridge"]
 [[lean_lib]]
 name = "StatementPins"
 roots = ["StatementPins"]
+
+# WO-A1 reuses the pinned source files at their original proof-atlas paths.
+[[lean_lib]]
+name = "WOA1QuotientInput"
+leanOptions = { warningAsError = true }
+srcDir = "proof-atlas/square-root-cancellation/quotient-walk"
+roots = ["QuotientInterior"]
+
+[[lean_lib]]
+name = "WOA1ProductInput"
+leanOptions = { warningAsError = true }
+srcDir = "proof-atlas/square-root-cancellation/averaged-mobius"
+roots = ["SmallDivisorProduct"]
+
+[[lean_lib]]
+name = "WOA1CrystalInput"
+leanOptions = { warningAsError = true }
+srcDir = "proof-atlas/evidence/liu-tier-a-b/LIU_TIER_A_20261203/upstream/RH_AND_ALLCHI_CRYSTAL_BRIDGE_LEAN_v0_1_20261127"
+roots = ["CrystalBridge"]
+
+[[lean_lib]]
+name = "WOA1"
+leanOptions = { warningAsError = true }
+srcDir = "Lean/projects/square-root-cancellation/averaged-mobius"
+roots = ["WOA1", "AxiomAuditWOA1", "AveragedBandDefinitions", "BandCutoff", "Period6Primitive", "QuotientStrictCutoff", "SingleAverageDecomposition", "IteratedAverageReduction", "MellinLandauClosure"]
+
+# WO-A2 is independent of the older proof libraries.
+[[lean_lib]]
+name = "WOA2"
+srcDir = "Lean/projects/square-root-cancellation/averaged-mobius"
+allowNonModules = true
+leanOptions = { warningAsError = true }
+roots = ["SquarefreeBlockCounts", "FloorIdentityWitness", "CenteredColumnLowerBound", "FareyAnchorMass", "FareyEnergyAssembly", "FareyGramObstruction", "AxiomAuditWOA2"]

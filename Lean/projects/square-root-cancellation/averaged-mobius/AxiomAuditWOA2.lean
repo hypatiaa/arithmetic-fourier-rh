@@ -1,0 +1,30 @@
+import FareyGramObstruction
+
+#print axioms MobiusBand.fareyBand
+#print axioms MobiusBand.centralReduced
+#print axioms FareyGramObstruction.mem_I₁_iff
+#print axioms FareyGramObstruction.mem_I₂_iff
+#print axioms FareyGramObstruction.squarefree_interval_lower
+#print axioms FareyGramObstruction.squarefree_blocks_eventually
+#print axioms FareyGramObstruction.positiveIndices_subset
+#print axioms FareyGramObstruction.positiveIndices_card
+#print axioms FareyGramObstruction.positiveIndices_disjoint_negative
+#print axioms FareyGramObstruction.floorWitness_support
+#print axioms FareyGramObstruction.floorWitness_squarefree
+#print axioms FareyGramObstruction.floorWitness_mem_blocks
+#print axioms FareyGramObstruction.abs_floorWitness_le_one
+#print axioms FareyGramObstruction.floorWitness_column_sum
+#print axioms FareyGramObstruction.floorWitness_floor_sum
+#print axioms MobiusBand.eventually_farey_anchor_mass
+#print axioms FareyGramObstruction.column_one
+#print axioms FareyGramObstruction.column_two
+#print axioms FareyGramObstruction.mixed_column
+#print axioms FareyGramObstruction.abs_fract_difference
+#print axioms FareyGramObstruction.abs_column_one_le
+#print axioms FareyGramObstruction.center_lt_half
+#print axioms FareyGramObstruction.central_column_energy
+#print axioms FareyGramObstruction.retainedEnergy_ge_anchorMass
+#print axioms FareyGramObstruction.retainedEnergy_cubic_of_bounds
+#print axioms FareyGramObstruction.no_five_halves_bound_of_cubic
+#print axioms FareyGramObstruction.fareyGramObstruction
+#print axioms FareyGramObstruction.floorWitness_no_five_halves_bound

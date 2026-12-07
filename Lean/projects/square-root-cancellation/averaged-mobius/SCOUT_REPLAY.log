@@ -1,0 +1,69 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Build completed successfully (4017 jobs).
+leanchecker PASS QuotientInterior
+leanchecker PASS SmallDivisorProduct
+leanchecker PASS CrystalBridge
+leanchecker PASS Verified
+leanchecker PASS Period6Primitive
+leanchecker PASS AveragedBandDefinitions
+leanchecker PASS QuotientStrictCutoff
+leanchecker PASS BandCutoff
+leanchecker PASS SingleAverageDecomposition
+leanchecker PASS IteratedAverageReduction
+leanchecker PASS MellinLandauClosure
+leanchecker PASS WOA1
+leanchecker PASS AxiomAuditWOA1
+'QuotientInterior.u_mul_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.small_divisor_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.pairCutoff_cast_le_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.V_eq_realCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.abs_restricted_moebius_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.coprimeSixCount_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.periodSixRep_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.periodSixRep_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.periodSixRep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.periodSixRep_of_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.periodSixRep_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.rho_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.coprimeSixCount_add_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.rho_eq_count_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.abs_rho_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.primitive_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.primitive_eq_on_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.primitive_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.abs_primitive_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.measurable_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.rho_intervalIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.integral_rho_one_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.integral_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.interval_eq_signed_divisor_pairs_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.intervalIntegrable_rhoDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.residual_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.abs_residual_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.average_eq_signed_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.average_eq_signed_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.abs_largeDiagonal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.abs_smallPairs_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.abs_smallPairs_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.upper_U_of_avgMobiusOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.iteratedDyadic_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.iteratedDyadic_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.iteratedDyadic_power_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.iteratedResidual_eq_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.iteratedResidual_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.iteratedResidual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.iterated_cutoff_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.iterated_small_product_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.iterated_residual_small_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.finite_harmonic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.iterated_residual_small_products_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.mertens_eq_averaged_band_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.mobius_band_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.U_eq_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.averaged_mobius_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.zero_free_of_one_sided_averaged_mellin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.riemannHypothesis_of_one_sided_averaged_mobius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.iteratedResidual_one_eq_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.iterated_mobius_small_products_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.riemannHypothesis_of_avgMobiusOpen' depends on axioms: [propext, Classical.choice, Quot.sound]

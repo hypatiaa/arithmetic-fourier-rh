@@ -1,0 +1,82 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+✔ [3137/3144] Built CenteredColumnLowerBound (2.3s)
+✔ [3138/3144] Built FareyAnchorMass (2.8s)
+✔ [3139/3144] Built SquarefreeBlockCounts (3.1s)
+✔ [3140/3144] Built FareyEnergyAssembly (1.0s)
+ℹ [3141/3144] Built FloorIdentityWitness (1.8s)
+info: Lean/projects/square-root-cancellation/averaged-mobius/FloorIdentityWitness.lean:102:0: 'FareyGramObstruction.positiveIndices_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/FloorIdentityWitness.lean:103:0: 'FareyGramObstruction.positiveIndices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/FloorIdentityWitness.lean:104:0: 'FareyGramObstruction.positiveIndices_disjoint_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/FloorIdentityWitness.lean:105:0: 'FareyGramObstruction.floorWitness_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/FloorIdentityWitness.lean:106:0: 'FareyGramObstruction.floorWitness_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/FloorIdentityWitness.lean:107:0: 'FareyGramObstruction.floorWitness_mem_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/FloorIdentityWitness.lean:108:0: 'FareyGramObstruction.abs_floorWitness_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/FloorIdentityWitness.lean:109:0: 'FareyGramObstruction.floorWitness_column_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/FloorIdentityWitness.lean:110:0: 'FareyGramObstruction.floorWitness_floor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3142/3144] Built FareyGramObstruction (1.9s)
+ℹ [3143/3144] Built AxiomAuditWOA2 (1.7s)
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:3:0: 'MobiusBand.fareyBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:4:0: 'MobiusBand.centralReduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:5:0: 'FareyGramObstruction.mem_I₁_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:6:0: 'FareyGramObstruction.mem_I₂_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:7:0: 'FareyGramObstruction.squarefree_interval_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:8:0: 'FareyGramObstruction.squarefree_blocks_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:9:0: 'FareyGramObstruction.positiveIndices_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:10:0: 'FareyGramObstruction.positiveIndices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:11:0: 'FareyGramObstruction.positiveIndices_disjoint_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:12:0: 'FareyGramObstruction.floorWitness_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:13:0: 'FareyGramObstruction.floorWitness_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:14:0: 'FareyGramObstruction.floorWitness_mem_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:15:0: 'FareyGramObstruction.abs_floorWitness_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:16:0: 'FareyGramObstruction.floorWitness_column_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:17:0: 'FareyGramObstruction.floorWitness_floor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:18:0: 'MobiusBand.eventually_farey_anchor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:19:0: 'FareyGramObstruction.column_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:20:0: 'FareyGramObstruction.column_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:21:0: 'FareyGramObstruction.mixed_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:22:0: 'FareyGramObstruction.abs_fract_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:23:0: 'FareyGramObstruction.abs_column_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:24:0: 'FareyGramObstruction.center_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:25:0: 'FareyGramObstruction.central_column_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:26:0: 'FareyGramObstruction.retainedEnergy_ge_anchorMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:27:0: 'FareyGramObstruction.retainedEnergy_cubic_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:28:0: 'FareyGramObstruction.no_five_halves_bound_of_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:29:0: 'FareyGramObstruction.fareyGramObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Lean/projects/square-root-cancellation/averaged-mobius/AxiomAuditWOA2.lean:30:0: 'FareyGramObstruction.floorWitness_no_five_halves_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3144 jobs).
+'MobiusBand.fareyBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.centralReduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.mem_I₁_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.mem_I₂_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.squarefree_interval_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.squarefree_blocks_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.positiveIndices_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.positiveIndices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.positiveIndices_disjoint_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.floorWitness_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.floorWitness_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.floorWitness_mem_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.abs_floorWitness_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.floorWitness_column_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.floorWitness_floor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusBand.eventually_farey_anchor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.column_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.column_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.mixed_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.abs_fract_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.abs_column_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.center_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.central_column_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.retainedEnergy_ge_anchorMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.retainedEnergy_cubic_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.no_five_halves_bound_of_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.fareyGramObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FareyGramObstruction.floorWitness_no_five_halves_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker PASS SquarefreeBlockCounts
+leanchecker PASS FloorIdentityWitness
+leanchecker PASS CenteredColumnLowerBound
+leanchecker PASS FareyAnchorMass
+leanchecker PASS FareyEnergyAssembly
+leanchecker PASS FareyGramObstruction
+leanchecker PASS AxiomAuditWOA2
