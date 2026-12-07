@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Principal window to the sharp Möbius band · Proof Atlas</title>
+<style>
+:root {color-scheme:dark}
+body {margin:40px auto;padding:0 20px;max-width:720px;background:#111713;color:#edf2ed;font:16px/1.65 system-ui,sans-serif}
+a {color:#c8efad;text-underline-offset:3px}
+code {color:#d8e8ca;overflow-wrap:anywhere}
+.open {color:#f3b982}
+li {margin-block:8px}
+</style>
+<nav><a href="../../index.html">Proof Atlas</a> · <a href="../../square-root-cancellation/index.html#principal-window">Square-root cancellation</a> · <a href="../../liu-minimal/index.html#principal-window">Minimal atlas</a></nav>
+<main>
+<h1>Principal window to the sharp Möbius band</h1>
+<p>Lean proves square-root cancellation for the untwisted band ∑ μ(n) over X/2 &lt; n ≤ X with gcd(n, 6) = 1, for every exponent 1/2 + ε with ε &gt; 0. The proof uses Alpöge’s principal automorphic window to derive nonvanishing and then applies FVLT’s single-character reciprocal and Perron bounds. It requires no RH or GRH hypothesis.</p>
+<p><a href="../../index.html#surface?walk=Principal+window+to+the+sharp+M%C3%B6bius+band&amp;node=principalBandCancellation">Walk the checked route</a> · <a href="https://github.com/hypatiaa/FVLT/tree/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window">Pinned Lean package</a></p>
+<section id="proof">
+<h2>Proof route and Scout verification</h2>
+<ol>
+<li><a href="https://github.com/hypatiaa/FVLT/blob/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window/PrincipalHost.lean#L67">Principal automorphic window</a> builds the window for the trivial character modulo one.</li>
+<li><a href="https://github.com/TomasOrtega/RH/blob/a6ac91a412dcbaab31801355ec5707024a71bf65/extracted/lean/src/Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean#L12"><code>core_gm</code></a> controls the weighted prime-count excess on the native windows. <a href="https://github.com/hypatiaa/FVLT/blob/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window/PrincipalHost.lean#L75">Nonvanishing from the principal window</a> follows from the window criterion.</li>
+<li><a href="https://github.com/hypatiaa/FVLT/blob/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window/FixedCharacterBand.lean#L512">Reciprocal bound for one character</a> derives the reciprocal growth estimate for one character. The Perron argument gives <a href="https://github.com/hypatiaa/FVLT/blob/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window/PrincipalBand.lean#L10">Sharp untwisted Möbius band</a>.</li>
+</ol>
+<p>Scout compiled the three modules under Lean 4.33.1. The joined dependency audit visited 1,478,346 constants, checked that the route includes <code>core_gm</code>, and excluded the named <code>allChi</code> and RH exports. The four audited declarations use only Lean’s three standard axioms. A separate <code>leanchecker</code> replay passed for the fixed-character module.</p>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window/SCOUT_PRINCIPAL_COMPILE.log">Joined compiler and dependency audit</a> · <a href="https://github.com/hypatiaa/FVLT/blob/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window/SCOUT_FIXED_CHARACTER.log">Fixed-character kernel replay</a> · <a href="https://github.com/hypatiaa/FVLT/blob/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window/PRINCIPAL_SOURCE_SHA256.txt">Final source hashes</a> · <a href="https://github.com/hypatiaa/FVLT/blob/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window/README.md">Proof and replay notes</a></p>
+</section>
+<section id="farey-anchor">
+<h2>Joint Farey anchor energy from the principal window</h2>
+<p>A written proof gives the weighted bound O<sub>ε</sub>(N<sup>2+ε</sup>) for all 2 ≤ q ≤ N, including composite denominators. It uses the already checked principal-window Mertens theorem to control the sum of squared coefficients. Pólya–Vinogradov bounds the primitive character weight. The primitive-character large sieve then controls the sum across conductors, with inclusion–exclusion for imprimitive characters.</p>
+<p>The finite sector identities and the Mertens input have Lean proofs. The new large-sieve composition and an independent Farey proof of the saving remain open.</p>
+<p><a href="FAREY_ANCHOR_LARGE_SIEVE.md">Read the written proof</a> · <a href="../../index.html#surface?walk=Principal+Mertens+to+joint+Farey+anchor+energy&amp;node=fareyAnchorSieve">Walk the written comparison</a> · <a href="../../index.html#surface?walk=Farey+rank+contrast+and+prime-character+energy&amp;node=qRankOpen">Joint anchor node</a></p>
+</section>
+<section id="open">
+<h2 class="open">Direct signed convolution</h2>
+<p>The direct arithmetic route asks for cancellation in the signed Möbius convolution of prime-power band counts at every cutoff. Applying pointwise prime-count error bounds separately to all cofactors gives a bound of order X. The signed estimate remains open.</p>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window/README.md#the-pointwise-comparison">Exact signed convolution</a></p>
+</section>
+</main>
+</html>
