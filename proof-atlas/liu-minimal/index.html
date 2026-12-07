@@ -294,6 +294,8 @@ footer.atlasFoot{
   <a href="../evidence/farey-fvlt-20261204/index.html" style="color:var(--our)">Farey and FVLT evidence</a>
   <a href="evidence/20261204-replays/index.html" style="color:var(--our)">December 4 replays</a>
   <a href="../evidence/fock-degreewise/index.html" style="color:var(--our)">Completed Fock projection</a>
+  <a href="../evidence/hook-rh/index.html#covolume" style="color:var(--our)">Hook-RH covolume comparison</a>
+  <a href="../evidence/hook-rh/index.html#mellin" style="color:var(--our)">Hook-RH Mellin Lean</a>
   <a href="../evidence/smoothed-mobius-phase-panels/index.html#joined-panels" style="color:var(--our)">Two adjacent rectangles · Lean replay</a>
   <a href="../index.html#tensor-mean-width" style="color:var(--our)">Mean-width transfer</a>
   <a href="#alpoge-lean-exports" style="color:var(--our)">Alpöge’s Lean exports</a>
@@ -584,6 +586,9 @@ The uniform joint Hall estimate remains open. No RH or GRH assumptions enter. Th
 "use strict";
 const $ = id => document.getElementById(id);
 const G = SNAPSHOT;
+for (const node of G.nodes) {
+  if (["mp_4_upper","mp_6_lower","mp_8_frontier"].includes(node.id)) node.evidence.links.push({"href":"../evidence/hook-rh/index.html#covolume","label":"Hook-RH comparison and open covolume input"});
+}
 const nodes = new Map(G.nodes.map(n => [n.id, n]));
 // Standalone vertices still need a selection when opened from search or the graph.
 const onRoute = new Set(G.routes.flatMap(r => r.steps));
@@ -1063,7 +1068,8 @@ function inspector() {
       const reference = ["https://doi.org/10.1007/BF02391774", "https://doi.org/10.2140/pjm.2013.264.235"].includes(href);
       const recent = /^evidence\/20261204-replays\/(?:index\.html|(?:2504-stage-c|2506-conductor-u2|2507-archimedean|2509-four-bridges|2510-farey-loss)\/[A-Za-z][A-Za-z0-9]*\.lean)$/.test(href);
       const eq26Haar = href.startsWith("https://github.com/hypatiaa/FVLT/blob/3863bde783ea58a7ac80cefaa20d41fd9fd1ab8e/Lean/projects/liu-eq26-haar/RH_LIU_MARKED_FRAME_EQ26_20261205/") || href === "../evidence/smoothed-mobius-phase-panels/index.html#first-panel" || href === "../evidence/liu-eq26-integration/index.html" || href.startsWith("https://github.com/hypatiaa/FVLT/blob/397b8e37bdb047144ef771738ff172ea35550d23/Lean/projects/liu-eq26-haar/") || href.startsWith("https://github.com/hypatiaa/FVLT/blob/0c2103d45cb72e2806f9b167b0c107a41c5199aa/Lean/projects/liu-eq26-haar/") || href === "../index.html#liu-eq26-pivot-glue" || href === "../index.html#liu-eq26-floor-assembly" || href.startsWith("https://github.com/hypatiaa/FVLT/blob/46276070ba2ea1ee7eec10d89ed2983deb1cc1bf/Lean/projects/liu-eq26-haar/RH_LIU_FIXED_COMPLETION_EQ26_20261205/");
-      if (!local && !pinned && !receipt && !reference && !recent && !productFormula && !markedFibre && !eq26Haar) continue;
+      const hookRh = href === "../evidence/hook-rh/index.html#covolume";
+      if (!local && !pinned && !receipt && !reference && !recent && !productFormula && !markedFibre && !eq26Haar && !hookRh) continue;
       const item = document.createElement("li");
       const link = document.createElement("a");
       link.textContent = label;

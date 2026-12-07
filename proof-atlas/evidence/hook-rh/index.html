@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hook-RH and the covolume comparison | Proof Atlas</title>
+<style>
+body{max-width:55rem;margin:auto;padding:2rem 1rem 3rem;background:#101613;color:#e5eadf;font:1rem/1.62 system-ui}h1,h2{line-height:1.2}h2{margin-top:2rem}nav{display:flex;flex-wrap:wrap;gap:1rem}a{color:#c8eaa8;text-underline-offset:.2em}code{overflow-wrap:anywhere}section{scroll-margin-block-start:1rem}.math{padding:.6rem .9rem;background:#18201b;border-left:2px solid #9dbd88}.open{color:#ffb477}
+</style>
+<nav aria-label="Proof Atlases">
+  <a href="../../index.html#hook-rh">Hook-RH comparison walk</a>
+  <a href="../../index.html#fock-degreewise">FVLT completed Fock</a>
+  <a href="../../index.html#liu-ab-first-arrow">First-arrow Gram identity</a>
+  <a href="../../liu-minimal/index.html">Minimal Liu Atlas</a>
+</nav>
+<h1>Hook-RH and the covolume comparison</h1>
+<p>Paul-Olivier Dehaye and Marcel Fröhlich’s Hook-RH computes an exact Fock normalization and its determinant. The missing comparison is the one for the actual lifted family. This map uses no RH or GRH assumptions.</p>
+
+<section id="fock">
+<h2>Fock norm and the frame constant</h2>
+<p>Hook-RH’s Fischer pairing gives a monomial of occupation α squared norm α! = ∏<sub>i</sub> α<sub>i</sub>!. The pinned Lean theorem identifies the Fischer squared norm of the highest-weight polynomial for λ with its hook product H(λ). FVLT’s oscillator weight at label k is max(1,k)<sup>α<sub>k</sub></sup> α<sub>k</sub>!. To match the Fischer convention, inject the matrix-entry labels into the FVLT labels and send a variable to X<sub>k</sub>/√max(1,k). For complex coefficients, use the Hermitian extension of the rational pairing.</p>
+<p>In FVLT’s ordered-tuple model, send each degree-r monomial to α!/√r! times the sum over its distinct ordered words. There are r!/α! such words. The squared norm is α!, and distinct occupations have disjoint supports. This is a written isometry into the simultaneous-symmetry block. The independent-factor projection is a further operation.</p>
+<p>On the theta side the actual staircase theorem gives <code>hk = H(λ)<sup>|Φ|</sup></code>. The tight frame uses hk² in <code>U<sub>ϑ</sub> = n<sub>Aut</sub> hk² glue<sub>ϑ</sub> glue<sub>ϑ</sub>*</code>.</p>
+<p><a href="https://github.com/DataDotFoundation/Hook-RH/blob/4538757eb0ba0c5b9de6cdaca481639cc2c12858/HookRH/Rewrite/InfinitePlaces/Fock/HookIdentity.lean#L168">Fischer norm · Lean</a> · <a href="https://github.com/DataDotFoundation/Hook-RH/blob/4538757eb0ba0c5b9de6cdaca481639cc2c12858/HookRH/Rewrite/InfinitePlaces/Bridge.lean#L192">Hook product over places · Lean</a> · <a href="https://github.com/DataDotFoundation/Hook-RH/blob/4538757eb0ba0c5b9de6cdaca481639cc2c12858/HookRH/Rewrite/InfinitePlaces/FrameConstant.lean#L45">Staircase frame · Lean</a></p>
+</section>
+
+<section id="gram">
+<h2>Giambelli is a mixed Gram determinant</h2>
+<p>For Frobenius arms s<sub>i</sub> and legs t<sub>j</sub>, the matrix is the pairing of u<sup>s<sub>i</sub></sup>/s<sub>i</sub>! with u<sup>t<sub>j</sub></sup>/t<sub>j</sub>! in L²([0,1], du). The integral is 1/[s<sub>i</sub>! t<sub>j</sub>! (1+s<sub>i</sub>+t<sub>j</sub>)], and the determinant is 1/H(λ). Equal arms and legs give an ordinary Gram matrix. General arms and legs pair two different bases.</p>
+<p>For λ=(2,2), assign x, y, z, w to the 720-shell labels 1, 7, 11, 13. The three distinct terms of (xw−yz)² contribute 4+4+4 to the normalized Fock norm squared. Giambelli gives <code>det [[1/3, 1/2], [1/2, 1]] = 1/12</code>. For λ=(3,2), the norm squared is 24 while the mixed matrix <code>[[1/8, 1/6], [1/2, 1]]</code> has determinant 1/24 and unequal off-diagonal entries.</p>
+<p>The same individual norm data can give different Gram determinants. The families (x+y, x−y) and (x+y, x+z) have squared norms (2, 2), and their Gram determinants are 4 and 3. A comparison on a family therefore has to control the pairings or the determinant distortion.</p>
+<p><a href="https://github.com/DataDotFoundation/Hook-RH/blob/4538757eb0ba0c5b9de6cdaca481639cc2c12858/HookRH/Rewrite/InfinitePlaces/Giambelli.lean#L74">Exact Giambelli theorem · Lean</a> · <a href="check_hook_examples.sage">Exact Sage check</a> · <a href="SAGE_REPLAY.txt">Nucleus receipt</a></p>
+</section>
+
+<section id="mellin">
+<h2>Lean implication from the weighted Gamma law</h2>
+<p>The FVLT replay proves the rate-one Gamma moment and its integrability when the shifted shape is positive. Taking the finite product yields Hook-RH’s <code>towerMellin</code>. If the polynomial-weighted radius map pushes forward to that product Gamma law times the positive Fock norm, Lean derives the exact <code>ArchimedeanMellinBridge</code>, including integrability of the inserted observable and its normalized moment.</p>
+<p>For <strong>q = 1</strong>, the replay proves the exact interface directly for the standard complex Gaussian at every place, the polynomial z<sup>B</sup>, and squared radius |z|². Polar integration and a finite product give the normalized moment on its positive-shape domain.</p>
+<p>For general q, the algebraic QR factor splits the staircase weight into an angular factor and a diagonal monomial. Indexing from the bottom by u, its power is B+u(Δ−1), so the shape u+1 becomes B+1+Δu. The Bartlett reduction proves the normalized bridge and integrability from the unweighted joint angle and radius product law, the staircase factorization, and an integrable angular weight with positive integral. For actual rank q≥2, the remaining input is the joint law of positive-diagonal Gaussian QR, Haar on U(q) times independent Gamma(q−i,1) squared diagonals, together with the leading-block transport and angular positivity.</p>
+<p><a href="https://github.com/hypatiaa/FVLT/blob/31c5a5649d826a9135c3a9c8360489bb1f740383/Lean/projects/hook-rh-archimedean-mellin/ArchimedeanGammaMoments.lean#L109">Weighted QR implication · Lean</a> · <a href="https://github.com/hypatiaa/FVLT/blob/31c5a5649d826a9135c3a9c8360489bb1f740383/Lean/projects/hook-rh-archimedean-mellin/RankOneMellinBridge.lean#L86">Rank-one interface · Lean</a> · <a href="https://github.com/hypatiaa/FVLT/blob/31c5a5649d826a9135c3a9c8360489bb1f740383/Lean/projects/hook-rh-archimedean-mellin/QRLeadingMinor.lean#L110">QR weight factorization · Lean</a> · <a href="https://github.com/hypatiaa/FVLT/blob/31c5a5649d826a9135c3a9c8360489bb1f740383/Lean/projects/hook-rh-archimedean-mellin/BartlettMellinBridge.lean#L56">Bartlett reduction · Lean</a> · <a href="https://github.com/hypatiaa/FVLT/blob/31c5a5649d826a9135c3a9c8360489bb1f740383/Lean/projects/hook-rh-archimedean-mellin/REPORT.md">Scope and open inputs</a> · <a href="https://github.com/hypatiaa/FVLT/blob/31c5a5649d826a9135c3a9c8360489bb1f740383/Lean/projects/hook-rh-archimedean-mellin/SCOUT_REPLAY.txt">Scout kernel receipt</a></p>
+</section>
+
+<section id="covolume">
+<h2 class="open">What the covolume comparison still needs</h2>
+<ol>
+  <li><strong>Identify the actual pairings.</strong> Prove the higher-rank Gaussian QR law and identify a coefficient-valued insertion with the matrix coefficients of <code>periodLift</code> and <code>glue</code> on the actual twist and completed family. For an injective complex-linear map T and y≠0, the probe ζ=iTy has a strictly negative imaginary pairing. The insertion needs to recover the actual theta-kernel period, including its choices and gluing factors. A sufficient comparison on square nonsingular blocks would give explicit left and right maps with <code>K = Q<sub>L</sub>* C Q<sub>R</sub></code> at each relevant complex place. The determinant factor is <code>overline(det Q<sub>L</sub>) det Q<sub>R</sub></code>. For a Hermitian Gram comparison with the same basis change on both sides it becomes <code>|det Q|²</code>. The comparison must bound the actual determinant distortion.</li>
+  <li><strong>Control the non-hook determinant factors.</strong> In Hook-RH the count and denominator estimate gives <code>‖σ det(pr U₁)‖ ≤ exp(3dA)</code>, with <code>A = f m b log² b</code>. Computing hk² leaves the projected gluing operator and its denominators to control. The chain determinant ratio still includes Hecke quotients, local Euler factors, and determinants of the Rallis operators.</li>
+  <li><strong>Use one marked tuple at every place.</strong> Supply injectivity and nonzero volumes, the integral and conjugate-place completions with their common clearing data, and the corresponding height and index estimates. In the Liu Atlas this means the actual first-arrow Petersson identity and the Proposition 44.2 height and Proposition 44.3 completion costs for the same (y,z). The local marked-frame replay supplies <code>hlocal</code>. The terminal density and global mean inputs <code>hpush</code> and <code>hWeil</code> are still open in equation (26).</li>
+</ol>
+<p>Hook-RH has a place-by-place lower-bound theorem conditional on those actual inputs. It concludes <code>0 ≤ c + 2δ + n′(b_short+b_denom) + b_volume</code>. Our algebraic covolume cancellation consumes compatible lower and upper bounds on the same datum. The hook and Giambelli results compute a scalar normalization on the archimedean side.</p>
+<p><a href="https://github.com/DataDotFoundation/Hook-RH/blob/4538757eb0ba0c5b9de6cdaca481639cc2c12858/HookRH/Complements/RelativeFockBridge.lean#L69">Open Mellin and gluing interface</a> · <a href="https://github.com/leanprover-community/riemann-hypothesis/blob/c5a6c91c7753bcd3e11563c6637b538ecf31b89c/src/New/OneLift/ComparisonOperator/GluingMaps.lean#L1004">Actual periodLift pairing · Lean</a> · <a href="https://github.com/hypatiaa/FVLT/blob/31c5a5649d826a9135c3a9c8360489bb1f740383/Lean/projects/hook-rh-archimedean-mellin/PeriodProbe.lean#L12">Complex probe obstruction · Lean</a> · <a href="https://github.com/DataDotFoundation/Hook-RH/blob/4538757eb0ba0c5b9de6cdaca481639cc2c12858/HookRH/Rewrite/Skeleton/ExactFinal.lean#L57">Chain determinant ratio · Lean</a> · <a href="https://github.com/DataDotFoundation/Hook-RH/blob/4538757eb0ba0c5b9de6cdaca481639cc2c12858/HookRH/Rewrite/Skeleton/GramPlaces.lean#L277">Place-by-place lower bound · Lean</a> · <a href="../../index.html#liu-covolume">FVLT covolume consumer</a> · <a href="../liu-eq26-integration/index.html">Marked equation (26) evidence</a></p>
+</section>
+
+<p>Source status. The Hook-RH declarations are pinned at <code>4538757</code> and were inspected. The authors report their build and axiom audit. The FVLT identification and its examples above are a written map with exact finite checks. <a href="https://arxiv.org/html/2612.04205v1#S4">Paper §4</a> · <a href="https://github.com/DataDotFoundation/Hook-RH/blob/4538757eb0ba0c5b9de6cdaca481639cc2c12858/README.md#L150">Upstream verification record</a></p>
+</html>
