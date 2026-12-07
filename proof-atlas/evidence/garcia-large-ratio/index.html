@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>García larger-ratio balance · Proof Atlas</title>
+  <style>
+    :root { color-scheme:dark; background:#101714; color:#e3eee8; font:16px/1.6 system-ui,sans-serif; }
+    body { max-width:50rem; margin:0 auto; padding:1.5rem 1.4rem 3rem; }
+    a { color:#a9efbe; text-underline-offset:0.15em; }
+    h1,h2 { line-height:1.2; }
+    h2 { margin-top:1.9rem; }
+    code { background:#1c2822; border-radius:0.25rem; padding:0.1rem 0.3rem; overflow-wrap:anywhere; }
+    table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+    th,td { border-bottom:1px solid #38463f; text-align:right; padding:0.35rem; }
+    th:first-child,td:first-child { text-align:left; }
+    .table { overflow:auto; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Atlas navigation"><a href="../../#path?walk=Garc%C3%ADa+zero+mode+and+denominator+pairs&amp;node=gTail">Full atlas · García walk</a> · <a href="../../liu-minimal/#garcia-large-ratio">Minimal atlas</a></nav>
+  <main>
+    <h1>García larger-ratio balance</h1>
+    <p>Alpöge’s principal automorphic window gives the Möbius band bound with no RH or GRH hypothesis. Combined with the García cube-root counting error, it bounds the high-ratio sum plus the low-ratio main term by <code>Oε(X^(1+ε))</code>.</p>
+    <h2>What the common-divisor layers give</h2>
+    <p>A written proof inverts the common divisor and expresses each layer as a sum of differences of squared coprime Möbius prefixes. With the principal-window Mertens estimate as input, the sum of the absolute layer totals is <code>Oε(X^(1+ε))</code>, uniformly in the height cutoff.</p>
+    <p>The independent García estimate remains open. At cube-root height the cell with common divisor and inversion divisor both equal to one is already the square of the original Möbius band sum.</p>
+    <h2>Exact checks</h2>
+    <p>Direct enumeration matched 1,377 small cases. Independent Sage calculations matched 30 more. The larger rows use exact integer inversion.</p>
+    <div class="table"><table>
+      <thead><tr><th>X</th><th>Diagonal</th><th>Low</th><th>High</th><th>V(X)²</th></tr></thead>
+      <tbody>
+        <tr><td>1,000,000</td><td>151,980</td><td>224,664</td><td>−369,248</td><td>7,396</td></tr>
+        <tr><td>10,000,000</td><td>1,519,840</td><td>2,816,088</td><td>−3,834,664</td><td>501,264</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Proof and replay</h2>
+    <ul>
+      <li><a href="REPORT.md">Written proof and scope</a></li>
+      <li><a href="https://github.com/hypatiaa/FVLT/blob/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window/PrincipalBand.lean#L10-L18">Pinned Lean · principal Möbius band and Mertens bound</a></li>
+      <li><a href="https://github.com/hypatiaa/FVLT/blob/adfb00586e67cda9dc54fec7f189a7b80c6f0b37/Lean/projects/garcia-pair-count/DenominatorPairs.lean#L135-L151">Pinned Lean · García cube-root count</a></li>
+      <li><a href="https://github.com/hypatiaa/FVLT/blob/d3f7686dbfa05501da2c56ca9001f87791157077/Lean/projects/garcia-pair-count/GarciaBalance.lean#L165">Lean balance transfer</a> Lean checks the exact band partition and the transfer from a supplied band bound. The principal-window theorem and the transfer were replayed separately on Lean 4.33.1 and 4.35.0. · <a href="https://github.com/hypatiaa/FVLT/blob/d3f7686dbfa05501da2c56ca9001f87791157077/Lean/projects/garcia-pair-count/SCOUT_REPLAY.log">Scout replay receipt</a></li>
+      <li><a href="check.py">Exact checker</a> · <a href="check-output.csv">Recorded output</a></li>
+    </ul>
+  </main>
+</body>
+</html>
