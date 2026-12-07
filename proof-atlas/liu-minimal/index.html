@@ -295,7 +295,7 @@ footer.atlasFoot{
   <a href="evidence/20261204-replays/index.html" style="color:var(--our)">December 4 replays</a>
   <a href="../evidence/fock-degreewise/index.html" style="color:var(--our)">Completed Fock projection</a>
   <a href="../evidence/hook-rh/index.html#covolume" style="color:var(--our)">Hook-RH covolume comparison</a>
-  <a href="../evidence/hook-rh/index.html#mellin" style="color:var(--our)">Hook-RH Mellin Lean</a>
+  <a href="../evidence/hook-rh/index.html#mellin" style="color:var(--our)">Hook-RH staircase Mellin</a>
   <a href="#hook-rh-readings" style="color:var(--our)">Hook-RH Lean and English</a>
   <a href="../evidence/smoothed-mobius-phase-panels/index.html#joined-panels" style="color:var(--our)">Two adjacent rectangles · Lean replay</a>
   <a href="../index.html#tensor-mean-width" style="color:var(--our)">Mean-width transfer</a>
@@ -571,6 +571,8 @@ The uniform joint Hall estimate remains open. No RH or GRH assumptions enter. Th
       <article class="labCard" id="hook-rh-readings" aria-labelledby="hook-rh-readings-heading">
         <h3 id="hook-rh-readings-heading">Hook-RH Lean and English</h3>
         <p>Read the Fock hook identity, the mixed Gram determinant, and the related Mellin statements alongside their pinned Lean declarations.</p>
+        <p>Scout replayed the all-rank Gaussian QR law, the staircase Mellin moment in the standalone port, and the complex marked Gaussian pairing. The actual marked theta coefficient and the covolume comparison remain open.</p>
+        <p><a href="../evidence/hook-rh/index.html#qr">All-rank QR</a> · <a href="../evidence/hook-rh/index.html#mellin">Staircase Mellin</a> · <a href="../evidence/hook-rh/index.html#marked-gaussian">Marked Gaussian pairing</a></p>
         <div id="hook-rh-est"></div>
       </article>
 
@@ -1481,7 +1483,8 @@ $("source").title = `${G.receipt.nodeCount} nodes · ${G.receipt.edgeCount} edge
 $("footReceipt").textContent = `DB: ${G.database} · ${G.receipt.snapshotFile} · sha256:${G.receipt.snapshotSha256.slice(0, 16)}… · ${G.receipt.nodeCount} nodes / ${G.receipt.edgeCount} edges`;
 
 AtlasEST.showRelated($("hook-rh-est"),[
-  "hook-rh-fischer","hook-rh-giambelli","hook-rh-weighted-gamma","hook-rh-covolume-open"
+  "hook-rh-fischer","hook-rh-giambelli","hook-rh-all-rank-qr","hook-rh-weighted-gamma",
+  "hook-rh-staircase-mellin","hook-rh-marked-gaussian","hook-rh-covolume-open"
 ]);
 new ResizeObserver(draw).observe(stage);
 updateTheta();
