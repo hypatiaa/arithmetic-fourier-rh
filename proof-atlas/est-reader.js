@@ -24,7 +24,7 @@ const AtlasEST = (() => {
   function compare(r, small) {
     const d=el("section");
     const kind = r.kind;
-    const label = kind && !["theorem","lemma","axiom"].includes(kind) ? "Lean " + kind : "Lean statement";
+    const label = kind === "excerpt" ? "Lean excerpt" : kind && !["theorem","lemma","axiom"].includes(kind) ? "Lean " + kind : "Lean statement";
     d.append(el("h4",label),el("pre",r.signature));
     if (r.scope?.length) {
       const context=el("details");
@@ -37,7 +37,7 @@ const AtlasEST = (() => {
       audit.append(el("summary","Show compiler details"),el("pre",r.translation));
       d.append(audit);
     } else {
-      d.append(el("small", r.method==="Lean syntax" ? "EST reading from the pinned Lean source. Lean checked the source syntax." : "EST reading from the source signature. Mathematical notation follows the declaration."));
+      d.append(el("small", r.method==="Edited reading" ? "Edited English reading of the linked Lean source." : r.method==="Lean syntax" ? "EST reading from the pinned Lean source. Lean checked the source syntax." : "EST reading from the source signature. Mathematical notation follows the declaration."));
     }
     if (r.proofStatus) d.append(el("p",r.proofStatus));
     if (r.sourceNote) d.append(el("p",r.sourceNote));
@@ -108,3 +108,12 @@ const AtlasEST = (() => {
   }
   return {show,showRelated,searchable,searchEntries,has:id=>!!full[id]?.length};
 })();
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-est-inline]");
+  if (!button) return;
+  const reading = document.getElementById(button.getAttribute("aria-controls"));
+  if (!reading) return;
+  reading.hidden = !reading.hidden;
+  button.setAttribute("aria-expanded", String(!reading.hidden));
+});
