@@ -217,7 +217,7 @@ header .source{margin-left:0}
     <p><a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/GEMINI.md">Gemini’s controls ↗</a> · <a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/KERNEL.md">Kernel receipts ↗</a> · <a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/OFFSETS.md">Written offset proof ↗</a></p>
   </details>
 </section>
-<div class="stage" id="stage"><canvas id="map" tabindex="0" aria-label="Interactive dependency map. Click a node to highlight its paths. Double-click a shared node for its path index. Right-click or long press to choose a path. Enter opens the selected shared node’s index. Arrow keys rotate, plus and minus zoom."></canvas><div class="maptitle"><span class="eyebrow">3D dependency map</span><h2 id="mapTitle">All paths</h2><div id="mapStats"></div><div id="layoutHint"></div><nav id="walkProofStops" class="walkProofStops" aria-label="Checked proof steps" hidden></nav></div><div id="tip" role="tooltip" hidden></div><div class="guides"><span class="axes">XYZ</span> Click a node to highlight <em>·</em> <span id="pathGestureHint">Double-click a shared node to list paths</span> <em>·</em> Pan mode or Shift-drag to pan <em>·</em> Scroll to zoom</div></div>
+<div class="stage" id="stage"><canvas id="map" tabindex="0" aria-label="Interactive dependency map. In a path, click a node to select it and double-click to return to All paths. In All paths, click a node to highlight its paths and double-click to open a path or shared node index. Right-click or long press to choose a path. Enter opens the selected shared node’s index. Arrow keys rotate, plus and minus zoom."></canvas><div class="maptitle"><span class="eyebrow">3D dependency map</span><h2 id="mapTitle">All paths</h2><div id="mapStats"></div><div id="layoutHint"></div><nav id="walkProofStops" class="walkProofStops" aria-label="Checked proof steps" hidden></nav></div><div id="tip" role="tooltip" hidden></div><div class="guides"><span class="axes">XYZ</span> <span id="pathGestureHint">Click a node to highlight · Double-click to open</span> <em>·</em> Pan mode or Shift-drag to pan <em>·</em> Scroll to zoom</div></div>
 <div class="mapControls">
   <a id="nodePathIndexLink" hidden></a>
   <div id="layoutModes" class="layoutModes" role="group" aria-label="Graph layout">
@@ -1156,7 +1156,7 @@ function renderWalkProofStops(route){
 }
 function refresh(){
  document.body.classList.toggle("atlas-overview",overview);
- $("pathGestureHint").textContent="Double-click a shared node for its path index · Right-click or hold to choose a path";
+ $("pathGestureHint").textContent=overview?"Click a node to highlight · Double-click a node to open · Right-click or hold to choose a path":"Click a node to select · Double-click for All paths · Right-click or hold to choose a path";
  const shared=sharedNode||routes[routeIndex].steps[step];
  const indexLink=$("nodePathIndexLink");
  indexLink.hidden=pathsAt(shared).length<2||Boolean(pathIndexNode)||overview&&!routeHighlighted;
@@ -1200,7 +1200,7 @@ function selectNode(id){
    else navigatePerspective("path",routes[pathsAt(id)[0]].title,id);
    return;
  }
- if(pathsAt(id).length>1&&!towerMode){highlightSharedNode(id);return}
+ if(overview&&pathsAt(id).length>1&&!towerMode){highlightSharedNode(id);return}
  if(towerMode){
    if(G.tower.spine.includes(id)){halt();go(G.tower.spine.indexOf(id));return}
    const walk=surface?.id===id?surface.walk:routes.find(r=>r.steps.includes(id)).title;
@@ -1274,13 +1274,12 @@ chooser.addEventListener("click",event=>{
    if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)chooser.close();
  }
 });
+function openSharedPathIndex(id){
+ const url=pathIndexURL(id);
+ if(location.hash===url)openPathIndex(id);else location.hash=url;
+}
 function toggleNodePath(id){
  lastNodeClick=null;
- if(pathsAt(id).length>1){
-   const url=pathIndexURL(id);
-   if(location.hash===url)openPathIndex(id);else location.hash=url;
-   return;
- }
  const current=routes[routeIndex];
  if(!overview){
   const surfaceRoute=R[surface?.walk];
@@ -1291,6 +1290,10 @@ function toggleNodePath(id){
   else history.pushState(state,"","#all");
   showOverview(selection);
   return;
+ }
+ if(pathsAt(id).length>1){
+   openSharedPathIndex(id);
+   return;
  }
  const route=current.steps.includes(id)?current:R[surface?.walk]||routes.find(r=>r.steps.includes(id));
  navigatePerspective("path",route.title,id);
@@ -1371,7 +1374,7 @@ cv.onpointerup=e=>{
  const previous=lastNodeClick, now=performance.now();
  const sameType=previous?.type===e.pointerType;
  const nearby=click&&sameType&&now-previous.time<=450&&Math.hypot(e.clientX-previous.x,e.clientY-previous.y)<=16;
- const id=click?(nearby&&pathsAt(previous.id).length>1?previous.id:hit(e)):null;
+ const id=click?(nearby&&overview&&pathsAt(previous.id).length>1?previous.id:hit(e)):null;
  const sameNode=id&&sameType&&previous.id===id;
  // Selecting on the first click can move the label before the second click.
  const pathNode=inPath&&nearby&&previous.inPath?previous.id||id:id;
@@ -1395,7 +1398,7 @@ cv.onpointercancel=e=>{
 cv.onpointerleave=()=>{clearTip();draw()};
 cv.onkeydown=e=>{
  const id=sharedNode||routes[routeIndex].steps[step];
- if(e.key==="Enter"&&pathsAt(id).length>1){e.preventDefault();toggleNodePath(id);return}
+ if(e.key==="Enter"&&pathsAt(id).length>1){e.preventDefault();openSharedPathIndex(id);return}
  if(e.key==="ContextMenu"||(e.shiftKey&&e.key==="F10")){
    e.preventDefault();const b=cv.getBoundingClientRect();showPathChooser(id,b.left+16,b.top+16);return;
  }
