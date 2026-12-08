@@ -120,6 +120,21 @@ header .source{margin-left:0}
 .walkProofStops{margin-top:5px;font-size:12px;max-width:49ch;color:#d5dfd7}
 .walkProofStops a{color:var(--our,#c4efa2);pointer-events:auto;text-underline-offset:2px}
 .walkProofStops span{display:block;color:#ffb477}
+.nodePaths{padding:18px 24px;border-bottom:1px solid #344039;background:#182019}
+.nodePaths h2,.pathChooser h2{margin:0 0 .35rem;font-size:1.15rem;overflow-wrap:anywhere}
+.nodePaths p{margin:.3rem 0;color:#bac6bd}
+.nodePathList{margin:.65rem 0 .2rem;padding-left:1.65rem}
+.nodePathList li{padding:.3rem 0}
+.nodePathList small{display:block;color:#b4c1b8}
+.nodePathList a,#nodePathIndexLink{color:#c4efa2;text-underline-offset:3px}
+#nodePathIndexLink{margin-left:auto;padding:.4rem .65rem}
+.pathChooser{position:fixed;inset:auto;margin:0;width:min(360px,calc(100vw - 24px));max-height:min(460px,75dvh);
+  overflow:auto;box-sizing:border-box;padding:14px 16px;background:#202a22;color:#e0e9df;border:1px solid #586a5b;border-radius:8px}
+.pathChooser::backdrop{background:#0005}
+.chooserHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.chooserHead button{flex:none}
+@media(max-width:680px){.nodePaths{padding:14px 16px}.pathChooser{max-height:62dvh}}
+
 </style>
 <link rel="stylesheet" href="atlas-search.css">
 <link rel="stylesheet" href="est-reader.css">
@@ -129,6 +144,14 @@ header .source{margin-left:0}
 <body><header><div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-34 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(34 20 20)"/><path d="M20 4v32"/></g><circle cx="20" cy="20" r="3" fill="currentColor"/></svg><b>Proof Atlas</b></div><span class="crumb">/</span><span>Riemann hypothesis</span><nav class="homeNav" aria-label="Atlas navigation"><a id="towerNav" href="#bird">Tower</a><a id="minimalSpineNav" href="liu-minimal/">Minimal spine</a><a id="atlasHome" href="#all">← All paths</a><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/">34 FVLT tools</a><a id="fvltHome" href="https://hypatiaa.github.io/FVLT/">FVLT home</a></nav><span class="source" id="source"></span></header>
 <main><div class="atlas-search" id="atlas-search"></div><aside class="rail"><div class="railhead"><div class="eyebrow">Navigation</div><h1>Proof paths</h1></div><div class="tabs" role="group" aria-label="Navigation"><button id="pathsTab" aria-pressed="true">Paths</button><button id="stepsTab" aria-pressed="false">Steps</button></div><div id="railList"></div><div class="key"><span><i class="dot"></i>Original proof</span><span><i class="square"></i>Baiying Liu (2611.38136)</span><span><i class="dot" style="background:#c4a5ec"></i>OpenAI source</span><span><i class="dot" style="background:#93d2df"></i>AxiomMath source</span><span><i class="diamond"></i>Our work</span><span><i class="ring"></i>Open estimate</span><span><i class="comparison"></i>Statement comparison</span></div></aside>
 <section id="workspace" class="workspace" aria-label="Proof graph and controls" tabindex="-1">
+<section id="nodePaths" class="nodePaths" aria-labelledby="nodePathsTitle" hidden>
+  <h2 id="nodePathsTitle" tabindex="-1"></h2><p id="nodePathsCount"></p>
+  <ol id="nodePathsList" class="nodePathList"></ol><a href="#all">Back to all paths</a>
+</section>
+<dialog id="pathChooser" class="pathChooser" aria-labelledby="pathChooserTitle">
+  <div class="chooserHead"><h2 id="pathChooserTitle"></h2><form method="dialog"><button type="submit" aria-label="Close path chooser">×</button></form></div>
+  <ol id="pathChooserList" class="nodePathList"></ol>
+</dialog>
     <section id="birdView" hidden aria-labelledby="birdTitle">
   <h2 id="birdTitle">The factorial tower</h2>
   <p>From above, one rung holds the whole factorial. Descend through the clock and the divisor states to the individual primes. Riemann sits between the smooth size of the rung and what the prime wheels count.</p>
@@ -194,8 +217,9 @@ header .source{margin-left:0}
     <p><a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/GEMINI.md">Gemini’s controls ↗</a> · <a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/KERNEL.md">Kernel receipts ↗</a> · <a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/OFFSETS.md">Written offset proof ↗</a></p>
   </details>
 </section>
-<div class="stage" id="stage"><canvas id="map" tabindex="0" aria-label="Interactive dependency map. Click a node to highlight its path. Double-click a node to open its path. In a path view, double-click anywhere on the map to return to All paths. Arrow keys rotate, plus and minus zoom. Use the steps list to select a declaration."></canvas><div class="maptitle"><span class="eyebrow">3D dependency map</span><h2 id="mapTitle">All paths</h2><div id="mapStats"></div><div id="layoutHint"></div><nav id="walkProofStops" class="walkProofStops" aria-label="Checked proof steps" hidden></nav></div><div id="tip" role="tooltip" hidden></div><div class="guides"><span class="axes">XYZ</span> Click a node to highlight <em>·</em> <span id="pathGestureHint">Double-click for path view</span> <em>·</em> Pan mode or Shift-drag to pan <em>·</em> Scroll to zoom</div></div>
+<div class="stage" id="stage"><canvas id="map" tabindex="0" aria-label="Interactive dependency map. Click a node to highlight its paths. Double-click a shared node for its path index. Right-click or long press to choose a path. Enter opens the selected shared node’s index. Arrow keys rotate, plus and minus zoom."></canvas><div class="maptitle"><span class="eyebrow">3D dependency map</span><h2 id="mapTitle">All paths</h2><div id="mapStats"></div><div id="layoutHint"></div><nav id="walkProofStops" class="walkProofStops" aria-label="Checked proof steps" hidden></nav></div><div id="tip" role="tooltip" hidden></div><div class="guides"><span class="axes">XYZ</span> Click a node to highlight <em>·</em> <span id="pathGestureHint">Double-click a shared node to list paths</span> <em>·</em> Pan mode or Shift-drag to pan <em>·</em> Scroll to zoom</div></div>
 <div class="mapControls">
+  <a id="nodePathIndexLink" hidden></a>
   <div id="layoutModes" class="layoutModes" role="group" aria-label="Graph layout">
     <button id="layeredLayout" type="button" aria-pressed="true">Layered</button>
     <button id="spatialLayout" type="button" aria-pressed="false">Spatial</button>
@@ -396,6 +420,14 @@ const colors={kernel:"#e9cc82",comparison:"#d9badf",axiommath:"#93d2df",external
 const kinds={kernel:"FVLT kernel",comparison:"Statement comparison",axiommath:"AxiomMath source",external:"OpenAI source",ours:"Our work",liu:"Baiying Liu (2611.38136)",original:"Original proof",open:"Open estimate",target:"Target proposition"};
 const shapes={kernel:"dot",comparison:"comparison",axiommath:"dot",external:"dot",ours:"diamond",liu:"square",original:"dot",open:"ring",target:"bull"};
 const R=Object.fromEntries(routes.map(r=>[r.title,r]));
+const routesByNode=new Map();
+routes.forEach((route,i)=>{
+ for(const id of new Set(route.steps)){
+   if(!routesByNode.has(id))routesByNode.set(id,[]);
+   routesByNode.get(id).push(i);
+ }
+});
+const pathsAt=id=>routesByNode.get(id)||[];
 const clipScopeLabels=new Set(["clipSmallCore","clipAbsLower","clipSignedLarge"]);
 const checkedWalkSteps=new Set(routes.flatMap(r=>(r.proofStops||[]).map(([,id])=>id)));
 const cv=$("map"), pen=cv.getContext("2d"), stage=$("stage");
@@ -408,6 +440,7 @@ let frameCenterX=0,frameCenterY=0;
 let flightStart=0,frame=0;
 const ptr=new Map();let moved=false,pressed=null,gesture=null,focusAfterDraw=false;
 let lastNodeClick=null, mouseDoubleNode=null;
+let sharedNode=null, pathIndexNode=null, pressTimer=0, held=false;
 const edges=new Map(), pos=new Map();
 let towerMode=false, surface=null;
 const towerWalk="Factorial tower · Alpöge’s minimal path";
@@ -803,24 +836,38 @@ function drawLayerLinks(map,wide,stretch,screen,routeEdges){
  }
  if(routeEdges.size){
    const bendsByEdge=new Map(highlighted);
-   pen.lineWidth=3;pen.strokeStyle=colors.ours;pen.setLineDash([]);
+   pen.lineWidth=3;
    for(const [key,[a,b]] of routeEdges){
+     styleHighlightedEdge(a,b);
      if(!view[a]||!view[b])continue;
      const bends=bendsByEdge.get(key)||[];
      stroke(a,b,a<b?bends:[...bends].reverse());
    }
  }
 }
+function styleHighlightedEdge(a,b){
+ const open=[a,b].some(id=>nodes.get(id).kind==="open");
+ pen.strokeStyle=open?colors.open:colors.ours;
+ pen.setLineDash(open?[6,4]:[]);
+}
+function highlightedWalks(){
+ if(!overview)return [];
+ if(pathsAt(hover).length>1)return pathsAt(hover);
+ if(sharedNode)return pathsAt(sharedNode);
+ return routeHighlighted?[routeIndex]:[];
+}
 function draw(){
  const box=cv.getBoundingClientRect();W=box.width;H=box.height;
  const dpr=Math.min(devicePixelRatio||1,2);
  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
  pen.setTransform(dpr,0,0,dpr,0,0);pen.clearRect(0,0,W,H);
- const active=routes[routeIndex],cur=active.steps[step],activeIds=new Set(active.steps);
+ const active=routes[routeIndex],cur=active.steps[step],walks=highlightedWalks();
+ const activeIds=new Set(walks.length?walks.flatMap(i=>routes[i].steps):active.steps);
  const routeEdges=new Map();
- if(overview&&routeHighlighted){
-   for(let i=1;i<active.steps.length;i++){
-     const pair=[active.steps[i-1],active.steps[i]];
+ for(const index of walks){
+   const steps=routes[index].steps;
+   for(let i=1;i<steps.length;i++){
+     const pair=[steps[i-1],steps[i]];
      routeEdges.set([...pair].sort().join("|"),pair);
    }
  }
@@ -877,13 +924,13 @@ function draw(){
    pen.lineWidth=highlight?3:lit?(overview?1.45:2.2):.85;
    pen.strokeStyle=highlight?colors.ours:col+(lit?(overview?"a0":"e6"):"26");
   const comparison=comparisons.has([e.a,e.b].sort().join("|"));
-  pen.setLineDash(e.summary?[7,3]:isGap?[5,5]:comparison?[1.5,4]:[]);pen.beginPath();pen.moveTo(a[0],a[1]);pen.lineTo(b[0],b[1]);pen.stroke();
+  if(highlight)styleHighlightedEdge(e.a,e.b);else pen.setLineDash(e.summary?[7,3]:isGap?[5,5]:comparison?[1.5,4]:[]);pen.beginPath();pen.moveTo(a[0],a[1]);pen.lineTo(b[0],b[1]);pen.stroke();
  }
  }
  pen.setLineDash([]);drawn=[];drawnLabels=[];
  const order=visible.map(id=>nodes.get(id)).sort((a,b)=>view[a.id][2]-view[b.id][2]);
-  for(const n of order){const [x,y,z]=view[n.id],chosen=((!overview||routeHighlighted)&&n.id===cur)||n.id===hover,lit=(overview&&!routeHighlighted)||activeIds.has(n.id),major=anchors.has(n.id)||(!overview&&checkedWalkSteps.has(n.id));
-   const minor=routeHighlighted&&activeIds.has(n.id)?4.8:map?(allLayerNodes?2.5:4.4):3.6;
+  for(const n of order){const [x,y,z]=view[n.id],chosen=((!overview||routeHighlighted)&&n.id===cur)||n.id===hover,lit=(overview&&!walks.length)||activeIds.has(n.id),major=anchors.has(n.id)||(!overview&&checkedWalkSteps.has(n.id));
+   const minor=walks.length&&activeIds.has(n.id)?4.8:map?(allLayerNodes?2.5:4.4):3.6;
    const r=(chosen?6.7:major?5.8:minor)*Math.max(.87,Math.min(1.22,1+z*.12)),col=colors[n.kind];
    if(chosen||n.id==="gap"||n.id==="riemannHypothesis"){
     const halo=pen.createRadialGradient(x,y,1,x,y,22);halo.addColorStop(0,col+"44");halo.addColorStop(1,col+"00");pen.fillStyle=halo;pen.fillRect(x-22,y-22,44,44);
@@ -940,6 +987,7 @@ function tip(e){
  if(hover!==id){hover=id;draw()}
  const el=$("tip");if(!id){el.hidden=true;return}
  const n=nodes.get(id);el.replaceChildren();
+ if(pathsAt(id).length>1){const count=makeEl("small",pathsAt(id).length+" paths through this node");el.append(count)}
  for(const [tag,s] of [["strong",n.label],["small",kinds[n.kind]],["span",n.desc||n.id]]){const a=document.createElement(tag);a.textContent=s;if(tag==="small")a.style.color=colors[n.kind];el.append(a)}
  el.hidden=false;el.style.left=Math.max(4,Math.min(x+15,W-el.offsetWidth-4))+"px";el.style.top=Math.max(4,Math.min(y+12,H-el.offsetHeight-4))+"px"
 }
@@ -985,7 +1033,7 @@ function inspector(){
  otherPaths.replaceChildren(new Option("Other paths through this node",""));
  routes.forEach((path,i)=>{if(i!==routeIndex && path.steps.includes(id))otherPaths.add(new Option(path.title,String(i)))});
  otherPaths.hidden=(overview&&!routeHighlighted) || otherPaths.options.length===1;
- otherPaths.onchange=()=>{if(otherPaths.value!==""){const i=Number(otherPaths.value);if(overview)highlightRoute(i,id);else focusNode(i,id)}};
+ otherPaths.onchange=()=>{if(otherPaths.value!==""){const i=Number(otherPaths.value);navigatePerspective("path",routes[i].title,id)}};
  $("reference").textContent=n.ref;$("links").replaceChildren();if(n.url)link("Pinned source ↗",n.url);if(n.auditUrl)link("Dependency audit ↗",n.auditUrl);if(n.file)link("Workspace evidence ↗",n.file);
  if(n.reviewUrl)link(n.reviewLabel,n.reviewUrl);
  for(const [label,url] of n.relatedLinks||[]){
@@ -1106,7 +1154,12 @@ function renderWalkProofStops(route){
 }
 function refresh(){
  document.body.classList.toggle("atlas-overview",overview);
- $("pathGestureHint").textContent=overview?"Double-click a node for path view":"Double-click a node to highlight it and its path on All paths";
+ $("pathGestureHint").textContent="Double-click a shared node for its path index · Right-click or hold to choose a path";
+ const shared=sharedNode||routes[routeIndex].steps[step];
+ const indexLink=$("nodePathIndexLink");
+ indexLink.hidden=pathsAt(shared).length<2||Boolean(pathIndexNode)||overview&&!routeHighlighted;
+ indexLink.textContent="View "+pathsAt(shared).length+" paths";
+ indexLink.href=pathIndexURL(shared);
  document.body.classList.toggle("atlas-route-highlight",overview&&routeHighlighted);
  $("birdView").hidden=overview || !towerMode;
  $("rosetteClock").hidden=!(overview || routes[routeIndex].title===rosettePath);
@@ -1127,7 +1180,7 @@ function refresh(){
  $("scrub").max=r.steps.length-1;$("scrub").value=step;$("prev").disabled=step===0;$("next").disabled=step===r.steps.length-1;
  renderPerspectives();inspector();renderRail();draw()
 }
-function go(i){overview=false;routeHighlighted=false;step=Math.max(0,Math.min(routes[routeIndex].steps.length-1,i));if(towerMode && surface && step!==surface.stop)surface=null;clearTip();refresh()}
+function go(i){hidePathIndex();sharedNode=null;overview=false;routeHighlighted=false;step=Math.max(0,Math.min(routes[routeIndex].steps.length-1,i));if(towerMode && surface && step!==surface.stop)surface=null;clearTip();refresh()}
 function selectRoute(i){focusNode(i,routes[i].steps[dir===1?0:routes[i].steps.length-1])}
 function focusNode(i,id,fromTower=false){
  halt();
@@ -1140,6 +1193,12 @@ function focusNode(i,id,fromTower=false){
  go(routes[i].steps.indexOf(id));
 }
 function selectNode(id){
+ if(pathIndexNode&&id!==pathIndexNode){
+   if(pathsAt(id).length>1)location.hash=pathIndexURL(id);
+   else navigatePerspective("path",routes[pathsAt(id)[0]].title,id);
+   return;
+ }
+ if(pathsAt(id).length>1&&!towerMode){highlightSharedNode(id);return}
  if(towerMode){
    if(G.tower.spine.includes(id)){halt();go(G.tower.spine.indexOf(id));return}
    const walk=surface?.id===id?surface.walk:routes.find(r=>r.steps.includes(id)).title;
@@ -1153,12 +1212,73 @@ function selectNode(id){
  if(overview)highlightRoute(i,id);else focusNode(i,id);
 }
 function highlightRoute(i,id){
- halt();clearTip();
+ hidePathIndex();sharedNode=null;halt();clearTip();
  routeIndex=i;step=routes[i].steps.indexOf(id);routeHighlighted=true;
  refresh();
 }
+function pathIndexURL(id){return "#paths-through?"+new URLSearchParams({node:id})}
+function hidePathIndex(){pathIndexNode=null;$("nodePaths").hidden=true}
+function highlightSharedNode(id){
+ const changed=!overview||!allLayerNodes;
+ const options=pathsAt(id);
+ halt();clearTip();
+ overview=true;towerMode=false;surface=null;allLayerNodes=true;tab="paths";
+ sharedNode=id;routeHighlighted=true;
+ if(!options.includes(routeIndex))routeIndex=options[0];
+ step=routes[routeIndex].steps.indexOf(id);
+ if(changed)resetCamera();
+ refresh();
+}
+function listPaths(id,list){
+ const links=pathsAt(id).map(index=>{
+   const route=routes[index],item=makeEl("li");
+   atlasLink(route.title,perspectiveURL("path",route.title,id),item);
+   item.append(makeEl("small","Step "+(route.steps.indexOf(id)+1)+" of "+route.steps.length));
+   return item;
+ });
+ list.replaceChildren(...links);
+}
+function openPathIndex(id){
+ hidePathIndex();pathIndexNode=id;
+ highlightSharedNode(id);
+ const heading=$("nodePathsTitle");
+ heading.textContent="Paths through "+nodes.get(id).label;
+ $("nodePathsCount").textContent=pathsAt(id).length+" paths";
+ listPaths(id,$("nodePathsList"));
+ $("nodePaths").hidden=false;
+ heading.focus({preventScroll:true});
+ $("nodePaths").scrollIntoView({block:"start"});
+}
+function showPathChooser(id,x,y){
+ if(!pathsAt(id).length)return;
+ const dialog=$("pathChooser");
+ if(dialog.open)return;
+ halt();clearTip();
+ $("pathChooserTitle").textContent="Choose a path through "+nodes.get(id).label;
+ listPaths(id,$("pathChooserList"));
+ dialog.showModal();
+ const box=dialog.getBoundingClientRect();
+ const viewport=window.visualViewport;
+ const width=viewport?.width||window.innerWidth,height=viewport?.height||window.innerHeight;
+ dialog.style.left=Math.max(8,Math.min(x,width-box.width-8))+"px";
+ dialog.style.top=Math.max(8,Math.min(y,height-box.height-8))+"px";
+ dialog.querySelector("ol a")?.focus({preventScroll:true});
+}
+const chooser=$("pathChooser");
+chooser.addEventListener("click",event=>{
+ if(event.target.closest("ol a")){chooser.close();return}
+ if(event.target===chooser){
+   const b=chooser.getBoundingClientRect();
+   if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)chooser.close();
+ }
+});
 function toggleNodePath(id){
  lastNodeClick=null;
+ if(pathsAt(id).length>1){
+   const url=pathIndexURL(id);
+   if(location.hash===url)openPathIndex(id);else location.hash=url;
+   return;
+ }
  const current=routes[routeIndex];
  if(!overview){
   const surfaceRoute=R[surface?.walk];
@@ -1178,7 +1298,7 @@ function schedule(){clearTimeout(timer);cancelAnimationFrame(frame);flightStart=
  const animate=()=>{if(playing){draw();frame=requestAnimationFrame(animate)}};
  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)frame=requestAnimationFrame(animate);
  timer=setTimeout(()=>{const target=step+dir;if(target<0||target>=routes[routeIndex].steps.length){halt();return}go(target);schedule()},1250/speed)}
-function play(){if(playing){halt();return}overview=false;routeHighlighted=false;const end=routes[routeIndex].steps.length-1;if(step===(dir===1?end:0))go(dir===1?0:end);
+function play(){if(playing){halt();return}hidePathIndex();sharedNode=null;overview=false;routeHighlighted=false;const end=routes[routeIndex].steps.length-1;if(step===(dir===1?end:0))go(dir===1?0:end);
  playing=true;$("play").textContent="Ⅱ";$("play").setAttribute("aria-label","Pause path");refresh();schedule()}
 $("pathsTab").onclick=()=>{tab="paths";renderRail()};$("stepsTab").onclick=()=>{tab="steps";renderRail()};
 $("play").onclick=play;$("prev").onclick=()=>{halt();go(step-1)};$("next").onclick=()=>{halt();go(step+1)};
@@ -1208,24 +1328,49 @@ for(const button of $("panArrows").querySelectorAll("[data-pan]")){
  const [x,y]=button.dataset.pan.split(",").map(Number);
  button.onclick=()=>panViewport(x,y);
 }
-cv.oncontextmenu=e=>e.preventDefault();
+function cancelLongPress(){clearTimeout(pressTimer);pressTimer=0}
+function hit(e){
+ const b=cv.getBoundingClientRect();
+ return nearest(e.clientX-b.left,e.clientY-b.top);
+}
+cv.oncontextmenu=e=>{
+ e.preventDefault();cancelLongPress();
+ const id=hit(e);
+ if(id&&!moved){held=true;lastNodeClick=null;mouseDoubleNode=null;showPathChooser(id,e.clientX,e.clientY)}
+};
 cv.onwheel=e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoom(Math.exp(-Math.sign(e.deltaY)*.11),e.clientX-b.left,e.clientY-b.top)};
 function fingers(){const [a,b]=[...ptr.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}}
-cv.onpointerdown=e=>{if(!ptr.size){moved=false;pressed={x:e.clientX,y:e.clientY}}ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.setPointerCapture(e.pointerId);if(ptr.size===2){moved=true;gesture=fingers()}cv.style.cursor="grabbing";clearTip()};
+cv.onpointerdown=e=>{
+ if(!ptr.size){
+   moved=false;held=false;pressed={x:e.clientX,y:e.clientY};
+   const id=hit(e);
+   if(e.pointerType!=="mouse"&&id){
+     pressTimer=setTimeout(()=>{
+       if(moved||ptr.size!==1)return;
+       held=true;lastNodeClick=null;mouseDoubleNode=null;
+       showPathChooser(id,e.clientX,e.clientY);
+     },520);
+   }
+ }
+ ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.setPointerCapture(e.pointerId);
+ if(ptr.size===2){cancelLongPress();moved=true;gesture=fingers()}
+ cv.style.cursor="grabbing";clearTip();
+};
 cv.onpointermove=e=>{if(!ptr.has(e.pointerId)){tip(e);return}const old=ptr.get(e.pointerId),dx=e.clientX-old.x,dy=e.clientY-old.y;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(pressed&&Math.hypot(e.clientX-pressed.x,e.clientY-pressed.y)>3)moved=true;
+ if(pressed&&Math.hypot(e.clientX-pressed.x,e.clientY-pressed.y)>3){moved=true;cancelLongPress()}
+ if(held)return;
  if(ptr.size===2&&gesture){const g=fingers();panX+=g.x-gesture.x;panY+=g.y-gesture.y;const b=cv.getBoundingClientRect();zoom(g.d/Math.max(1,gesture.d),g.x-b.left,g.y-b.top);gesture=g;return}
  if(!moved)return;if(mode==="pan"||e.shiftKey||(e.buttons&6)){panViewport(dx,dy);return}yaw+=dx*.008;pitch+=dy*.008;draw()};
 cv.onpointerup=e=>{
- const b=cv.getBoundingClientRect();
+ cancelLongPress();
  ptr.delete(e.pointerId);gesture=null;
- const click=!moved&&pressed&&e.button===0;
+ const click=!held&&!moved&&pressed&&e.button===0;
  const inPath=!overview;
- const id=click?nearest(e.clientX-b.left,e.clientY-b.top):null;
  const previous=lastNodeClick, now=performance.now();
  const sameType=previous?.type===e.pointerType;
+ const nearby=click&&sameType&&now-previous.time<=450&&Math.hypot(e.clientX-previous.x,e.clientY-previous.y)<=16;
+ const id=click?(nearby&&pathsAt(previous.id).length>1?previous.id:hit(e)):null;
  const sameNode=id&&sameType&&previous.id===id;
- const nearby=click&&sameType&&Math.hypot(e.clientX-previous.x,e.clientY-previous.y)<=16;
  // Selecting on the first click can move the label before the second click.
  const pathNode=inPath&&nearby&&previous.inPath?previous.id||id:id;
  mouseDoubleNode=e.pointerType==="mouse"?(inPath?pathNode:sameNode?id:null):null;
@@ -1242,11 +1387,17 @@ cv.ondblclick=e=>{
  if(e.button===0&&!moved&&(!overview||id))toggleNodePath(id);
 };
 cv.onpointercancel=e=>{
- ptr.delete(e.pointerId);gesture=null;moved=true;pressed=null;lastNodeClick=null;mouseDoubleNode=null;
+ cancelLongPress();ptr.delete(e.pointerId);gesture=null;moved=true;pressed=null;lastNodeClick=null;mouseDoubleNode=null;
  cv.style.cursor="grab";
 };
 cv.onpointerleave=()=>{clearTip();draw()};
-cv.onkeydown=e=>{const key=e.key;if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","+","=","-","Home"," "].includes(key))return;e.preventDefault();if(key===" ")play();else if(key==="Home")resetCamera();else if(key==="+"||key==="=")zoom(1.2);else if(key==="-")zoom(1/1.2);else{const dx=key==="ArrowLeft"?-1:key==="ArrowRight"?1:0,dy=key==="ArrowUp"?-1:key==="ArrowDown"?1:0;if(e.shiftKey||mode==="pan"){panViewport(dx*18,dy*18);return}yaw+=dx*.12;pitch+=dy*.12;draw()}};
+cv.onkeydown=e=>{
+ const id=sharedNode||routes[routeIndex].steps[step];
+ if(e.key==="Enter"&&pathsAt(id).length>1){e.preventDefault();toggleNodePath(id);return}
+ if(e.key==="ContextMenu"||(e.shiftKey&&e.key==="F10")){
+   e.preventDefault();const b=cv.getBoundingClientRect();showPathChooser(id,b.left+16,b.top+16);return;
+ }
+ const key=e.key;if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","+","=","-","Home"," "].includes(key))return;e.preventDefault();if(key===" ")play();else if(key==="Home")resetCamera();else if(key==="+"||key==="=")zoom(1.2);else if(key==="-")zoom(1/1.2);else{const dx=key==="ArrowLeft"?-1:key==="ArrowRight"?1:0,dy=key==="ArrowUp"?-1:key==="ArrowDown"?1:0;if(e.shiftKey||mode==="pan"){panViewport(dx*18,dy*18);return}yaw+=dx*.12;pitch+=dy*.12;draw()}};
 $("source").textContent="ArcadeDB snapshot";$("source").title=G.dbCount+" project-to-project kernel links checked · "+G.utc;
 // Named entry points work on GitHub Pages and in a downloaded copy.
 const entries={
@@ -1403,6 +1554,12 @@ const entries={
   clusters:["Farey cluster estimate","anchorGap"]
 };
 function openEntry(){
+  if(chooser.open)chooser.close();
+  if(location.hash.startsWith("#paths-through?")){
+    const id=new URLSearchParams(location.hash.slice("#paths-through?".length)).get("node");
+    if(pathsAt(id).length>1){openPathIndex(id);return}
+  }
+  hidePathIndex();sharedNode=null;
   if(location.hash==="#est-library"){
     // Old test bookmarks now open a theorem directly in the existing inspector.
     history.replaceState(null,"","#est?node=piff");
@@ -1460,7 +1617,7 @@ for(const a of document.querySelectorAll("#birdView a[href^='#']")){
 }
 window.addEventListener("hashchange",openEntry);
 function showOverview(selection){
- halt();clearTip();overview=true;routeHighlighted=false;towerMode=false;surface=null;tab="paths";
+ hidePathIndex();sharedNode=null;halt();clearTip();overview=true;routeHighlighted=false;towerMode=false;surface=null;tab="paths";
  const i=selection?routes.findIndex(r=>r.title===selection.walk&&r.steps.includes(selection.node)):-1;
  if(i>=0){
   routeIndex=i;step=routes[i].steps.indexOf(selection.node);routeHighlighted=true;allLayerNodes=true;
