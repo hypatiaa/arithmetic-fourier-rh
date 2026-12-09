@@ -1346,7 +1346,7 @@ $("pathsTab").onclick=()=>{tab="paths";renderRail()};$("stepsTab").onclick=()=>{
 $("play").onclick=play;$("prev").onclick=()=>{halt();go(step-1)};$("next").onclick=()=>{halt();go(step+1)};
 $("scrub").oninput=e=>{halt();go(+e.target.value)};$("speed").onchange=e=>{speed=+e.target.value;if(playing)schedule()};
 $("reverse").onclick=()=>{dir=-dir;$("reverse").setAttribute("aria-pressed",dir<0);if(playing)schedule()};
-function zoom(f,x=W/2,y=H/2){const z=Math.min(8,Math.max(.28,scale*f));const ratio=z/scale;panX=(panX+frameCenterX-x)*ratio+x-frameCenterX;panY=(panY+frameCenterY-y)*ratio+y-frameCenterY;scale=z;clearTip();draw()}
+function zoom(f,x=W/2,y=H/2){const z=Math.min(64,Math.max(.28,scale*f));const ratio=z/scale;panX=(panX+frameCenterX-x)*ratio+x-frameCenterX;panY=(panY+frameCenterY-y)*ratio+y-frameCenterY;scale=z;clearTip();draw()}
 for(const layout of ["layered","spatial"]){
  $(layout+"Layout").onclick=()=>{layoutMode=layout;clearTip();resetCamera();refresh()};
 }

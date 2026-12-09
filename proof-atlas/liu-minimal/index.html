@@ -1446,7 +1446,7 @@ $("fullScope").onclick = () => {
 };
 
 function zoom(f, x = W / 2, y = H / 2) {
-  const z = Math.min(8, Math.max(0.28, scale * f));
+  const z = Math.min(64, Math.max(0.28, scale * f));
   const ratio = z / scale;
   panX = (panX + frameCenterX - x) * ratio + x - frameCenterX;
   panY = (panY + frameCenterY - y) * ratio + y - frameCenterY;
