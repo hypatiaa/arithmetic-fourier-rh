@@ -220,6 +220,7 @@ header .source{margin-left:0}
 </section>
 <div class="stage" id="stage"><canvas id="map" tabindex="0" aria-label="Interactive dependency map. In a path, click a node to select it and double-click to return to All paths. In All paths, click a node to highlight its paths and double-click to open a path or shared node index. Right-click or long press to choose a path. Enter opens the selected shared node’s index. Arrow keys rotate, plus and minus zoom."></canvas><div class="maptitle"><span class="eyebrow">3D dependency map</span><h2 id="mapTitle">All paths</h2><div id="mapStats"></div><div id="layoutHint"></div><nav id="walkProofStops" class="walkProofStops" aria-label="Checked proof steps" hidden></nav></div><div id="tip" role="tooltip" hidden></div><div class="guides"><span class="axes">XYZ</span> <span id="pathGestureHint">Click a node to highlight · Double-click to open</span> <em>·</em> Pan mode or Shift-drag to pan <em>·</em> Scroll to zoom</div></div>
 <div class="mapControls">
+  <a href="#alpoge-erh">ERH over ℚ</a>
   <a id="nodePathIndexLink" hidden></a>
   <div id="layoutModes" class="layoutModes" role="group" aria-label="Graph layout">
     <button id="layeredLayout" type="button" aria-pressed="true">Layered</button>
@@ -975,7 +976,7 @@ function draw(){
  if(!showNodeNames)return;
  const blocks=[];
  const highlightLabels=["riemannHypothesis","Deduction.ch_core","gap","qRatio","fourOpen","rosOpen","anchorGap","axGrh"];
- const labels=overview?[...(routeHighlighted?[cur]:[]),hover,"gap","oracleWilsonBand",...(routeHighlighted?active.steps:[]),
+ const labels=overview?[...(routeHighlighted?[cur]:[]),hover,"joinGarciaRational","gap","oracleWilsonBand",...(routeHighlighted?active.steps:[]),
    ...(map&&!allLayerNodes?highlightLabels:anchors),...(scale>=2?visible:[])]:
    [cur,hover,...active.steps.filter(n=>checkedWalkSteps.has(n)||clipScopeLabels.has(n)),...trail.slice(0,1),active.steps[step+1],active.steps[0],active.steps.at(-1),
      ...active.steps.filter(n=>active.steps.length<=7||anchors.has(n))];
@@ -1318,6 +1319,11 @@ function toggleNodePath(id){
   showOverview(selection);
   return;
  }
+ const [erhPath,erhNode]=entries["alpoge-erh"];
+ if(id===erhNode){
+   navigatePerspective("path",erhPath,erhNode);
+   return;
+ }
  if(pathsAt(id).length>1){
    openSharedPathIndex(id);
    return;
@@ -1433,6 +1439,7 @@ cv.onkeydown=e=>{
 $("source").textContent="ArcadeDB snapshot";$("source").title=G.dbCount+" project-to-project kernel links checked · "+G.utc;
 // Named entry points work on GitHub Pages and in a downloaded copy.
 const entries={
+  "alpoge-erh":["Principal window → García band and rational ERH","joinGarciaRational"],
   "hook-rh":["Hook-RH · Fock, Gram, and covolume","hook-rh-fischer"],
   "hook-rh-mellin":["Hook-RH · Fock, Gram, and covolume","hook-rh-staircase-mellin"],
   "hook-rh-mellin-reduction":["Hook-RH · Fock, Gram, and covolume","hook-rh-weighted-gamma"],
