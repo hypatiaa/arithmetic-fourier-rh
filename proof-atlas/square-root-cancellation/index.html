@@ -41,6 +41,7 @@ footer{margin-top:1.8rem;padding-block:1rem;border-top:1px solid var(--line)}
 <li><a href="#policy3-hall-sweep">Reverse rank-10 exchange</a></li>
 <li><a href="#mobius-interval-union">Möbius interval-union recurrence</a></li>
 <li><a href="#joint-hall-collars">Joint Hall charge</a></li>
+<li><a href="#overlapping-hall-cuts">One shared Hall neighbor</a></li>
 <li><a href="#five-switch">Prime switches and quotient walks</a></li>
 <li><a href="#quotient-walk">Signed quotient walk</a></li>
 <li><a href="#shell-correlations">Signed shell</a></li>
@@ -91,6 +92,11 @@ The uniform joint Hall estimate remains open. No RH or GRH assumptions enter.</p
 <h2>Joint Hall charge at the collars</h2>
 <p><span class="proved mark">Lean and finite evidence.</span> Lean proves the exact prefix test for nested collar neighborhoods, including after reserving shared negatives. The exclusive supply bound controls the loss from that reservation. No RH or GRH assumptions enter. The eight finite Scout cuts include the 30-shell charge at 259,573,633 and the 68-shell charge at 500 million. A uniform estimate for the summed charges remains open.</p>
 <div class="sources"><a href="../evidence/mobius-interval-union/index.html#joint-hall-collars">Finite Scout evidence</a><a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/CollarPrefix.lean#L66">Nested prefix theorem</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/ExclusiveSupply.lean#L25">Exclusive supply theorem</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/CollarPrefix.lean#L77">Joined bound</a> · <a href="https://github.com/hypatiaa/FVLT/blob/32ad25bb309c66f4d9c4dc39e88531b93d138489/Lean/projects/square-root-cancellation/hall-collars/SCOUT_COLLAR_LEAN.log">Scout kernel replay</a></div>
+</section>
+<section id="overlapping-hall-cuts">
+<h2>One shared Hall neighbor</h2>
+<p><span class="proved mark">Lean checked.</span> At X = 3,000, two cores share just one rank-2 negative shell. Lean rebuilds their neighborhoods and checks that the joint deficit is −1 while the separate deficits sum to −2. The uniform bound on the combined cluster charges and outside deficit remains open.</p>
+<div class="sources"><a href="../evidence/mobius-interval-union/index.html#overlapping-hall-cuts">Finite witness and proof scope</a> · <a href="https://github.com/hypatiaa/FVLT/blob/925325f1597f22b12867b26ed28808fb1c4ca6e8/Lean/projects/square-root-cancellation/hall-overlap/HallOverlapExample.lean#L113">Lean cut identity</a> · <a href="https://github.com/hypatiaa/FVLT/blob/925325f1597f22b12867b26ed28808fb1c4ca6e8/Lean/projects/square-root-cancellation/hall-overlap/OverlappingHallCuts.lean#L77">General cluster bound</a></div>
 </section>
 <section id="five-switch" aria-labelledby="five-switch-title">
 <h2 id="five-switch-title">Prime switches, endpoint packing, and the common interior</h2>
