@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From the lower edge to the full phase average · Proof Atlas</title>
+<style>
+:root{color-scheme:dark}body{background:#0e1511;color:#e0e9e3;font:17px/1.58 system-ui,sans-serif;max-width:49rem;margin:auto;padding:1.3rem clamp(1rem,4vw,3rem) 5rem;overflow-wrap:anywhere}a{color:#c9e89d;text-underline-offset:.2em}h1,h2{line-height:1.15;letter-spacing:-.03em}h1{font-size:clamp(2rem,5vw,3.1rem)}h2{margin-top:2em}nav,small{font-size:.9rem;color:#acc4b5}code{color:#abcbff}.eq{background:#1a251e;padding:.85em;border-radius:.4rem;font:1.13em/1.7 Georgia,serif}.gap{border-left:.25rem solid #ffad67;padding-left:1em}sup,sub{line-height:0}li{margin:.55rem 0}
+</style>
+</head>
+<body>
+<nav><a href="../../../proof-atlas/index.html#path?walk=From+the+lower+edge+to+the+full+phase+average&amp;node=gap">← Return to the independent cancellation step</a></nav>
+<main>
+<h1>From the lower edge to the full phase average</h1>
+<p>The Möbius band is a single value of a Dirichlet polynomial. The prime-torus energy averages a different function over many phases. The arithmetic link between them runs through the ordinary Mertens sum.</p>
+<p class="gap"><strong>First open step.</strong> Prove the bound for the actual signed coefficients at frequency zero, uniformly over the band endpoint, independently of the principal window. The estimates below show exactly what such a proof would buy. No RH or GRH hypothesis is used.</p>
+<h2 id="polynomial">Which value sees the band?</h2>
+<p>Write χ₀ for the principal character modulo 12. Its value is 1 on residues 1, 5, 7, and 11 and zero elsewhere. Thus χ₀(n) selects exactly the integers coprime to 6. For real N ≥ ½ put v(n) = μ(n)√(n/(2N)) on N &lt; n ≤ 2N and zero elsewhere.</p>
+<div class="eq">P<sub>N</sub>(t) = ∑<sub>N &lt; n ≤ 2N</sub> χ₀(n)v(n) / n<sup>½+it</sup><br>
+= (2N)<sup>−½</sup> ∑<sub>N &lt; n ≤ 2N</sub> χ₀(n)μ(n)e<sup>−it log n</sup>.</div>
+<p>Taking N = x/2 includes odd integer cutoffs x. The half-open interval in <a href="https://github.com/hypatiaa/FVLT/blob/1e6d3a5018b5f58f6ab1cef76c7bdc3e3dd8d3e7/Lean/projects/spaced-tail-huxley/predecessors/Trilinear12.lean#L131-L146">Lean’s poly and HighFrequency definitions</a> uses the same floors.</p>
+<div class="eq">V(x) = √x P<sub>x/2</sub>(0).<br>
+|V(x)| ≤ C<sub>δ</sub> x<sup>½+δ</sup> &nbsp; ⇔ &nbsp; |P<sub>x/2</sub>(0)| ≤ C<sub>δ</sub> x<sup>δ</sup>.</div>
+<p>The required quantifiers are every δ &gt; 0 and every integer x ≥ 1, with one constant for each δ. The <a href="https://github.com/hypatiaa/FVLT/blob/8370e7a4e1fb87caf50404b767b7d9af6c3eec19/Lean/projects/farey-character-bridge/CrystalBridge.lean#L89">band proposition</a> has a <a href="https://github.com/hypatiaa/FVLT/blob/deb26a3905cb970c061850d12080239f3b73f903/Lean/projects/square-root-cancellation/principal-window/PrincipalBand.lean#L10">checked proof through Alpöge’s principal automorphic window</a>. That route supplies the bound externally. The independent derivation remains open.</p>
+<h2 id="modulation">Can we move zero into the frequency window?</h2>
+<p>Use X for the outer trilinear scale, distinct from the band endpoint 2N. At H₁ = X<sup>353/600</sup>, Q = X/H₁ = X<sup>247/600</sup>. <a href="https://arxiv.org/pdf/2204.03754#page=38">Lemma 3.5(i), equation (3.7)</a> takes a high-frequency bound as an input on W ≤ |t| ≤ QW⁴. For W ≥ 1 this excludes zero.</p>
+<p>Multiplying v(n) by n<sup>iW</sup> gives P̃<sub>N</sub>(W) = P<sub>N</sub>(0). This preserves coefficient sizes but changes the coefficients. Applying the lemma would require verifying its hypothesis anew for the modulated sequence across the required characters and frequencies. A bound for unweighted character sums does not supply this.</p>
+<div class="eq">Even granting that input, |V(2N)| ≤ √2 K N W<sup>−1/3</sup>.<br>
+ε = 1/200 &nbsp; ⇒ &nbsp; W ≤ X<sup>ε/200</sup> = X<sup>1/40000</sup>.</div>
+<p>The largest allowed W saves at most a factor X<sup>1/120000</sup> in this estimate. In the balanced case X = N³ the resulting exponent of N is 1 − 1/40000, far above ½. Other restrictions can shrink W further. Separately, the <a href="https://github.com/hypatiaa/FVLT/blob/1e6d3a5018b5f58f6ab1cef76c7bdc3e3dd8d3e7/Lean/projects/spaced-tail-huxley/REPORT.md#what-this-buys-in-the-atlas">lower-edge mixed-moment analysis</a> concerns an integral of three polynomials. Its separate second-moment estimate loses X<sup>47/600</sup> at T = Q. That loss measures the method’s upper bound.</p>
+<h2 id="transfer">How a band estimate controls every shell</h2>
+<p><strong>Written implication with explicit constants.</strong> Fix δ &gt; 0, set a = ½ + δ, and suppose the displayed band estimate has been obtained with constant C. This calculation isolates the required input. Write M₆(x) for the sum of μ(n) over 1 ≤ n ≤ x coprime to 6, and M(x) for the unrestricted sum. Floors are understood, and both sums vanish below 1.</p>
+<ol>
+<li><strong>Sum the dyadic bands.</strong> Since V(x) = M₆(x) − M₆(⌊x/2⌋), the finite sum M₆(x) = ∑<sub>j≥0</sub> V(⌊x/2<sup>j</sup>⌋) telescopes, taking V(0) = 0. Hence |M₆(x)| ≤ D x<sup>a</sup>, where D = C/(1 − 2<sup>−a</sup>).</li>
+<li><strong>Restore 2 and 3.</strong> Each squarefree integer has a unique factor in {1,2,3,6} times a cofactor coprime to 6. Therefore M(x) = M₆(x) − M₆(x/2) − M₆(x/3) + M₆(x/6). Thus |M(x)| ≤ F x<sup>a</sup> with F = D(1 + 2<sup>−a</sup>)(1 + 3<sup>−a</sup>).</li>
+<li><strong>Take the weighted cofactor sum.</strong> For each integer B ≥ 1, Lean’s <a href="https://github.com/hypatiaa/FVLT/blob/8370e7a4e1fb87caf50404b767b7d9af6c3eec19/Lean/projects/energy-joint-433/CoherentEnergyMeasure.lean#L1457">scalarS</a> is S<sub>B</sub>(y) = ∑<sub>k≤y, (k,B)=1</sub> M(⌊y/k⌋)/k over positive k. Consequently |S<sub>B</sub>(y)| ≤ F ζ(1+a)y<sup>a</sup>.</li>
+<li><strong>Average over the prime phases.</strong> The exact <a href="https://github.com/hypatiaa/FVLT/blob/8370e7a4e1fb87caf50404b767b7d9af6c3eec19/Lean/projects/energy-joint-433/CoherentEnergyMeasure.lean#L1614">Lean integral identity</a> uses the product of the prime Poisson measures. Each <a href="https://github.com/hypatiaa/FVLT/blob/8370e7a4e1fb87caf50404b767b7d9af6c3eec19/Lean/projects/energy-joint-433/CoherentEnergyMeasure.lean#L1111">jWeight</a> is j(r) = ∏<sub>p|r</sub>(1 − p<sup>−2</sup>) ≤ 1, with the product over distinct primes.</li>
+</ol>
+<div class="eq">∫ |D<sub>B,x</sub>(ω)|² dν(ω) = ∑<sub>1≤r≤x, (r,B)=1</sub> j(r) S<sub>B</sub>(⌊x/r⌋)²<br>
+≤ F² ζ(1+a)² ζ(2a) x<sup>2a</sup>.</div>
+<p>Both zeta factors are convergent positive series because a &gt; ½. For a desired energy exponent 1 + η choose δ = η/2. The <a href="https://github.com/hypatiaa/FVLT/blob/8370e7a4e1fb87caf50404b767b7d9af6c3eec19/Lean/projects/energy-joint-433/CoherentEnergyRHBridge.lean#L29-L46">checked bridge</a> identifies this energy and states the fixed-shell equivalence. The implication above uses only the forward estimates and the finite identity.</p>
+<h2 id="regression">Exact arithmetic check at x = 35 and B = 6</h2>
+<p>The band retains 19, 23, 25, 29, 31, and 35, with weights −1, −1, 0, −1, −1, and +1. Thus V(35) = −3 and P<sub>17.5</sub>(0) = −3/√35. The prefix values M₆(35), M₆(17), M₆(11), and M₆(5) are −7, −4, −2, and 0, giving M(35) = −1.</p>
+<p>In ascending order r = 1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35, the values of S₆(⌊35/r⌋) are</p>
+<div class="eq">−1168575894/756261275, −58/35, −9/5, −1, 0, 0, 1, 1, 1, 1, 1, 1.</div>
+<p>Squaring and weighting gives the full phase average <strong>11406730956/756261275</strong>. The index 25 contributes 24/25 here even though μ(25) = 0 in the input band. The two sums play different roles.</p>
+<small>This example was computed with rational arithmetic. The polynomial substitution, exponent comparison, and explicit constants are written calculations. The linked Lean sources specify which identities and implications have been formalized.</small>
+</main>
+</body>
+</html>
