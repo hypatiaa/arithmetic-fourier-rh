@@ -138,6 +138,7 @@ header .source{margin-left:0}
 </style>
 <link rel="stylesheet" href="atlas-search.css">
 <link rel="stylesheet" href="est-reader.css">
+<script src="radial.js?v=20261213"></script>
 <script src="est-catalog.js?v=20261213-raw-1"></script>
 <script src="est-reader.js?v=20261208-coverage"></script>
 <style>.est-inline-toggle{margin-inline:.35em;padding:0 .25em;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.18em;font:inherit;cursor:pointer}.est-inline-reading:not([hidden]){display:block;border-inline-start:2px solid currentColor;padding:.55em .75em;margin:.3em 0 .65em;font-family:system-ui,sans-serif;line-height:1.5;overflow-wrap:break-word}</style>
@@ -225,6 +226,7 @@ header .source{margin-left:0}
   <div id="layoutModes" class="layoutModes" role="group" aria-label="Graph layout">
     <button id="layeredLayout" type="button" aria-pressed="true">Layered</button>
     <button id="spatialLayout" type="button" aria-pressed="false">Spatial</button>
+    <button id="radialLayout" type="button" aria-pressed="false" title="Center the selected node and group by graph distance">Radial</button>
     <button id="allGraphNodes" type="button" aria-pressed="true">All nodes</button>
     <button id="nodeNames" type="button" aria-pressed="true">Node names</button>
   </div>
@@ -1035,6 +1037,8 @@ function drawOverviewCredits(visible,headroom,blocks){
  }
  pen.restore();
 }
+let lastCenter=null, radialLabels=[];
+if(new URLSearchParams(location.search).get("layout")==="radial")layoutMode="radial";
 function draw(){
  const box=cv.getBoundingClientRect();W=box.width;H=box.height;
  const dpr=Math.min(devicePixelRatio||1,2);
@@ -1054,13 +1058,29 @@ function draw(){
  const trailEdges=new Set(trail.slice(1).map((id,i)=>[id,trail[i]].sort().join("|")));
  const layered=layeredView(),wide=W>=680,map=layered&&overview?overviewMap():null;
  const visible=overview?(map?Object.keys(map.points):[...nodes.keys()]):[...new Set([...activeIds,...trail])];
- const hint=layered?(wide?"Walk progression runs left to right at Fit":"Walk progression runs top to bottom at Fit"):"";
+ const radial=layoutMode==="radial"&&!towerMode;
+ const hint=radial?"Select a node to center it · Rings count links in either direction":layered?(wide?"Walk progression runs left to right at Fit":"Walk progression runs top to bottom at Fit"):"";
  if($("layoutHint").textContent!==hint)$("layoutHint").textContent=hint;
  const titleHeight=$("mapTitle").parentElement.offsetHeight;
  const headroom=Math.min(H*.4,Math.max(66,titleHeight+22));
  const roomX=W-Math.min(100,W*.2),roomY=Math.max(18,H-headroom-43);
  // Stretch world coordinates before rotating. The Fit proportions therefore
  // remain consistent when the reader orbits the layered map.
+ if(radial){
+   const root=overview&&!routeHighlighted?"gap":cur;
+   if(root!==lastCenter){panX=panY=0;lastCenter=root}
+   const links=[];
+   for(const [key,e] of edges){
+     if(!overview&&!e.rs.includes(active))continue;
+     const open=[e.a,e.b].some(id=>nodes.get(id).kind==="open"),compare=comparisons.has([e.a,e.b].sort().join("|"));
+     const hot=routeEdges.has([e.a,e.b].sort().join("|"));
+     links.push([e.a,e.b,open?colors.open:compare?"#d2b4eb":hot?colors.ours:colors[nodes.get(e.a).kind],open?[5,4]:compare?[2,4]:[],hot]);
+   }
+   const g=paintRadial({pen,ids:visible,links,root,nodes,colors,marker,width:W,height:H,top:headroom,scale,dx:panX,dy:panY,angle:yaw,hover,labels:showNodeNames,focus:overview&&!walks.length?new Set():activeIds});
+   frameCenterX=g.cx;frameCenterY=g.cy;view=g.view;drawn=g.drawn;drawnLabels=g.boxes;
+   $("mapStats").textContent=visible.length+" nodes · "+g.degree+" direct neighbors"+(g.other?" · "+g.other+" unconnected on outer ring":"");
+   return;
+ }
  let stretch=1;
  if(map&&map.span.every(s=>s>0)){
    const [forward,across]=map.span;
@@ -1353,6 +1373,7 @@ function refresh(){
    (shown<nodes.size?"Highlights · "+shown+" of "+nodes.size+" nodes":shown+" nodes  /  "+routes.length+" paths"):
    r.steps.length+" nodes  /  "+(r.steps.length-1)+" connections";
  renderWalkProofStops(r);
+ $("radialLayout").hidden=towerMode;$("radialLayout").setAttribute("aria-pressed",layoutMode==="radial");
  $("layeredLayout").hidden=towerMode;$("spatialLayout").hidden=towerMode;
  $("layeredLayout").setAttribute("aria-pressed",layoutMode==="layered");
  $("spatialLayout").setAttribute("aria-pressed",layoutMode==="spatial");
@@ -1496,7 +1517,7 @@ $("play").onclick=play;$("prev").onclick=()=>{halt();go(step-1)};$("next").oncli
 $("scrub").oninput=e=>{halt();go(+e.target.value)};$("speed").onchange=e=>{speed=+e.target.value;if(playing)schedule()};
 $("reverse").onclick=()=>{dir=-dir;$("reverse").setAttribute("aria-pressed",dir<0);if(playing)schedule()};
 function zoom(f,x=W/2,y=H/2){const z=Math.min(64,Math.max(.28,scale*f));const ratio=z/scale;panX=(panX+frameCenterX-x)*ratio+x-frameCenterX;panY=(panY+frameCenterY-y)*ratio+y-frameCenterY;scale=z;clearTip();draw()}
-for(const layout of ["layered","spatial"]){
+for(const layout of ["layered","spatial","radial"]){
  $(layout+"Layout").onclick=()=>{layoutMode=layout;clearTip();resetCamera();refresh()};
 }
 $("allGraphNodes").onclick=()=>{allLayerNodes=!allLayerNodes;clearTip();resetCamera();refresh()};

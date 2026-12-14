@@ -278,6 +278,7 @@ footer.atlasFoot{
 
 <link rel="stylesheet" href="../atlas-search.css">
 <link rel="stylesheet" href="../est-reader.css">
+<script src="../radial.js?v=20261213"></script>
 <script src="../est-catalog.js?v=20261213-raw-1"></script>
 <script src="../est-reader.js?v=20261208-coverage"></script>
 <style>.est-inline-toggle{margin-inline:.35em;padding:0 .25em;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.18em;font:inherit;cursor:pointer}.est-inline-reading:not([hidden]){display:block;border-inline-start:2px solid currentColor;padding:.55em .75em;margin:.3em 0 .65em;font-family:system-ui,sans-serif;line-height:1.5;overflow-wrap:break-word}</style>
@@ -354,6 +355,7 @@ footer.atlasFoot{
         <div id="layoutModes" class="layoutModes" role="group" aria-label="Canvas projection mode">
           <button id="layeredLayout" type="button" aria-pressed="true">Layered</button>
           <button id="spatialLayout" type="button" aria-pressed="false">Spatial</button>
+    <button id="radialLayout" type="button" aria-pressed="false" title="Center the selected node and group by graph distance">Radial</button>
         </div>
         <div id="scopeModes" class="layoutModes" role="group" aria-label="Graph scope mode">
           <button id="highlightsScope" type="button" aria-pressed="true">Highlights (Minimal)</button>
@@ -853,6 +855,8 @@ function drawArrowHead(ax, ay, bx, by, col, alpha) {
   pen.restore();
 }
 
+let lastCenter=null, radialLabels=[];
+if(new URLSearchParams(location.search).get("layout")==="radial")layoutMode="radial";
 function draw() {
   const box = cv.getBoundingClientRect();
   W = Math.max(1, box.width);
@@ -891,6 +895,16 @@ function draw() {
   const roomX = Math.max(40, W - Math.min(120, W * 0.22));
   const roomY = Math.max(40, H - headroom - 52);
 
+  if(layoutMode==="radial"){
+    if(lastCenter!==cur){panX=panY=targetPanX=targetPanY=0;lastCenter=cur}
+    $("mapEyebrow").textContent="Radial · "+(scopeMode==="full"?"Full theory":"Highlights");
+    $("layoutHint").textContent="Select a node to center it · Rings count links in either direction";
+    const links=G.edges.map(e=>[e.src,e.dst,...(edgeStyles[e.kind]||["#94b5ff",[]]),activeStepPairs.has(e.src+"|"+e.dst)]);
+    const g=paintRadial({pen,ids:[...visSet],links,root:cur,nodes,colors,marker,width:W,height:H,top:headroom,scale,dx:panX,dy:panY,angle:yaw,hover,labels:true,focus:activeIds});
+    frameCenterX=g.cx;frameCenterY=g.cy;view=g.view;drawn=g.drawn;radialLabels=g.boxes;
+    if(g.other)$("mapStats").textContent+=" · "+g.other+" unconnected on outer ring";
+    return;
+  }
   const locations = new Map();
   for (const n of visNodes) locations.set(n.id, nodeCoord(n, wide));
 
@@ -1071,7 +1085,7 @@ function nearest(x, y) {
     const d = Math.hypot(q.x - x, q.y - y);
     if (d <= Math.max(12, q.r + 5) && d <= min) { best = q.id; min = d; }
   }
-  return best;
+  return best || (layoutMode==="radial" && radialLabels.find(({rect:[a,b,w,h]})=>x>=a&&x<=a+w&&y>=b&&y<=b+h)?.id) || null;
 }
 
 function tip(e) {
@@ -1329,6 +1343,7 @@ function updateIASLinks(route) {
 }
 function refresh() {
   const r = routes[routeIndex];
+  $("radialLayout").setAttribute("aria-pressed",String(layoutMode==="radial"));
   $("layeredLayout").setAttribute("aria-pressed", String(layoutMode === "layered"));
   $("spatialLayout").setAttribute("aria-pressed", String(layoutMode === "spatial"));
   $("highlightsScope").setAttribute("aria-pressed", String(scopeMode === "highlights"));
@@ -1348,7 +1363,7 @@ function refresh() {
 function go(i) {
   step = Math.max(0, Math.min(routes[routeIndex].steps.length - 1, i));
   clearTip();
-  if (!layeredView()) {
+  if (layoutMode==="spatial") {
     const id = routes[routeIndex].steps[step];
     const p = nodes.get(id).xyz;
     targetYaw = Math.max(-0.65, Math.min(0.65, -p[0] * 0.14));
@@ -1450,6 +1465,7 @@ $("reverse").onclick = () => {
   if (playing) schedule();
 };
 
+$("radialLayout").onclick=()=>{layoutMode="radial"; clearTip();resetCamera();refresh()};
 $("layeredLayout").onclick = () => {
   layoutMode = "layered";
   clearTip();
