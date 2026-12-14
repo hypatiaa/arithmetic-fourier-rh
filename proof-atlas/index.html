@@ -229,6 +229,7 @@ header .source{margin-left:0}
     <button id="radialLayout" type="button" aria-pressed="false" title="Center the selected node and group by graph distance">Radial</button>
     <button id="allGraphNodes" type="button" aria-pressed="true">All nodes</button>
     <button id="nodeNames" type="button" aria-pressed="true">Node names</button>
+    <button id="graphTooltips" type="button" aria-pressed="true" aria-controls="tip">Tooltips</button>
   </div>
   <div class="camera"><button data-mode="rotate" type="button" title="Drag to rotate the graph" aria-pressed="true">Orbit</button><button data-mode="pan" type="button" title="Drag the graph or use the pan arrows" aria-controls="panArrows" aria-pressed="false">Pan</button><span id="panArrows" class="panArrows" role="group" aria-label="Pan viewport" hidden><button type="button" data-pan="-48,0" aria-label="Pan left">←</button><button type="button" data-pan="0,-48" aria-label="Pan up">↑</button><button type="button" data-pan="0,48" aria-label="Pan down">↓</button><button type="button" data-pan="48,0" aria-label="Pan right">→</button></span><b></b><button id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button id="fit" aria-label="Fit map" title="Fit map">⛶</button></div>
 </div>
@@ -1195,9 +1196,25 @@ function nearest(x,y){
  return best||drawnLabels.find(({rect:[left,top,width,height]})=>
    x>=left&&x<=left+width&&y>=top&&y<=top+height)?.id||null;
 }
+const tooltipButton = $("graphTooltips");
+const tooltipPreference = "proof-atlas.graph-tooltips";
+let showGraphTooltips = true;
+try {
+  showGraphTooltips = localStorage.getItem(tooltipPreference) !== "off";
+} catch { /* Storage may be disabled for local files. */ }
+tooltipButton.setAttribute("aria-pressed", String(showGraphTooltips));
+tooltipButton.onclick = () => {
+  showGraphTooltips = !showGraphTooltips;
+  tooltipButton.setAttribute("aria-pressed", String(showGraphTooltips));
+  $("tip").hidden = true;
+  try {
+    localStorage.setItem(tooltipPreference, showGraphTooltips ? "on" : "off");
+  } catch { /* Keep the current page preference in memory. */ }
+};
 function tip(e){
  const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,id=nearest(x,y);
  if(hover!==id){hover=id;draw()}
+ if (!showGraphTooltips) return;
  const el=$("tip");if(!id){el.hidden=true;return}
  const n=nodes.get(id);el.replaceChildren();
  if(pathsAt(id).length>1){const count=makeEl("small",pathsAt(id).length+" paths through this node");el.append(count)}

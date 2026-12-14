@@ -356,6 +356,7 @@ footer.atlasFoot{
           <button id="layeredLayout" type="button" aria-pressed="true">Layered</button>
           <button id="spatialLayout" type="button" aria-pressed="false">Spatial</button>
     <button id="radialLayout" type="button" aria-pressed="false" title="Center the selected node and group by graph distance">Radial</button>
+          <button id="graphTooltips" type="button" aria-pressed="true" aria-controls="tip">Tooltips</button>
         </div>
         <div id="scopeModes" class="layoutModes" role="group" aria-label="Graph scope mode">
           <button id="highlightsScope" type="button" aria-pressed="true">Highlights (Minimal)</button>
@@ -1088,10 +1089,26 @@ function nearest(x, y) {
   return best || (layoutMode==="radial" && radialLabels.find(({rect:[a,b,w,h]})=>x>=a&&x<=a+w&&y>=b&&y<=b+h)?.id) || null;
 }
 
+const tooltipButton = $("graphTooltips");
+const tooltipPreference = "proof-atlas.graph-tooltips";
+let showGraphTooltips = true;
+try {
+  showGraphTooltips = localStorage.getItem(tooltipPreference) !== "off";
+} catch { /* Storage may be disabled for local files. */ }
+tooltipButton.setAttribute("aria-pressed", String(showGraphTooltips));
+tooltipButton.onclick = () => {
+  showGraphTooltips = !showGraphTooltips;
+  tooltipButton.setAttribute("aria-pressed", String(showGraphTooltips));
+  $("tip").hidden = true;
+  try {
+    localStorage.setItem(tooltipPreference, showGraphTooltips ? "on" : "off");
+  } catch { /* Keep the current page preference in memory. */ }
+};
 function tip(e) {
   const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
   const id = nearest(x, y);
   if (hover !== id) { hover = id; draw(); }
+  if (!showGraphTooltips) return;
   const el = $("tip");
   if (!id) { el.hidden = true; return; }
   const n = nodes.get(id);
