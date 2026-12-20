@@ -1,0 +1,4 @@
+'FVLT.Curve37.kummerCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Kummer37
+REPLAY_PASS

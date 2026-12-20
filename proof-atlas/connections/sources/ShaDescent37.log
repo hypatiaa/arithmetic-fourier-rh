@@ -1,0 +1,8 @@
+'FVLT.Curve37.shaPrimeDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.excludePrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.finiteDescentTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.allDescentTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+FVLT.Curve37.allDescentTest (cert : ∀ (p : ℕ), Nat.Prime p → Nonempty (SmallDescent p)) : shaOrder = 1
+COMPILED
+replaying ShaDescent37
+REPLAY_PASS

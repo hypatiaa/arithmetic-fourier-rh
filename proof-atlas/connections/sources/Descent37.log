@@ -1,0 +1,4 @@
+'FVLT.Curve37.noSmallDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Descent37
+REPLAY_PASS

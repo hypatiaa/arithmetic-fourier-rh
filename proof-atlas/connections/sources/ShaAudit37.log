@@ -1,0 +1,32 @@
+'WeierstrassCurve.Affine.Rat.finite_tateShafarevich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.smallMultiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.kummerCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.descentCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.squareDivides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.noSmallDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.shaFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.shaPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.shaOneIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.shaLocalGlobal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.primeWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.shaPrimeTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.oneFromUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.shaLeading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.shaPrimeDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.excludePrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.finiteDescentTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.allDescentTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+FVLT.Curve37.shaFinite : Finite FVLT.Curve37.Sha
+FVLT.Curve37.shaPrimeDivisor {p : ℕ} (hp : Nat.Prime p) : p ∣ FVLT.Curve37.shaOrder ↔ ∃ x, x ≠ 0 ∧ p • x = 0
+FVLT.Curve37.finiteDescentTest {B : ℕ} (hb : FVLT.Curve37.shaOrder ≤ B)
+  (cert : ∀ (p : ℕ), Nat.Prime p → p ≤ B → Nonempty (FVLT.Curve37.SmallDescent p)) : FVLT.Curve37.shaOrder = 1
+FVLT.Curve37.oneFromUpper {L : ℂ → ℂ} (hc : HasseWeil.HasMeromorphicContinuation FVLT.Curve37.E L)
+  (hd : Differentiable ℂ L) (bound : ↑FVLT.Curve37.shaOrder ≤ FVLT.Curve37.normalized L) : FVLT.Curve37.shaOrder = 1
+FVLT.Curve37.shaLeading {L : ℂ → ℂ} (hc : HasseWeil.HasMeromorphicContinuation FVLT.Curve37.E L)
+  (hd : Differentiable ℂ L) (hdiv : ∃ k, FVLT.Curve37.normalized L = ↑(FVLT.Curve37.shaOrder * k)) :
+  FVLT.Curve37.shaOrder = 1 ∧
+    FVLT.BSD.lead L =
+      ↑(FVLT.Curve37.neronPeriod * FVLT.Curve37.regulator * ↑FVLT.Curve37.shaOrder * ↑FVLT.Curve37.T /
+          ↑FVLT.Curve37.torsionOrder ^ 2)
+AUDIT_COMPILED

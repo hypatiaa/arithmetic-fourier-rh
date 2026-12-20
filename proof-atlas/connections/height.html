@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>37a1 · Simple zero and rank one · FVLT</title><style>body{max-width:740px;margin:6vh auto;padding:4vw;background:#101917;color:#ebf1ec;font:17px/1.6 system-ui}a{color:#c3eb99}h1{font:36px Georgia}code{overflow-wrap:anywhere}</style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>37a1 · Rank one and finite Sha · FVLT</title><style>body{max-width:740px;margin:6vh auto;padding:4vw;background:#101917;color:#ebf1ec;font:17px/1.6 system-ui}a{color:#c3eb99}h1{font:36px Georgia}code{overflow-wrap:anywhere}</style>
 <a href="index.html#s%3AfromOrbit">← Earlier conditional formula</a>
 <h1>BSD · 37a1 has a simple zero and rank one</h1>
 <p>For y² + y = x³ − x, every rational point is an integer multiple of P = (0, 0). The earlier height argument proves P has infinite order. Together these results give E(ℚ) ≅ ℤ.</p>
@@ -6,15 +6,53 @@
 <p><b>L(1) = 0<br>L′(1) = D37<br>1/5 &lt; D37 &lt; 2/5</b></p>
 <p>Lean constructs an entire continuation agreeing with the uncompleted Hasse–Weil series for Re(s) &gt; 3/2. The derivative is positive, so the zero is simple and the leading coefficient is D37. The same value and derivative hold for every entire continuation satisfying that agreement.</p>
 <p>The coefficient match covers every index, including the local recurrence at 37. Folding the Mellin integral at 1 pairs the two halves. Central vanishing and positivity force the negative sign. In the derivative the two logarithmic contributions add, giving the factor of two in D37 = Σ 2a(n) E₁(2πn/√37)/n for n ≥ 1.</p></section>
-<section id="factors"><h2>37a1 · The arithmetic factors</h2>
+<section id="sha"><h2>Sha is finite. Its order is still unknown here.</h2>
+<p>Sha is the subgroup of continuous first Galois cohomology whose classes restrict to zero at every finite and infinite place. Lean now uses this group for 37a1 and sets h = Nat.card Sha. Finiteness gives h &gt; 0. Proving h = 1 would show that the only such class is zero.</p>
+<p><b>Which primes can divide h?</b> A prime p divides h exactly when some nonzero class in Sha is killed by p. Meanwhile the rational points have exactly p classes modulo pE(ℚ), represented by 0, P, …, (p−1)P.</p>
+<h3>What a descent certificate would prove</h3>
+<p>Take a finite group S with maps E(ℚ) → S → Sha. The first kernel must be pE(ℚ), the second kernel must be the first image, and every class killed by p must lift to S. A class of order p would force p² to divide |S|. So |S| &lt; p² excludes p.</p>
+<p>At p = 2 a qualifying group of fewer than four elements would exclude only 2. Triviality requires certificates for all primes, or those through an independently proved upper bound B on h. This package supplies neither a concrete Selmer certificate nor an explicit B.</p>
+<h3>Two conditional comparisons</h3>
+<p>For the normalized quotient Q below, Lean proves 0 &lt; Q &lt; 2. Proving h ≤ Q would force h = 1. Proving Q = h·k for a natural number k would also give the leading coefficient formula. Both comparisons are open. Finiteness alone settles neither.</p>
+<p><a href="#sha-lean">Lean statements</a> · <a href="sources/SHA37.md">Report</a> · <a href="sources/ShaAudit37.log">19-declaration audit</a> · <a href="sources/ShaAudit37.lean">Audit source</a> · <a href="sources/upstream.txt">Build record</a> · <a href="sources/SHA256SUMS-sha37">Checksums</a> · <a href="sources/replay-sha37.sh">Replay script</a></p>
+<p>Nucleus · Lean 4.34.1. The audit covers the <a href="https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Comparator.lean">OpenAI/math finiteness theorem</a> and 18 new results. The kernel checker targeted Comparator and four new modules using previously built dependencies. Lake warned of local changes in ancillary packages. The 4,946-module upstream import closure was not independently replayed in full.</p></section><section id="factors"><h2>37a1 · The arithmetic factors</h2>
 <p><b>0 &lt; Q &lt; 2</b>, where Q is the real leading coefficient times the squared torsion order, divided by the full real period, regulator, and product of Tamagawa indices.</p>
 <p><b>Finite primes.</b> Mathlib’s minimality predicate holds at every prime. The subgroup E₀ of points with nonsingular reduction is the entire local point group. Every index [E(ℚₚ) ∶ E₀(ℚₚ)] is one, including at 37. Their product is one.</p>
 <p><b>Real period.</b> Integrating |dx/(2y+1)| over both real components gives Ω = 2π/AGM(√(r₃−r₁), √(r₃−r₂)) &gt; 4. The rᵢ are the increasing roots of 4x³−4x+1. This is a coordinate integral for this curve. No abstract Néron-model measure comparison is claimed.</p>
 <p><b>Rational points.</b> Each rational point has a unique integer coordinate in P. The torsion order is one, and the rank-one pairing determinant is H(P) in the full x-coordinate height convention. Thus Q = D37/(Ω H(P)).</p>
-<h2>What still needs proof</h2>
-<p><code>finishIfMultiple</code> is conditional. If Q = h·k for a positive integer h and a natural number k, the interval forces h·k = 1 and hence h = 1. To conclude the full arithmetic BSD formula, one still needs to identify h with the order of the actual finite Tate–Shafarevich group and prove this integral-multiple condition. The interval alone gives no value for the order of Sha.</p>
+<p>The earlier <code>finishIfMultiple</code> uses an abstract h. The new <code>shaLeading</code> specializes it to the actual group order and retains the integral-multiple hypothesis.</p>
 <p><a href="#combined">Combined Lean theorem</a> · <a href="sources/FACTORS37.md">Factor report</a> · <a href="sources/FactorAudit37.log">48-theorem audit</a> · <a href="sources/FactorAudit37.lean">Audit source</a> · <a href="sources/replay-factors37.sh">Replay after VerifiedMellin37</a> · <a href="sources/SHA256SUMS-factors37">Checksums</a></p></section>
-<h2>Mellin proof and earlier results</h2><p><a href="#verified">Mellin statements</a> · <a href="#reduction">Earlier reduction</a> · <a href="sources/MELLIN37.md">Report</a> · <a href="sources/MellinAudit37.log">39-theorem audit</a> · <a href="sources/MellinAudit37.lean">Audit source</a></p>
+<h2 id="sha-lean">Sha · Lean statements and hypotheses</h2><h3>Sha37</h3><a href="sources/Sha37.lean">Lean source</a> · <a href="sources/Sha37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem shaFinite : Finite Sha</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem shaPos : 0 &lt; shaOrder</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem shaOneIff : shaOrder = 1 ↔ Subsingleton Sha</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem shaLocalGlobal : shaOrder = 1 ↔ E.tateShafarevich = ⊥</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem primeWitness (h : shaOrder ≠ 1) :
+    ∃ p : ℕ, p.Prime ∧ p ∣ shaOrder ∧ ∃ x : Sha, addOrderOf x = p</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem shaPrimeTest : shaOrder = 1 ↔
+    ∀ p : ℕ, p.Prime → ∀ x : Sha, p • x = 0 → x = 0</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem oneFromUpper {L : ℂ → ℂ}
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hd : Differentiable ℂ L)
+    (bound : (shaOrder : ℝ) ≤ normalized L) : shaOrder = 1</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem shaLeading {L : ℂ → ℂ}
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hd : Differentiable ℂ L)
+    (hdiv : ∃ k : ℕ, normalized L = (↑(shaOrder*k : ℕ):ℝ)) :
+    shaOrder = 1 ∧ lead L =
+      ((neronPeriod * regulator * shaOrder * T / (torsionOrder:ℝ)^2 : ℝ):ℂ)</pre><h3>ShaDescent37</h3><a href="sources/ShaDescent37.lean">Lean source</a> · <a href="sources/ShaDescent37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">structure SmallDescent (p : ℕ) where
+  S : Type
+  [groupS : AddCommGroup S]
+  [finiteS : Finite S]
+  δ : E.Point →+ S
+  π : S →+ Sha
+  kernel : ∀ Q, δ Q = 0 ↔ ∃ R, Q = p • R
+  exactAtS : π.ker = δ.range
+  lifts : ∀ x, p • x = 0 → x ∈ π.range
+  bound : Nat.card S &lt; p^2</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem shaPrimeDivisor {p : ℕ} (hp : p.Prime) :
+    p ∣ shaOrder ↔ ∃ x : Sha, x ≠ 0 ∧ p • x = 0</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem excludePrime {p : ℕ} (hp : p.Prime) (c : SmallDescent p) : ¬ p ∣ shaOrder</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem finiteDescentTest {B : ℕ} (hb : shaOrder ≤ B)
+    (cert : ∀ p : ℕ, p.Prime → p ≤ B → Nonempty (SmallDescent p)) : shaOrder = 1</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem allDescentTest (cert : ∀ p : ℕ, p.Prime → Nonempty (SmallDescent p)) :
+    shaOrder = 1</pre><h3>Kummer37</h3><a href="sources/Kummer37.lean">Lean source</a> · <a href="sources/Kummer37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem smallMultiples {p : ℕ} (i j : Fin p) (Q : E.Point)
+    (h : (i.val : ℤ) • P - (j.val : ℤ) • P = p • Q) : i = j</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem representatives {p : ℕ} (hp : 0 &lt; p) (Q : E.Point) :
+    ∃ i : Fin p, ∃ R : E.Point, Q = (i.val : ℤ) • P + p • R</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem kummerCount {p : ℕ} (hp : 0 &lt; p) (δ : E.Point →+ S)
+    (hk : ∀ Q, δ Q = 0 ↔ ∃ R, Q = p • R) : Nat.card (δ.range) = p</pre><h3>Descent37</h3><a href="sources/Descent37.lean">Lean source</a> · <a href="sources/Descent37.log">Replay log</a><p>S and A are additive commutative groups. The finite case is explicit in noSmallDescent.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem descentCount {p : ℕ} (hp : 0 &lt; p) (δ : E.Point →+ S) (π : S →+ A)
+    (hk : ∀ Q, δ Q = 0 ↔ ∃ R, Q = p • R) (he : π.ker = δ.range) :
+    Nat.card S = Nat.card π.range * p</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem squareDivides {p : ℕ} (hp : 0 &lt; p) (δ : E.Point →+ S) (π : S →+ A)
+    (hk : ∀ Q, δ Q = 0 ↔ ∃ R, Q = p • R) (he : π.ker = δ.range)
+    {x : A} (hx : x ∈ π.range) (ho : addOrderOf x = p) : p^2 ∣ Nat.card S</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem noSmallDescent [Finite S] {p : ℕ} (hp : 0 &lt; p) (δ : E.Point →+ S) (π : S →+ A)
+    (hk : ∀ Q, δ Q = 0 ↔ ∃ R, Q = p • R) (he : π.ker = δ.range)
+    (hs : ∀ x, p • x = 0 → x ∈ π.range) (bound : Nat.card S &lt; p^2)
+    (x : A) (ho : addOrderOf x = p) : False</pre><h2>Mellin proof and earlier results</h2><p><a href="#verified">Mellin statements</a> · <a href="#reduction">Earlier reduction</a> · <a href="sources/MELLIN37.md">Report</a> · <a href="sources/MellinAudit37.log">39-theorem audit</a> · <a href="sources/MellinAudit37.lean">Audit source</a></p>
 <p>Nucleus · Lean 4.34.1 · 13 replayed modules including Central37. <a href="sources/replay-mellin37.sh">Replay after Reduction37</a> · <a href="sources/SHA256SUMS-mellin37">Checksums</a></p>
 <details open><summary>Attribution and upstream dependency</summary><p>Uses <a href="https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean">OpenAI/math at 25d68c07</a>. Level37 adapts atlas_coeff from WeakBSD.lean, Cusp37 adapts Classic/Cadence.lean, and Identification37 adapts Classic/Completion.lean for this curve. WeakBSD.lean © 2026 The Formal Conjectures Authors. <a href="sources/LICENSE.upstream">Apache License 2.0</a>.</p></details><h2 id="combined">Arithmetic factors · 10 replayed modules</h2><h3>ArithmeticFactors37</h3><a href="sources/ArithmeticFactors37.lean">Lean source</a> · <a href="sources/ArithmeticFactors37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem torsionOne : torsionOrder = 1</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem uniqueGeneratorCoordinate (Q : E.Point) : ∃! n : ℤ, n • P = Q</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem regulatorEq : regulator = H P</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem normalize {L : ℂ → ℂ}
     (hc : HasseWeil.HasMeromorphicContinuation E L) (hd : Differentiable ℂ L) :

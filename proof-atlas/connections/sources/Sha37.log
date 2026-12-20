@@ -1,0 +1,11 @@
+'WeierstrassCurve.Affine.Rat.finite_tateShafarevich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.shaFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.shaPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.shaPrimeTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.shaLeading' depends on axioms: [propext, Classical.choice, Quot.sound]
+FVLT.Curve37.shaLeading {L : ℂ → ℂ} (hc : HasseWeil.HasMeromorphicContinuation E L) (hd : Differentiable ℂ L)
+  (hdiv : ∃ k, normalized L = ↑(shaOrder * k)) :
+  shaOrder = 1 ∧ lead L = ↑(neronPeriod * regulator * ↑shaOrder * ↑T / ↑torsionOrder ^ 2)
+COMPILED
+replaying Sha37
+REPLAY_PASS

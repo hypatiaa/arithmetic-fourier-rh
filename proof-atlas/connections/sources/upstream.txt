@@ -1,0 +1,38 @@
+nucleus
+2026-12-20T06:51:09-05:00
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+235179 OAI modules
+500 38
+1000 42
+1500 32
+2000 32
+2500 42
+3000 41
+3500 44
+4000 36
+4500 21
+4946 23852240 495 []
+BUILD_PASS
+2026-12-20T06:57:59-05:00
+KERNEL_PASS
+2026-12-20T06:58:53-05:00
+25d68c071b4859f800ddbe07a3d51f37830104d2
+d13f23b723b8a846827a245b89c10fc7d3f11612
+✔ [9368/9368] Built OAI.NumberTheory.ShaFiniteness.Comparator (2.2s)
+Build completed successfully (9368 jobs).
+replaying OAI.NumberTheory.ShaFiniteness.Comparator
+warning: belyi
+warning: formal-schemes
+warning: elliptic-curves
+warning: tempered-fundamental-groups
+warning: oka
+warning: orbicurve-cores
+warning: pi1
+warning: heights
+warning: genl
+warning: tate-curves-theta
+warning: iut
+6441ca1f7b994d7985a87d4b8f574123837e08bc0a39d06e4674e30139d633fb  ../sha37-closure.json
+06e4fe6a8bb205e3de5bd58e203ad6372e499ea64992c2e7c56ef4214e494027  ../sha37-build.log
+a7f79eb5080f21acb57b81a748cc48891b87fc2119123001a4317758a64ff8a5  ../sha37-replay.log
+757cd488b9173bf20540a82eabd3fbdb2df02efe67832bf623d7cf1ff34e712f  ArithmeticFactors37.lean

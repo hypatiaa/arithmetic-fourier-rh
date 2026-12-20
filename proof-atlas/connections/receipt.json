@@ -66,6 +66,8 @@
     "Curve37.lean": "d063a8adf1063155cdee6010c85261738bac69c1746db9f81c270cdc785a4ec1",
     "Cusp37.lean": "667e2ee8f82f31ca1a4b487433ef97c1a925d3b87e0d7df5f4d9cb360760e308",
     "Cusp37.log": "b84d26c64614c59d1973b1640edd0d9500694584c05d52684cdf769fa10d2d36",
+    "Descent37.lean": "15ce9e8eb7a44a35a35b0e680166c74f98adfe6c1280fb166a98ad0e252867dc",
+    "Descent37.log": "cfe2804a5d72cd469d43cd8c944dc0e5b071bc258ee3a9beb00267776d801c30",
     "Differential37.lean": "a0115a6c0ef9c6dd2e30cd8f7aacd32c8328dd0c47d222f22acda79a9627ec15",
     "Differential37.log": "5ebc6a8b5fe9823c3a65862d590ec1a52ecfa2d980f2d96036312c93a7adc8ff",
     "DISCHARGE37.md": "aae1b10244ec9f5aa0f93647f723767ee89358cdd0e6573ebbe653d9208bffbe",
@@ -92,6 +94,8 @@
     "Index37.log": "f7d7277ffbdc8d1e6cf7da4ff4f7ae2554ae64267575f012649bfd7f05041ac7",
     "Integral37.lean": "55a3c8c413bff4d7052e8e583351c38f9f76d3f7c75b00f1d408658898ae9afd",
     "Integral37.log": "69981eb12c1e3fa373f056a88c8407506afa5b1463fedd60a119e73ec3168e1f",
+    "Kummer37.lean": "7e1312fec5198730bc886c1aa97adb78d70dbcd401316b9545430972b8fb7990",
+    "Kummer37.log": "b6e4e7c0b758c36db12edafb63c273a79e786737205d3338d2e397b6ae49af26",
     "Landen37.lean": "a3379daaa7ebfdcacb8b296ab5a193f738b065bf3d276dcc8fe1f8a3d5bad295",
     "Landen37.log": "4d6bc1691faff8c3329093001da8682bc8518526586bb3566b184a37844135c5",
     "Leading.lean": "e3e851da7d0fb1a32b31fc26686e4eccf52878ef8b545eff940b690996dc3438",
@@ -131,6 +135,7 @@
     "replay-discharge37.sh": "18160ec86360fb180c575d04ca8981e155fae1e1739fe84136c952a5d86f75ea",
     "replay-factors37.sh": "0185ee8d20605c293eb2ac3cde1ff2758f6d4df7651aef53265060d28c002772",
     "replay-mellin37.sh": "3fa7044c38f70aeccdc8a935d11b6083d2180374515cc8e2327d5d3432128b70",
+    "replay-sha37.sh": "27f1e1b339b58b31a696d721120908eed58b056b1302e65ed96f48c6cc520ede",
     "replay.txt": "2fdff9e8fb19d174c210c6a3336ee61500ccb6f59a3dbe45c2417271131ab700",
     "results.json": "13be5508d53a1ead2b74b9a2521c02332c02981602a3470f33b0c0673a7edb3f",
     "Selector.lean": "b11ef4b1177376abd00e5ea9ac5d30d4782d857b82ff38a25f855e4e36a9e826",
@@ -138,6 +143,14 @@
     "SHA256SUMS": "e6392e7ed4f9302c23133c73ce2ba76f5a2214d931be5865b2620d7da9071877",
     "SHA256SUMS-factors37": "644c2abd7382d5a4fe82404a270464ebe44c8f5efea63c3af88aafbdd07f2e95",
     "SHA256SUMS-mellin37": "ef85cbddf6c56edea003816522dbe43e650b6c2b343c9a053a328544b80847d0",
+    "SHA256SUMS-sha37": "5c1f290f8593ef5473211b3a970e37e0e8890b8ba35b0927bac033b26f3dae6d",
+    "Sha37.lean": "d9823d3db1619e008db184bc5d523bd56aa6eefb6a4b6fd70aa7b1826958f571",
+    "Sha37.log": "f0910f93b18a59172675609c4e4ea1c6e0152eaef028200361de20fc85684175",
+    "SHA37.md": "cc23810dd35afaf2bf3fbd7873c370307e5504f903c457a575486d62a5e3b306",
+    "ShaAudit37.lean": "c735017fa5bf4353d5e063a1403f6482a8b28cd6e0575f27f976fc9cdc7bcc09",
+    "ShaAudit37.log": "9313c927f1c71e579e15f7a7ed67377536c2ab3b6ab79cbccb5796b999ddeacb",
+    "ShaDescent37.lean": "7569117209a0da4c73d5a9a241b74c2647ebfd180b8d6627cc6572dc5eb6b3d2",
+    "ShaDescent37.log": "e59a306cf5e0cd339b59dc1b945f17ad8b95bcd19b906b38b6486915bed6ba45",
     "Sign37.lean": "becca137d2720523009b0fba7856329e8b9b27256666599d51b305f2de267fa5",
     "Sign37.log": "157d7b28566dd2749544c318d8366407671e9dffbacdcaa5402e66e70084e2ea",
     "SmallQuotient.lean": "34426e8b0933ec55c0aae8717634e43c4d11dfc489434c47ef66a676e6314e4e",
@@ -148,6 +161,7 @@
     "Taylor.lean": "ca44e9cd080a2da3bb2649c40088df8d3b1a671969b26e6365436bdc263850e6",
     "Torus.lean": "1eceb099860b45abb605a5a5dcb827fd016e3bbd9b763928b5756dc09229d79b",
     "Triad.lean": "8e17813bad401afe31baf7ea1ecc61ba40c7e3d9dc516c3fce0f23b547fb5c55",
+    "upstream.txt": "04df3ec64ff91738942946f8108fcbe18b03b264feea156fdb0ce3c465c478e5",
     "VerifiedMellin37.lean": "ea60f7741cfd99a987226244d7fc70448ac2cc1fd907cf996701a62b663a6614",
     "VerifiedMellin37.log": "b94d6c027631a37e9c88c6c4b5ce3e80e4f7fcc4f39b31cf7cc21db7a95566ae",
     "VirasoroPolynomial.lean": "2d8763eddf782dd22437ad296df8bbf1776d3939755fff1c289f8f4705fea99a"
@@ -204,5 +218,22 @@
     "audited": 48,
     "lean": "4.34.1",
     "conditional": "finishIfMultiple"
+  },
+  "sha37": {
+    "package": "7cd768b010b092ca574450c0fb77f89091b354e2689907ed312938da55eb8e41",
+    "modules": [
+      "Kummer37",
+      "Descent37",
+      "Sha37",
+      "ShaDescent37"
+    ],
+    "audited": 19,
+    "new_results": 18,
+    "lean": "4.34.1",
+    "upstream": "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+    "open": [
+      "shaOrder = 1",
+      "arithmetic leading formula"
+    ]
   }
 }
