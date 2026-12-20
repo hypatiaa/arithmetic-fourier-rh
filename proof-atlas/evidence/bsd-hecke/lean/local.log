@@ -1,0 +1,21 @@
+nucleus
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+1e47c8857bbef991a3f9b3e599dab804e3378dc0504747f159644a722145e6e3  LocalReplay.lean
+'Replay.residue_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay.norm_support' depends on axioms: [propext, Quot.sound]
+'Replay.localTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay.squareCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replay.box' depends on axioms: [propext, Quot.sound]
+'Replay.tunnell_counts' does not depend on any axioms
+'Replay.triangle34' does not depend on any axioms
+'Replay.witnesses34' does not depend on any axioms
+'Replay.obstruction' does not depend on any axioms
+c85ea6da17d5c1bdc723d04b649df8bfa5d35393eaf29700d7fa3431bd83b13a  Benchmarks.lean
+'Benchmarks.nonsquare' does not depend on any axioms
+'Benchmarks.base_counts' does not depend on any axioms
+'Benchmarks.ext_counts' does not depend on any axioms
+'Benchmarks.readout' does not depend on any axioms
+'Benchmarks.rz1_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Benchmarks.rz1_integer' depends on axioms: [propext, Quot.sound]
+'Benchmarks.curve37_integer' depends on axioms: [propext, Quot.sound]
+LOCAL_LEAN_REPLAY_COMPLETE
