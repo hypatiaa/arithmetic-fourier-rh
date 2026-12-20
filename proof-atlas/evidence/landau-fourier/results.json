@@ -1,0 +1,53 @@
+{
+  "even_targets": 32766,
+  "farey_orders": 256,
+  "farey_prime_count": 24,
+  "last_twins": 65519,
+  "masks": [
+    {
+      "fit_1_to_16": [
+        {
+          "gain": "1",
+          "holdout_errors": 0,
+          "mask": "++-+--"
+        }
+      ],
+      "p": 7,
+      "total": 32,
+      "zero_at_1": 0
+    },
+    {
+      "fit_1_to_16": [
+        {
+          "gain": "1",
+          "holdout_errors": 0,
+          "mask": "+-+++---+-"
+        }
+      ],
+      "p": 11,
+      "total": 512,
+      "zero_at_1": 0
+    },
+    {
+      "fit_1_to_16": [],
+      "p": 13,
+      "total": 2048,
+      "zero_at_1": 62
+    }
+  ],
+  "min_window": 2,
+  "modulus": 998244353,
+  "prime_limit": 65535,
+  "primes": 6542,
+  "quadratic_hits": 42,
+  "smallest_ordered_count": 1,
+  "square_rows": 255,
+  "transform_size": 131072,
+  "twin_pairs": 860,
+  "wheel_moduli": [
+    6,
+    30,
+    210,
+    2310
+  ]
+}
