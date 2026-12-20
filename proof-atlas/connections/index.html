@@ -42,7 +42,7 @@ function draw(){let i;try{i=decodeURIComponent(location.hash.slice(1))}catch{}if
  if(i.startsWith('f:')||i.startsWith('m:'))link(f,'Open in '+v.type+' ↗',atlasURL(i),'action')
  if(v.url)link(f,i.startsWith('k:')?'Open kernel item ↗':'Open evidence ↗',i.startsWith('k:')?kernel+hash(i.slice(2)):v.url,'action')
  if(v.source)link(f,v.signature?'Lean source ↗':'Source ↗',v.source,'action')
- if(i==='s:fromOrbit'||i.slice(2)==='bsdLeading')link(f,'37a1 · Heights, generator, and integral ↗','height.html','action')
+ if(i==='s:fromOrbit'||i.slice(2)==='bsdLeading')link(f,'37a1 · Candidate bounds and BSD assumptions ↗','height.html','action')
  if(v.receipt)link(f,'Replay receipt ↗',v.receipt,'action')
  for(let [t,u]of v.links||[])link(f,t+' ↗',u,'action')
  if(atlasGraph.legacy[i])put(f,'p','Matching v3.4.1 text in ArcadeDB · same item ID and body hash.','tag')

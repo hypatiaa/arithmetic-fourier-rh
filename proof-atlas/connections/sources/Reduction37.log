@@ -1,0 +1,21 @@
+'FVLT.Curve37.interval37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+FVLT.Curve37.reduction :
+  ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      AnalyticAt ℂ L 1 ∧
+        (L 1 = 0 →
+          deriv L 1 = ↑D37 →
+            Module.finrank ℤ E.Point = 1 ∧
+              (∀ (Q : E.Point), ∃ n, n • P = Q) ∧
+                lead L = ↑D37 ∧
+                  ∀ (a b h : ℕ),
+                    0 < b →
+                      0 < h →
+                        D37 * ↑b = omega37 * H P * ↑a →
+                          (∀ (p : ℕ), Nat.Prime p → 0 ≤ discrepancy a b h p) → h = 1 ∧ lead L = ↑(omega37 * H P))
+COMPILED
+replaying Reduction37
+REPLAY_PASS
