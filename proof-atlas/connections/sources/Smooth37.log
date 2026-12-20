@@ -1,0 +1,4 @@
+'FVLT.Curve37.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Smooth37
+REPLAY_PASS

@@ -1,0 +1,10 @@
+'FVLT.Curve37.torsionOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.regulatorEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.normalizedInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.finishIfMultiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+FVLT.Curve37.finishIfMultiple {L : ℂ → ℂ} (hc : HasseWeil.HasMeromorphicContinuation E L) (hd : Differentiable ℂ L)
+  (h : ℕ) (hh : 0 < h) (hdiv : ∃ k, normalized L = ↑(h * k)) :
+  h = 1 ∧ lead L = ↑(neronPeriod * regulator * ↑h * ↑T / ↑torsionOrder ^ 2)
+COMPILED
+replaying ArithmeticFactors37
+REPLAY_PASS

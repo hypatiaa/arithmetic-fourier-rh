@@ -1,0 +1,4 @@
+'FVLT.Curve37.landen' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Landen37
+REPLAY_PASS

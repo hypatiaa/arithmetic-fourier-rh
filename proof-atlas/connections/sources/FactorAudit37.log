@@ -1,0 +1,73 @@
+'FVLT.Curve37.noLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.smooth37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.localMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.allSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.localOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.productOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.largeY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.padicSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.projectiveLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.gkAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.integrableG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.evenIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.changeOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.changeJac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.landen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.iterateJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.gaussAGM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.cubicFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.realLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.positiveLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.weightEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.gapEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.lm37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.mh37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.lh37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.ovalImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.ovalDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.periodIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.sheetFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.mass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.mass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.bothPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.fullPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.massIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.fullPeriodBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.torsionOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.uniqueGeneratorCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.regulatorEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.normalizedInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.finishIfMultiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+FVLT.Curve37.localMinimal (q : Nat.Primes) : WeierstrassCurve.IsMinimal ℤ_[↑q] (FVLT.Curve37.W q)
+FVLT.Curve37.projectiveLift {p : ℕ} [Fact (Nat.Prime p)] (x y : ℚ_[p]) (e : y ^ 2 + y = x ^ 3 - x) :
+  ∃ a b c,
+    c ≠ 0 ∧
+      (b = 1 ∨ c = 1) ∧
+        ↑a = x * ↑c ∧
+          ↑b = y * ↑c ∧
+            (FVLT.Curve37.curve (ZMod p)).toProjective.Nonsingular
+              ![PadicInt.toZMod a, PadicInt.toZMod b, PadicInt.toZMod c]
+FVLT.Curve37.allSmooth (q : Nat.Primes) (Q : FVLT.Curve37.G q) : FVLT.Curve37.smoothReduction q Q
+FVLT.Curve37.localOne (q : Nat.Primes) : FVLT.Curve37.tamagawa q = 1
+FVLT.Curve37.productOne : ∏ᶠ (p : Nat.Primes), FVLT.Curve37.tamagawa p = 1
+FVLT.Curve37.fullPeriod : FVLT.Curve37.neronPeriod = FVLT.Curve37.omega37
+FVLT.Curve37.fullPeriodBound : 4 < FVLT.Curve37.neronPeriod
+FVLT.Curve37.torsionOne : FVLT.Curve37.torsionOrder = 1
+FVLT.Curve37.uniqueGeneratorCoordinate (Q : FVLT.Curve37.E.Point) : ∃! n, n • FVLT.Curve37.P = Q
+FVLT.Curve37.regulatorEq : FVLT.Curve37.regulator = FVLT.Curve37.H FVLT.Curve37.P
+FVLT.Curve37.normalizedInterval {L : ℂ → ℂ} (hc : HasseWeil.HasMeromorphicContinuation FVLT.Curve37.E L)
+  (hd : Differentiable ℂ L) : 0 < FVLT.Curve37.normalized L ∧ FVLT.Curve37.normalized L < 2
+FVLT.Curve37.finishIfMultiple {L : ℂ → ℂ} (hc : HasseWeil.HasMeromorphicContinuation FVLT.Curve37.E L)
+  (hd : Differentiable ℂ L) (h : ℕ) (hh : 0 < h) (hdiv : ∃ k, FVLT.Curve37.normalized L = ↑(h * k)) :
+  h = 1 ∧
+    FVLT.BSD.lead L =
+      ↑(FVLT.Curve37.neronPeriod * FVLT.Curve37.regulator * ↑h * ↑FVLT.Curve37.T / ↑FVLT.Curve37.torsionOrder ^ 2)
+AUDIT_COMPILED

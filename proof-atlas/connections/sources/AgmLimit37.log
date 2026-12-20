@@ -1,0 +1,4 @@
+'FVLT.Curve37.gaussAGM' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying AgmLimit37
+REPLAY_PASS

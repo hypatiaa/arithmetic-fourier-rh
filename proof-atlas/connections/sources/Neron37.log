@@ -1,0 +1,5 @@
+'FVLT.Curve37.fullPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.fullPeriodBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Neron37
+REPLAY_PASS

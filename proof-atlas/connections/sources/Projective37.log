@@ -1,0 +1,4 @@
+'FVLT.Curve37.projectiveLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Projective37
+REPLAY_PASS

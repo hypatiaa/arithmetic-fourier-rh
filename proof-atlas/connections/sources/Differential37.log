@@ -1,0 +1,6 @@
+'FVLT.Curve37.cubicFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.positiveLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Differential37
+REPLAY_PASS

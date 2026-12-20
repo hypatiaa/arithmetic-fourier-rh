@@ -1,0 +1,4 @@
+'FVLT.Curve37.periodIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Components37
+REPLAY_PASS
