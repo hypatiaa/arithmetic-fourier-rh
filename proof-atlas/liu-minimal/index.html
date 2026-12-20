@@ -18,8 +18,8 @@
   --line:#303731;
   --muted:#a5ada7;
   --our:#c4efa2;
-  --orig:#94b5ff;
-  --liu:#f2a68d;
+  --orig:#53d7ff;
+  --liu:#53d7ff;
   --open:#ffb477;
   --elegance:#ffd580;
   --ext:#c4a5ec;
@@ -278,7 +278,7 @@ footer.atlasFoot{
 
 <link rel="stylesheet" href="../atlas-search.css">
 <link rel="stylesheet" href="../est-reader.css">
-<script src="../radial.js?v=20261213"></script>
+<script src="../atlas-topics.js?v=20261220"></script><script src="../radial.js?v=20261220"></script>
 <script src="../est-catalog.js?v=20261220-multi"></script>
 <script src="../est-reader.js?v=20261208-coverage"></script>
 <style>.est-inline-toggle{margin-inline:.35em;padding:0 .25em;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.18em;font:inherit;cursor:pointer}.est-inline-reading:not([hidden]){display:block;border-inline-start:2px solid currentColor;padding:.55em .75em;margin:.3em 0 .65em;font-family:system-ui,sans-serif;line-height:1.5;overflow-wrap:break-word}</style>
@@ -704,6 +704,7 @@ const G = SNAPSHOT;
 for (const node of G.nodes) {
   if (["mp_4_upper","mp_6_lower","mp_8_frontier"].includes(node.id)) node.evidence.links.push({"href":"../evidence/hook-rh/index.html#covolume","label":"Hook-RH comparison and open covolume input"});
 }
+AtlasTopics.init(G,true);
 const nodes = new Map(G.nodes.map(n => [n.id, n]));
 // Standalone vertices still need a selection when opened from search or the graph.
 const onRoute = new Set(G.routes.flatMap(r => r.steps));
@@ -714,15 +715,15 @@ const R = Object.fromEntries(routes.map(r => [r.title, r]));
 
 const colors = {
   fvltComparison:"#c4efa2", fvltChecked:"#c4efa2", fvltOpen:"#ffb477", fvltBsd:"#d9badf", fvltWritten:"#d9badf", fvltFinite:"#b6d3ec",
-  minimal: "#c4efa2",
-  liu_heavy: "#f2a68d",
-  alpoge_heavy: "#94b5ff",
+  minimal: "#53d7ff",
+  liu_heavy: "#53d7ff",
+  alpoge_heavy: "#53d7ff",
   elegance: "#ffd580",
   external: "#c4a5ec",
   target: "#e8eddf"
 };
 const kinds = {
-  fvltComparison:"FVLT–IAS comparison", fvltChecked:"Lean checked", fvltOpen:"Open estimate", fvltBsd:"Arithmetic comparison", fvltWritten:"Written proof", fvltFinite:"Finite exact scan",
+  fvltComparison:"FVLT–IAS comparison", fvltChecked:"Lean checked", fvltOpen:"Open estimate", fvltBsd:"Arithmetic", fvltWritten:"Written proof", fvltFinite:"Finite exact scan",
   minimal: "Minimal Spine",
   liu_heavy: "Liu Heavy (603 pp.)",
   alpoge_heavy: "Alpöge Heavy (1.2M decls)",
@@ -884,7 +885,7 @@ function draw() {
   const visNodes = visibleNodesList();
   const visSet = new Set(visNodes.map(n => n.id));
 
-  $("mapEyebrow").textContent = (layered ? "2D Layered" : "3D Spatial") + " · " + (scopeMode === "full" ? `Full Theory (${G.nodes.length} nodes)` : active.kind==="fvltComparison"?"FVLT–IAS comparison":"Highlights · Minimal Spine");
+  $("mapEyebrow").textContent = (layered ? "2D Layered" : "3D Spatial") + " · " + (scopeMode === "full" ? `Full Theory (${G.nodes.length} nodes)` : AtlasTopics.isRoute(active)?"BSD":active.kind==="fvltComparison"?(active.id==="route_ias_faces"?"FVLT–IAS comparison":"Selected route"):"Highlights · Minimal Spine");
   $("mapTitle").textContent = active.title;
   $("mapStats").textContent = visNodes.length + " of " + G.nodes.length + " nodes · " + G.edges.filter(e => visSet.has(e.src) && visSet.has(e.dst)).length + " typed edges · " + routes.length + " routes";
   $("layoutHint").textContent = layered
@@ -901,7 +902,7 @@ function draw() {
     $("mapEyebrow").textContent="Radial · "+(scopeMode==="full"?"Full theory":"Highlights");
     $("layoutHint").textContent="Select a node to center it · Rings count links in either direction";
     const links=G.edges.map(e=>[e.src,e.dst,...(edgeStyles[e.kind]||["#94b5ff",[]]),activeStepPairs.has(e.src+"|"+e.dst)]);
-    const g=paintRadial({pen,ids:[...visSet],links,root:cur,nodes,colors,marker,width:W,height:H,top:headroom,scale,dx:panX,dy:panY,angle:yaw,hover,labels:true,focus:activeIds});
+    const g=paintRadial({pen,ids:[...visSet],links,root:cur,nodes,colors,ink:AtlasTopics.color,marker,width:W,height:H,top:headroom,scale,dx:panX,dy:panY,angle:yaw,hover,labels:true,focus:activeIds});
     frameCenterX=g.cx;frameCenterY=g.cy;view=g.view;drawn=g.drawn;radialLabels=g.boxes;
     if(g.other)$("mapStats").textContent+=" · "+g.other+" unconnected on outer ring";
     return;
@@ -993,7 +994,7 @@ function draw() {
     const baseR = chosen ? 7.4 : n.highlight ? 6.0 : 4.6;
     const depthScale = layered ? 1 : Math.max(0.82, Math.min(1.28, 1 + z * 0.14));
     const r = baseR * depthScale;
-    const col = colors[n.kind] || "#c4efa2";
+    const col = AtlasTopics.color(n) || "#c4efa2";
     if (chosen || n.id === "mp_8_frontier" || n.id === "target_rh") {
       const halo = pen.createRadialGradient(x, y, 1, x, y, 24);
       halo.addColorStop(0, col + (chosen ? "55" : "2b"));
@@ -1046,11 +1047,11 @@ function draw() {
         pen.fillStyle = n.id === cur ? "#162419eb" : "#0e1512dd";
         pen.fillRect(px, py, w, 17);
         if (n.id === cur) {
-          pen.strokeStyle = (colors[n.kind] || "#c4efa2") + "99";
+          pen.strokeStyle = (AtlasTopics.color(n) || "#c4efa2") + "99";
           pen.lineWidth = 1;
           pen.strokeRect(px, py, w, 17);
         }
-        pen.fillStyle = n.id === cur ? (colors[n.kind] || "#c4efa2") : (activeIds.has(id) || n.highlight ? "#e2ebe0" : "#b5c1b7");
+        pen.fillStyle = n.id === cur ? (AtlasTopics.color(n) || "#c4efa2") : (activeIds.has(id) || n.highlight ? "#e2ebe0" : "#b5c1b7");
         pen.fillText(txt, px + 5, py + 12.5);
         blocks.push(rect);
         placed = true;
@@ -1116,8 +1117,8 @@ function tip(e) {
   const titleEl = document.createElement("strong");
   titleEl.textContent = (n.step ? `Step ${n.step} · ` : "") + n.label;
   const kindEl = document.createElement("small");
-  kindEl.textContent = `${kinds[n.kind]} · ${n.status}`;
-  kindEl.style.color = colors[n.kind];
+  kindEl.textContent = `${n.viewpoint?"BSD":kinds[n.kind]} · ${n.status}`;
+  kindEl.style.color = AtlasTopics.color(n);
   const descEl = document.createElement("span");
   descEl.textContent = n.summary.split(". ")[0] + ".";
   el.append(titleEl, kindEl, descEl);
@@ -1131,15 +1132,16 @@ function inspector() {
   const id = r.steps[step];
   const n = nodes.get(id);
 
-  $("kind").textContent = kinds[n.kind] || n.kind;
-  $("kind").style.color = colors[n.kind] || "var(--our)";
+  AtlasTopics.show(n,r,true);
+  $("kind").textContent = n.viewpoint ? "BSD" : n.kind==="fvltBsd" ? "Arithmetic" : kinds[n.kind] || n.kind;
+  $("kind").style.color = AtlasTopics.color(n) || "var(--our)";
   const sb = $("statusBadge");
   sb.textContent = n.status;
   sb.className = "statusBadge " + (n.badge || "partial");
 
   $("detailName").textContent = (n.step ? `Step ${n.step}: ` : "") + n.label;
   $("ident").textContent = /^fvlt/.test(n.kind)
-    ? n.ref + " · Atlas comparison overlay" :
+    ? n.ref + (n.viewpoint ? " · BSD" : " · Atlas reference") :
 `${n.ref}  ·  ArcadeDB key: ${n.key}`;
   $("formulaBox").textContent = n.formula;
   $("detailText").textContent = n.summary;
@@ -1168,7 +1170,7 @@ function inspector() {
       btn.title = e.label;
       const topLine = document.createTextNode((isIncoming ? "← " : "→ ") + (peer ? peer.label : peerId));
       const sub = document.createElement("small");
-      sub.textContent = `${e.kind} · ${e.label}`;
+      sub.textContent = n.viewpoint ? e.label : `${e.kind} · ${e.label}`;
       btn.append(topLine, sub);
       btn.onclick = () => selectNode(peerId);
       container.append(btn);
@@ -1273,7 +1275,9 @@ function makeRow(label, kind, tail, sel, fn, number) {
   }
   const i = document.createElement("i");
   i.className = shapes[kind] || "dot";
-  if (kind === "external") i.style.background = colors.external;
+  const entry=nodes.get(routes[routeIndex].steps.find(id=>nodes.get(id).label===label));
+  const ink=entry?AtlasTopics.color(entry):colors[kind];
+  if(ink && !["goldring","ring"].includes(i.className))i.style.background=ink;
   const t = document.createElement("span");
   t.textContent = label;
   b.append(i, t);
@@ -1295,7 +1299,11 @@ function renderRail() {
     g.textContent = s;
     l.append(g);
   };
-  if (tab === "paths") {
+  if (document.body.classList.contains("bsdFocus")) {
+    makeRow("All paths", "target", null, false, () => { document.body.classList.remove("bsdFocus"); selectRoute(0); });
+    const br=routes.find(AtlasTopics.isRoute);
+    br.steps.forEach((id,j)=>makeRow(nodes.get(id).label,nodes.get(id).kind,null,id===routes[routeIndex].steps[step],()=>focusNode(routes.indexOf(br),id),String(j+1)));
+  } else if (tab === "paths") {
     addGroup(`Walkable routes (${routes.length})`);
     routes.forEach((r, i) => {
       makeRow(r.title, r.kind, r.steps.length, routeIndex === i, () => selectRoute(i));
@@ -1327,7 +1335,7 @@ function renderRail() {
 
 function updateIASLinks(route) {
   const area=$("iasWalkSteps");
-  area.hidden=route.kind!=="fvltComparison";
+  area.hidden=route.kind!=="fvltComparison" || AtlasTopics.isRoute(route) || route.steps.length<2;
   area.replaceChildren();
   if(area.hidden)return;
   const shown=route.id==="route_ias_faces"
@@ -1355,7 +1363,7 @@ function updateIASLinks(route) {
     : route.id==="route_oracle_wilson"
     ? "The principal-window replay gives the bound. The independent estimate remains open."
     : route.id==="route_ias_faces"
-    ? "The uniform Walsh face-budget and signed large-core estimates remain open." : "The uniform bound across denominators remains open.";
+    ? "The uniform Walsh face-budget and signed large-core estimates remain open." : route.info;
   area.append(scope);
 }
 function refresh() {

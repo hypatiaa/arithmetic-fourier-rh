@@ -1,6 +1,6 @@
 // Ring number is shortest undirected distance in the visible atlas graph.
 // Comparisons participate in navigation, never in proof verification.
-function paintRadial({pen,ids,links,root,nodes,colors,marker,width,height,top,scale,dx,dy,angle,hover,labels,focus}) {
+function paintRadial({pen,ids,links,root,nodes,colors,ink=n=>colors[n.kind],marker,width,height,top,scale,dx,dy,angle,hover,labels,focus}) {
   const adj = new Map(ids.map(id=>[id,new Set()]));
   const edges = links.filter(([a,b])=>adj.has(a)&&adj.has(b)&&a!==b);
   for(const [a,b] of edges){adj.get(a).add(b);adj.get(b).add(a)}
@@ -56,7 +56,7 @@ function paintRadial({pen,ids,links,root,nodes,colors,marker,width,height,top,sc
   const rank=id=>id===root?6:id===hover?5:depth.get(id)===1?4:focus.has(id)?3:depth.has(id)?2:1;
   const order=ids.slice().sort((a,b)=>rank(a)-rank(b));
   for(const id of order){
-    const n=nodes.get(id),[x,y]=view[id],col=colors[n.kind]||'#abe6cd';
+    const n=nodes.get(id),[x,y]=view[id],col=ink(n)||'#abe6cd';
     const r=id===root?8:rank(id)>=4?5:dense?Math.min(4,2.1*Math.sqrt(scale)):4;
     if(near(id)){
       pen.beginPath();pen.arc(x,y,r+5,0,2*Math.PI);pen.strokeStyle=col;pen.lineWidth=1;pen.stroke();
@@ -84,7 +84,7 @@ function paintRadial({pen,ids,links,root,nodes,colors,marker,width,height,top,sc
       if(l<2||t<top-15||l+w>width-2||t+h>height-15)continue;
       if(l<cx+dx+15&&l+w>cx+dx-15&&t<cy+dy+15&&t+h>cy+dy-15)continue;
       if(boxes.some(({rect:[a,b,c,d]})=>l<a+c+3&&l+w+3>a&&t<b+d+2&&t+h+2>b))continue;
-      pen.fillStyle='#0c1512ed';pen.fillRect(l,t,w,h);pen.fillStyle=near(id)?colors[n.kind]:'#e0ece6';
+      pen.fillStyle='#0c1512ed';pen.fillRect(l,t,w,h);pen.fillStyle=near(id)?ink(n):'#e0ece6';
       pen.textAlign='left';pen.textBaseline='middle';pen.fillText(txt,l+5,t+h/2);
       boxes.push({id,rect:[l,t,w,h]});break;
     }
