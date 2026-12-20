@@ -1,0 +1,6 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+0ef65389b3710f3beb1099d86b0a3d0ac8dddf6206001a269ac0426a6eb0dfb7  LocalValuation37.lean
+'FVLT.Curve37.Local.placeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying LocalValuation37
+REPLAY_PASS

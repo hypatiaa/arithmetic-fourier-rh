@@ -1,0 +1,7 @@
+'FVLT.Curve37.Two.evenToUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+FVLT.Curve37.Two.evenToUnit {K : Type} [Field K] [NumberField K] [UniqueFactorizationMonoid (𝓞 K)]
+  [NormalizationMonoid (𝓞 K)] [DecidableEq (𝓞 K)] (A : K) (x y : 𝓞 K) (hx : x ≠ 0) (hy : y ≠ 0) (eq : A * ↑y ^ 2 = ↑x)
+  (he : ∀ (p : 𝓞 K), Even (Multiset.count p (normalizedFactors x))) : ∃ u z, z ≠ 0 ∧ A = ↑↑u * z ^ 2
+COMPILED
+replaying GlobalUnits37Even
+REPLAY_PASS

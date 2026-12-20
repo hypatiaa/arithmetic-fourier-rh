@@ -1,0 +1,7 @@
+'FVLT.Curve37.Two.globalUnits37' depends on axioms: [propext, Classical.choice, Quot.sound]
+FVLT.Curve37.Two.globalUnits37 {K : Type} [Field K] [NumberField K] (d : Module.finrank ℚ K = 3) (r : K)
+  (hr : 4 * r ^ 3 - 4 * r + 1 = 0) (lo mi hi : K →+* ℝ) (hlo : lo r = low) (hmi : mi r = mid) (hhi : hi r = high)
+  (x : (𝓞 K)ˣ) : ∃ a b c z, z ≠ 0 ∧ ↑↑x = unitRep a b c r * z ^ 2
+COMPILED
+replaying GlobalUnits37
+REPLAY_PASS

@@ -6,14 +6,1366 @@
 <p><b>L(1) = 0<br>L′(1) = D37<br>1/5 &lt; D37 &lt; 2/5</b></p>
 <p>Lean constructs an entire continuation agreeing with the uncompleted Hasse–Weil series for Re(s) &gt; 3/2. The derivative is positive, so the zero is simple and the leading coefficient is D37. The same value and derivative hold for every entire continuation satisfying that agreement.</p>
 <p>The coefficient match covers every index, including the local recurrence at 37. Folding the Mellin integral at 1 pairs the two halves. Central vanishing and positivity force the negative sign. In the derivative the two logarithmic contributions add, giving the factor of two in D37 = Σ 2a(n) E₁(2πn/√37)/n for n ≥ 1.</p></section>
-<section id="two"><h2>Two rational classes and a sharper bound</h2>
+<section id="places" style="overflow-wrap:anywhere"><h2>Which coverings have we accounted for?</h2>
+<p><b>Every nonzero cubic representative passing the local tests has one of two labels.</b> The point at infinity accounts for 1. The point (0, 0) accounts for U = 4r²−3, where r is the largest root of 4r³−4r+1. Multiplication by a nonzero square in ℚ(r) preserves the label.</p>
+<h3>How the possibilities narrow</h3>
+<ol><li>At each finite place, the local equation forces an even valuation. This includes places over 2 and 37. At a branch, the derivative replaces the vanishing factor.</li>
+<li>The cubic field has principal ideals. Removing a square leaves a unit. Eight products of −1, 2r−1, and U cover the unit classes.</li>
+<li>Testing the three real embeddings together leaves 1 and U. The test now includes the real branch values and infinity.</li></ol>
+<h3>Where the argument stops</h3>
+<p>The quotient S of cocycle and point pairs fits into an exact sequence proved in Lean.</p>
+<p><b>0 → E(ℚ)/2E(ℚ) → S → Sha[2] → 0</b></p>
+<p>The rational subgroup has order two. Sha[2] vanishes exactly when that subgroup fills S. We still need to assign a nonzero cubic representative to each class of S, prove the local tests from local solubility, and show that matching a rational label identifies the same class in S. Without that comparison, extra classes could escape the test or share a label.</p>
+<p style="color:#ffcc91">Open · Sha[2] vanishing, oddness of the order of Sha, and the full arithmetic formula.</p>
+<h3>Lean · what the comparison must supply</h3><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">structure CubicComparison where
+  f : Lift.Descent → K37
+  nonzero : ∀ s, f s ≠ 0
+  finite : ∀ s, FiniteAdmissible (f s)
+  real : ∀ s, RealAdmissible (f s)
+  detects : ∀ s (Q : E.Point) (z : K37), z ≠ 0 →
+    f s = classValue r37 Q * z^2 → s = Lift.delta Q</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">FVLT.Curve37.Lift.forgetRange (x : FVLT.Curve37.Sha) : x ∈ FVLT.Curve37.Lift.forget.range ↔ 2 • x = 0
+FVLT.Curve37.Lift.exactAtDescent : FVLT.Curve37.Lift.forget.ker = FVLT.Curve37.Lift.delta.range
+FVLT.Curve37.Two.localToTwo (A : ↥FVLT.Curve37.Two.K37) (ha : A ≠ 0) (hf : FVLT.Curve37.Two.FiniteAdmissible A)
+  (hr : FVLT.Curve37.Two.RealAdmissible A) :
+  ∃ c z, z ≠ 0 ∧ A = FVLT.Curve37.Two.value (FVLT.Curve37.Two.label c) * z ^ 2
+FVLT.Curve37.Two.rationalRepresentative (A : ↥FVLT.Curve37.Two.K37) (ha : A ≠ 0)
+  (hf : FVLT.Curve37.Two.FiniteAdmissible A) (hr : FVLT.Curve37.Two.RealAdmissible A) :
+  ∃ Q z, z ≠ 0 ∧ A = FVLT.Curve37.classValue FVLT.Curve37.Two.r37 Q * z ^ 2
+FVLT.Curve37.Two.shaTwoZeroIff :
+  (∀ (x : FVLT.Curve37.Sha), 2 • x = 0 → x = 0) ↔ Function.Surjective ⇑FVLT.Curve37.Lift.delta
+FVLT.Curve37.Two.zeroFromComparison (d : FVLT.Curve37.Two.CubicComparison) (x : FVLT.Curve37.Sha) (hx : 2 • x = 0) :
+  x = 0</pre><p>Lean 4.34.1 · 16 module replays · 75 declarations audited · previously built dependencies reused.</p><p><a href="sources/PLACES37.md">Report</a> · <a href="sources/NextAudit37.lean">Audit source</a> · <a href="sources/NextAudit37.log">Axiom receipt</a> · <a href="sources/SHA256SUMS-places37">Checksums</a> · <a href="sources/replay-places37.sh">Replay script</a></p><details><summary>Small ideals are principal</summary><a href="sources/Principal37.lean">Principal37.lean</a> · <a href="sources/Principal37.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import Mathlib.NumberTheory.NumberField.ClassNumber
+import Mathlib.Tactic
+namespace FVLT.Curve37
+open NumberField NumberField.InfinitePlace Ideal
+theorem principal37 {K : Type*} [Field K] [NumberField K]
+    (hd : Module.finrank ℚ K = 3) (hc : nrComplexPlaces K = 0)
+    (hb : |discr K| ≤ 148) (t : 𝓞 K) (hn : Algebra.norm ℤ t = -2)
+    (he : (t:K)^3 - 4*(t:K)+2=0) : IsPrincipalIdealRing (𝓞 K) := by
+  apply _root_.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
+  intro I hp h
+  rw [hd,hc] at h
+  have hroot : Real.sqrt |(discr K : ℝ)| ≤ 13 := by
+    apply Real.sqrt_le_iff.mpr
+    refine ⟨by norm_num,?_⟩
+    have t0 : |(discr K : ℝ)| ≤ 148 := by exact_mod_cast hb
+    linarith
+  norm_num [Nat.factorial] at h
+  have h3 : ((absNorm (I : Ideal (𝓞 K))):ℝ) &lt; 3 := by linarith
+  have hp0 := absNorm_pos_of_nonZeroDivisors I
+  have hp1 : absNorm (I : Ideal (𝓞 K)) ≠ 1 := fun w =&gt; hp.ne_top (absNorm_eq_one_iff.mp w)
+  have h3&#x27; : absNorm (I : Ideal (𝓞 K)) &lt; 3 := by exact_mod_cast h3
+  have heq : absNorm (I : Ideal (𝓞 K)) = 2 := by omega
+  have h2 := absNorm_mem (I : Ideal (𝓞 K))
+  rw [heq] at h2
+  norm_num at h2
+  have hcube : t^3 = (2*t-1)*2 := by
+    apply (IsFractionRing.injective (𝓞 K) K)
+    rw [map_pow,map_mul,map_sub,map_mul,map_one,map_ofNat]
+    change (t:K)^3 = (2*(t:K)-1)*2
+    linear_combination he
+  have ht := hp.mem_of_pow_mem 3 (hcube.symm ▸ (I : Ideal (𝓞 K)).mul_mem_left (2*t-1) h2 : t^3 ∈ (I : Ideal (𝓞 K)))
+  have sp : absNorm (Ideal.span {t}) = 2 := by rw [absNorm_span_singleton, hn]; rfl
+  have p0 : Ideal.span {t} ≠ ⊥ := by intro hz; simp [hz] at sp
+  have p1 : (Ideal.span {t}).IsMaximal :=
+    (isPrime_of_irreducible_absNorm (sp.symm ▸ Nat.prime_two.prime.irreducible : Irreducible (absNorm (Ideal.span {t})))).isMaximal p0
+  rw [← p1.eq_of_le hp.ne_top ((span_singleton_le_iff_mem _).mpr ht)]
+  exact ⟨t, by rw [submodule_span_eq]⟩
+
+#print axioms principal37
+end FVLT.Curve37</pre></details><details><summary>The cubic field and its three embeddings</summary><a href="sources/CubicField37.lean">CubicField37.lean</a> · <a href="sources/CubicField37.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import RealCover37
+import Mathlib
+open Polynomial IntermediateField
+namespace FVLT.Curve37.Two
+noncomputable section
+set_option maxHeartbeats 1600000
+def g37 : ℤ[X] := Polynomial.X^3 + (C (-4)*Polynomial.X + C 2)
+theorem gSmall : (C (-4 : ℤ)*Polynomial.X + C 2).degree &lt; (↑(3 : ℕ) : WithBot ℕ) := by
+  apply lt_of_le_of_lt (degree_add_le _ _)
+  apply max_lt
+  · rw [degree_mul, degree_C (by norm_num), degree_X]
+    decide
+  · exact lt_of_le_of_lt degree_C_le (by decide)
+theorem gMonic : g37.Monic := monic_X_pow_add gSmall
+theorem gDegree : g37.degree = (3 : ℕ) := by
+  unfold g37
+  rw [degree_add_eq_left_of_degree_lt (by rw [degree_X_pow]; exact gSmall),degree_X_pow]
+theorem gIrred : Irreducible g37 := by
+  apply irreducible_of_eisenstein_criterion (P := Ideal.span {(2:ℤ)})
+  · exact (Ideal.span_singleton_prime (by norm_num : (2:ℤ) ≠ 0)).mpr (by norm_num)
+  · rw [gMonic.leadingCoeff,Ideal.mem_span_singleton]; norm_num
+  · intro n hn
+    rw [gDegree] at hn
+    have hh : n &lt; 3 := by exact_mod_cast hn
+    interval_cases n &lt;;&gt; norm_num [Ideal.mem_span_singleton,g37,coeff_add,coeff_X_pow,coeff_C_mul,coeff_X,coeff_C]
+  · rw [gDegree]; norm_num
+  · rw [Ideal.span_singleton_pow,Ideal.mem_span_singleton]
+    norm_num [g37,coeff_add,coeff_X_pow,coeff_C_mul,coeff_X,coeff_C]
+  · exact gMonic.isPrimitive
+
+theorem gRoot {F : Type} [Field F] [CharZero F] (r : F) (hr : 4*r^3-4*r+1=0) :
+    aeval (2*r) (g37.map (Int.castRingHom ℚ)) = 0 := by
+  simp only [g37,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,map_X,map_C,map_add,map_mul,map_pow,aeval_X,aeval_C]
+  norm_num
+  linear_combination 2*hr
+theorem gMin {F : Type} [Field F] [CharZero F] (r : F) (hr : 4*r^3-4*r+1=0) :
+    minpoly ℚ (2*r) = g37.map (Int.castRingHom ℚ) :=
+  (minpoly.eq_of_irreducible_of_monic
+    ((IsPrimitive.Int.irreducible_iff_irreducible_map_cast gMonic.isPrimitive).mp gIrred)
+    (gRoot r hr) (gMonic.map _)).symm
+
+theorem tInt : IsIntegral ℚ (2*high) :=
+  ⟨_,gMonic.map _,gRoot high rootSpec.2.2.1⟩
+theorem fieldEq : K37 = ℚ⟮2*high⟯ := by
+  apply le_antisymm
+  · rw [adjoin_simple_le_iff]
+    have h : 2*high ∈ ℚ⟮2*high⟯ := mem_adjoin_simple_self _ _
+    simpa using (ℚ⟮2*high⟯).div_mem h (IntermediateField.natCast_mem _ 2)
+  · rw [adjoin_simple_le_iff]
+    exact K37.mul_mem (by norm_num) (mem_adjoin_simple_self _ _)
+instance field37 : NumberField K37 := by
+  rw [fieldEq]
+  let :=  IntermediateField.adjoin.finiteDimensional tInt
+  exact NumberField.mk
+theorem degree37 : Module.finrank ℚ K37 = 3 := by
+  rw [fieldEq, IntermediateField.adjoin.finrank tInt,gMin high rootSpec.2.2.1,
+    gMonic.natDegree_map, natDegree_eq_of_degree_eq_some gDegree]
+
+theorem emb37 (y : ℝ) (hy : 4*y^3-4*y+1=0) : ∃ f : K37 →+* ℝ, f r37 = y := by
+  suffices h : ∀ (E : IntermediateField ℚ ℝ) (r : E), E = ℚ⟮2*high⟯ → (r:ℝ) = high →
+      ∃ f : E →+* ℝ, f r = y from h K37 r37 fieldEq rfl
+  intro E r he hr
+  subst E
+  let pb := IntermediateField.adjoin.powerBasis tInt
+  have eq : pb.gen = 2*r := by
+    apply Subtype.ext
+    rw [IntermediateField.coe_mul,hr]
+    have h2 : ((2 : ℚ⟮2*high⟯):ℝ) = 2 := map_ofNat (ℚ⟮2*high⟯).val 2
+    rw [h2]
+    rfl
+  have rel : 4*r^3-4*r+1=0 := by
+    apply Subtype.ext
+    norm_num [hr]
+    exact rootSpec.2.2.1
+  have heval : aeval (2*y) (minpoly ℚ pb.gen) = 0 := by
+    rw [eq,gMin r rel]
+    exact gRoot y hy
+  let f := pb.lift (2*y) heval
+  refine ⟨f.toRingHom,?_⟩
+  have e : f pb.gen = 2*y := pb.lift_gen _ _
+  rw [eq,map_mul,map_ofNat] at e
+  change f r = y
+  linarith
+end
+end FVLT.Curve37.Two</pre></details><details><summary>Discriminant bound and principal ideals</summary><a href="sources/DiscField37.lean">DiscField37.lean</a> · <a href="sources/DiscField37.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import CubicField37
+import Principal37
+open NumberField NumberField.InfinitePlace
+namespace FVLT.Curve37.Two
+noncomputable section
+set_option maxHeartbeats 2400000
+def theta : 𝓞 K37 := ⟨2*r37, g37,gMonic,by
+  norm_num [g37]
+  linear_combination 2*root37⟩
+def s37 : Fin 3 → K37 →+* ℝ :=
+  ![(emb37 low rootSpec.1).choose,(emb37 mid rootSpec.2.1).choose,K37.val.toRingHom]
+theorem vals : ∀ i : Fin 3, s37 i r37 = ![low,mid,high] i := by
+  intro i
+  fin_cases i
+  · exact (emb37 low rootSpec.1).choose_spec
+  · exact (emb37 mid rootSpec.2.1).choose_spec
+  · rfl
+def c37map (i : Fin 3) := Complex.ofRealHom.comp (s37 i)
+theorem c37inj : Function.Injective c37map := by
+  intro i j he
+  have h := DFunLike.congr_fun he r37
+  simp only [c37map,RingHom.comp_apply,vals,Complex.ofRealHom_eq_coe,Complex.ofReal_inj] at h
+  fin_cases i &lt;;&gt; fin_cases j &lt;;&gt; simp at * &lt;;&gt; linarith [lm37,mh37]
+theorem total37 : nrComplexPlaces K37 = 0 := by
+  classical
+  let g : Fin 3 → { φ : K37 →+* ℂ // ComplexEmbedding.IsReal φ } :=
+    fun i =&gt; ⟨c37map i, by
+      rw [ComplexEmbedding.isReal_iff]
+      ext x
+      change starRingEnd ℂ (↑(s37 i x)) = ↑(s37 i x)
+      simp⟩
+  have h : 3 ≤ nrRealPlaces K37 := by
+    rw [← card_real_embeddings, ← Fintype.card_fin 3]
+    exact Fintype.card_le_of_injective g (fun _ _ e =&gt; c37inj (congrArg Subtype.val e))
+  have h&#x27; := card_add_two_mul_card_eq_rank K37
+  rw [degree37] at h&#x27;
+  omega
+def places : Fin 3 ≃ (K37 →ₐ[ℚ] ℂ) := by
+  let f := fun i =&gt; (c37map i).toRatAlgHom
+  have hi : Function.Injective f := fun _ _ e =&gt; c37inj (congrArg AlgHom.toRingHom e)
+  exact Equiv.ofBijective f ((Fintype.bijective_iff_injective_and_card f).mpr
+    ⟨hi,by rw [AlgHom.card,degree37,Fintype.card_fin]⟩)
+theorem places_val (i : Fin 3) : places i (theta:K37) = ↑(2 * ![low,mid,high] i) := by
+  change Complex.ofReal (s37 i (2*r37)) = _
+  rw [map_mul,map_ofNat,vals]
+theorem product37 : 2*low*(2*mid)*(2*high) = -2 := by
+  have h := cubicFactors 0
+  unfold cubic at h
+  linarith
+theorem norm37 : Algebra.norm ℤ theta = -2 := by
+  suffices h : (algebraMap ℚ ℂ) (Algebra.norm ℚ (theta:K37)) = -2 by
+    rw [← Algebra.coe_norm_int] at h
+    change (((Algebra.norm ℤ theta : ℤ) : ℚ):ℂ) = -2 at h
+    exact_mod_cast h
+  rw [Algebra.norm_eq_prod_embeddings,← Equiv.prod_comp places,Fin.prod_univ_three]
+  simp only [places_val,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two]
+  exact_mod_cast product37
+
+theorem vand37 (a b c : ℝ) (h : a+b+c=0) (j : a*b+b*c+c*a= -4)
+    (k : a*b*c= -2) :
+    (b*c^2-c*b^2-(a*c^2-c*a^2)+(a*b^2-b*a^2))^2=148 := by
+  calc
+    _ = (a+b+c)^2*(a*b+b*c+c*a)^2-4*(a*b+b*c+c*a)^3-4*(a+b+c)^3*(a*b*c)
+      -27*(a*b*c)^2+18*(a+b+c)*(a*b+b*c+c*a)*(a*b*c) := by ring
+    _ = _ := by rw [h,j,k]; norm_num
+
+def pow37 (i : Fin 3) : K37 := (theta : K37)^i.val
+theorem disc37 : Algebra.discr ℚ pow37 = 148 := by
+  have ht := Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two ℚ ℂ pow37 places
+  have h1 := cubicFactors 1
+  have h2 := cubicFactors (-1)
+  unfold cubic at h1 h2
+  have u := vand37 (2*low) (2*mid) (2*high) (by linarith [product37]) (by linarith [product37]) product37
+  apply (algebraMap ℚ ℂ).injective
+  rw [ht, Matrix.det_fin_three]
+  simp [Algebra.embeddingsMatrixReindex,Algebra.embeddingsMatrix,pow37,places_val]
+  have w := congrArg Complex.ofReal u
+  push_cast at w
+  convert w using 1; ring
+theorem bound37 : |NumberField.discr K37| ≤ 148 := by
+  classical
+  let b := integralBasis K37
+  let e := Fintype.equivOfCardEq (show Fintype.card (Module.Free.ChooseBasisIndex ℤ (𝓞 K37)) = Fintype.card (Fin 3) by
+    rw [← Module.finrank_eq_card_basis b, degree37,Fintype.card_fin])
+  let B := b.reindex e
+  let M := B.toMatrix pow37
+  have hint : IsIntegral ℤ M.det := by
+    apply IsIntegral.det
+    intro i j
+    rw [show M = B.toMatrix pow37 from rfl, Module.Basis.toMatrix_apply]
+    change IsIntegral ℤ (b.repr (pow37 j) (e.symm i))
+    have eq : pow37 j = algebraMap (𝓞 K37) K37 (theta^j.val) := by rw [map_pow]; rfl
+    rw [eq,integralBasis_repr_apply]
+    exact isIntegral_algebraMap
+  obtain ⟨z,hz⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
+  have h := Algebra.discr_of_matrix_vecMul B M
+  rw [show Matrix.vecMul (⇑B) (M.map ⇑(algebraMap ℚ K37)) = pow37 from B.toMatrix_map_vecMul pow37,
+    disc37,← hz] at h
+  have hb : Algebra.discr ℚ B = ↑(NumberField.discr K37) := by
+    rw [coe_discr]
+    simpa only [B,b,Module.Basis.coe_reindex] using Algebra.discr_reindex ℚ b e
+  rw [hb,algebraMap_int_eq,Int.coe_castRingHom] at h
+  change (148:ℚ) = (z:ℚ)^2 * (NumberField.discr K37 : ℚ) at h
+  have hdiv : NumberField.discr K37 ∣ 148 := ⟨z^2,by rw [mul_comm]; exact_mod_cast h⟩
+  simpa using Int.le_of_dvd (by decide : (0:ℤ)&lt;148) ((show |NumberField.discr K37| ∣ (148:ℤ) by simpa using hdiv))
+theorem cubicPID : IsPrincipalIdealRing (𝓞 K37) := by
+  apply principal37 degree37 total37 bound37 theta norm37
+  change (2*r37)^3 - 4*(2*r37)+2=0
+  linear_combination 2*root37
+#print axioms cubicPID
+end
+end FVLT.Curve37.Two</pre></details><details><summary>Eight unit classes suffice</summary><a href="sources/GlobalUnits37.lean">GlobalUnits37.lean</a> · <a href="sources/GlobalUnits37.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import Cover37
+import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+namespace FVLT.Curve37.Two
+open NumberField NumberField.Units NumberField.InfinitePlace
+noncomputable section
+set_option maxHeartbeats 1200000
+variable {K : Type} [Field K] [NumberField K]
+
+abbrev UnitBits (F : Type) [Field F] [NumberField F] :=
+  Bool × (Fin (NumberField.Units.rank F) → Bool)
+
+def bitsRep (v : UnitBits K) : (𝓞 K)ˣ :=
+  (if v.1 then -1 else 1) * ∏ i, if v.2 i then fundSystem K i else 1
+
+theorem bitsCard (d : Module.finrank ℚ K = 3) : Fintype.card (UnitBits K) ≤ 8 := by
+  have h := card_add_two_mul_card_eq_rank K
+  have hr : NumberField.Units.rank K ≤ 2 := by
+    rw [NumberField.Units.rank,card_eq_nrRealPlaces_add_nrComplexPlaces]
+    omega
+  simp [UnitBits]
+  exact le_trans (Nat.mul_le_mul_left 2 (Nat.pow_le_pow_right (by decide : 0 &lt; 2) hr)) (by decide)
+
+theorem bitsCover (d : Module.finrank ℚ K = 3) (x : (𝓞 K)ˣ) :
+    ∃ v : UnitBits K, ∃ y : (𝓞 K)ˣ, x = bitsRep v * y^2 := by
+  obtain ⟨⟨z,f⟩,hz,_⟩ := exist_unique_eq_mul_prod K x
+  change x = (z : (𝓞 K)ˣ) * ∏ i, fundSystem K i ^ f i at hz
+  have ht : ∃ a : Bool, (z : (𝓞 K)ˣ) = if a then -1 else 1 := by
+    rcases torsion_eq_one_or_neg_one_of_odd_finrank (K:=K) (by rw [d]; decide) z with e|e
+    · exact ⟨false,e⟩
+    · exact ⟨true,e⟩
+  obtain ⟨a,ha⟩ := ht
+  refine ⟨(a,fun i =&gt; decide (f i % 2 = 1)), ∏ i, fundSystem K i ^ (f i / 2), ?_⟩
+  rw [hz,ha,bitsRep,mul_assoc,← Finset.prod_pow,← Finset.prod_mul_distrib]
+  congr 1
+  apply Finset.prod_congr rfl
+  intro i _
+  change fundSystem K i ^ f i = (if decide (f i % 2 = 1) then fundSystem K i else 1) * _
+  rw [← zpow_natCast, ← zpow_mul]
+  by_cases h : f i % 2 = 1
+  · simp only [h,decide_true,ite_true]
+    conv_rhs =&gt; lhs; rw [← zpow_one (fundSystem K i)]
+    rw [← zpow_add]
+    congr 1
+    omega
+  · simp only [h,decide_false, Bool.false_eq_true,ite_false,one_mul]
+    congr 1
+    omega
+open Polynomial
+omit [NumberField K] in
+theorem tIntegral (r : K) (hr : 4*r^3-4*r+1 = 0) : IsIntegral ℤ (2*r) := by
+  refine ⟨Polynomial.X^3 + (C (-4)*Polynomial.X + C 2), ?_, ?_⟩
+  · apply monic_X_pow_add
+    compute_degree!
+  · simp
+    linear_combination 2*hr
+
+omit [NumberField K] in
+theorem uvIntegral (r : K) (hr : 4*r^3-4*r+1 = 0) :
+    ∃ u v : (𝓞 K)ˣ, (u.val : K) = U r ∧ (v.val : K) = V r := by
+  let t : 𝓞 K := ⟨2*r,tIntegral r hr⟩
+  let a := t^2-3
+  let b := t-1
+  let i := 1-2*t-t^2
+  let j := t^2+t-3
+  have ha : (a : K) = U r := by
+    change algebraMap (𝓞 K) K (t^2-3) = _
+    rw [map_sub,map_pow,map_ofNat]
+    change (2*r)^2-3 = _
+    unfold U
+    ring
+  have hb : (b : K) = V r := by
+    change algebraMap (𝓞 K) K (t-1) = _
+    rw [map_sub,map_one]
+    rfl
+  have ai : a*i = 1 := by
+    apply Subtype.ext
+    change ((↑(a*i) : K) = ((↑(1:𝓞 K)):K))
+    change algebraMap (𝓞 K) K (a*(1-2*t-t^2)) = _
+    simp only [map_mul,map_sub,map_one,map_ofNat,map_pow,a]
+    change ((2*r)^2-3) * (1-2*(2*r)-(2*r)^2) = 1
+    rw [show (2*r)^2-3 = U r by unfold U; ring]
+    convert (inverses r hr).1 using 2; ring
+  have bj : b*j = 1 := by
+    apply Subtype.ext
+    change ((↑(b*j) : K) = ((↑(1:𝓞 K)):K))
+    change algebraMap (𝓞 K) K (b*(t^2+t-3)) = _
+    simp only [map_mul,map_sub,map_add,map_pow,map_ofNat,b,map_one]
+    change (V r) * ((2*r)^2+(2*r)-3) = 1
+    convert (inverses r hr).2 using 2; ring
+  exact ⟨⟨a,i,ai,(mul_comm _ _).trans ai⟩,⟨b,j,bj,(mul_comm _ _).trans bj⟩,ha,hb⟩
+
+def signs37 (lo mi hi : K →+* ℝ) (x : K) : Bool × Bool × Bool :=
+  (decide (0 &lt; lo x),decide (0 &lt; mi x),decide (0 &lt; hi x))
+
+omit [NumberField K] in
+theorem signsRep (r : K) (lo mi hi : K →+* ℝ) (hlo : lo r = low) (hmi : mi r = mid)
+    (hhi : hi r = high) (a b c : Bool) :
+    signs37 lo mi hi (unitRep a b c r) =
+    (!(a ^^ b),!(a ^^ b ^^ c),!(a ^^ c)) := by
+  obtain ⟨ul,um,uh,vl,vm,vh⟩ := unitSigns
+  have l := mul_neg_of_neg_of_pos vl ul
+  have m := mul_pos_of_neg_of_neg vm um
+  have h := mul_neg_of_pos_of_neg vh uh
+  have fl (g : K →+* ℝ) : g (U r) = U (g r) := by simp [U,map_ofNat]
+  have gl (g : K →+* ℝ) : g (V r) = V (g r) := by simp [V,map_ofNat]
+  cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt;
+    simp [unitRep,signs37,fl,gl,hlo,hmi,hhi,ul,um,uh,vl,vm,vh,l,m,h,
+      not_lt.mpr ul.le,not_lt.mpr um.le,not_lt.mpr uh.le,not_lt.mpr vl.le,
+      not_lt.mpr vm.le,not_lt.mpr vh.le,not_lt.mpr l.le,not_lt.mpr m.le,not_lt.mpr h.le]
+
+abbrev ThreeBits := Bool × Bool × Bool
+
+def threeSigns (t : ThreeBits) : ThreeBits :=
+  (!(t.1 ^^ t.2.1), !(t.1 ^^ t.2.1 ^^ t.2.2), !(t.1 ^^ t.2.2))
+
+theorem threeSigns_inj : Function.Injective threeSigns := by
+  unfold Function.Injective
+  decide
+
+def valueUnit37 (u : (𝓞 K)ˣ) := algebraMap (𝓞 K) K u.val
+
+theorem bitsField (d : Module.finrank ℚ K = 3) (x : (𝓞 K)ˣ) :
+    ∃ v : UnitBits K, ∃ y : K, y ≠ 0 ∧
+      valueUnit37 x = valueUnit37 (bitsRep v) * y^2 := by
+  obtain ⟨v,u,hu⟩ := bitsCover d x
+  refine ⟨v,valueUnit37 u,NumberField.Units.coe_ne_zero u,?_⟩
+  simp only [hu,valueUnit37,Units.val_mul,Units.val_pow_eq_pow_val,map_mul,map_pow]
+
+omit [NumberField K] in
+theorem signsSquare (lo mi hi : K →+* ℝ) (x y : K) (hy : y ≠ 0) :
+    signs37 lo mi hi (x * y^2) = signs37 lo mi hi x := by
+  have h (f : K →+* ℝ) : 0 &lt; f (x*y^2) ↔ 0 &lt; f x := by
+    rw [map_mul,map_pow]
+    exact mul_pos_iff_of_pos_right (sq_pos_of_ne_zero ((_root_.map_ne_zero f).mpr hy))
+  simp only [signs37, h]
+
+theorem globalUnits37 (d : Module.finrank ℚ K = 3) (r : K) (hr : 4*r^3-4*r+1 = 0)
+    (lo mi hi : K →+* ℝ) (hlo : lo r = low) (hmi : mi r = mid)
+    (hhi : hi r = high) (x : (𝓞 K)ˣ) :
+    ∃ a b c : Bool, ∃ z : K, z ≠ 0 ∧ (x.val : K) = unitRep a b c r * z^2 := by
+  obtain ⟨u,v,hu,hv⟩ := uvIntegral r hr
+  have h : ∀ t : ThreeBits, ∃ w : UnitBits K, ∃ y : K, y ≠ 0 ∧
+      unitRep t.1 t.2.1 t.2.2 r = valueUnit37 (bitsRep w) * y^2 := by
+    rintro ⟨a,b,c⟩
+    let q : (𝓞 K)ˣ := (if a then -1 else 1) * (if b then v else 1) * (if c then u else 1)
+    have eq : unitRep a b c r = valueUnit37 q := by
+      change algebraMap (𝓞 K) K u.val = U r at hu
+      change algebraMap (𝓞 K) K v.val = V r at hv
+      cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; simp [valueUnit37,q,unitRep,hu,hv]
+    change ∃ w : UnitBits K, ∃ y : K, y ≠ 0 ∧ unitRep a b c r = _
+    rw [eq]
+    exact bitsField d q
+  choose codes y hy he using h
+  have hs (t : ThreeBits) : threeSigns t = signs37 lo mi hi (valueUnit37 (bitsRep (codes t))) := by
+    exact (signsRep r lo mi hi hlo hmi hhi t.1 t.2.1 t.2.2).symm.trans
+      ((congrArg (signs37 lo mi hi) (he t)).trans (signsSquare lo mi hi _ _ (hy t)))
+  have inj : Function.Injective codes := by
+    intro i j e
+    apply threeSigns_inj
+    rw [hs,hs,e]
+  have sur := ((Fintype.bijective_iff_injective_and_card codes).mpr
+      ⟨inj,le_antisymm (Fintype.card_le_of_injective codes inj)
+        (by simpa [ThreeBits] using bitsCard d)⟩).2
+  obtain ⟨w,z,hz,hx⟩ := bitsField d x
+  obtain ⟨i,rfl⟩ := sur w
+  refine ⟨i.1,i.2.1,i.2.2,z / y i, div_ne_zero hz (hy i),?_⟩
+  change valueUnit37 x = _
+  rw [hx,he]
+  field_simp [hy i]
+#print axioms globalUnits37
+#check globalUnits37
+end
+end FVLT.Curve37.Two</pre></details><details><summary>Apply the unit test in the cubic field</summary><a href="sources/GlobalUnits37Apply.lean">GlobalUnits37Apply.lean</a> · <a href="sources/GlobalUnits37Apply.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import GlobalUnits37
+import CubicField37
+import RealCover37
+namespace FVLT.Curve37.Two
+open NumberField
+noncomputable section
+
+/-- Every unit of the actual cubic field has one of the eight candidate square classes. -/
+theorem unitsEight37 (u : (𝓞 K37)ˣ) :
+    ∃ a b c : Bool, ∃ z : K37, z ≠ 0 ∧ (u.val : K37) = unitRep a b c r37 * z^2 := by
+  obtain ⟨lo,hl⟩ := emb37 low rootSpec.1
+  obtain ⟨mi,hm⟩ := emb37 mid rootSpec.2.1
+  obtain ⟨hi,hh⟩ := emb37 high rootSpec.2.2.1
+  exact globalUnits37 degree37 r37 root37 lo mi hi hl hm hh u
+
+/-- Reduction to the real labels, assuming only unit-times-square and the real equations.
+The existence and local properties of the covering map are separate obligations. -/
+theorem reduceUnitReal (A : K37)
+    (hu : ∃ u : (𝓞 K37)ˣ, ∃ z : K37, z ≠ 0 ∧ A = (u.val : K37) * z^2)
+    (ha : ∃ x : ℝ, 0 &lt; cubic x ∧ ∀ σ : K37 →+* ℝ, ∃ w : ℝ, x - σ r37 = σ A * w^2) :
+    ∃ a b c : Bool, realAllowed a b c ∧ ∃ z : K37, z ≠ 0 ∧ A = unitRep a b c r37 * z^2 := by
+  obtain ⟨u,z,hz,hA⟩ := hu
+  obtain ⟨a,b,c,y,hy,he⟩ := unitsEight37 u
+  have eq : A = unitRep a b c r37 * (y*z)^2 := by rw [hA,he,mul_pow,mul_assoc]
+  refine ⟨a,b,c,(realSquareTest a b c).mp ?_,y*z,mul_ne_zero hy hz,eq⟩
+  obtain ⟨x,hx,H⟩ := ha
+  refine ⟨x,hx,?_⟩
+  intro t ht
+  obtain ⟨σ,hσ⟩ := emb37 t ht
+  obtain ⟨w,hw⟩ := H σ
+  have rep : σ (unitRep a b c r37) = unitRep a b c t := by
+    simp [unitRep,V,U,map_ofNat,hσ,apply_ite σ]
+  refine ⟨σ (y*z) * w,?_⟩
+  rw [hσ,eq,map_mul,rep,map_pow] at hw
+  rw [hw,mul_pow,mul_assoc]
+
+#print axioms unitsEight37
+#print axioms reduceUnitReal
+#check reduceUnitReal
+end
+end FVLT.Curve37.Two</pre></details><details><summary>Even factors give a unit times a square</summary><a href="sources/GlobalUnits37Even.lean">GlobalUnits37Even.lean</a> · <a href="sources/GlobalUnits37Even.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import GlobalUnits37Apply
+namespace FVLT.Curve37.Two
+open NumberField UniqueFactorizationMonoid
+noncomputable section
+
+theorem evenMultiset37 {R : Type} [DecidableEq R] (s : Multiset R)
+    (he : ∀ p, Even (s.count p)) : ∃ t : Multiset R, s = t+t := by
+  choose m hm using he
+  refine ⟨∑ p ∈ s.toFinset, m p • ({p} : Multiset R), ?_⟩
+  rw [← Finset.sum_add_distrib]
+  exact (Multiset.toFinset_sum_count_nsmul_eq s).symm.trans
+    (Finset.sum_congr rfl (fun p _ =&gt; by rw [hm p,add_smul]))
+
+theorem evenFactors37 {R : Type} [CommMonoidWithZero R] [UniqueFactorizationMonoid R]
+    [NormalizationMonoid R] [DecidableEq R] (x : R) (hx : x ≠ 0)
+    (he : ∀ p, Even ((normalizedFactors x).count p)) :
+    ∃ u : Rˣ, ∃ t : R, x = u.val * t^2 := by
+  obtain ⟨t,ht⟩ := evenMultiset37 _ he
+  obtain ⟨u,hu⟩ := prod_normalizedFactors hx
+  refine ⟨u,t.prod,?_⟩
+  rw [← hu,ht,Multiset.prod_add,pow_two,mul_comm]
+
+theorem evenToUnit {K : Type} [Field K] [NumberField K]
+    [UniqueFactorizationMonoid (𝓞 K)] [NormalizationMonoid (𝓞 K)] [DecidableEq (𝓞 K)]
+    (A : K) (x y : 𝓞 K) (hx : x ≠ 0) (hy : y ≠ 0) (eq : A * (y : K)^2 = (x : K))
+    (he : ∀ p, Even ((normalizedFactors x).count p)) :
+    ∃ u : (𝓞 K)ˣ, ∃ z : K, z ≠ 0 ∧ A = (u.val : K) * z^2 := by
+  obtain ⟨u,t,ht⟩ := evenFactors37 x hx he
+  have ht0 : (t : K) ≠ 0 := by
+    intro hz
+    have e : t = 0 := Subtype.ext hz
+    apply hx
+    simp [ht,e]
+  have hy0 : (y : K) ≠ 0 := fun h =&gt; hy (Subtype.ext h)
+  refine ⟨u,(t:K)/(y:K), div_ne_zero ht0 hy0,?_⟩
+  rw [div_pow,← mul_div_assoc,eq_div_iff (pow_ne_zero _ hy0),eq,ht]
+  exact (map_mul (algebraMap (𝓞 K) K) u.val (t^2)).trans
+    (congrArg ((u.val : K) * ·) (map_pow (algebraMap (𝓞 K) K) t 2))
+
+#print axioms evenToUnit
+#check evenToUnit
+end
+end FVLT.Curve37.Two</pre></details><details><summary>Lift a class killed by two</summary><a href="sources/KummerLift37.lean">KummerLift37.lean</a> · <a href="sources/KummerLift37.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import ShaDescent37
+namespace FVLT.Curve37.Lift
+noncomputable section
+open OAI.NumberTheory.ShaCohomology ContinuousCohomology TopRep
+open WeierstrassCurve
+set_option maxHeartbeats 1800000
+
+abbrev X := E.galoisRepresentation
+abbrev Z := cocycles X 1
+abbrev G := Field.absoluteGaloisGroup ℚ
+
+def boundary (P : X) (g : G) : X := X.ρ g P - P
+
+lemma evalAdd (x y : Z) (g : G) : eval (x+y) g = eval x g + eval y g := by
+  unfold eval cochain
+  rw [map_add]
+  rfl
+
+lemma evalZero (g : G) : eval (0 : Z) g = 0 := by
+  unfold eval cochain
+  rw [map_zero]
+  rfl
+
+lemma evalNeg (x : Z) (g : G) : eval (-x) g = -eval x g := by
+  unfold eval cochain
+  rw [map_neg]
+  rfl
+
+def pairs : AddSubgroup (Z × X) where
+  carrier := {w | (π X 1).hom w.1 ∈ E.tateShafarevich ∧
+    ∀ g, eval w.1 g + eval w.1 g = boundary w.2 g}
+  zero_mem&#x27; := by
+    change (π X 1).hom 0 ∈ _ ∧ ∀ g, eval (0 : Z) g + eval (0 : Z) g = boundary 0 g
+    simp [evalZero,boundary]
+  add_mem&#x27; := by
+    intro u v hu hv
+    constructor
+    · rw [Prod.fst_add,map_add]
+      exact E.tateShafarevich.add_mem hu.1 hv.1
+    intro g
+    rw [Prod.fst_add,Prod.snd_add,evalAdd,add_add_add_comm,hu.2,hv.2]
+    unfold boundary
+    rw [map_add]
+    abel
+  neg_mem&#x27; := by
+    intro u hu
+    constructor
+    · rw [Prod.fst_neg,map_neg]
+      exact E.tateShafarevich.neg_mem hu.1
+    intro g
+    rw [Prod.fst_neg,Prod.snd_neg,evalNeg,← neg_add,hu.2]
+    unfold boundary
+    rw [map_neg]
+    abel
+
+def projection : pairs →+ Sha where
+  toFun w := ⟨(π X 1).hom w.val.1,w.property.1⟩
+  map_zero&#x27; := Subtype.ext (map_zero _)
+  map_add&#x27; _ _ := Subtype.ext (map_add _ _ _)
+
+theorem lifts (x : Sha) (h : (2:ℕ) • x = 0) : x ∈ projection.range := by
+  have h2 : (π X 1).hom (rep x.val + rep x.val) = 0 := by
+    rw [map_add, pi_rep]
+    rw [two_smul] at h
+    exact congrArg Subtype.val h
+  obtain ⟨P,hP⟩ := (zero_iff _).1 h2
+  refine ⟨⟨(rep x.val,P),?_,?_⟩,Subtype.ext (pi_rep x.val)⟩
+  · change (π X 1).hom (rep x.val) ∈ _
+    rw [pi_rep]
+    exact x.property
+  · intro g
+    exact (evalAdd _ _ g).symm.trans (hP g)
+
+theorem killed (w : pairs) : (2:ℕ) • projection w = 0 := by
+  rw [two_smul]
+  apply Subtype.ext
+  change (π X 1).hom w.val.1 + (π X 1).hom w.val.1 = 0
+  rw [← map_add]
+  exact (zero_iff _).2 ⟨w.val.2, fun g =&gt; (evalAdd _ _ g).trans (w.property.2 g)⟩
+
+#print axioms lifts
+#print axioms killed
+end
+end FVLT.Curve37.Lift</pre></details><details><summary>Quotient by changes of representative</summary><a href="sources/KummerLift37Quot.lean">KummerLift37Quot.lean</a> · <a href="sources/KummerLift37Quot.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import KummerLift37
+namespace FVLT.Curve37.Lift
+noncomputable section
+open OAI.NumberTheory.ShaCohomology ContinuousCohomology TopRep
+open WeierstrassCurve
+set_option maxHeartbeats 2000000
+
+def fixedPoints : AddSubgroup X where
+  carrier := {P | ∀ g : G, X.ρ g P = P}
+  zero_mem&#x27; _g := map_zero _
+  add_mem&#x27; {a b} ha hb g := (map_add _ a b).trans (congrArg₂ (· + ·) (ha g) (hb g))
+  neg_mem&#x27; {a} ha g := (map_neg _ a).trans (congrArg Neg.neg (ha g))
+
+def gauge : AddSubgroup pairs where
+  carrier := {w | ∃ R : X, w.val.2 = R + R ∧ ∀ g, eval w.val.1 g = boundary R g}
+  zero_mem&#x27; := by
+    refine ⟨0,(zero_add _).symm,fun g =&gt; ?_⟩
+    change eval (0 : Z) g = boundary 0 g
+    simp [evalZero,boundary]
+  add_mem&#x27; := by
+    rintro u v ⟨P,h,hP⟩ ⟨Q,k,hQ⟩
+    refine ⟨P+Q, ?_, fun g =&gt; ?_⟩
+    · change u.val.2 + v.val.2 = _
+      rw [h,k,add_add_add_comm]
+    · change eval (u.val.1+v.val.1) g = _
+      rw [evalAdd,hP,hQ]
+      unfold boundary
+      rw [map_add]
+      abel
+  neg_mem&#x27; := by
+    rintro u ⟨P,h,hP⟩
+    refine ⟨-P,?_,fun g =&gt; ?_⟩
+    · change -u.val.2 = _
+      rw [h,neg_add]
+    · change eval (-u.val.1) g = _
+      rw [evalNeg,hP]
+      unfold boundary
+      rw [map_neg]
+      abel
+
+abbrev Descent := pairs ⧸ gauge
+
+def forget : Descent →+ Sha := QuotientAddGroup.lift gauge projection (by
+  rintro u ⟨P,_,hP⟩
+  apply AddMonoidHom.mem_ker.mpr
+  exact Subtype.ext ((zero_iff _).2 ⟨P,hP⟩))
+
+theorem forgetRange (x : Sha) : x ∈ forget.range ↔ (2:ℕ) • x = 0 := by
+  constructor
+  · rintro ⟨u,rfl⟩
+    obtain ⟨w,rfl⟩ := QuotientAddGroup.mk&#x27;_surjective gauge u
+    exact killed w
+  · intro h
+    obtain ⟨w,rfl⟩ := lifts x h
+    exact ⟨QuotientAddGroup.mk&#x27; gauge w,rfl⟩
+
+def fixedPair : fixedPoints →+ pairs where
+  toFun Q := ⟨(0,Q.val),by
+    constructor
+    · change (π X 1).hom 0 ∈ _
+      rw [map_zero]
+      exact E.tateShafarevich.zero_mem
+    · intro g
+      change eval (0 : Z) g + eval 0 g = boundary Q.val g
+      simp [evalZero,boundary,Q.property g]⟩
+  map_zero&#x27; := rfl
+  map_add&#x27; _ _ := Subtype.ext (Prod.ext (zero_add _).symm rfl)
+
+def injectFixed := (QuotientAddGroup.mk&#x27; gauge).comp fixedPair
+
+theorem fixedKernel (Q : fixedPoints) :
+    injectFixed Q = 0 ↔ ∃ R : fixedPoints, Q = (2:ℕ) • R := by
+  change QuotientAddGroup.mk (fixedPair Q) = (0 : Descent) ↔ _
+  rw [QuotientAddGroup.eq_zero_iff]
+  constructor
+  · rintro ⟨R,h,hR⟩
+    have hf : R ∈ fixedPoints := by
+      intro g
+      exact sub_eq_zero.mp ((hR g).symm.trans (evalZero g))
+    exact ⟨⟨R,hf⟩, by rw [two_smul]; exact Subtype.ext h⟩
+  · rintro ⟨R,rfl⟩
+    rw [two_smul]
+    refine ⟨R.val,rfl,fun g =&gt; ?_⟩
+    change eval (0 : Z) g = boundary R.val g
+    simp [evalZero,boundary,R.property g]
+
+theorem exactFixed : forget.ker = injectFixed.range := by
+  ext u
+  obtain ⟨w,rfl⟩ := QuotientAddGroup.mk&#x27;_surjective gauge u
+  constructor
+  · intro hw
+    have hz : (π X 1).hom w.val.1 = 0 :=
+      congrArg Subtype.val (AddMonoidHom.mem_ker.mp hw)
+    obtain ⟨P,hP⟩ := (zero_iff _).mp hz
+    let Q := w.val.2 - (P+P)
+    have hf : Q ∈ fixedPoints := by
+      intro g
+      have ht := w.property.2 g
+      rw [hP] at ht
+      unfold boundary at ht
+      unfold Q
+      rw [map_sub,map_add]
+      have hx := eq_add_of_sub_eq ht.symm
+      rw [hx]
+      abel
+    let q : fixedPoints := ⟨Q,hf⟩
+    refine ⟨q,Eq.symm ?_⟩
+    change (QuotientAddGroup.mk&#x27; gauge) w = (QuotientAddGroup.mk&#x27; gauge) (fixedPair q)
+    rw [← sub_eq_zero,← map_sub]
+    apply (QuotientAddGroup.eq_zero_iff _).mpr
+    refine ⟨P,?_,fun g =&gt; ?_⟩
+    · change w.val.2 - (w.val.2 - (P+P)) = _
+      abel
+    · change eval (w.val.1 - 0) g = _
+      rw [sub_zero]; exact hP g
+  · rintro ⟨q,h⟩
+    rw [← h]
+    apply AddMonoidHom.mem_ker.mpr
+    exact Subtype.ext (map_zero (π X 1).hom)
+
+#print axioms forgetRange
+#print axioms fixedKernel
+#print axioms exactFixed
+end
+end FVLT.Curve37.Lift</pre></details><details><summary>Identify the rational kernel</summary><a href="sources/KummerLift37Rat.lean">KummerLift37Rat.lean</a> · <a href="sources/KummerLift37Rat.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import KummerLift37Quot
+import Mathlib.FieldTheory.Galois.Infinite
+namespace FVLT.Curve37.Lift
+noncomputable section
+open WeierstrassCurve Affine
+open scoped Classical
+set_option maxHeartbeats 2000000
+abbrev C := AlgebraicClosure ℚ
+
+def rational : E.Point →+ fixedPoints :=
+  (Point.baseChange (W&#x27; := E) ℚ C).codRestrict fixedPoints (by
+    intro Q g
+    exact Point.map_baseChange g.toAlgHom Q)
+
+theorem rational_inj : Function.Injective rational := by
+  intro Q R h
+  exact Point.map_injective (W&#x27; := E) (Algebra.ofId ℚ C) (congrArg Subtype.val h)
+
+theorem rational_surj : Function.Surjective rational := by
+  rintro ⟨Q,hQ⟩
+  change (E.baseChange C).Point at Q
+  cases Q with
+  | zero =&gt; exact ⟨0,rfl⟩
+  | some x y h =&gt;
+    have hg (g : Gal(C/ℚ)) : g x = x ∧ g y = y := by
+      exact Point.some.inj (hQ g)
+    obtain ⟨a,rfl⟩ := (InfiniteGalois.mem_range_algebraMap_iff_fixed (k := ℚ) x).mpr (fun g =&gt; (hg g).1)
+    obtain ⟨b,rfl⟩ := (InfiniteGalois.mem_range_algebraMap_iff_fixed (k := ℚ) y).mpr (fun g =&gt; (hg g).2)
+    have hn := (E.baseChange_nonsingular (Algebra.ofId ℚ C).injective a b).mp h
+    exact ⟨.some a b hn,rfl⟩
+
+def delta : E.Point →+ Descent := injectFixed.comp rational
+
+theorem kernel (Q : E.Point) : delta Q = 0 ↔ ∃ R, Q = (2:ℕ) • R := by
+  rw [delta,AddMonoidHom.comp_apply,fixedKernel]
+  constructor
+  · rintro ⟨q,hq⟩
+    obtain ⟨R,rfl⟩ := rational_surj q
+    exact ⟨R,rational_inj (hq.trans (map_nsmul rational _ _).symm)⟩
+  · rintro ⟨R,rfl⟩
+    exact ⟨rational R,map_nsmul rational _ _⟩
+
+theorem exactAtDescent : forget.ker = delta.range := by
+  rw [exactFixed]
+  ext x
+  constructor
+  · rintro ⟨q,rfl⟩
+    obtain ⟨R,rfl⟩ := rational_surj q
+    exact ⟨R,rfl⟩
+  · rintro ⟨R,rfl⟩
+    exact ⟨rational R,rfl⟩
+
+#print axioms kernel
+#print axioms exactAtDescent
+end
+end FVLT.Curve37.Lift</pre></details><details><summary>A sufficient square-label criterion</summary><a href="sources/KummerLift37Data.lean">KummerLift37Data.lean</a> · <a href="sources/KummerLift37Data.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import KummerLift37Rat
+import Cover37
+namespace FVLT.Curve37.Lift
+open FVLT.Curve37.Two
+noncomputable section
+
+/-- The remaining arithmetic input on the actual quotient of pairs. -/
+structure SquareLabels where
+  f : Descent → K37
+  separates : ∀ s t (x y : K37), x ≠ 0 → y ≠ 0 → f s * x^2 = f t * y^2 → s = t
+  reduce : ∀ s, ∃ a b c : Bool, realAllowed a b c ∧
+    ∃ z : K37, z ≠ 0 ∧ f s = unitRep a b c r37 * z^2
+
+def covering (d : SquareLabels) : CoveringData where
+  S := Descent
+  δ := delta
+  π := forget
+  kernel := kernel
+  exactAtS := exactAtDescent
+  lifts x h := (forgetRange x).mpr h
+  f := d.f
+  separates := d.separates
+  reduce := d.reduce
+
+theorem oddOfLabels (d : SquareLabels) : ¬ 2 ∣ shaOrder := oddSha (covering d)
+
+theorem shaTwoZeroOfLabels (d : SquareLabels) (x : Sha) (hx : (2:ℕ) • x = 0) : x = 0 := by
+  by_contra hn
+  exact oddOfLabels d ((shaPrimeDivisor Nat.prime_two).mpr ⟨x,hn,hx⟩)
+
+#print axioms covering
+#print axioms oddOfLabels
+#print axioms shaTwoZeroOfLabels
+end
+end FVLT.Curve37.Lift</pre></details><details><summary>Local square norms</summary><a href="sources/LocalDescent37.lean">LocalDescent37.lean</a> · <a href="sources/LocalDescent37.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import RealCover37
+namespace FVLT.Curve37.Local
+open WeierstrassCurve
+noncomputable section
+variable {p : ℕ} [Fact p.Prime]
+variable {K : Type*} [NormedField K] [IsUltrametricDist K]
+
+open IsUltrametricDist
+theorem dom {a b : K} (h : ‖b‖ &lt; ‖a‖) : ‖a-b‖ = ‖a‖ := by
+  have t := norm_add_le_max (a-b) b
+  rw [sub_add_cancel] at t
+  exact le_antisymm (by simpa [sub_eq_add_neg,max_eq_left h.le] using norm_add_le_max a (-b))
+    ((le_max_iff.mp t).resolve_right (not_le.mpr h))
+
+theorem cube {a : K} (ha : 1 &lt; ‖a‖) : ‖a^3-a‖ = ‖a‖^3 := by
+  rw [dom, norm_pow]
+  rw [norm_pow]
+  exact lt_self_pow₀ ha (by decide)
+
+theorem largeX {x y : ℚ_[p]} (h : y^2+y=x^3-x) (hx : 1 &lt; ‖x‖) :
+    ‖x‖ = ‖y/x‖^2 := by
+  have hy := (largeY x y h (fun hh =&gt; hx.not_ge hh.1)).1
+  have e := congrArg norm h
+  rw [cube hx,← sub_neg_eq_add,dom,norm_pow] at e
+  · rw [norm_div,div_pow,e]
+    field_simp
+  · rw [norm_neg,norm_pow]
+    exact lt_self_pow₀ hy (by decide)
+
+theorem largeR (r : K) (hr : 4*r^3-4*r+1=0) (h : 1 &lt; ‖r‖) :
+    ‖r‖ = ‖(2*r)⁻¹‖^2 ∧ ‖2*r‖ &lt; 1 := by
+  have eq : (2:K)^2*(r^3-r) = -1 := by linear_combination hr
+  have e := congrArg norm eq
+  rw [norm_mul, norm_pow, cube h, norm_neg,norm_one] at e
+  have w : ‖2*r‖^2*‖r‖ = 1 := by rw [norm_mul]; convert e using 1; ring
+  have hn : ‖2*r‖ ≠ 0 := by intro hz; simp [hz] at w
+  constructor
+  · rw [norm_inv,inv_pow,← one_div,eq_div_iff (pow_ne_zero _ hn),mul_comm]; exact w
+  · by_contra! he
+    nlinarith [mul_pos (sub_pos.mpr h) (sq_pos_of_ne_zero hn)]
+
+theorem gap {x : ℚ_[p]} (hx : 1 &lt; ‖x‖) : 1 ≤ ‖2*x‖ := by
+  rw [norm_mul]
+  by_cases ht : ‖(2 : ℚ_[p])‖ &lt; 1
+  · have hp : p=2 := (Nat.prime_dvd_prime_iff_eq (Fact.out : p.Prime) Nat.prime_two).mp
+      (Padic.norm_natCast_lt_one_iff.mp (by simpa using ht))
+    subst p
+    have t := (Padic.norm_lt_pow_iff_norm_le_pow_sub_one (x⁻¹) 0).mp
+      (by rw [norm_inv,zpow_zero]; exact inv_lt_one_of_one_lt₀ hx)
+    rw [norm_inv] at t
+    have e : ‖(2:ℚ_[2])‖ = (2:ℝ)⁻¹ := by simpa using (Padic.norm_p (p:=2))
+    rw [e]
+    norm_num at t
+    simpa [one_div] using (inv_le_iff_one_le_mul₀ (by linarith : 0 &lt; ‖x‖)).mp t
+  · exact one_le_mul_of_one_le_of_one_le (le_of_not_gt ht) hx.le
+
+theorem deriveUnit (x y : ℤ_[p]) (h : y^2+y=x^3-x)
+    (hs : ‖(2:ℚ_[p])*y+1‖ &lt; 1) : 1 ≤ ‖(3:ℚ_[p])*x^2-1‖ := by
+  by_contra! hbad
+  have e := smooth p x y h
+  rw [Affine.nonsingular_iff] at e
+  have h1 := padicSmall (2*y+1) (by push_cast; exact hs)
+  have h2 := padicSmall (3*x^2-1) (by push_cast; exact hbad)
+  simp [curve] at e
+  simp only [map_add,map_mul,map_ofNat,map_one,map_sub,map_pow] at h1 h2
+  rcases e.2 with hx | hy
+  · exact hx (by linear_combination -h2)
+  · exact hy (by linear_combination h1)
+
+theorem integralNear {x y r : K} (hx : ‖x‖ ≤ 1) (hr : ‖r‖ ≤ 1)
+    (e : y^2+y=x^3-x) (f : 4*r^3-4*r+1=0)
+    (sm : ‖2*y+1‖ &lt; 1 → 1 ≤ ‖3*x^2-1‖)
+    (near : ‖x-r‖ &lt; 1) : ‖x-r‖ = ‖2*y+1‖^2 := by
+  have t : ‖(2:K)‖ ≤ 1 := by simpa using norm_natCast_le_one K 2
+  have u : ‖(2:K)‖^2 = 1 := by
+    have a := congrArg norm (show (2:K)^2*(r^3-r) = -1 by linear_combination f)
+    rw [norm_mul,norm_pow,norm_neg,norm_one] at a
+    have b : ‖r^3-r‖ ≤ 1 := by
+      rw [sub_eq_add_neg]
+      refine (norm_add_le_max _ _).trans (max_le ?_ ?_)
+      · rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hr
+      · rwa [norm_neg]
+    exact le_antisymm (pow_le_one₀ (norm_nonneg _) t)
+      (by simpa [a] using mul_le_mul_of_nonneg_left b (sq_nonneg ‖(2:K)‖))
+  have a := congrArg norm (show (2*y+1)^2 = 2^2*(x-r)*(x^2+x*r+r^2-1) by
+    linear_combination 4*e+f)
+  rw [norm_pow,norm_mul,norm_mul,norm_pow,u,one_mul] at a
+  have b : ‖x^2+x*r+r^2-1‖ ≤ 1 := by
+    rw [sub_eq_add_neg]
+    repeat&#x27; first
+      | apply (norm_add_le_max _ _).trans; apply max_le
+      | rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans hr
+      | rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hx
+      | rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hr
+      | rw [norm_neg,norm_one]
+  have c := (mul_le_of_le_one_right (norm_nonneg (x-r)) b).trans_lt near
+  have d := sm (by rw [← a] at c; nlinarith)
+  have w : ‖(x-r)*(2*x+r)‖ &lt; 1 := by
+    rw [norm_mul]
+    refine (mul_le_of_le_one_right (norm_nonneg _) ?_).trans_lt near
+    apply (norm_add_le_max _ _).trans
+    rw [norm_mul]
+    exact max_le ((mul_le_of_le_one_left (norm_nonneg _) t).trans hx) hr
+  have g : ‖x^2+x*r+r^2-1‖ = 1 := by
+    apply le_antisymm b
+    rw [show x^2+x*r+r^2-1 = 3*x^2-1-(x-r)*(2*x+r) by ring,dom (w.trans_le d)]
+    exact d
+  rw [a,g,mul_one]
+
+/-- A local Kummer representative x-r has square norm in the value group,
+including at 2 and 37. This does not assert x-r is itself a square. -/
+theorem squareNorm (ι : ℚ_[p] →+* K) (iso : ∀ t, ‖ι t‖ = ‖t‖)
+    (r : K) (hr : 4*r^3-4*r+1=0) (x y : ℚ_[p]) (e : y^2+y=x^3-x) :
+    ∃ z : K, ‖ι x - r‖ = ‖z‖^2 := by
+  by_cases hx : 1 &lt; ‖x‖
+  · have h : ‖r‖ &lt; ‖ι x‖ := by
+      by_contra! h
+      rw [iso] at h
+      have z := (largeR r hr (hx.trans_le h)).2
+      have w := gap hx
+      rw [← iso (2*x),map_mul,map_ofNat,norm_mul,iso] at w
+      rw [norm_mul] at z
+      exact z.not_ge (w.trans (mul_le_mul_of_nonneg_left h (norm_nonneg _)))
+    exact ⟨ι (y/x), by rw [dom h,iso,iso]; exact largeX e hx⟩
+  have hx&#x27; := le_of_not_gt hx
+  have hix : ‖ι x‖ ≤ 1 := by rwa [iso]
+  by_cases h : 1 &lt; ‖r‖
+  · exact ⟨(2*r)⁻¹, by rw [norm_sub_rev, dom (hix.trans_lt h)]; exact (largeR r hr h).1⟩
+  have hdr := le_of_not_gt h
+  by_cases hnear : ‖ι x - r‖ &lt; 1
+  · refine ⟨2*ι y+1,integralNear hix hdr ?_ hr ?_ hnear⟩
+    · simpa only [map_add,map_pow,map_sub] using congrArg ι e
+    intro hy
+    have hyy : ‖y‖ ≤ 1 := by
+      by_contra! g
+      have u := congrArg norm e
+      rw [← sub_neg_eq_add,dom (by rw [norm_neg,norm_pow]; exact lt_self_pow₀ g (by decide)),norm_pow] at u
+      have t : ‖x^3-x‖ ≤ 1 := by
+        rw [sub_eq_add_neg]
+        refine (norm_add_le_max _ _).trans (max_le ?_ ?_)
+        · rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hx&#x27;
+        · rwa [norm_neg]
+      rw [← u] at t
+      nlinarith
+    have t := deriveUnit (p:=p) ⟨x,hx&#x27;⟩ ⟨y,hyy⟩ (by apply Subtype.ext; exact e)
+    change ‖2*y+1‖ &lt; 1 → 1 ≤ ‖3*x^2-1‖ at t
+    rw [← iso (2*y+1),← iso (3*x^2-1)] at t
+    simp only [map_ofNat,map_add,map_sub,map_one,map_mul,map_pow] at t
+    exact t hy
+  · refine ⟨1,?_⟩
+    rw [norm_one,one_pow]
+    refine le_antisymm ?_ (le_of_not_gt hnear)
+    rw [sub_eq_add_neg]
+    exact (norm_add_le_max _ _).trans (max_le hix (by rwa [norm_neg]))
+
+
+/-- Transport from a local point to a nonzero representative of the same
+square class. The output is a unit of the valuation ring times a square. -/
+theorem localUnit (ι : ℚ_[p] →+* K) (iso : ∀ t, ‖ι t‖ = ‖t‖)
+    (r : K) (hr : 4*r^3-4*r+1=0) (x y : ℚ_[p]) (e : y^2+y=x^3-x)
+    (a b : K) (ha : a ≠ 0) (he : a = (ι x - r)*b^2) :
+    ∃ u z : K, ‖u‖ = 1 ∧ z ≠ 0 ∧ a = u*z^2 := by
+  obtain ⟨w, hw⟩ := squareNorm ι iso r hr x y e
+  have t : ‖a‖ = ‖(w*b)^2‖ := by
+    rw [he,norm_mul,hw,norm_pow,norm_pow,norm_mul,mul_pow]
+  have hn : w*b ≠ 0 := by
+    intro h
+    rw [h,zero_pow (by decide : 2 ≠ 0),norm_zero] at t
+    exact ha (norm_eq_zero.mp t)
+  refine ⟨a/(w*b)^2,w*b,?_,hn,div_mul_cancel₀ _ (pow_ne_zero _ hn) |&gt;.symm⟩
+  rw [norm_div,← t,div_self (norm_ne_zero_iff.mpr ha)]
+
+#print axioms squareNorm
+#print axioms localUnit
+end
+end FVLT.Curve37.Local</pre></details><details><summary>From local equations to valuations</summary><a href="sources/LocalValuation37.lean">LocalValuation37.lean</a> · <a href="sources/LocalValuation37.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import LocalDescent37
+import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+namespace FVLT.Curve37.Local
+open WeierstrassCurve
+noncomputable section
+variable {p : ℕ} [Fact p.Prime]
+variable {K : Type*} [NormedField K] [IsUltrametricDist K]
+open IsUltrametricDist
+theorem squareNormCompatible (ι : ℚ_[p] →+* K) (iso : ∀ a b, ‖ι a‖ ≤ ‖ι b‖ ↔ ‖a‖ ≤ ‖b‖)
+    (r : K) (hr : 4*r^3-4*r+1=0) (x y : ℚ_[p]) (e : y^2+y=x^3-x) :
+    ∃ z : K, ‖ι x - r‖ = ‖z‖^2 := by
+  have one (x : ℚ_[p]) : ‖ι x‖ ≤ 1 ↔ ‖x‖ ≤ 1 := by simpa using iso x 1
+  have hi (x : ℚ_[p]) : ‖ι x‖ &lt; 1 ↔ ‖x‖ &lt; 1 := by
+    simp only [lt_iff_not_ge]
+    simpa using not_congr (iso 1 x)
+  have ge (x : ℚ_[p]) : 1 ≤ ‖ι x‖ ↔ 1 ≤ ‖x‖ := by simpa using iso 1 x
+  by_cases hx : 1 &lt; ‖x‖
+  · have h : ‖r‖ &lt; ‖ι x‖ := by
+      by_contra! h
+      have hx&#x27; : 1 &lt; ‖ι x‖ := lt_of_not_ge (fun u =&gt; hx.not_ge ((one x).mp u))
+      have z := (largeR r hr (hx&#x27;.trans_le h)).2
+      have w := (ge _).mpr (gap hx)
+      rw [map_mul,map_ofNat,norm_mul] at w
+      rw [norm_mul] at z
+      exact z.not_ge (w.trans (mul_le_mul_of_nonneg_left h (norm_nonneg _)))
+    refine ⟨ι (y/x),?_⟩
+    rw [dom h,← norm_pow,← map_pow]
+    have j : ‖x‖ = ‖(y/x)^2‖ := by rw [norm_pow]; exact largeX e hx
+    exact le_antisymm ((iso _ _).mpr j.le) ((iso _ _).mpr j.ge)
+  have hx&#x27; := le_of_not_gt hx
+  have hix : ‖ι x‖ ≤ 1 := (one x).mpr hx&#x27;
+  by_cases h : 1 &lt; ‖r‖
+  · exact ⟨(2*r)⁻¹, by rw [norm_sub_rev, dom (hix.trans_lt h)]; exact (largeR r hr h).1⟩
+  have hdr := le_of_not_gt h
+  by_cases hnear : ‖ι x - r‖ &lt; 1
+  · refine ⟨2*ι y+1,integralNear hix hdr ?_ hr ?_ hnear⟩
+    · simpa only [map_add,map_pow,map_sub] using congrArg ι e
+    intro hy
+    have hyy : ‖y‖ ≤ 1 := by
+      by_contra! g
+      have u := congrArg norm e
+      rw [← sub_neg_eq_add,dom (by rw [norm_neg,norm_pow]; exact lt_self_pow₀ g (by decide)),norm_pow] at u
+      have t : ‖x^3-x‖ ≤ 1 := by
+        rw [sub_eq_add_neg]
+        refine (norm_add_le_max _ _).trans (max_le ?_ ?_)
+        · rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hx&#x27;
+        · rwa [norm_neg]
+      rw [← u] at t
+      nlinarith
+    have t := deriveUnit (p:=p) ⟨x,hx&#x27;⟩ ⟨y,hyy⟩ (by apply Subtype.ext; exact e)
+    change ‖2*y+1‖ &lt; 1 → 1 ≤ ‖3*x^2-1‖ at t
+    replace t := fun h =&gt; (ge _).mpr (t ((hi _).mp h))
+    simp only [map_ofNat,map_add,map_sub,map_one,map_mul,map_pow] at t
+    exact t hy
+  · refine ⟨1,?_⟩
+    rw [norm_one,one_pow]
+    refine le_antisymm ?_ (le_of_not_gt hnear)
+    rw [sub_eq_add_neg]
+    exact (norm_add_le_max _ _).trans (max_le hix (by rwa [norm_neg]))
+
+
+
+open NumberField IsDedekindDomain WithZeroMulInt
+open scoped WithZero
+variable {F : Type*} [Field F] [NumberField F]
+theorem atPlace (v : HeightOneSpectrum (𝓞 F)) (a : F)
+    (z : v.adicCompletion F) (h : ‖FinitePlace.embedding v a‖ = ‖z‖^2) :
+    ∃ n : ℤᵐ⁰, v.valuation F a = n^2 := by
+  refine ⟨Valued.v z,?_⟩
+  apply (toNNReal_strictMono (NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal v)).injective
+  rw [map_pow]
+  rw [FinitePlace.norm_embedding&#x27;,FinitePlace.norm_def] at h
+  exact NNReal.coe_injective (by simpa using h)
+
+theorem placeSquare (v : HeightOneSpectrum (𝓞 F)) (a r : F) (hr : 4*r^3-4*r+1=0)
+    (ι : ℚ_[p] →+* v.adicCompletion F)
+    (compat : ∀ x y, ‖ι x‖ ≤ ‖ι y‖ ↔ ‖x‖ ≤ ‖y‖)
+    (rep : ∃ b : v.adicCompletion F, FinitePlace.embedding v a = b^2 ∨
+      ∃ x y : ℚ_[p], y^2+y=x^3-x ∧ FinitePlace.embedding v a =
+        (ι x - FinitePlace.embedding v r)*b^2) :
+    ∃ n : ℤᵐ⁰, v.valuation F a = n^2 := by
+  obtain ⟨b,h|⟨x,y,e,h⟩⟩ := rep
+  · exact atPlace v a b (by rw [h,norm_pow])
+  have f : 4*(FinitePlace.embedding v r)^3 - 4*FinitePlace.embedding v r + 1 = 0 := by
+    simpa only [map_add,map_mul,map_pow,map_sub,map_one,map_zero,map_ofNat] using
+      congrArg (FinitePlace.embedding v) hr
+  obtain ⟨w,hw⟩ := squareNormCompatible ι compat _ f x y e
+  apply atPlace v a (w*b)
+  rw [h,norm_mul,hw,norm_pow,norm_mul,mul_pow]
+
+#print axioms placeSquare
+end
+end FVLT.Curve37.Local</pre></details><details><summary>Use the derivative at a branch</summary><a href="sources/LocalBranch37.lean">LocalBranch37.lean</a> · <a href="sources/LocalBranch37.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import LocalValuation37
+namespace FVLT.Curve37.Local
+open NumberField IsDedekindDomain IsUltrametricDist
+open scoped WithZero
+noncomputable section
+variable {p : ℕ} [Fact p.Prime] {F : Type*} [Field F] [NumberField F]
+
+theorem branchDerivative (x : ℚ_[p]) (hr : 4*x^3-4*x+1=0) : ‖3*x^2-1‖ = 1 := by
+  have hx : ‖x‖ ≤ 1 := le_of_not_gt (fun h =&gt; (largeR x hr h).2.not_ge (gap h))
+  let y : ℚ_[p] := -1/2
+  have he : y^2+y=x^3-x := by unfold y; linear_combination -hr/4
+  have hy : ‖y‖ ≤ 1 := by
+    by_contra! g
+    have u := congrArg norm he
+    rw [← sub_neg_eq_add,dom (by rw [norm_neg,norm_pow]; exact lt_self_pow₀ g (by decide)),norm_pow] at u
+    have t : ‖x^3-x‖ ≤ 1 := by
+      rw [sub_eq_add_neg]
+      refine (norm_add_le_max _ _).trans (max_le ?_ ?_)
+      · rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hx
+      · rwa [norm_neg]
+    rw [← u] at t
+    nlinarith
+  have t := deriveUnit (p:=p) ⟨x,hx⟩ ⟨y,hy⟩ (by apply Subtype.ext; exact he)
+  change ‖2*y+1‖ &lt; 1 → 1 ≤ ‖3*x^2-1‖ at t
+  refine le_antisymm ?_ (t (by rw [show 2*y+1=0 by unfold y; ring,norm_zero]; exact zero_lt_one))
+  rw [sub_eq_add_neg]
+  refine (norm_add_le_max _ _).trans (max_le ?_ (by rw [norm_neg,norm_one]))
+  rw [norm_mul,norm_pow]
+  have u : ‖(3:ℚ_[p])‖ ≤ 1 := by simpa using norm_natCast_le_one ℚ_[p] 3
+  exact (mul_le_of_le_one_left (sq_nonneg _) u).trans (pow_le_one₀ (norm_nonneg _) hx)
+
+theorem placeBranch (v : HeightOneSpectrum (𝓞 F)) (a : F)
+    (ι : ℚ_[p] →+* v.adicCompletion F)
+    (compat : ∀ x y, ‖ι x‖ ≤ ‖ι y‖ ↔ ‖x‖ ≤ ‖y‖)
+    (x : ℚ_[p]) (hr : 4*x^3-4*x+1=0)
+    (b : v.adicCompletion F) (h : FinitePlace.embedding v a = ι (3*x^2-1)*b^2) :
+    ∃ n : ℤᵐ⁰, v.valuation F a = n^2 := by
+  have u : ‖3*x^2-1‖ = ‖(1:ℚ_[p])‖ := by rw [branchDerivative x hr,norm_one]
+  have e := le_antisymm ((compat _ _).mpr u.le) ((compat _ _).mpr u.ge)
+  apply atPlace v a b
+  rw [h,norm_mul,e,map_one,norm_one,one_mul,norm_pow]
+#print axioms branchDerivative
+#print axioms placeBranch
+end
+end FVLT.Curve37.Local</pre></details><details><summary>Remove a global square</summary><a href="sources/EvenPlaces37.lean">EvenPlaces37.lean</a> · <a href="sources/EvenPlaces37.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import DiscField37
+import GlobalUnits37Even
+import GlobalUnits37Apply
+import KummerLift37Data
+open NumberField IsDedekindDomain UniqueFactorizationMonoid
+namespace FVLT.Curve37.Two
+noncomputable section
+set_option maxHeartbeats 1600000
+def EvenPlaces (A : K37) : Prop :=
+  ∀ v : HeightOneSpectrum (𝓞 K37), ∃ z, v.valuation K37 A = z^2
+
+theorem evenUnit (A : K37) (ha : A ≠ 0) (he : EvenPlaces A) :
+    ∃ u : (𝓞 K37)ˣ, ∃ z : K37, z ≠ 0 ∧ A = (u.val : K37)*z^2 := by
+  classical
+  let := cubicPID
+  let := UniqueFactorizationMonoid.strongNormalizationMonoid (α := 𝓞 K37)
+  obtain ⟨b,y,hy,rfl⟩ := IsFractionRing.div_surjective (𝓞 K37) A
+  have hy0 := nonZeroDivisors.ne_zero hy
+  have hy1 : (y:K37) ≠ 0 := fun h =&gt; hy0 (Subtype.ext h)
+  let x := b*y
+  have hx : x ≠ 0 := mul_ne_zero (fun h =&gt; ha (by rw [h,map_zero,zero_div])) hy0
+  have eq : (b:K37)/(y:K37)*(y:K37)^2 = (x:K37) := by
+    change _ = algebraMap (𝓞 K37) K37 (b*y)
+    rw [map_mul]
+    change _ = (b:K37)*(y:K37)
+    field_simp
+  refine evenToUnit _ x y hx hy0 eq ?_
+  intro p
+  by_cases hp : p ∈ normalizedFactors x
+  case neg =&gt; rw [Multiset.count_eq_zero_of_notMem hp]; exact Even.zero
+  have prime := prime_of_normalized_factor p hp
+  let v : HeightOneSpectrum (𝓞 K37) :=
+    ⟨Ideal.span {p},(Ideal.span_singleton_prime prime.ne_zero).mpr prime,
+      fun h =&gt; prime.ne_zero (Ideal.span_singleton_eq_bot.mp h)⟩
+  have m : multiplicity p x = (normalizedFactors x).count p := by
+    have fm := FiniteMultiplicity.of_prime_left prime hx
+    rw [← ENat.natCast_inj,←fm.emultiplicity_eq_multiplicity,
+      emultiplicity_eq_count_normalizedFactors prime.irreducible hx,normalize_normalized_factor p hp]
+  obtain ⟨z,hz⟩ := he v
+  have h : v.intValuation x = (z * v.valuation K37 (y:K37))^2 := by
+    rw [← v.valuation_of_algebraMap (K:=K37)]
+    change v.valuation K37 (x:K37) = _
+    rw [← eq,map_mul,map_pow,mul_pow,←hz]
+  rw [v.intValuation_eq_exp_neg_multiplicity hx] at h
+  have e := congrArg WithZero.log h
+  rw [WithZero.log_exp,WithZero.log_pow,two_nsmul] at e
+  change -((multiplicity (Ideal.span {p}) (Ideal.span {x}) : ℕ) : ℤ) = _ at e
+  rw [Ideal.multiplicity_span_eq_multiplicity,m] at e
+  exact ⟨(-(z * v.valuation K37 (y:K37)).log).toNat,by omega⟩
+
+def RealPoint (A : K37) : Prop :=
+  ∃ x : ℝ, 0 &lt; cubic x ∧ ∀ σ : K37 →+* ℝ, ∃ w : ℝ, x - σ r37 = σ A * w^2
+
+theorem reduceEverywhere (A : K37) (ha : A ≠ 0) (he : EvenPlaces A) (hr : RealPoint A) :
+    ∃ a b c : Bool, realAllowed a b c ∧ ∃ z : K37, z ≠ 0 ∧ A = unitRep a b c r37 * z^2 :=
+  reduceUnitReal A (evenUnit A ha he) hr
+
+theorem twoLabels (A : K37) (ha : A ≠ 0) (he : EvenPlaces A) (hr : RealPoint A) :
+    ∃ c : Bool, ∃ z : K37, z ≠ 0 ∧ A = value (label c) * z^2 := by
+  obtain ⟨a,b,c,h,t⟩ := reduceEverywhere A ha he hr
+  obtain ⟨rfl,rfl⟩ := (filterUnits a b c).mp h
+  exact ⟨c,t⟩
+
+#print axioms twoLabels
+end
+end FVLT.Curve37.Two</pre></details><details><summary>Include the real branch values</summary><a href="sources/RealPlaces37.lean">RealPlaces37.lean</a> · <a href="sources/RealPlaces37.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import EvenPlaces37
+namespace FVLT.Curve37.Two
+noncomputable section
+set_option maxHeartbeats 1800000
+
+/-- At a root use the derivative of x³−x+1/4. -/
+def realEntry (x t : ℝ) := if x=t then 3*t^2-1 else x-t
+
+def RealAdmissible (A : K37) : Prop :=
+  (∀ σ : K37 →+* ℝ, 0 &lt; σ A) ∨
+  ∃ x : ℝ, 0 ≤ cubic x ∧ ∀ σ : K37 →+* ℝ,
+    ∃ z : ℝ, σ A = realEntry x (σ r37) * z^2
+
+theorem entries (x : ℝ) (h : 0 ≤ cubic x) :
+    0 &lt; realEntry x low ∧ 0 &lt; realEntry x mid * realEntry x high := by
+  have l : low ∈ Set.Ioo (-(6:ℝ)/5) (-1) := roots.1.choose_spec.1
+  have m : mid ∈ Set.Ioo ((1:ℝ)/5) (3/10) := roots.2.1.choose_spec.1
+  have t : high ∈ Set.Ioo ((4:ℝ)/5) (9/10) := roots.2.2.choose_spec.1
+  have a : 0 &lt; 3*low^2-1 := by nlinarith [l.2]
+  have b : 3*mid^2-1 &lt; 0 := by nlinarith [m.1,m.2]
+  have c : 0 &lt; 3*high^2-1 := by nlinarith [t.1]
+  have ll := lm37
+  have mm := mh37
+  rcases h.eq_or_lt with he|hp
+  · rw [cubicFactors] at he
+    have hz : x=low ∨ x=mid ∨ x=high := by
+      have he2 := he.symm
+      simp only [mul_eq_zero,sub_eq_zero,show (4:ℝ) ≠ 0 by norm_num, false_or] at he2
+      tauto
+    rcases hz with rfl|rfl|rfl
+    · simp only [realEntry, ll.ne, (ll.trans mm).ne]
+      exact ⟨a,mul_pos_of_neg_of_neg (sub_neg.mpr ll) (sub_neg.mpr (ll.trans mm))⟩
+    · simp only [realEntry, ll.ne&#x27;, mm.ne]
+      exact ⟨sub_pos.mpr ll,mul_pos_of_neg_of_neg b (sub_neg.mpr mm)⟩
+    · simp only [realEntry, (ll.trans mm).ne&#x27;, mm.ne&#x27;]
+      exact ⟨sub_pos.mpr (ll.trans mm),mul_pos (sub_pos.mpr mm) c⟩
+  · rcases (positiveLocus x).mp hp with e|e
+    · simp only [realEntry,e.1.ne&#x27;,e.2.ne, (e.2.trans mm).ne]
+      exact ⟨sub_pos.mpr e.1,mul_pos_of_neg_of_neg (sub_neg.mpr e.2) (sub_neg.mpr (e.2.trans mm))⟩
+    · have j : high &lt; x := e
+      simp only [realEntry,j.ne&#x27;,(mm.trans j).ne&#x27;,(ll.trans (mm.trans j)).ne&#x27;]
+      exact ⟨sub_pos.mpr (ll.trans (mm.trans j)),mul_pos (sub_pos.mpr (mm.trans j)) (sub_pos.mpr j)⟩
+
+theorem branchLabels (A : K37) (ha : A ≠ 0) (he : EvenPlaces A) (hr : RealAdmissible A) :
+    ∃ c : Bool, ∃ z : K37, z ≠ 0 ∧ A = value (label c) * z^2 := by
+  obtain ⟨u,z,hz,hu⟩ := evenUnit A ha he
+  obtain ⟨a,b,c,y,hy,h⟩ := unitsEight37 u
+  have eq : A = unitRep a b c r37 * (y*z)^2 := by rw [hu,h,mul_pow,mul_assoc]
+  let l := s37 0
+  let m := s37 1
+  let t := s37 2
+  have hl : l r37 = low := vals 0
+  have hm : m r37 = mid := vals 1
+  have ht : t r37 = high := vals 2
+  have signs : 0 &lt; l A ∧ 0 &lt; m A * t A := by
+    rcases hr with pos|⟨x,hx,f⟩
+    · exact ⟨pos l,mul_pos (pos m) (pos t)⟩
+    obtain ⟨i,hi⟩ := f l
+    obtain ⟨j,hj⟩ := f m
+    obtain ⟨k,hk⟩ := f t
+    rw [hl] at hi
+    rw [hm] at hj
+    rw [ht] at hk
+    have e := entries x hx
+    refine ⟨lt_of_le_of_ne ?_ ((map_ne_zero l).mpr ha).symm,?_⟩
+    · rw [hi]; exact mul_nonneg e.1.le (sq_nonneg _)
+    · refine lt_of_le_of_ne ?_ (mul_ne_zero ((map_ne_zero m).mpr ha) ((map_ne_zero t).mpr ha)).symm
+      rw [hj,hk,mul_mul_mul_comm]
+      exact mul_nonneg e.2.le (mul_nonneg (sq_nonneg _) (sq_nonneg _))
+  have eval (σ : K37 →+* ℝ) : σ A = unitRep a b c (σ r37) * (σ (y*z))^2 := by
+    rw [eq,map_mul,map_pow]
+    simp [unitRep,U,V,map_ofNat,apply_ite σ]
+  rw [eval l,eval m,eval t,hl,hm,ht,mul_mul_mul_comm (unitRep a b c mid)] at signs
+  have ok : realAllowed a b c :=
+    ⟨pos_of_mul_pos_left signs.1 (sq_nonneg _),
+      pos_of_mul_pos_left signs.2 (mul_nonneg (sq_nonneg _) (sq_nonneg _))⟩
+  obtain ⟨rfl,rfl⟩ := (filterUnits _ _ _).mp ok
+  exact ⟨c,y*z,mul_ne_zero hy hz,eq⟩
+#print axioms branchLabels
+end
+end FVLT.Curve37.Two</pre></details><details><summary>Two labels and the conditional Sha result</summary><a href="sources/LocalToTwo37.lean">LocalToTwo37.lean</a> · <a href="sources/LocalToTwo37.log">Kernel receipt</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">import RealPlaces37
+import LocalBranch37
+namespace FVLT.Curve37.Two
+open NumberField IsDedekindDomain
+noncomputable section
+set_option maxHeartbeats 1800000
+
+/-- Local square-class conditions in an individual completion. The
+infinity, affine and derivative cases use the same representative A. -/
+def AtPrime (A : K37) (v : HeightOneSpectrum (𝓞 K37)) (p : ℕ) [Fact p.Prime] : Prop :=
+  ∃ ι : ℚ_[p] →+* v.adicCompletion K37,
+    (∀ x y, ‖ι x‖ ≤ ‖ι y‖ ↔ ‖x‖ ≤ ‖y‖) ∧
+    ∃ b : v.adicCompletion K37,
+      FinitePlace.embedding v A = b^2 ∨
+      (∃ x y : ℚ_[p], y^2+y=x^3-x ∧ FinitePlace.embedding v A =
+        (ι x - FinitePlace.embedding v r37)*b^2) ∨
+      (∃ x : ℚ_[p], 4*x^3-4*x+1=0 ∧ ι x = FinitePlace.embedding v r37 ∧
+        FinitePlace.embedding v A = ι (3*x^2-1)*b^2)
+
+def FiniteAdmissible (A : K37) : Prop :=
+  ∀ v : HeightOneSpectrum (𝓞 K37), ∃ p : ℕ, ∃ hp : Fact p.Prime, @AtPrime A v p hp
+
+theorem finiteEven (A : K37) (h : FiniteAdmissible A) : EvenPlaces A := by
+  intro v
+  obtain ⟨p,hp,ι,compat,b,hb⟩ := h v
+  rcases hb with e|e|⟨x,hx,_,e⟩
+  · exact Local.placeSquare v A r37 root37 ι compat ⟨b,Or.inl e⟩
+  · exact Local.placeSquare v A r37 root37 ι compat ⟨b,Or.inr e⟩
+  · exact Local.placeBranch v A ι compat x hx b e
+
+theorem localToTwo (A : K37) (ha : A ≠ 0) (hf : FiniteAdmissible A)
+    (hr : RealAdmissible A) :
+    ∃ c : Bool, ∃ z : K37, z ≠ 0 ∧ A = value (label c)*z^2 :=
+  branchLabels A ha (finiteEven A hf) hr
+
+/-- Local square-class data in the cubic field is already rationally represented. -/
+theorem rationalRepresentative (A : K37) (ha : A ≠ 0) (hf : FiniteAdmissible A)
+    (hr : RealAdmissible A) :
+    ∃ Q : E.Point, ∃ z : K37, z ≠ 0 ∧ A = classValue r37 Q * z^2 := by
+  obtain ⟨c,z,hz,h⟩ := localToTwo A ha hf hr
+  obtain ⟨Q,u,hu,e⟩ := rationalLabels (label c)
+  refine ⟨Q,z/u,div_ne_zero hz hu,?_⟩
+  rw [e,h,div_pow]
+  field_simp
+
+/-- Remaining comparison. Detection only against rational images suffices.
+No cardinality bound on the descent group is assumed. -/
+structure CubicComparison where
+  f : Lift.Descent → K37
+  nonzero : ∀ s, f s ≠ 0
+  finite : ∀ s, FiniteAdmissible (f s)
+  real : ∀ s, RealAdmissible (f s)
+  detects : ∀ s (Q : E.Point) (z : K37), z ≠ 0 →
+    f s = classValue r37 Q * z^2 → s = Lift.delta Q
+
+theorem allRational (d : CubicComparison) : Function.Surjective Lift.delta := by
+  intro s
+  obtain ⟨Q,z,hz,h⟩ := rationalRepresentative (d.f s) (d.nonzero s) (d.finite s) (d.real s)
+  exact ⟨Q,(d.detects s Q z hz h).symm⟩
+
+theorem shaTwoZeroIff : (∀ x : Sha, (2:ℕ) • x = 0 → x = 0) ↔
+    Function.Surjective Lift.delta := by
+  constructor
+  · intro h s
+    change s ∈ Lift.delta.range
+    rw [← Lift.exactAtDescent, AddMonoidHom.mem_ker]
+    exact h _ ((Lift.forgetRange _).mp ⟨s,rfl⟩)
+  · intro h x hx
+    obtain ⟨s,rfl⟩ := (Lift.forgetRange x).mpr hx
+    rw [← AddMonoidHom.mem_ker,Lift.exactAtDescent]
+    exact h s
+
+theorem zeroFromComparison (d : CubicComparison) (x : Sha) (hx : (2:ℕ) • x = 0) : x = 0 :=
+  shaTwoZeroIff.mpr (allRational d) x hx
+
+theorem oddFromComparison (d : CubicComparison) : ¬ 2 ∣ shaOrder := by
+  intro h
+  obtain ⟨x,hn,hx⟩ := (shaPrimeDivisor Nat.prime_two).mp h
+  exact hn (zeroFromComparison d x hx)
+
+#print axioms localToTwo
+#print axioms rationalRepresentative
+#print axioms zeroFromComparison
+end
+end FVLT.Curve37.Two</pre></details></section><section id="two"><h2>Two rational classes and a sharper bound</h2>
 <p><b>27/5 &lt; Ω &lt; 33/5<br>1/2 &lt; Q &lt; 3/2</b></p>
 <p>One arithmetic–geometric mean iteration narrows the interval for the full real period Ω. Together with the derivative and height bounds this puts the normalized leading quotient Q within one half of 1.</p>
 <h3>What has order two?</h3>
 <p>The parity map sends nP to n modulo 2. Its kernel is 2E(ℚ), so E(ℚ)/2E(ℚ) has two elements. Let r be the largest root of 4r³−4r+1 = 0. A rational point is a double exactly when x−r is a square in ℚ(r), with value 1 at infinity.</p>
 <p>For each real root let t = 2r, U = t²−3, and V = t−1. Of the eight products (−1)ᵃ Vᵇ Uᶜ with binary exponents, exactly <b>1 and U</b> pass the simultaneous real square test away from branch values. The real test uses x = 1 and x = 0, respectively. For the rational square classes Lean uses the point at infinity for 1 and P = (0,0) for U.</p>
 <h3>Why full 2-descent is open</h3>
-<p>These eight candidates have not been shown to cover every locally soluble class. <code>CoveringData</code> requires the descent maps, exactness, lifting to account for all of Sha[2], separation by cubic square classes, and reduction to the permitted labels. The global and finite-place argument is missing. The full 2-Selmer size and the parity of h = #Sha are unknown here.</p>
+<p>The <a href="#places">local and global proofs</a> now exhaust the explicitly tested cubic classes. The comparison with arbitrary locally soluble coverings is still open.</p>
 <h3>What the sharper interval buys</h3>
 <p>If 2Q = h·k for a natural number k, then 1 &lt; h·k &lt; 3 forces h·k = 2. If h is odd, this forces h = 1 and Q = 1. Neither premise follows from the interval.</p>
 <p>For the comparison route one must still prove Q = a/b with b positive and vₚ(a) − vₚ(b) − vₚ(h) ≥ 0 at every odd prime. At 2 the new threshold is −1. These comparisons and rationality remain open, as do h = 1 and the full arithmetic BSD formula.</p>

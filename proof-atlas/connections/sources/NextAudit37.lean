@@ -1,0 +1,82 @@
+import LocalToTwo37
+#print axioms FVLT.Curve37.principal37
+#print axioms FVLT.Curve37.Two.gSmall
+#print axioms FVLT.Curve37.Two.gMonic
+#print axioms FVLT.Curve37.Two.gDegree
+#print axioms FVLT.Curve37.Two.gIrred
+#print axioms FVLT.Curve37.Two.gRoot
+#print axioms FVLT.Curve37.Two.gMin
+#print axioms FVLT.Curve37.Two.tInt
+#print axioms FVLT.Curve37.Two.fieldEq
+#print axioms FVLT.Curve37.Two.degree37
+#print axioms FVLT.Curve37.Two.emb37
+#print axioms FVLT.Curve37.Two.vals
+#print axioms FVLT.Curve37.Two.c37inj
+#print axioms FVLT.Curve37.Two.total37
+#print axioms FVLT.Curve37.Two.places_val
+#print axioms FVLT.Curve37.Two.product37
+#print axioms FVLT.Curve37.Two.norm37
+#print axioms FVLT.Curve37.Two.vand37
+#print axioms FVLT.Curve37.Two.disc37
+#print axioms FVLT.Curve37.Two.bound37
+#print axioms FVLT.Curve37.Two.cubicPID
+#print axioms FVLT.Curve37.Two.bitsCard
+#print axioms FVLT.Curve37.Two.bitsCover
+#print axioms FVLT.Curve37.Two.tIntegral
+#print axioms FVLT.Curve37.Two.uvIntegral
+#print axioms FVLT.Curve37.Two.signsRep
+#print axioms FVLT.Curve37.Two.threeSigns_inj
+#print axioms FVLT.Curve37.Two.bitsField
+#print axioms FVLT.Curve37.Two.signsSquare
+#print axioms FVLT.Curve37.Two.globalUnits37
+#print axioms FVLT.Curve37.Two.unitsEight37
+#print axioms FVLT.Curve37.Two.reduceUnitReal
+#print axioms FVLT.Curve37.Two.evenMultiset37
+#print axioms FVLT.Curve37.Two.evenFactors37
+#print axioms FVLT.Curve37.Two.evenToUnit
+#print axioms FVLT.Curve37.Lift.evalAdd
+#print axioms FVLT.Curve37.Lift.evalZero
+#print axioms FVLT.Curve37.Lift.evalNeg
+#print axioms FVLT.Curve37.Lift.lifts
+#print axioms FVLT.Curve37.Lift.killed
+#print axioms FVLT.Curve37.Lift.forgetRange
+#print axioms FVLT.Curve37.Lift.fixedKernel
+#print axioms FVLT.Curve37.Lift.exactFixed
+#print axioms FVLT.Curve37.Lift.rational_inj
+#print axioms FVLT.Curve37.Lift.rational_surj
+#print axioms FVLT.Curve37.Lift.kernel
+#print axioms FVLT.Curve37.Lift.exactAtDescent
+#print axioms FVLT.Curve37.Lift.oddOfLabels
+#print axioms FVLT.Curve37.Lift.shaTwoZeroOfLabels
+#print axioms FVLT.Curve37.Local.dom
+#print axioms FVLT.Curve37.Local.cube
+#print axioms FVLT.Curve37.Local.largeX
+#print axioms FVLT.Curve37.Local.largeR
+#print axioms FVLT.Curve37.Local.gap
+#print axioms FVLT.Curve37.Local.deriveUnit
+#print axioms FVLT.Curve37.Local.integralNear
+#print axioms FVLT.Curve37.Local.squareNorm
+#print axioms FVLT.Curve37.Local.localUnit
+#print axioms FVLT.Curve37.Local.squareNormCompatible
+#print axioms FVLT.Curve37.Local.atPlace
+#print axioms FVLT.Curve37.Local.placeSquare
+#print axioms FVLT.Curve37.Local.branchDerivative
+#print axioms FVLT.Curve37.Local.placeBranch
+#print axioms FVLT.Curve37.Two.evenUnit
+#print axioms FVLT.Curve37.Two.reduceEverywhere
+#print axioms FVLT.Curve37.Two.twoLabels
+#print axioms FVLT.Curve37.Two.entries
+#print axioms FVLT.Curve37.Two.branchLabels
+#print axioms FVLT.Curve37.Two.finiteEven
+#print axioms FVLT.Curve37.Two.localToTwo
+#print axioms FVLT.Curve37.Two.rationalRepresentative
+#print axioms FVLT.Curve37.Two.allRational
+#print axioms FVLT.Curve37.Two.shaTwoZeroIff
+#print axioms FVLT.Curve37.Two.zeroFromComparison
+#print axioms FVLT.Curve37.Two.oddFromComparison
+#check FVLT.Curve37.Lift.forgetRange
+#check FVLT.Curve37.Lift.exactAtDescent
+#check FVLT.Curve37.Two.localToTwo
+#check FVLT.Curve37.Two.rationalRepresentative
+#check FVLT.Curve37.Two.shaTwoZeroIff
+#check FVLT.Curve37.Two.zeroFromComparison

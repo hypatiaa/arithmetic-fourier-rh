@@ -1,0 +1,7 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+b2f4f93cf9b7e34b8e9a3ce0ffab3731a806074cbafad505be880b45cd8adf2d  LocalBranch37.lean
+'FVLT.Curve37.Local.branchDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Local.placeBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying LocalBranch37
+REPLAY_PASS

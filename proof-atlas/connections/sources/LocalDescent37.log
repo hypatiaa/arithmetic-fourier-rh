@@ -1,0 +1,7 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+6813c1af8b70d4d8d873eff0ccb1a85604e83e123f9928844a3f780ac9435f92  LocalDescent37.lean
+'FVLT.Curve37.Local.squareNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Local.localUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying LocalDescent37
+REPLAY_PASS

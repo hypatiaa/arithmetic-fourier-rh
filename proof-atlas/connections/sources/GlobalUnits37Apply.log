@@ -1,0 +1,8 @@
+'FVLT.Curve37.Two.unitsEight37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.reduceUnitReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+FVLT.Curve37.Two.reduceUnitReal (A : ↥K37) (hu : ∃ u z, z ≠ 0 ∧ A = ↑↑u * z ^ 2)
+  (ha : ∃ x, 0 < cubic x ∧ ∀ (σ : ↥K37 →+* ℝ), ∃ w, x - σ r37 = σ A * w ^ 2) :
+  ∃ a b c, realAllowed a b c ∧ ∃ z, z ≠ 0 ∧ A = unitRep a b c r37 * z ^ 2
+COMPILED
+replaying GlobalUnits37Apply
+REPLAY_PASS
