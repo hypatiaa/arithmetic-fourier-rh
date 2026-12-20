@@ -1,0 +1,221 @@
+{
+  "target": {
+    "node": "oaiWeakBSD",
+    "key": "oai-weakBSD",
+    "name": "WeierstrassCurve.Affine.Rat.weakBSD",
+    "reading": [
+      "For every elliptic curve E over the rationals, the L-series has a meromorphic continuation. Its order of vanishing at 1 equals the rank of the group of rational points.",
+      "Rank counts independent points of infinite order. A nonzero central value gives rank zero. A double zero gives rank two. Deciding which case holds for a particular curve requires separate evidence."
+    ],
+    "signature": "theorem weakBSD : NumberField.WeakBSD E",
+    "scope": [
+      "namespace WeierstrassCurve.Affine.Rat",
+      "variable (E : Affine ℚ) [E.IsElliptic]"
+    ],
+    "source": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/WeakBSD.lean#L86-L106",
+    "sha256": "5811142e01e75762654579e9268875bf8c4f06e97064222ae2f2393696d1c52b",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "module": "OAI.NumberTheory.BSD.WeakBSD",
+    "buildJobs": 23635,
+    "replay": "leanchecker with imports",
+    "completed": "2026-12-20T01:43:10-05:00"
+  },
+  "local": [
+    {
+      "node": "bsdHeckePair",
+      "key": "evidence-residue_formula",
+      "name": "Replay.residue_formula",
+      "signature": "theorem residue_formula (k : Nat) (a b : Int) (support : a ≠ 0 → k%4 = 1)\n    (switch : b = gate k * a) :\n    2*b = (3 - (k%8 : Nat) : Int)*a ∧ 2*a = (3 - (k%8 : Nat) : Int)*b",
+      "reading": [
+        "Assume the first coefficient is supported on indices congruent to 1 modulo four and the second is its twist. The remainder modulo eight then recovers either coefficient from the other."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/LocalReplay.lean#L99",
+      "sha256": "1e47c8857bbef991a3f9b3e599dab804e3378dc0504747f159644a722145e6e3",
+      "audit": "'Replay.residue_formula' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "node": "bsdGaussian",
+      "key": "evidence-localTwist",
+      "name": "Replay.localTwist",
+      "signature": "theorem localTwist (a b d : Int) (p j : Nat) (odd : p%2=1) (h : b=gate p*a) :\n    step b d j = gate (p^j) * step a d j",
+      "reading": [
+        "Assume the initial traces differ by the indicated character at an odd prime. The recurrence carries the same character rule to every prime power. This requires the initial trace relation."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/LocalReplay.lean#L47",
+      "sha256": "1e47c8857bbef991a3f9b3e599dab804e3378dc0504747f159644a722145e6e3",
+      "audit": "'Replay.localTwist' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "node": "bsdGaussian",
+      "key": "evidence-norm_support",
+      "name": "Replay.norm_support",
+      "signature": "theorem norm_support (a b : Nat) (ha : a%2=1) (hb : b%2=0) :\n    (a*a + b*b)%4 = 1",
+      "reading": [
+        "The norm of a Gaussian integer with odd real part and even imaginary part is one modulo four."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/LocalReplay.lean#L116",
+      "sha256": "1e47c8857bbef991a3f9b3e599dab804e3378dc0504747f159644a722145e6e3",
+      "audit": "'Replay.norm_support' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "node": "bsdTunnell",
+      "key": "evidence-tunnell_counts",
+      "name": "Replay.tunnell_counts",
+      "signature": "theorem tunnell_counts : cnt 2 8 = 16 ∧ cnt 2 32 = 4 ∧ cnt 4 8 = 8 ∧ cnt 4 32 = 4",
+      "reading": [
+        "For the two forms associated with 17, the counts are 16 and 4. For 34 they are 8 and 4. Only the second pair has the required two-to-one ratio."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/LocalReplay.lean#L79",
+      "sha256": "1e47c8857bbef991a3f9b3e599dab804e3378dc0504747f159644a722145e6e3",
+      "audit": "'Replay.tunnell_counts' does not depend on any axioms"
+    },
+    {
+      "node": "bsdTunnell",
+      "key": "evidence-box",
+      "name": "Replay.box",
+      "signature": "theorem box (x y z t u : Nat) (ht : 1 ≤ t) (hu : 1 ≤ u)\n    (h : x*x + t*y*y + u*z*z = 17) : x < 5 ∧ y < 5 ∧ z < 5",
+      "reading": [
+        "Any nonnegative solution of the displayed equation has each coordinate below five. The box used in the count therefore suffices."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/LocalReplay.lean#L64",
+      "sha256": "1e47c8857bbef991a3f9b3e599dab804e3378dc0504747f159644a722145e6e3",
+      "audit": "'Replay.box' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "node": "bsdTunnell",
+      "key": "evidence-triangle34",
+      "name": "Replay.triangle34",
+      "signature": "theorem triangle34 : 17^2 + (6*24)^2 = 145^2 ∧ 17*24 = 2*6*34",
+      "reading": [
+        "These two integer equations check a right triangle with legs 17/6 and 24, hypotenuse 145/6, and area 34."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/LocalReplay.lean#L82",
+      "sha256": "1e47c8857bbef991a3f9b3e599dab804e3378dc0504747f159644a722145e6e3",
+      "audit": "'Replay.triangle34' does not depend on any axioms"
+    },
+    {
+      "node": "bsdTunnell",
+      "key": "evidence-witnesses34",
+      "name": "Replay.witnesses34",
+      "signature": "theorem witnesses34 :\n    ((48:Int)^2 = (-2)^3 - 34^2*(-2)) ∧\n    ((120:Int)^2 = (-16)^3 - 34^2*(-16)) ∧\n    ((289:Int)^2 = 17^3 + 4*34^2*17)",
+      "reading": [
+        "Substitution verifies three explicit points on the curve and its companion. Independence and the rank conclusion require the separate descent argument."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/LocalReplay.lean#L84",
+      "sha256": "1e47c8857bbef991a3f9b3e599dab804e3378dc0504747f159644a722145e6e3",
+      "audit": "'Replay.witnesses34' does not depend on any axioms"
+    },
+    {
+      "node": "bsdTunnell",
+      "key": "evidence-obstruction",
+      "name": "Replay.obstruction",
+      "signature": "theorem obstruction : blocked 2 ∧ blocked 34",
+      "reading": [
+        "For classes 2 and 34, neither congruence has a solution modulo sixteen when at least one of the two inputs is odd. This checks a local obstruction in the descent."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/LocalReplay.lean#L94",
+      "sha256": "1e47c8857bbef991a3f9b3e599dab804e3378dc0504747f159644a722145e6e3",
+      "audit": "'Replay.obstruction' does not depend on any axioms"
+    },
+    {
+      "node": "bsdRankWindow",
+      "key": "evidence-squareCorrection",
+      "name": "Replay.squareCorrection",
+      "signature": "theorem squareCorrection (a d : Int) :\n    step a d 2 - d = a*a - 2*d",
+      "reading": [
+        "At a good prime put d = p. Subtracting another p from the second ordinary coefficient gives the trace at the prime square, a² − 2p. This identity supplies no error estimate for the rank window."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/LocalReplay.lean#L21",
+      "sha256": "1e47c8857bbef991a3f9b3e599dab804e3378dc0504747f159644a722145e6e3",
+      "audit": "'Replay.squareCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "node": "bsdRankWindow",
+      "key": "evidence-readout",
+      "name": "Benchmarks.readout",
+      "signature": "theorem readout (h : Nat) (e : h=0 ∨ h=1) :\n    let a := (6:Int) - points base h\n    a*a - 5 = -1 ∧ a*a - 10 = 26 - (points elems h : Int) ∧ a*a - 10 = -6",
+      "reading": [
+        "At p = 5 the two models have ordinary square coefficient −1 and logarithmic trace −6. Substituting one for the other changes the weighted sum."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/Benchmarks.lean#L22",
+      "sha256": "c85ea6da17d5c1bdc723d04b649df8bfa5d35393eaf29700d7fa3431bd83b13a",
+      "audit": "'Benchmarks.readout' does not depend on any axioms"
+    },
+    {
+      "node": "bsdRankWindow",
+      "key": "evidence-base_counts",
+      "name": "Benchmarks.base_counts",
+      "signature": "theorem base_counts : points base 0 = 8 ∧ points base 1 = 8",
+      "reading": [
+        "Each enumerated model has eight points including infinity over the five-element field."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/Benchmarks.lean#L16",
+      "sha256": "c85ea6da17d5c1bdc723d04b649df8bfa5d35393eaf29700d7fa3431bd83b13a",
+      "audit": "'Benchmarks.base_counts' does not depend on any axioms"
+    },
+    {
+      "node": "bsdRankWindow",
+      "key": "evidence-ext_counts",
+      "name": "Benchmarks.ext_counts",
+      "signature": "theorem ext_counts : points elems 0 = 32 ∧ points elems 1 = 32",
+      "reading": [
+        "Using pairs of residues to enumerate the quadratic extension gives 32 points including infinity for each model."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/Benchmarks.lean#L19",
+      "sha256": "c85ea6da17d5c1bdc723d04b649df8bfa5d35393eaf29700d7fa3431bd83b13a",
+      "audit": "'Benchmarks.ext_counts' does not depend on any axioms"
+    },
+    {
+      "node": "bsdRankWindow",
+      "key": "evidence-nonsquare",
+      "name": "Benchmarks.nonsquare",
+      "signature": "theorem nonsquare : ∀ x : Fin 5, x.val^2%5 ≠ 2",
+      "reading": [
+        "No residue modulo five squares to two. This supports the choice of the quadratic extension used in the enumeration."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/Benchmarks.lean#L14",
+      "sha256": "c85ea6da17d5c1bdc723d04b649df8bfa5d35393eaf29700d7fa3431bd83b13a",
+      "audit": "'Benchmarks.nonsquare' does not depend on any axioms"
+    },
+    {
+      "node": "bsdLeading",
+      "key": "evidence-rz1_integer",
+      "name": "Benchmarks.rz1_integer",
+      "signature": "theorem rz1_integer (q : Nat) (lo : 2^256-2 ≤ 2^256*q)\n    (hi : 2^256*q ≤ 2^256+1) : q=1",
+      "reading": [
+        "If a nonnegative integer q meets the two displayed bounds, the only possible value is 1. Lean does not prove the interval or integrality for the actual quotient. Identifying q with the order of the Tate–Shafarevich group (Sha) requires a separate leading-term theorem and verification of its hypotheses."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/Benchmarks.lean#L36",
+      "sha256": "c85ea6da17d5c1bdc723d04b649df8bfa5d35393eaf29700d7fa3431bd83b13a",
+      "audit": "'Benchmarks.rz1_integer' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "node": "bsdLeading",
+      "key": "evidence-curve37_integer",
+      "name": "Benchmarks.curve37_integer",
+      "signature": "theorem curve37_integer (q : Nat) (lo : 0 < q) (hi : 20*q < 31) : q=1",
+      "reading": [
+        "For 37a1 a positive integer below 31/20 must equal one. This is the final integer deduction only. The bounds, integrality, and identification with the order of Sha come from separate arguments."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/Benchmarks.lean#L38",
+      "sha256": "c85ea6da17d5c1bdc723d04b649df8bfa5d35393eaf29700d7fa3431bd83b13a",
+      "audit": "'Benchmarks.curve37_integer' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "node": "bsdLeading",
+      "key": "evidence-rz1_square",
+      "name": "Benchmarks.rz1_square",
+      "signature": "theorem rz1_square (x y : Int) (h : y^2 = x^3 - x) :\n    (x^2 + 1)^2 - 4*y^2 = (x^2-2*x-1)^2 ∧\n    (x^2 + 1)^2 + 4*y^2 = (x^2+2*x-1)^2",
+      "reading": [
+        "On the integer curve y² = x³ − x, adding or subtracting four times y² from (x² + 1)² gives a perfect square. This is an algebraic identity, independent of the analytic interval."
+      ],
+      "source": "https://github.com/hypatiaa/arithmetic-fourier-rh/blob/3eb14eb19e119abd928fc61e18bf83d925baad81/proof-atlas/evidence/bsd-hecke/lean/Benchmarks.lean#L29",
+      "sha256": "c85ea6da17d5c1bdc723d04b649df8bfa5d35393eaf29700d7fa3431bd83b13a",
+      "audit": "'Benchmarks.rz1_square' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ]
+}

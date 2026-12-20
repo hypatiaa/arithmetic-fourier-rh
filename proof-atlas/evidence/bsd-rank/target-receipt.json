@@ -1,0 +1,11 @@
+{
+  "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "name": "WeierstrassCurve.Affine.Rat.weakBSD",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Upstream weak rank theorem only. No Comparator or leading coefficient certification.",
+  "log_sha256": "b595f7c6c257c2a38edb0b7f4722174f58a27db2ea9c57508d0b8cf96148bff2"
+}

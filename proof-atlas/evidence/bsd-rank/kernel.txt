@@ -1,0 +1,7 @@
+Selected completion lines from the build and module replay logs
+
+✔ [23635/23635] Built OAI.NumberTheory.BSD.WeakBSD (5.2s)
+Build completed successfully (23635 jobs).
+replaying OAI.NumberTheory.BSD.WeakBSD
+2026-12-20T01:43:10-05:00
+WEAK_BSD_TARGET_REPLAY_COMPLETE. No atlas changes. No leading term certification.

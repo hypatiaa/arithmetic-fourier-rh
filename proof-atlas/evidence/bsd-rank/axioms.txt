@@ -1,0 +1,9 @@
+Lean 4.34.1 · Output of CheckBSD.lean
+
+WeierstrassCurve.Affine.Rat.weakBSD (E : WeierstrassCurve.Affine ℚ) [WeierstrassCurve.IsElliptic E] :
+  WeierstrassCurve.Affine.NumberField.WeakBSD E
+'WeierstrassCurve.Affine.Rat.weakBSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+def WeierstrassCurve.Affine.NumberField.WeakBSD.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [NumberField K] → [DecidableEq K] → WeierstrassCurve.Affine K → Prop :=
+fun {K} [Field K] [NumberField K] [DecidableEq K] E =>
+  ∃ L, HasseWeil.HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
