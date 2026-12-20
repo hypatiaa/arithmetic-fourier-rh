@@ -8,7 +8,7 @@ const AtlasEST = (() => {
   }
   function keys(id, small) { return (small ? minimal : full)[id] || []; }
   function searchable(id, small) {
-    return [small ? notes[id] : "", ...keys(id,small).flatMap(k => {
+    return [notes[id] || "", ...keys(id,small).flatMap(k => {
       const r = records[k]; return [r.name, ...r.paragraphs];
     })];
   }
@@ -17,7 +17,7 @@ const AtlasEST = (() => {
       const r = records[key];
       const query = new URLSearchParams(small ? {id: node.id} : {node: node.id});
       query.set("theorem", key);
-      return {title: r.name, kind: "Lean theorem", href: (small ? "#node?" : "#est?") + query,
+      return {title: r.name, kind: ESTCatalog.contextOnly.includes(node.id) ? "Related Lean" : "Lean theorem", href: (small ? "#node?" : "#est?") + query,
               parts: [node.label || node.id, ...r.paragraphs, r.signature]};
     });
   }
@@ -38,6 +38,9 @@ const AtlasEST = (() => {
       d.append(audit);
     } else {
       d.append(el("small", r.method==="Edited reading" ? "Edited English reading of the linked Lean source." : r.method==="Lean syntax" ? "EST reading from the pinned Lean source. Lean checked the source syntax." : "EST reading from the source signature. Mathematical notation follows the declaration."));
+    }
+    if(r.audit)for(const [name,url] of [["Compiler and axiom receipt",r.audit],["Module replay",r.kernel]]){
+      const link=el("a",name+" ↗");link.href=url;link.target="_blank";link.rel="noopener noreferrer";d.append(link);
     }
     if (r.proofStatus) d.append(el("p",r.proofStatus));
     if (r.sourceNote) d.append(el("p",r.sourceNote));
@@ -75,10 +78,14 @@ const AtlasEST = (() => {
     if (host.dataset.selection===identity) return;
     host.dataset.selection=identity;
     delete host.dataset.theorem;
-    host.replaceChildren();host.hidden=!ids.length && !(small && notes[node.id]);
+    host.replaceChildren();host.hidden=!ids.length && !notes[node.id];
     if (host.hidden) return;
-    if (small) host.append(el("h3","This step in plain English"),el("p",notes[node.id]));
-    if (!ids.length) return;
+    if (notes[node.id]) host.append(el("h3","This step in plain English"),el("p",notes[node.id]));
+    if (!ids.length) {
+      host.append(el("small","No matching Lean declaration is linked to this step."));
+      return;
+    }
+    if(ESTCatalog.contextOnly.includes(node.id))host.append(el("small","Related Lean only. The statement below does not establish the full claim above."));
     const body=el("div");
     const choices = ids.map(k=>records[k].name);
     function render(k) {

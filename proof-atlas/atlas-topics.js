@@ -18,6 +18,7 @@ const AtlasTopics = (() => {
  const info="Birch and Swinnerton-Dyer · Follow the twist through point counts, rank, and the leading coefficient. Each step states its own evidence.";
  const group="Alpöge · Sernau · Liu";
  function source(n) {
+   if(focus[n.id])return "FVLT";
    if (["open","fvltOpen"].includes(n.kind)) return "Open obligation";
    if (["liu","liu_heavy","alpoge_heavy","minimal"].includes(n.kind)||/^https:\/\/github.com\/(TomasOrtega|lsernau)\//.test(n.url||"")||n.id==="erhAlpogeStub")return group;
    if (n.id.startsWith("oai"))return "OpenAI";
@@ -120,9 +121,13 @@ const AtlasTopics = (() => {
    }
    if(n.id==="exactPhoton")dependency("Imported library · Mathlib via ArithmeticWalk","https://github.com/hypatiaa/FVLT/blob/c56febcadeecfb6d4de4d8756893eb1b0a5cc848/Lean/projects/serena-exact-fock/ArithmeticWalk.lean#L1-L2");
    if(n.viewpoint){
-     note.append(n.viewpoint==="Bird"?"Bird · High-level view":"Frog · On or below the surface");
+     note.append(" · ",n.viewpoint==="Bird"?"Bird · High-level view":"Frog · On or below the surface");
+     if(n.id==="bsdLeading"){
+       const a=document.createElement("a");a.href="https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf#page=3";
+       a.textContent="OpenAI · Separate low-corank leading-term theorem ↗";a.style.color=palette.OpenAI;a.target="_blank";a.rel="noopener noreferrer";note.append(document.createElement("br"),a);
+     }
      if(n.id==="bsdRankWindow"){
-       const a=document.createElement("a");a.href=rankSource;a.textContent="Elliptic RH · Corollary 1.4 ↗";a.target="_blank";a.rel="noopener noreferrer";
+       const a=document.createElement("a");a.href=rankSource;a.style.color=palette.OpenAI;a.textContent="OpenAI · Elliptic RH · Corollary 1.4 ↗";a.target="_blank";a.rel="noopener noreferrer";
        note.append(document.createElement("br"),a);
      }
    }
