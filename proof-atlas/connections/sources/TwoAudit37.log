@@ -1,0 +1,52 @@
+'FVLT.Curve37.periodWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.halfWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.halfFinish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.twiceDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.halfComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.affineValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.noVertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.noRootPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.doubleClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.doublePositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.classNe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.chordClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.oddClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.indexEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.parityP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.parityDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.twoCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.parityKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.paritySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.parityReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.cubicTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.inverses' depends on axioms: [propext, Quot.sound]
+'FVLT.Curve37.Two.oddUnit' depends on axioms: [propext, Quot.sound]
+'FVLT.Curve37.Two.unitSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.filterUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.unitRepresented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.root37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.embeddedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.exhausted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.labelCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.rationalLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.distinctLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.tagExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.oddSha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.realSquareTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.Two.realLiftExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+FVLT.Curve37.halfWindow {L : ℂ → ℂ} (hc : HasseWeil.HasMeromorphicContinuation FVLT.Curve37.E L)
+  (hd : Differentiable ℂ L) : 1 / 2 < FVLT.Curve37.normalized L ∧ FVLT.Curve37.normalized L < 3 / 2
+FVLT.Curve37.Two.embeddedTest (Q : FVLT.Curve37.E.Point) :
+  (∃ R, Q = 2 • R) ↔ ∃ z, FVLT.Curve37.classValue FVLT.Curve37.Two.r37 Q = z ^ 2
+FVLT.Curve37.Two.realLiftExactly (a b c : Bool) : FVLT.Curve37.Two.realLift a b c ↔ a = false ∧ b = false
+FVLT.Curve37.Two.combined (d : FVLT.Curve37.Two.CoveringData) {L : ℂ → ℂ}
+  (hc : HasseWeil.HasMeromorphicContinuation FVLT.Curve37.E L) (hd : Differentiable ℂ L) {a b : ℕ} (hb : 0 < b)
+  (rat : FVLT.Curve37.normalized L * ↑b = ↑a) (two : -1 ≤ FVLT.BSD.discrepancy a b FVLT.Curve37.shaOrder 2)
+  (odd : ∀ (p : ℕ), Nat.Prime p → p ≠ 2 → 0 ≤ FVLT.BSD.discrepancy a b FVLT.Curve37.shaOrder p) :
+  FVLT.Curve37.shaOrder = 1 ∧
+    FVLT.BSD.lead L =
+      ↑(FVLT.Curve37.neronPeriod * FVLT.Curve37.regulator * ↑FVLT.Curve37.shaOrder * ↑FVLT.Curve37.T /
+          ↑FVLT.Curve37.torsionOrder ^ 2)
+AUDIT_COMPILED

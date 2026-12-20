@@ -1,0 +1,4 @@
+'FVLT.Curve37.halfComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying HalfComparison37
+REPLAY_PASS

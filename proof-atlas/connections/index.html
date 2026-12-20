@@ -38,7 +38,7 @@ function draw(){let i;try{i=decodeURIComponent(location.hash.slice(1))}catch{}if
  f.style.setProperty('--c',color(v));put(f,'div',v.type+(v.compiler?' · '+v.compiler:''),'tag');put(f,'h1',v.title);put(f,'p',v.note);
  let hint=v.type==='Kernel'?'Kernel text · v3.5.0. Check the linked statement for its exact scope.':v.type==='Catalog'?'This is a catalog transcription. This integration has no separate replay badge for it.':v.type==='Experiment'?'Finite evidence only.':v.receipt?'Check every hypothesis below. The receipt covers the stated result.':'';
  if(hint)put(f,'div',hint).id='hint';
- if(['s:fromOrbit','m:bsdLeading','f:bsdLeading'].includes(i))link(f,'Later result for 37a1 · Sha is finite. Its order and the full arithmetic formula remain open.','height.html','action')
+ if(['s:fromOrbit','m:bsdLeading','f:bsdLeading'].includes(i))link(f,'Later result for 37a1 · Two rational classes. Full 2-descent and Sha parity remain open.','height.html','action')
  if(v.signature){put(f,'h3','Lean statement');put(f,'pre',v.signature)}
  if(i.startsWith('f:')||i.startsWith('m:'))link(f,'Open in '+v.type+' ↗',atlasURL(i),'action')
  if(v.url)link(f,i.startsWith('k:')?'Open kernel item ↗':'Open evidence ↗',i.startsWith('k:')?kernel+hash(i.slice(2)):v.url,'action')

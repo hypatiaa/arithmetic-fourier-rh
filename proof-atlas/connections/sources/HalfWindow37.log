@@ -1,0 +1,4 @@
+'FVLT.Curve37.halfFinish' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying HalfWindow37
+REPLAY_PASS

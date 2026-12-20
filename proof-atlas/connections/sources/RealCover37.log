@@ -1,0 +1,4 @@
+'FVLT.Curve37.Two.realLiftExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying RealCover37
+REPLAY_PASS

@@ -1,0 +1,4 @@
+'FVLT.Curve37.oddClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying OddClass37
+REPLAY_PASS

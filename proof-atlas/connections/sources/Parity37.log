@@ -1,0 +1,5 @@
+'FVLT.Curve37.cubicTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.paritySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Parity37
+REPLAY_PASS
