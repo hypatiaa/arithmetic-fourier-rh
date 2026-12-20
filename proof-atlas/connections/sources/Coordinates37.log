@@ -1,0 +1,6 @@
+'FVLT.Curve37.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.reprXY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Coordinates37
+REPLAY_PASS

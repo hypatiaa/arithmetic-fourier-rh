@@ -1,0 +1,65 @@
+'WeierstrassCurve.Affine.Rat.weakBSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.rankLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.unitEffect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.phasePolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.goodRemoval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.omit37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.omit37_changes_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.knownPartner' depends on axioms: [propext, Quot.sound]
+'FVLT.BSD.pairAloneInsufficient' does not depend on any axioms
+'FVLT.BSD.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.leadingFromComparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.analyticLeading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.conditionalFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.smallQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.benchmark37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.missingTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.gainTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.symmetricTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.torusLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.squareTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.lostSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.signFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.BSD.tenToFifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+FVLT.BSD.analyticLeading (E : WeierstrassCurve.Affine ℚ) [WeierstrassCurve.IsElliptic E] :
+  ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      AnalyticAt ℂ L 1 ∧
+        meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point) ∧
+          FVLT.BSD.lead L ≠ 0 ∧
+            iteratedDeriv (Module.finrank ℤ E.Point) L 1 / ↑(Module.finrank ℤ E.Point).factorial = FVLT.BSD.lead L
+FVLT.BSD.conditionalFormula (E : WeierstrassCurve.Affine ℚ) [WeierstrassCurve.IsElliptic E] :
+  ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      AnalyticAt ℂ L 1 ∧
+        meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point) ∧
+          ∀ (Ω R : ℂ) (t T a b h : ℕ),
+            t ≠ 0 →
+              a ≠ 0 →
+                b ≠ 0 →
+                  h ≠ 0 →
+                    FVLT.BSD.lead L * ↑t ^ 2 * ↑b = Ω * R * ↑T * ↑a →
+                      FVLT.BSD.discrepancy a b h 2 = 0 →
+                        (∀ (p : ℕ),
+                            Nat.Prime p →
+                              p ≠ 2 →
+                                ∃ y,
+                                  FVLT.BSD.discrepancy a b h p + y = 0 ∧
+                                    (0 ≤ FVLT.BSD.discrepancy a b h p ∧ 0 ≤ y ∨ y = 0)) →
+                          iteratedDeriv (Module.finrank ℤ E.Point) L 1 / ↑(Module.finrank ℤ E.Point).factorial =
+                            Ω * R * ↑h * ↑T / ↑t ^ 2
+FVLT.BSD.goodRemoval {L : ℂ → ℂ} (hm : MeromorphicAt L 1) (θ : ℝ) (p w points : ℂ) (hp : p ≠ 0) (hn : points ≠ 0)
+  (hd : w ^ 2 = p) (ha : 2 * w * ↑(Real.cos θ) = p + 1 - points) :
+  have g := fun s =>
+    (1 - w * FVLT.Goldbach.phase (-θ) * FVLT.BSD.invPower p s) *
+      (1 - w * FVLT.Goldbach.phase θ * FVLT.BSD.invPower p s);
+  meromorphicOrderAt (g * L) 1 = meromorphicOrderAt L 1 ∧ FVLT.BSD.lead (g * L) = points / p * FVLT.BSD.lead L
+FVLT.BSD.benchmark37 {D Ω H : ℝ} {a b h : ℕ} (hD : 0 < D) (hD' : D < 31 / 100) (hΩ : 4 < Ω) (hH : 1 / 20 < H)
+  (hb : 0 < b) (hh : 0 < h) (rational : D * ↑b = Ω * H * ↑a) (two : 0 ≤ FVLT.BSD.discrepancy a b h 2)
+  (odd : ∀ (p : ℕ), Nat.Prime p → p ≠ 2 → 0 ≤ FVLT.BSD.discrepancy a b h p) : h = 1 ∧ D = Ω * H
+AUDIT_COMPILED

@@ -1,0 +1,31 @@
+'FVLT.Curve37.fromOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.height6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.elliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+FVLT.Curve37.fromOrbit :
+  ∃ L,
+    HasseWeil.HasMeromorphicContinuation E L ∧
+      AnalyticAt ℂ L 1 ∧
+        ∀ (v : Fin 12 → ℝ) (tail : ℕ → ℝ) (e M hi lo H : ℝ) (A B : ℕ → ℤ) (a b h : ℕ),
+          L 1 = 0 →
+            deriv L 1 = ↑(∑ i, v i + e) →
+              (∀ (i : Fin 12), |1000000 * v i - ↑(sample i)| ≤ 3) →
+                (∀ (n : ℕ), |tail n| ≤ 1 / 4096 * (1 / 2) ^ n) →
+                  HasSum tail e →
+                    -6 / 5 < lo →
+                      hi < 9 / 10 →
+                        0 < M →
+                          M ≤ √(hi - lo) →
+                            heightSize (A 6) (B 6) = ↑size6 →
+                              (∀ n ≥ 6,
+                                  IsCoprime (A n) (B n) ∧
+                                    0 < heightSize (A n) (B n) ∧
+                                      ∃ k, 0 < k ∧ dbl (A n, B n) = (k * A (n + 1), k * B (n + 1))) →
+                                Tendsto (fun n => Real.log (heightSize (A n) (B n)) / 4 ^ n) atTop (𝓝 H) →
+                                  0 < b →
+                                    0 < h →
+                                      (∑ i, v i + e) * ↑b = 2 * Real.pi / M * H * ↑a →
+                                        (∀ (p : ℕ), Nat.Prime p → 0 ≤ discrepancy a b h p) →
+                                          Module.finrank ℤ E.Point = 1 ∧ h = 1 ∧ lead L = ↑(2 * Real.pi / M * H)
+replaying Orbit37
+REPLAY_PASS

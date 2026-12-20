@@ -1,0 +1,4 @@
+'FVLT.Curve37.generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Generator37
+REPLAY_PASS

@@ -414,7 +414,7 @@ footer.atlasFoot{
       <h2 id="detailName"></h2>
       <code id="ident"></code>
       <div class="formulaBox" id="formulaBox"></div>
-      <p id="detailText"></p><section id="est-reading" aria-label="Plain technical English" tabindex="-1" hidden></section>
+      <p id="detailText"></p><a id="atlasConnections" style="display:block;padding:9px 12px;margin:10px 0;background:#19342e;border:1px solid #507e6d;border-radius:7px;color:#c5f2bb;font:14px/1.45 system-ui;overflow-wrap:anywhere">Follow evidence · Kernel, experiments, and Lean ↗</a><section id="est-reading" aria-label="Plain technical English" tabindex="-1" hidden></section>
 
       <div class="neighborsWrap" aria-label="Adjacent graph vertices">
         <div class="neighborCol">
@@ -1145,7 +1145,7 @@ function inspector() {
 `${n.ref}  ·  ArcadeDB key: ${n.key}`;
   $("formulaBox").textContent = n.formula;
   $("detailText").textContent = n.summary;
-  AtlasEST.show(n, true);
+  AtlasEST.show(n, true);document.getElementById("atlasConnections").href="../connections/index.html#m%3A"+encodeURIComponent(n.id);
 
   const incoming = G.edges.filter(e => e.dst === id);
   const outgoing = G.edges.filter(e => e.src === id);

@@ -1,0 +1,20 @@
+{
+  "verified": "2026-12-20T08:55:02.083559+00:00",
+  "kernel": "331674fc4ec7f69b41ae51c33e5a4b8f308e5d77d27798b6f8201aab33683fb1",
+  "version": "3.5.0",
+  "atlas": "0183042a6e8c6e4f552747ce585813be40eb3a1ed367d75aa23ed318a3e84259",
+  "native": 531,
+  "edges": {
+    "FVLTAtlasKernel": 531,
+    "FVLTAtlasConstant": 4,
+    "FVLT_CONTAINS": 399,
+    "FVLT_DEPENDS": 382,
+    "FVLT_CITES": 445,
+    "FVLT_HAS_WITNESS": 4,
+    "FVLT_CANDIDATE": 12,
+    "FVLT_MENTIONS_MATHLIB": 4,
+    "FVLT_DEPENDENCY_REFERENCE": 57,
+    "FVLT_CONCORDANCE": 106
+  },
+  "checks": "All vertex source fields, edge fields and endpoints. Both directions sampled per edge type. Four external Mathlib names and modules."
+}

@@ -1,0 +1,18 @@
+nucleus
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+b11ef4b1177376abd00e5ea9ac5d30d4782d857b82ff38a25f855e4e36a9e826  Selector.lean
+replaying Selector
+'AtlasPairs.SupercharUnconditional.FixedHeight.Crossings.pairChanges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Crossings.jumpBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Crossings.localError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Crossings.blockBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS

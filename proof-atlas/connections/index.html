@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Evidence paths · FVLT</title>
+<style>
+*{box-sizing:border-box}body{background:#0d1614;color:#ebf1ec;font:16px/1.55 system-ui;margin:auto;max-width:1200px;padding:0 4vw 5vh}a{color:#bcdf9f;text-underline-offset:4px}header,nav,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header{padding:18px 0;border-bottom:1px solid #385048}header b{margin-right:auto}h1,h2,h3,p{margin:.45em 0}h1{font:clamp(28px,4vw,43px)/1.12 Georgia,serif}h2{font-size:1.1em}h3,small,.tag{font:12px/1.65 ui-monospace,monospace;letter-spacing:.045em;color:#afc3b7}h3,.tag{text-transform:uppercase}button,select,input,.action{border:1px solid #40544d;background:#16251f;color:#ebf1ec;padding:10px 12px;border-radius:7px;font:inherit;min-width:0}button,summary,select{cursor:pointer}input{flex:1}nav{padding:15px 0;gap:8px}nav a,.action{text-decoration:none}nav a{border-bottom:1px solid #597661;padding:4px 5px;font-size:14px}.bar{margin-top:18px}.grid{display:grid;grid-template-columns:1.13fr 1fr;gap:25px}section,aside{min-width:0;overflow-wrap:anywhere}section{background:#14211e;padding:20px;border:1px solid #30473e;border-radius:12px;align-self:start}aside{padding:5px 0}.edge{display:block;text-decoration:none;padding:10px 12px;background:#121f1c;border:1px solid #2b423b;border-left:3px solid var(--c);margin:8px 0;border-radius:7px}.edge:hover,.edge:focus{background:#21352f}.edge span{display:block;font-weight:550;color:#edf2ee}.tag,.edge small{color:var(--c)}pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;font:13px/1.6 ui-monospace,monospace;background:#0c1513;padding:13px;border-radius:6px;color:#d0e5ed}details{margin:12px 0}summary{color:#bce69e}.action{display:inline-block;margin:5px 4px 3px 0;font-size:14px;color:#beecae}footer{border-top:1px solid #385048;margin-top:22px;padding:15px 0;color:#b3c8bd;font-size:14px}#trail{font-size:14px;margin:8px 0 18px}#hint{color:#eec282;margin:12px 0;font-size:14px}#results{max-height:50vh;overflow:auto}#results:empty{display:none}#badges{margin:10px 0}
+@media(max-width:720px){.grid{display:block}section{padding:14px}.bar>*{width:100%;flex:auto}header{gap:8px;font-size:14px}header b{width:100%}aside{margin-top:15px}}
+</style>
+<header><b>FVLT　/　Evidence paths</b><a href="../index.html">Full atlas</a><a href="../liu-minimal/index.html">Minimal</a><a id="kernel">Kernel</a><a href="receipt.json">ArcadeDB receipt</a><a href="kernel350-receipt.json">Kernel receipt</a></header>
+<div class="bar"><input id="q" type="search" placeholder="Find an item, experiment, or Lean theorem" aria-label="Search evidence"><select id="type" aria-label="Filter by evidence"><option value="">All collections</option><option value="proof">Lean with replay evidence</option></select></div>
+<div id="results"></div><nav id="starts"></nav>
+<div id="trail"></div><main class="grid"><section id="focus"></section><aside><h2>Follow a connection</h2><small>Arrows show the stored direction. You can follow either way.</small><div id="edges"></div></aside></main>
+<footer id="foot">Read-only ArcadeDB snapshot · 20 December 2026. Only a displayed Lean statement carries its proof status. A route, a shared topic, or an experiment does not transfer a proof. <a href="scope.html">How to read the evidence</a></footer>
+<script src="graph.js"></script><script>
+const $=s=>document.querySelector(s),V=atlasGraph.vertices,N={},base=new URL('../',location.href),online=location.protocol!=='file:',kernel=online?'https://hypatiaa.github.io/FVLT/kernel-atlas/':'../kernel-atlas/index.html';
+$('#kernel').href=kernel;
+for(const [u,r,v]of atlasGraph.edges){(N[u]??=[]).push([r,v,'→']);(N[v]??=[]).push([r,u,'←'])}
+const colors={'Kernel':'#c5b6ff','Experiment':'#ffbd82','Evidence file':'#ffbd82','Replayed Lean':'#bcef98','Saved replay':'#9de3d4','Catalog':'#d6d6c9'},color=v=>colors[v.type]||'#82d8f1';
+function put(p,t,x,cls){let n=document.createElement(t);n.textContent=x;if(cls)n.className=cls;p.append(n);return n}
+function link(p,t,u,cls){let l=put(p,'a',t,cls);l.href=u;return l}
+const hash=i=>'#'+encodeURIComponent(i),proof=v=>v.receipt&&v.signature;
+const starters=[['Goldbach','l:ct-GoldbachGaBridge'],['Core crossings','l:ct-CrossingsGaBudget'],['Selector test','x:selector'],['Fock space','s:energy_number_form'],['Virasoro','s:polynomial_virasoro_bracket'],['BSD · 37a1','s:fromOrbit']];
+for(let [t,i]of starters)link($('#starts'),t,hash(i));
+const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const search=Object.entries(V).map(([i,v])=>[i,clean([i,v.title,v.note,v.signature].join(' '))])
+for(let t of [...new Set(Object.values(V).map(v=>v.type))].sort())$('#type').add(new Option(t,t))
+function card(p,i,t){let v=V[i],l=link(p,'',hash(i),'edge');l.style.setProperty('--c',color(v));put(l,'small',t);put(l,'span',v.title);l.onclick=()=>{reset();if(location.hash===hash(i))draw()}}
+function reset(){$('#results').replaceChildren();$('#q').value='';$('#type').value=''}
+function find(){let p=$('#results'),s=clean($('#q').value.trim()),t=$('#type').value;p.replaceChildren();if(!s&&!t)return;
+ let list=search.filter(([i,z])=>(!t||(t==='proof'?proof(V[i]):V[i].type===t))&&s.split(/\s+/).every(w=>z.includes(w))).map(([i])=>i);
+ list.sort((a,b)=>Number(clean(V[b].title).includes(s))-Number(clean(V[a].title).includes(s))||Number(!!proof(V[b]))-Number(!!proof(V[a])));
+ put(p,'small',list.length+' matches');let pos=0;function more(){list.slice(pos,pos+36).forEach(i=>card(p,i,V[i].type));pos+=36;if(pos<list.length){let b=put(p,'button','Show more');b.onclick=()=>{b.remove();more()}}}more()}
+$('#q').oninput=find;$('#type').onchange=find;
+function atlasURL(i){let mini=i.startsWith('m:'),id=i.slice(2),entry=atlasRoutes[i];return new URL((mini?'liu-minimal/':'')+'index.html'+(entry||((mini?'#node?id=':'#est?node=')+encodeURIComponent(id))),base)}
+let historyIds=[];
+function draw(){let i;try{i=decodeURIComponent(location.hash.slice(1))}catch{}if(!i)i=starters[0][1];let v=V[i],f=$('#focus'),e=$('#edges'),trail=$('#trail');
+ reset();f.replaceChildren();e.replaceChildren();trail.replaceChildren();if(!v){put(f,'h1','Unknown item');return}
+ if(historyIds.at(-1)!==i)historyIds.push(i);historyIds=historyIds.slice(-4);
+ for(const j of historyIds.slice(0,-1)){link(trail,V[j].title,hash(j));trail.append('  ›  ')}
+ f.style.setProperty('--c',color(v));put(f,'div',v.type+(v.compiler?' · '+v.compiler:''),'tag');put(f,'h1',v.title);put(f,'p',v.note);
+ let hint=v.type==='Kernel'?'Kernel text · v3.5.0. Check the linked statement for its exact scope.':v.type==='Catalog'?'This is a catalog transcription. This integration has no separate replay badge for it.':v.type==='Experiment'?'Finite evidence only.':v.receipt?'Check every hypothesis below. The receipt covers the stated result.':'';
+ if(hint)put(f,'div',hint).id='hint';
+ if(v.signature){put(f,'h3','Lean statement');put(f,'pre',v.signature)}
+ if(i.startsWith('f:')||i.startsWith('m:'))link(f,'Open in '+v.type+' ↗',atlasURL(i),'action')
+ if(v.url)link(f,i.startsWith('k:')?'Open kernel item ↗':'Open evidence ↗',i.startsWith('k:')?kernel+hash(i.slice(2)):v.url,'action')
+ if(v.source)link(f,v.signature?'Lean source ↗':'Source ↗',v.source,'action')
+ if(i==='s:fromOrbit'||i.slice(2)==='bsdLeading')link(f,'37a1 · Heights, generator, and integral ↗','height.html','action')
+ if(v.receipt)link(f,'Replay receipt ↗',v.receipt,'action')
+ for(let [t,u]of v.links||[])link(f,t+' ↗',u,'action')
+ if(atlasGraph.legacy[i])put(f,'p','Matching v3.4.1 text in ArcadeDB · same item ID and body hash.','tag')
+ let details=put(f,'details','');put(details,'summary','ArcadeDB reference');put(details,'pre','FVLTAtlasItem\n'+i+'\n'+atlasVersion+(atlasGraph.legacy[i]?'\n'+atlasGraph.legacy[i]:''));
+ if(i.startsWith('k:'))put(details,'pre',i.includes('/Complex.')?('LeanConstant · '+i.slice(2)):('FVLTKernelNode · fvlt:'+atlasGraph.kernel+'/'+i.slice(2)));
+ let pr=j=>proof(V[j])?0:j.startsWith('x:')?1:j.startsWith('k:')?2:3;
+ let near=(N[i]||[]).slice().sort((a,b)=>pr(a[1])-pr(b[1]));
+ for(let [r,j,d]of near)card(e,j,d+' '+r+' · '+V[j].type);
+ if(!near.length)put(e,'p','No mapped connection in this snapshot.');
+ document.title=v.title+' · FVLT';window.scrollTo(0,0)}
+window.onhashchange=draw;draw();
+</script></html>

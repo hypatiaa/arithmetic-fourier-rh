@@ -1,0 +1,200 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+ 56a005855ea17e0b0958f73ec801ae140b0a1679
+
+PASS Goldbach 437a78fc970d025ac74c1757bc7b5758de7a36cda7ecbf125f6b907ef4fcb602
+'FVLT.Goldbach.rep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.zero_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.empty_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.gauge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.gauge_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.phase_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.at_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.integer_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.half_imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.at_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.unit_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.no_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.reference_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.reference_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.reference_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Goldbach.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS FockCheck 4fcff5c36d83b4b0168b40efe3bf16c541adf215464ef0946065f4b0fe2b5319
+'FVLT.FockCheck.energy_number_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.FockCheck.conductor_number_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS VacuumOperators f6d4b7a059b62553fefd026b2c432c29b37c8a5d1612871b7032e7c2ccdbef85
+PASS FullBracket 42d1488484ea1a2ef4c50ba444f39254da107da3813a475d77f30f37839fc78a
+PASS PolynomialModes 38a5d8533ac45db465478c925a01787a8501b71f2da04ee607995675e2ba9eb0
+PASS ModeCCR 6422611a16d6049aaff941a421b4a883090ddc436202925be45bbc385263f07b
+PASS SignedCCR f500ffe8b06e5aaaa53ebabf2fe9d6bda3c1037be71bdb09b9d7cef9f5b0b0ba
+PASS ModeSpectator 0850269ad1bb01d860b0f05691d1ca65dcf2aa28dfe4aa13c9a2cfc155fc2e8e
+PASS VacuumCharge 1ca337fc690acd749463b9b05fe412afbb15a30613f8ecd3862c2d027dd4af31
+PASS VirasoroVacuumBridge 9418382eca86645bd082391fd1c7110ce82ea49120bd5fe0f7faaf6ca72a0ca7
+PASS ModeVacuum 126eb9f6d436b608a8c8edec2468627d93387d9957cfd680e6046ba8318e9e48
+PASS ConductorReadout a89d84af452b9b9e6013b148602908a84ab5f349cbc66ef62dc4df32e3a76f9c
+PASS ReadoutExamples fa55e6db599c3c7648684f52b02dda1fb1a4e8b9ff59adaee016c87235923e1c
+PASS VirasoroPolynomial 2d8763eddf782dd22437ad296df8bbf1776d3939755fff1c289f8f4705fea99a
+'FVLT.VacuumOperators.polynomial_virasoro_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS GarciaPairs 6db41ee40041a7da9db5f1651a269c7a5a7cb6a05add9cc41ab599e3f958ae60
+PASS SquarefreeBase c8c0e724ba37dda3bc4bef10267a0d77f3e6befa28c098ee48cddd68ac7dd797
+PASS CoprimeSquarefree affc9c3654f00043861de95fd85b547f1aef71388c6589f5fbb968c625be7e0b
+PASS PairHeight 73ff08b58520ac05e21bd4d8fb1fbe8069504265fc134ac573a33b8da58bdc64
+PASS DenominatorPairs 4255521cfe8130bebcf265e6c8aad30be156a16f4fe056f6e126876939cd7b5f
+PASS GarciaBalance f992718f0ed784cf6ae281ebdf98ecca0b580e30d97f0cb57999ce1693053298
+PASS GarciaSupercharUnconditional 5bb5569005c19c46e9402f03da58f390b64d7f5884589507494540f8d45402fc
+PASS GarciaFixedHeight 229c4fa5b5fda79ceb0fb5524c8446b1f45b60c70dfd26333b3145526d774aed
+PASS GarciaFixedHeightRefinement 07eb1380a554cd209e6680383d852efd8d9d6cdfac8f85a7922df4375d914c90
+PASS DivisorStep 912d2cab67e5bc96bba3a7c1e8a1db5261992abcccbd2505cef177c73b30ff18
+PASS TwoWire 00ebed2b1ef79e8f4baf5f8ef2de1bab46de54206490ec7a7b22d99c12129650
+PASS WireLift 2014c65ef5efd5946ce25da0b6f003c6a34b0db82449f567a59ae348b1561792
+PASS Orders 2877611040f9188cb38d51cea9c5224e6d5fc183f9d78beff37c12ef0db03cfa
+PASS Fresh f7c9fe5101f150fec783d4eb502971350ba964c03028294231ba3e4ae49d9257
+PASS Sweeps 0e5f01d94029ebee49b904b3e90bc9c5546d54a9afb8fdff921d692334992cc2
+PASS Multi 688cfd36c3969c67e930b484c0b325e6e05352af5877914acb937bff5dc063c5
+PASS Mass 5958a69c6f7b9c9b367089ca76ccf74935bc7ac344b7740c10cf139bc1def094
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.expand_wire' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.forecast_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.root_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.root_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.outer_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.outer_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.row_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.total_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.frozen_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.block_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.large_directions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.same_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.prime_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.signed_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Mass.positive_attenuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PASS Cores affb6b50b1ae81a279fd1d3d0e8b8bd8e9db2e922e76d3d27f40e70ee3965340
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.at_anchor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.lift_slots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.gate_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.reconstruct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.nonneg_recovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.stability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.all_filters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.anchor_recovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.all_stable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.price_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.block_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.positive_filters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Cores.aggregate_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PASS CorePairs 079e842949a815a3eaed5d85e7851ac27a80778c7240b0a40c4f77f93b68608b
+'AtlasPairs.SupercharUnconditional.FixedHeight.CorePairs.swap_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.CorePairs.swap_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.CorePairs.adjacent_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.CorePairs.paired' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PASS Crossings 498c07ad8244ea5c88c5e000f6b4a993dfc49b87faaa02f726ba38a079e1eae9
+'AtlasPairs.SupercharUnconditional.FixedHeight.Crossings.step_tooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Crossings.entrance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Crossings.increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Crossings.strict_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Crossings.nearby' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Crossings.funded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Crossings.loss_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Crossings.energy_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AtlasPairs.SupercharUnconditional.FixedHeight.Crossings.budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+

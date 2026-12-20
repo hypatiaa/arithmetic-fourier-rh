@@ -1,0 +1,4 @@
+'FVLT.Curve37.compareH' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Global37
+REPLAY_PASS
