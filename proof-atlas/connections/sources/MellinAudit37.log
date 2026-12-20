@@ -1,0 +1,58 @@
+'FVLT.Curve37.rankPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.atCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.expInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.logInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.foldAtOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.foldLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.massPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.momentDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.unscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.matchData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.coeffMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.rayMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.plainDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.identification_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.curveMap' depends on axioms: [propext]
+'FVLT.Curve37.discr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.c4' depends on axioms: [propext]
+'FVLT.Curve37.modelAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.toFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.bad37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.residueValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.residueSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.fibreCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.countsOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.goodTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.localLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.allCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.mellin37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.valueAndDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.leading37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.remainingArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FVLT.Curve37.mellin37 :
+  ∃ L,
+    HasseWeil.HasMeromorphicContinuation FVLT.Curve37.E L ∧
+      Differentiable ℂ L ∧
+        L 1 = 0 ∧
+          deriv L 1 = ↑FVLT.Curve37.D37 ∧
+            Module.finrank ℤ FVLT.Curve37.E.Point = 1 ∧ ∀ (Q : FVLT.Curve37.E.Point), ∃ n, n • FVLT.Curve37.P = Q
+FVLT.Curve37.allCoefficients (n : ℕ) : (WeierstrassCurve.LFunction FVLT.Curve37.E) n = FVLT.Curve37.coeff n
+FVLT.Curve37.valueAndDerivative {L : ℂ → ℂ} (hc : HasseWeil.HasMeromorphicContinuation FVLT.Curve37.E L)
+  (hd : Differentiable ℂ L) : L 1 = 0 ∧ deriv L 1 = ↑FVLT.Curve37.D37
+FVLT.Curve37.leading37 {L : ℂ → ℂ} (hc : HasseWeil.HasMeromorphicContinuation FVLT.Curve37.E L)
+  (hd : Differentiable ℂ L) :
+  FVLT.BSD.lead L = ↑FVLT.Curve37.D37 ∧ 1 / 5 < (FVLT.BSD.lead L).re ∧ (FVLT.BSD.lead L).re < 2 / 5
+FVLT.Curve37.remainingArithmetic {L : ℂ → ℂ} (hc : HasseWeil.HasMeromorphicContinuation FVLT.Curve37.E L)
+  (hd : Differentiable ℂ L) {a b h : ℕ} (hb : 0 < b) (hh : 0 < h)
+  (rat : (FVLT.BSD.lead L).re * ↑b = FVLT.Curve37.omega37 * FVLT.Curve37.H FVLT.Curve37.P * ↑a)
+  (bound : ∀ (p : ℕ), Nat.Prime p → 0 ≤ FVLT.BSD.discrepancy a b h p) :
+  h = 1 ∧ FVLT.BSD.lead L = ↑(FVLT.Curve37.omega37 * FVLT.Curve37.H FVLT.Curve37.P)
+AUDIT_COMPILED

@@ -1,20 +1,72 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>37a1 · Candidate bounds · FVLT</title><style>body{max-width:740px;margin:6vh auto;padding:4vw;background:#101917;color:#ebf1ec;font:17px/1.6 system-ui}a{color:#c3eb99}h1{font:36px Georgia}code{overflow-wrap:anywhere}</style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>37a1 · Simple zero and rank one · FVLT</title><style>body{max-width:740px;margin:6vh auto;padding:4vw;background:#101917;color:#ebf1ec;font:17px/1.6 system-ui}a{color:#c3eb99}h1{font:36px Georgia}code{overflow-wrap:anywhere}</style>
 <a href="index.html#s%3AfromOrbit">← Earlier conditional formula</a>
-<h1>BSD · 37a1 and the candidate leading coefficient</h1>
-<p>On y² + y = x³ − x, P = (0, 0) is primitive and the rational torsion is trivial. Its limiting height uses the full x-coordinate height. Under rank one, P generates all rational points.</p>
-<section id="central"><h2>Central zero proved for 37a1</h2>
-<p>There exists a Hasse–Weil continuation analytic at 1 with L(1) = 0. The positive height of P gives an infinite-order point. Using the finite rank from RADCOM and the weak BSD order identity, Lean proves positive rank and hence vanishing. The order could still exceed one on this evidence.</p>
-<p><a href="sources/Central37.lean">Central37 source</a> · <a href="sources/Central37.log">Lean 4.34.1 replay</a> · <a href="#reduction">Earlier reduction</a></p>
-<p>This module extends the 66-theorem audit below. Its log reports the axioms for rankPositive and central separately. The original discharge report predates this result.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem rankPositive : 0 &lt; Module.finrank ℤ E.Point</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem atCenter {L : ℂ → ℂ} (ha : AnalyticAt ℂ L 1)
+<h1>BSD · 37a1 has a simple zero and rank one</h1>
+<p>For y² + y = x³ − x, every rational point is an integer multiple of P = (0, 0). The earlier height argument proves P has infinite order. Together these results give E(ℚ) ≅ ℤ.</p>
+<section id="central"><h2>What changed at the center</h2>
+<p><b>L(1) = 0<br>L′(1) = D37<br>1/5 &lt; D37 &lt; 2/5</b></p>
+<p>Lean constructs an entire continuation agreeing with the uncompleted Hasse–Weil series for Re(s) &gt; 3/2. The derivative is positive, so the zero is simple and the leading coefficient is D37. The same value and derivative hold for every entire continuation satisfying that agreement.</p>
+<p>The coefficient match covers every index, including the local recurrence at 37. Folding the Mellin integral at 1 pairs the two halves. Central vanishing and positivity force the negative sign. In the derivative the two logarithmic contributions add, giving the factor of two in D37 = Σ 2a(n) E₁(2πn/√37)/n for n ≥ 1.</p></section>
+<h2>What remains open here</h2>
+<p>The full arithmetic BSD formula and the order of Sha remain open. The earlier quotient bound alone cannot identify Sha. <code>remainingArithmetic</code> assumes a rational representation and divisibility at every prime, including 2. The AGM expression still needs identification with the full Néron period, the Tamagawa factors need verification, and h needs identification with the finite order of Sha.</p>
+<p><a href="#verified">Main Lean statements</a> · <a href="#reduction">Earlier reduction</a> · <a href="sources/MELLIN37.md">Report</a> · <a href="sources/MellinAudit37.log">39-theorem audit</a> · <a href="sources/MellinAudit37.lean">Audit source</a></p>
+<p>Nucleus · Lean 4.34.1 · 13 replayed modules including Central37. <a href="sources/replay-mellin37.sh">Replay after Reduction37</a> · <a href="sources/SHA256SUMS-mellin37">Checksums</a></p>
+<details open><summary>Attribution and upstream dependency</summary><p>Uses <a href="https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean">OpenAI/math at 25d68c07</a>. Level37 adapts atlas_coeff from WeakBSD.lean, Cusp37 adapts Classic/Cadence.lean, and Identification37 adapts Classic/Completion.lean for this curve. WeakBSD.lean © 2026 The Formal Conjectures Authors. <a href="sources/LICENSE.upstream">Apache License 2.0</a>.</p></details><h2 id="verified">VerifiedMellin37</h2><a href="sources/VerifiedMellin37.lean">Lean source</a> · <a href="sources/VerifiedMellin37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem allCoefficients (n : ℕ) : E.LFunction n = coeff n</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem mellin37 :
+    ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ Differentiable ℂ L ∧
+      L 1 = 0 ∧ deriv L 1 = (D37:ℂ) ∧ Module.finrank ℤ E.Point = 1 ∧
+      (∀ Q : E.Point, ∃ n : ℤ, n • P = Q)</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem rankOne : Module.finrank ℤ E.Point = 1</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem generator (Q : E.Point) : ∃ n : ℤ, n • P = Q</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem valueAndDerivative {L : ℂ → ℂ}
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hd : Differentiable ℂ L) :
+    L 1 = 0 ∧ deriv L 1 = (D37:ℂ)</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem leading37 {L : ℂ → ℂ}
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hd : Differentiable ℂ L) :
+    lead L = (D37:ℂ) ∧ 1/5 &lt; (lead L).re ∧ (lead L).re &lt; 2/5</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem remainingArithmetic {L : ℂ → ℂ}
+    (hc : HasseWeil.HasMeromorphicContinuation E L) (hd : Differentiable ℂ L)
+    {a b h : ℕ} (hb : 0 &lt; b) (hh : 0 &lt; h)
+    (rat : (lead L).re * b = omega37 * H P * a)
+    (bound : ∀ p : ℕ, p.Prime → 0 ≤ discrepancy a b h p) :
+    h = 1 ∧ lead L = ((omega37 * H P : ℝ):ℂ)</pre><h2>Central37</h2><a href="sources/Central37.lean">Lean source</a> · <a href="sources/Central37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem rankPositive : 0 &lt; Module.finrank ℤ E.Point</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem atCenter {L : ℂ → ℂ} (ha : AnalyticAt ℂ L 1)
     (hr : meromorphicOrderAt L 1 = (Module.finrank ℤ E.Point : WithTop ℤ)) :
     L 1 = 0</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem central : ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧
-    AnalyticAt ℂ L 1 ∧ L 1 = 0</pre></section><h2>What the bounds establish</h2>
-<p><b>1/20 &lt; H(P) &lt; 3/50<br>1/5 &lt; D* &lt; 2/5<br>0 &lt; D*/(Ω* H(P)) &lt; 2</b></p>
-<p>D* is an explicit convergent series using the exponential integral E₁ and a coefficient sequence with proved growth. Ω* comes from the cubic roots and their arithmetic–geometric mean. Lean proves these intervals without external numerical interval assumptions.</p>
-<h2>What remains open here</h2>
-<p>The quotient lies between zero and two. To conclude it equals one requires more arithmetic. The reduction assumes a rational representation and divisibility at every prime, including 2. Reduction37 states both analytic premises explicitly. Central37 supplies vanishing for a continuation obtained from the order identity. Identifying L′(1) = D* for the relevant continuation remains open here.</p>
-<p>The actual coefficient sequence, real period, minimal model, local factors, and interpretation of h as the finite order of Sha still require identification. These bounds alone do not establish BSD or compute Sha.</p>
-<p>Saved Nucleus replay · Lean 4.34.1 · 13 modules · 66 audited theorems. <a href="sources/AuditDischarge37.log">Axiom log</a> · <a href="sources/AuditDischarge37.lean">Audit source</a> · <a href="sources/replay-discharge37.sh">Replay after Orbit37</a> · <a href="sources/SHA256SUMS">Checksums</a></p><h2 id="reduction">Reduction37</h2><a href="sources/Reduction37.lean">Lean source</a> · <a href="sources/Reduction37.log">Saved replay</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem interval37 :
+    AnalyticAt ℂ L 1 ∧ L 1 = 0</pre><h2>LogKernel37</h2><a href="sources/LogKernel37.lean">Lean source</a> · <a href="sources/LogKernel37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem expInt {b : ℝ} (hb : 0 &lt; b) :
+    IntegrableOn (kernel b) (Ioi 1) ∧ (∫ t in Ioi (1:ℝ), kernel b t) = exp (-b)/b</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem logInt {b : ℝ} (hb : 0 &lt; b) :
+    IntegrableOn (logKernel b) (Ioi 1) ∧ (∫ t in Ioi (1:ℝ), logKernel b t) = E1 b/b</pre><h2>Split37</h2><a href="sources/Split37.lean">Lean source</a> · <a href="sources/Split37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem foldAtOne (F : ℝ → ℂ) (w : ℂ) (hi : IntegrableOn F (Ioi 0))
+    (inv : ∀ x &gt; 0, F x⁻¹ = w * (x:ℂ)^2 * F x) :
+    (∫ t in Ioi (0:ℝ), F t) = (1+w) * ∫ t in Ioi (1:ℝ), F t</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem foldLog (F : ℝ → ℂ) (w : ℂ)
+    (hi : IntegrableOn (fun t =&gt; log t • F t) (Ioi 0))
+    (inv : ∀ x &gt; 0, F x⁻¹ = w * (x:ℂ)^2 * F x) :
+    (∫ t in Ioi (0:ℝ), log t • F t) = (1-w) * ∫ t in Ioi (1:ℝ), log t • F t</pre><h2>Sign37</h2><a href="sources/Sign37.lean">Lean source</a> · <a href="sources/Sign37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem massPositive : Summable (fun i : ℕ =&gt; plainTerm (i+1)) ∧ 0 &lt; mass37</pre><h2>Moments37</h2><a href="sources/Moments37.lean">Lean source</a> · <a href="sources/Moments37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem cp : 0 &lt; c37</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem exchange {F : ℝ → ℂ} (hF : Matches F)
+    (W : ℝ → ℝ) (T : ℕ → ℝ) (hs : Summable T)
+    (pos : ∀ x &gt; 1, 0 ≤ W x)
+    (hi : ∀ i : ℕ, IntegrableOn (fun t =&gt; W t * kernel (c37*(↑(i+1:ℕ))) t) (Ioi 1))
+    (eq : ∀ i : ℕ, a37 (i+1) * (∫ t in Ioi (1:ℝ), W t * kernel (c37*(↑(i+1:ℕ))) t) = T i) :
+    (∫ t in Ioi (1:ℝ), W t • F t) = ((∑&#x27; i, T i : ℝ):ℂ)</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem moments {F : ℝ → ℂ} (hF : Matches F) :
+    (∫ t in Ioi (1:ℝ), F t) = ↑(mass37/c37) ∧
+    (∫ t in Ioi (1:ℝ), log t • F t) = ↑(D37/(2*c37))</pre><h2>MellinDerivative37</h2><a href="sources/MellinDerivative37.lean">Lean source</a> · <a href="sources/MellinDerivative37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem momentDerivative (P : WeakFEPair ℂ) (hP : IsStrongFEPair P)
+    (h : Matches P.f) (w : ℂ)
+    (inv : ∀ x &gt; 0, P.f x⁻¹ = w*(x:ℂ)^2 * P.f x)
+    (hz : mellin P.f 1 = 0) :
+    w = -1 ∧ deriv (mellin P.f) 1 = (↑(D37/c37) : ℂ)</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem unscale {L J K : ℂ → ℂ}
+    (hl : AnalyticAt ℂ L 1) (z : L 1 = 0)
+    (hk : DifferentiableAt ℂ K 1) (val : K 1 = (c37:ℂ)⁻¹)
+    (near : J =ᶠ[𝓝 1] K*L)
+    (hd : deriv J 1 = (↑(D37/c37) : ℂ)) :
+    deriv L 1 = (D37:ℂ)</pre><h2>Level37</h2><a href="sources/Level37.lean">Lean source</a> · <a href="sources/Level37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem recover (A : Atlas)
+    (hp : ∀ q : Nat.Primes, (E.baseChange ℚ_[q]).localPolynomial ℤ_[q] = A.poly q) :
+    (∀ q, EC.pair E q = (A.trace q,A.det q)) ∧ (∀ n, E.LFunction n = A.coeff n)</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem matchData (A : Atlas) (h : LocalLaw)
+    (hp : ∀ q, EC.pair E q = (A.trace q,A.det q)) : DataMatch A</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem level {A : Atlas} (h : DataMatch A) {N : ℕ} (hn : A.StrongAt N) : N = 37</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem coeffMatch {A : Atlas} (h : DataMatch A) (n : ℕ) : A.coeff n = coeff n</pre><h2>Cusp37</h2><a href="sources/Cusp37.lean">Lean source</a> · <a href="sources/Cusp37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem rayMatch {A : Atlas} (h : DataMatch A) (f : CuspForm (Gamma0 37) 2)
+    (hs : Score f A.tune) : Matches (fun x =&gt; f (ray (√37) x))</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem plainDerivative {A : Atlas} (h : DataMatch A) (f : CuspForm (Gamma0 37) 2)
+    (hs : Score f A.tune) (w : ℂ) (hw : w ≠ 0)
+    (he : fricke 37 f = -w • (f : ℍ → ℂ)) (hz : plain f 1 = 0) :
+    w = -1 ∧ deriv (plain f) 1 = (D37:ℂ)</pre><h2>Identification37</h2><a href="sources/Identification37.lean">Lean source</a> · <a href="sources/Identification37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem identification_of_local (law : LocalLaw) :
+    ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧ Differentiable ℂ L ∧
+      L 1 = 0 ∧ deriv L 1 = (D37:ℂ) ∧ Module.finrank ℤ E.Point = 1 ∧
+      (∀ Q : E.Point, ∃ n : ℤ, n • P = Q)</pre><h2>Model37</h2><a href="sources/Model37.lean">Lean source</a> · <a href="sources/Model37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem curveMap {R S : Type} [CommRing R] [CommRing S] (i : R →+* S) :
+    (curve R).map i = curve S</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem discr (R : Type) [CommRing R] : (curve R).Δ = 37</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem c4 (R : Type) [CommRing R] : (curve R).c₄ = 48</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem modelAt (q : Nat.Primes) : EC.IsModel (E.baseChange ℚ_[q]) (curve ℤ_[q])</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem toFinite (q : Nat.Primes) :
+    EC.pair E q = EC.redPair (curve (ZMod q.val))</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem bad37 : EC.redPair (curve (ZMod 37)) = (-1,0)</pre><h2>Fibres37</h2><a href="sources/Fibres37.lean">Lean source</a> · <a href="sources/Fibres37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem residueValue (x : ℕ) (hx : x &lt; p) :
+    (rhs (x:ZMod p)).val = (4*x^3+1+4*p-4*x)%p</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem residueSquare (z : ZMod p) :
+    ((List.range p).any (fun y =&gt; y*y%p == z.val)) = true ↔ ∃ t : ZMod p, t^2 = z</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem fibreCount (x : ℕ) (hx : x &lt; p) (hp : p ≠ 2) :
+    (Nat.card (fibre (x:ZMod p)) : ℤ) = 1 + chi p x</pre><h2>PointCount37</h2><a href="sources/PointCount37.lean">Lean source</a> · <a href="sources/PointCount37.log">Replay log</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem countsOver (hd : (curve (ZMod p)).Δ ≠ 0) :
+    Nat.card (curve (ZMod p)).toAffine.Point =
+      (∑ i ∈ Finset.range p, Nat.card (fibre (i:ZMod p)))+1</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem goodTrace (hd : (curve (ZMod p)).Δ ≠ 0) (hb : p ≠ 37) :
+    EC.redPair (curve (ZMod p)) = (trace p, (p:ℤ))</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem localLaw : LocalLaw</pre><h2>Earlier height and series bounds</h2><p>The following source retains its original hypotheses. The Mellin results above establish the coefficient match, central zero, derivative identity, rank one, and generation. H uses the full x-coordinate height. D* below denotes D37.</p><p>Saved Nucleus replay · Lean 4.34.1 · 13 modules · 66 audited theorems. <a href="sources/AuditDischarge37.log">Axiom log</a> · <a href="sources/AuditDischarge37.lean">Audit source</a> · <a href="sources/replay-discharge37.sh">Replay after Orbit37</a> · <a href="sources/SHA256SUMS">Checksums</a></p><h2 id="reduction">Reduction37</h2><a href="sources/Reduction37.lean">Lean source</a> · <a href="sources/Reduction37.log">Saved replay</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem interval37 :
     Summable (fun i : ℕ =&gt; term a37 (i+1)) ∧ 1/5 &lt; D37 ∧ D37 &lt; 2/5</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem quotient : 0 &lt; D37 / (omega37 * H P) ∧ D37 / (omega37 * H P) &lt; 2</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem arithmetic {a b h : ℕ} (hb : 0 &lt; b) (hh : 0 &lt; h)
     (rat : D37 * b = omega37 * H P * a)
     (bound : ∀ p : ℕ, p.Prime → 0 ≤ discrepancy a b h p) :

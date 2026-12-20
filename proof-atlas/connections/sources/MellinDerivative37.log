@@ -1,0 +1,5 @@
+'FVLT.Curve37.momentDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.unscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying MellinDerivative37
+REPLAY_PASS

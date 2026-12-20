@@ -1,0 +1,4 @@
+'FVLT.Curve37.fibreCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Fibres37
+REPLAY_PASS

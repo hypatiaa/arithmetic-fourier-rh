@@ -1,0 +1,6 @@
+'FVLT.Curve37.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.coeffMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Level37
+REPLAY_PASS

@@ -1,0 +1,10 @@
+'FVLT.Curve37.remainingArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.allCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.mellin37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.valueAndDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.leading37' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying VerifiedMellin37
+REPLAY_PASS

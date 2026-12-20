@@ -1,0 +1,4 @@
+'FVLT.Curve37.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Moments37
+REPLAY_PASS

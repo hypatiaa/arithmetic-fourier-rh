@@ -1,0 +1,5 @@
+'FVLT.Curve37.countsOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FVLT.Curve37.localLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying PointCount37
+REPLAY_PASS

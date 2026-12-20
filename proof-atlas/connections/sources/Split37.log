@@ -1,0 +1,4 @@
+'FVLT.Curve37.foldLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPILED
+replaying Split37
+REPLAY_PASS

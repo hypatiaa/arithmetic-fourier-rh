@@ -38,12 +38,12 @@ function draw(){let i;try{i=decodeURIComponent(location.hash.slice(1))}catch{}if
  f.style.setProperty('--c',color(v));put(f,'div',v.type+(v.compiler?' · '+v.compiler:''),'tag');put(f,'h1',v.title);put(f,'p',v.note);
  let hint=v.type==='Kernel'?'Kernel text · v3.5.0. Check the linked statement for its exact scope.':v.type==='Catalog'?'This is a catalog transcription. This integration has no separate replay badge for it.':v.type==='Experiment'?'Finite evidence only.':v.receipt?'Check every hypothesis below. The receipt covers the stated result.':'';
  if(hint)put(f,'div',hint).id='hint';
+ if(['s:fromOrbit','m:bsdLeading','f:bsdLeading'].includes(i))link(f,'Later result for 37a1 · Derivative and rank one proved. Sha remains open.','height.html','action')
  if(v.signature){put(f,'h3','Lean statement');put(f,'pre',v.signature)}
  if(i.startsWith('f:')||i.startsWith('m:'))link(f,'Open in '+v.type+' ↗',atlasURL(i),'action')
  if(v.url)link(f,i.startsWith('k:')?'Open kernel item ↗':'Open evidence ↗',i.startsWith('k:')?kernel+hash(i.slice(2)):v.url,'action')
  if(v.source)link(f,v.signature?'Lean source ↗':'Source ↗',v.source,'action')
- if(i==='s:fromOrbit'||i.slice(2)==='bsdLeading')link(f,'37a1 · Central zero, bounds, and BSD assumptions ↗','height.html','action')
- if(v.receipt)link(f,'Replay receipt ↗',v.receipt,'action')
+  if(v.receipt)link(f,'Replay receipt ↗',v.receipt,'action')
  for(let [t,u]of v.links||[])link(f,t+' ↗',u,'action')
  if(atlasGraph.legacy[i])put(f,'p','Matching v3.4.1 text in ArcadeDB · same item ID and body hash.','tag')
  let details=put(f,'details','');put(details,'summary','ArcadeDB reference');put(details,'pre','FVLTAtlasItem\n'+i+'\n'+atlasVersion+(atlasGraph.legacy[i]?'\n'+atlasGraph.legacy[i]:''));
