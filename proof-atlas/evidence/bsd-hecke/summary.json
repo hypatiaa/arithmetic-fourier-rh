@@ -1,0 +1,11 @@
+{
+  "excluded_by_Tunnell": 2580,
+  "unbalanced": 2580,
+  "triangle": 396,
+  "empty": 3050,
+  "zero_only": 3107,
+  "balanced_nonempty": 453,
+  "squarefree": 6083,
+  "limit": 10000,
+  "primitive_u_limit": 300
+}

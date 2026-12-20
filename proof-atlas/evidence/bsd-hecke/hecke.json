@@ -1,0 +1,28 @@
+{
+  "prime_bound_exclusive": 32768,
+  "direct_primes_per_curve": 3512,
+  "coefficient_indices_per_curve": 32767,
+  "split_sign_changes": 884,
+  "split_unchanged_nonzero": 861,
+  "both_zero": 1767,
+  "CM_trace_prime_count": 82025,
+  "numeric_note": "Assumed conductor and sign +1. Finite smoothed sums are diagnostics only.",
+  "prime_trace_vectors": {
+    "squared_norm_each": 53818660,
+    "dot_product": -797756,
+    "twisted_dot_product": 53818660,
+    "cosine_exact": "-199439/13454665",
+    "twisted_cosine_exact": "1"
+  },
+  "17": {
+    "N": 9248,
+    "central_at_1024": "2.543769471245911434",
+    "central_at_2048": "2.543769471245911434"
+  },
+  "34": {
+    "N": 18496,
+    "central_at_1024": "-3.369171147602825567e-23",
+    "central_at_2048": "-4.478141120293777935e-43"
+  },
+  "distinct_descent_images": 16
+}

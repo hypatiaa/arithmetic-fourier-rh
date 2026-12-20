@@ -1,0 +1,199 @@
+{
+  "A_point_counts": {
+    "method": "direct count over F_p^2 for all p; Legendre-symbol sum (Euler criterion) for odd p, equal",
+    "table": [
+      {
+        "Np": 5,
+        "a_p": -2,
+        "elementary_1_le_Np_le_2p+1": true,
+        "hasse_sanity_ap2_le_4p": true,
+        "p": 2
+      },
+      {
+        "Np": 7,
+        "a_p": -3,
+        "elementary_1_le_Np_le_2p+1": true,
+        "hasse_sanity_ap2_le_4p": true,
+        "p": 3
+      },
+      {
+        "Np": 8,
+        "a_p": -2,
+        "elementary_1_le_Np_le_2p+1": true,
+        "hasse_sanity_ap2_le_4p": true,
+        "p": 5
+      },
+      {
+        "Np": 9,
+        "a_p": -1,
+        "elementary_1_le_Np_le_2p+1": true,
+        "hasse_sanity_ap2_le_4p": true,
+        "p": 7
+      },
+      {
+        "Np": 17,
+        "a_p": -5,
+        "elementary_1_le_Np_le_2p+1": true,
+        "hasse_sanity_ap2_le_4p": true,
+        "p": 11
+      },
+      {
+        "Np": 16,
+        "a_p": -2,
+        "elementary_1_le_Np_le_2p+1": true,
+        "hasse_sanity_ap2_le_4p": true,
+        "p": 13
+      },
+      {
+        "Np": 18,
+        "a_p": 0,
+        "elementary_1_le_Np_le_2p+1": true,
+        "hasse_sanity_ap2_le_4p": true,
+        "p": 17
+      },
+      {
+        "Np": 20,
+        "a_p": 0,
+        "elementary_1_le_Np_le_2p+1": true,
+        "hasse_sanity_ap2_le_4p": true,
+        "p": 19
+      },
+      {
+        "Np": 22,
+        "a_p": 2,
+        "elementary_1_le_Np_le_2p+1": true,
+        "hasse_sanity_ap2_le_4p": true,
+        "p": 23
+      },
+      {
+        "Np": 24,
+        "a_p": 6,
+        "elementary_1_le_Np_le_2p+1": true,
+        "hasse_sanity_ap2_le_4p": true,
+        "p": 29
+      }
+    ]
+  },
+  "C_an_table": [
+    {
+      "a_n": 1,
+      "n": 1
+    },
+    {
+      "a_n": -2,
+      "n": 2
+    },
+    {
+      "a_n": -3,
+      "n": 3
+    },
+    {
+      "a_n": 2,
+      "n": 4
+    },
+    {
+      "a_n": -2,
+      "n": 5
+    },
+    {
+      "a_n": 6,
+      "n": 6
+    },
+    {
+      "a_n": -1,
+      "n": 7
+    },
+    {
+      "a_n": 0,
+      "n": 8
+    },
+    {
+      "a_n": 6,
+      "n": 9
+    },
+    {
+      "a_n": 4,
+      "n": 10
+    },
+    {
+      "a_n": -5,
+      "n": 11
+    },
+    {
+      "a_n": -6,
+      "n": 12
+    },
+    {
+      "a_n": -2,
+      "n": 13
+    },
+    {
+      "a_n": 2,
+      "n": 14
+    },
+    {
+      "a_n": 6,
+      "n": 15
+    },
+    {
+      "a_n": -4,
+      "n": 16
+    },
+    {
+      "a_n": 0,
+      "n": 17
+    },
+    {
+      "a_n": -12,
+      "n": 18
+    },
+    {
+      "a_n": 0,
+      "n": 19
+    },
+    {
+      "a_n": -4,
+      "n": 20
+    },
+    {
+      "a_n": 3,
+      "n": 21
+    },
+    {
+      "a_n": 10,
+      "n": 22
+    },
+    {
+      "a_n": 2,
+      "n": 23
+    },
+    {
+      "a_n": 0,
+      "n": 24
+    },
+    {
+      "a_n": -1,
+      "n": 25
+    },
+    {
+      "a_n": 4,
+      "n": 26
+    },
+    {
+      "a_n": -9,
+      "n": 27
+    },
+    {
+      "a_n": -2,
+      "n": 28
+    },
+    {
+      "a_n": 6,
+      "n": 29
+    },
+    {
+      "a_n": -12,
+      "n": 30
+    }
+  ]
+}

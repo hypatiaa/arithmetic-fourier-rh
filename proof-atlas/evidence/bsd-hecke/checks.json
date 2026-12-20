@@ -1,0 +1,35 @@
+{
+  "scope": "exact counts and recurrences; numerical weighted sums and L checks only",
+  "curves": {
+    "RZ1": {
+      "primes": 3512,
+      "prime_powers": 3589,
+      "Fp5_points": 8,
+      "F25_points": 32,
+      "a_25": -1,
+      "A(25)": -6,
+      "numerical_L_value": "0.6555143885730299526162",
+      "numerical_inside_three_reference_intervals": true,
+      "reference_q_bounds_relative_to_one": [
+        -2,
+        1,
+        256
+      ],
+      "reference_standing": "DRAFTING_REFERENCE_NOT_CERTIFICATE"
+    },
+    "37a1": {
+      "primes": 3512,
+      "prime_powers": 3589,
+      "Fp5_points": 8,
+      "F25_points": 32,
+      "a_25": -1,
+      "A(25)": -6,
+      "numerical_L_derivative": "0.3059997738340523018205",
+      "bridge_coefficients_matched": 30,
+      "bridge_prime_counts_matched": 10,
+      "inside_reviewed_bracket": true
+    }
+  },
+  "replay_EXACT_byte_match_sha256": "40f270de6884f16661f7db38600d297d64e6b9ff48bfa633cd22f9f702ae8c20",
+  "replay_ANALYTIC_byte_match_sha256": "bdab1d8fec007ccea06f7ac0c6500b8940f63c2f68939972ee829b7a60935703"
+}

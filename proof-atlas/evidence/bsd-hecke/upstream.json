@@ -1,0 +1,146 @@
+{
+  "repo": "https://github.com/openai/math",
+  "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "files": [
+    {
+      "name": "papers/01-rank.pdf",
+      "path": "preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf",
+      "blob": "ffe0c2fec0dd1322defecab5c91fdd4933c12a3a",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf",
+      "sha256": "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+    },
+    {
+      "name": "sources/01-rank.md",
+      "path": "preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/README.md",
+      "blob": "1de37e1f17363342170423a2863dcf59ef80efb1",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/README.md",
+      "sha256": "e4fa79626df6557fa6bbc7892412e10f0156590afb75edb2804811d18d056184"
+    },
+    {
+      "name": "sources/01-rank.tex",
+      "path": "preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex",
+      "blob": "04e0b4a41be2fdc88596c83f35bddeaec91e2a3f",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex",
+      "sha256": "aa26ec0068ed70e5c10946955c071b14e724c1193859699f76f7aa595c60e756"
+    },
+    {
+      "name": "papers/02-sha.pdf",
+      "path": "preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf",
+      "blob": "9266c44f78e4a5003b00bd23b9016ff0428dd3a8",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf",
+      "sha256": "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+    },
+    {
+      "name": "sources/02-sha.md",
+      "path": "preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/README.md",
+      "blob": "53ea1db2a8d2584a8c8c8209e8e58efc7e7b3514",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/README.md",
+      "sha256": "53e6e3069253856a42c7c32661a16384ed30aecb00681e027c4e85c829fed89a"
+    },
+    {
+      "name": "sources/02-sha.tex",
+      "path": "preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex",
+      "blob": "3b3f90d44fd6e929c9b0eba93b8d7a18e15f6c52",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex",
+      "sha256": "214b3e25ee3dc8a41ee104ddaf2df62ea3df59bf48789fcce0d62b93640d99f1"
+    },
+    {
+      "name": "papers/03-elliptic-rh.pdf",
+      "path": "preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf",
+      "blob": "4e64bf5512a495635bdd96f4eaebaa71305fbfeb",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf",
+      "sha256": "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+    },
+    {
+      "name": "sources/03-elliptic-rh.md",
+      "path": "preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/README.md",
+      "blob": "a84655b49f6d3e338bec1f647f4032e9afb29dd9",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/README.md",
+      "sha256": "bda58967090bdcc4b0595986694ba9404aed188d7d4b4a48aedb50d3108fc2dd"
+    },
+    {
+      "name": "sources/03-elliptic-rh.tex",
+      "path": "preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex",
+      "blob": "12fe1d7513ec9d97d2b1977f44b4a49fa674d521",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex",
+      "sha256": "54f32184eb39b15c5a567d847c6425fc6e8799ba484889baf247d7a4fd237830"
+    },
+    {
+      "name": "papers/04-tate.pdf",
+      "path": "preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf",
+      "blob": "c147d006824703e184b8cdc2e2da77bfd65786ea",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf",
+      "sha256": "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+    },
+    {
+      "name": "sources/04-tate.md",
+      "path": "preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/README.md",
+      "blob": "f9e717f127b4e9f3ceb5d038247d5a4ebadb05b2",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/README.md",
+      "sha256": "17a168e4df95023685f73f6512a0729b9b3418965e578b789c16847275e40c82"
+    },
+    {
+      "name": "sources/04-tate.tex",
+      "path": "preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/main.tex",
+      "blob": "66d7275fe37cab2e6c5ea2a7ae5d510cde362134",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/main.tex",
+      "sha256": "d73acd897ea2c02ebd181b69b0e86de4b694e69177f11aa0cf679962bb369115"
+    },
+    {
+      "name": "papers/05-low-corank.pdf",
+      "path": "preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf",
+      "blob": "4621d1c197766f11d416b7e149343d938fcd9697",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf",
+      "sha256": "64b46603e174462e5bb32d242852eb7f0afe6e519f26534e42fd3f178a16b885"
+    },
+    {
+      "name": "sources/05-low-corank.md",
+      "path": "preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/README.md",
+      "blob": "7bb2a165d7ca454311a6a9f5b7572eb9292071e0",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/README.md",
+      "sha256": "d1526672c647f8fc5b5699473e8fb3fc36796530036d5e595d02e7e55e57c9e8"
+    },
+    {
+      "name": "sources/05-low-corank.tex",
+      "path": "preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/build/main.tex",
+      "blob": "d75e6042719f28d5014975eb18a195ef3cb10b9e",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/build/main.tex",
+      "sha256": "4f8387ae11c945acefbb08379de63abbe600675f7ba9452f83ac4fddb8d6a82b"
+    },
+    {
+      "name": "sources/05-introduction.tex",
+      "path": "preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/build/sections/01-introduction.tex",
+      "blob": "8afa7de5ae4ade572e70565d81d624bd34476c4e",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/build/sections/01-introduction.tex",
+      "sha256": "240f2869aa196e1f3582c527589055f079b316801f39658dd9918a3e5812fbc3"
+    },
+    {
+      "name": "sources/386.md",
+      "path": "lean/docs/386.md",
+      "blob": "413018b513cba89e2d555365ed70c4092174e718",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md",
+      "sha256": "2d6e6fe95f241c2d83931a2876414ea16c4591387ae9d7dce5d4e761b4cf97cd"
+    },
+    {
+      "name": "sources/WeakBSD.lean",
+      "path": "lean/OAI/NumberTheory/BSD/WeakBSD.lean",
+      "blob": "b721dd449544af9721b6bc31a0a862203723887d",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/WeakBSD.lean",
+      "sha256": "5811142e01e75762654579e9268875bf8c4f06e97064222ae2f2393696d1c52b"
+    },
+    {
+      "name": "sources/BSD.json",
+      "path": "lean/ComparatorChallenges/BSD.json",
+      "blob": "4cd80d86e09143bf9c226a3ecd0c3e698abeb920",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/BSD.json",
+      "sha256": "33ee4265f5cc16df1f120261e716c74be20fb401dcd6b4a581efe71f9085c674"
+    },
+    {
+      "name": "sources/LICENSE",
+      "path": "LICENSE",
+      "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  ]
+}

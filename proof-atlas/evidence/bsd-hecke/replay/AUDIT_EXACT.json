@@ -1,0 +1,38 @@
+{
+  "a_37": -1,
+  "bezout_identity_1": "37 d^7 verified",
+  "bezout_identity_2": "37 a^7 verified",
+  "conclusion": "P is primitive, given the canonical-height theorem; rank one is separate",
+  "curve": "y^2+y=x^3-x",
+  "found_x": [
+    "-1",
+    "0",
+    "1",
+    "2",
+    "6",
+    "1/4"
+  ],
+  "gcd_bound": "gcd(F,G) divides 37 for coprime (a,d)",
+  "hhat_P_coarse_lower": "21031007/419430400",
+  "hhat_P_coarse_upper": "4329937/83886080",
+  "hhat_P_fine_bracket_13_places": [
+    "0.0511113059986",
+    "0.0511115103100"
+  ],
+  "hypothetical_divisor_h_naive_upper": "675418577/335544320",
+  "matching_multiples": {
+    "-1": 3,
+    "0": 1,
+    "1": 2,
+    "1/4": 5,
+    "2": 4,
+    "6": 6
+  },
+  "point_counts": {
+    "2": 5,
+    "3": 7,
+    "37": 39
+  },
+  "search_box": 7,
+  "x_2pow12P_bit_length": 1237122
+}

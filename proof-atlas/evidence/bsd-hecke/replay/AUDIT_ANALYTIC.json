@@ -1,0 +1,41 @@
+{
+  "Lprime_bracket": [
+    "152989/500000",
+    "153011/500000"
+  ],
+  "Lprime_conclusion": "positive; analytic rank exactly one",
+  "S_plus_1_bracket": [
+    "381837/1000000",
+    "192859/500000"
+  ],
+  "S_plus_2_bracket": [
+    "53883/250000",
+    "219413/1000000"
+  ],
+  "S_plus_difference_bracket": [
+    "6497/40000",
+    "85093/500000"
+  ],
+  "a_37": -1,
+  "bsd_quotient_bound": "0 < quotient < 31/20 < 2, assuming rank one and the period/height conventions",
+  "c_bracket": [
+    "64559331347/62500000000",
+    "1032949301553/1000000000000"
+  ],
+  "coefficient_count": 30,
+  "conditional_Sha": "if BSD leading-term formula holds, order is 1",
+  "gamma_bracket": [
+    "115443/200000",
+    "577217/1000000"
+  ],
+  "method": "standard-library exact fractions with proved rational tails",
+  "period_lower_bracket": [
+    "418879/100000",
+    "4188791/1000000"
+  ],
+  "pi_bracket": [
+    "3141592653589/1000000000000",
+    "314159265359/100000000000"
+  ],
+  "root_number_conclusion": "w=-1 given modularity and Mellin functional equation"
+}

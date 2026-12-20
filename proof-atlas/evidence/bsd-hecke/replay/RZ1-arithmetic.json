@@ -1,0 +1,76 @@
+{
+  "scope": "Independent arithmetic functions only. Consistency check. Sha identification conditional.",
+  "torsion": "4",
+  "c2": "2",
+  "reduction": "III",
+  "identities": {
+    "doublingX": true,
+    "xMinusOneSquare": true,
+    "xPlusOneSquare": true,
+    "twoTorsionX": true
+  },
+  "omega": {
+    "lowerNumerator": "607227044623944384116494260176034544982736224987602492383945432050183972725198",
+    "upperNumerator": "607227044623944384116494260176034544982736224987602492383945432050183972725199",
+    "denominatorLog2": "256"
+  },
+  "runs": [
+    {
+      "name": "L_E_1 t=1 (table M)",
+      "interval": {
+        "lowerNumerator": "75903380577993048014561782522004318122842028123450311547993179006272996590649",
+        "upperNumerator": "75903380577993048014561782522004318122842028123450311547993179006272996590650",
+        "denominatorLog2": "256"
+      },
+      "reference_match": true,
+      "quotient_offsets_in_units_of_2^-256": [
+        -2,
+        1
+      ]
+    },
+    {
+      "name": "L_E_1 t=5/4 (table M)",
+      "interval": {
+        "lowerNumerator": "75903380577993048014561782522004318122842028123450311547993179006272996590649",
+        "upperNumerator": "75903380577993048014561782522004318122842028123450311547993179006272996590650",
+        "denominatorLog2": "256"
+      },
+      "reference_match": true,
+      "quotient_offsets_in_units_of_2^-256": [
+        -2,
+        1
+      ]
+    },
+    {
+      "name": "L_E_1 t=3/2 (table M)",
+      "interval": {
+        "lowerNumerator": "75903380577993048014561782522004318122842028123450311547993179006272996590649",
+        "upperNumerator": "75903380577993048014561782522004318122842028123450311547993179006272996590650",
+        "denominatorLog2": "256"
+      },
+      "reference_match": true,
+      "quotient_offsets_in_units_of_2^-256": [
+        -2,
+        1
+      ]
+    },
+    {
+      "name": "S_minus t0=5/4 (table M)",
+      "interval": {
+        "lowerNumerator": "-18218971051675493523604243138954515254014132180139928852121951532850353325648",
+        "upperNumerator": "-18218971051675493523604243138954515254014132180139928852121951532850353325647",
+        "denominatorLog2": "256"
+      },
+      "reference_match": true
+    },
+    {
+      "name": "S_minus t0=3/2 (table M)",
+      "interval": {
+        "lowerNumerator": "-32159514092833604527828468025717142666959442862142083541991791173575807793593",
+        "upperNumerator": "-32159514092833604527828468025717142666959442862142083541991791173575807793592",
+        "denominatorLog2": "256"
+      },
+      "reference_match": true
+    }
+  ]
+}
