@@ -51,6 +51,8 @@
     "Box37.log": "af3be2583aa0ae08b6db6fd317c2c3bc47152adb3a9a9d76c3d965476360748c",
     "Canonical37.lean": "4b95eaa313bbf8e611e2bf464ad57ebaa478990f5ff11b3e76597253a5a40ed1",
     "Canonical37.log": "32b920f9028de67ceb1e4fc66c88296ef76fa52faa8ea1905114d03f860aae96",
+    "Central37.lean": "9c2e8cf9cdb68371f95c1e78194aab6740ea8d3c0aad8afb51505a56cdc03461",
+    "Central37.log": "a805a9f8d660e8263d447468eec1f7715e0308805a72c154b3b2d0dab635854f",
     "Coefficients37.lean": "5d858ed27a15b8d64338c12c4e6026c734b24a951f2eb4cb8b0108be867e1fea",
     "Coefficients37.log": "235dedbdeb8bf0bdb9d7caad8b4dce14909034ab962827c8d9081c21161370c8",
     "Coordinates37.lean": "407b76e79c27df6af977726bb2de4acf8ab907a59aa46e84527a1ce27bebd515",
@@ -99,5 +101,14 @@
     "package": "c5f850ca248d9f1bc6e718b1e7f6d92a74b47b537ed6b1775cc6db70ccd22f7b",
     "saved_replays": 13,
     "audited": 66
+  },
+  "central37": {
+    "module": "Central37",
+    "lean": "4.34.1",
+    "axiom_reports": [
+      "rankPositive",
+      "central"
+    ],
+    "scope": "Existence of an analytic continuation vanishing at 1. Derivative identification remains separate."
   }
 }

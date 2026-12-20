@@ -2,13 +2,19 @@
 <a href="index.html#s%3AfromOrbit">← Earlier conditional formula</a>
 <h1>BSD · 37a1 and the candidate leading coefficient</h1>
 <p>On y² + y = x³ − x, P = (0, 0) is primitive and the rational torsion is trivial. Its limiting height uses the full x-coordinate height. Under rank one, P generates all rational points.</p>
-<h2>What the bounds establish</h2>
+<section id="central"><h2>Central zero proved for 37a1</h2>
+<p>There exists a Hasse–Weil continuation analytic at 1 with L(1) = 0. The positive height of P gives an infinite-order point. Using the finite rank from RADCOM and the weak BSD order identity, Lean proves positive rank and hence vanishing. The order could still exceed one on this evidence.</p>
+<p><a href="sources/Central37.lean">Central37 source</a> · <a href="sources/Central37.log">Lean 4.34.1 replay</a> · <a href="#reduction">Earlier reduction</a></p>
+<p>This module extends the 66-theorem audit below. Its log reports the axioms for rankPositive and central separately. The original discharge report predates this result.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem rankPositive : 0 &lt; Module.finrank ℤ E.Point</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem atCenter {L : ℂ → ℂ} (ha : AnalyticAt ℂ L 1)
+    (hr : meromorphicOrderAt L 1 = (Module.finrank ℤ E.Point : WithTop ℤ)) :
+    L 1 = 0</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem central : ∃ L : ℂ → ℂ, HasseWeil.HasMeromorphicContinuation E L ∧
+    AnalyticAt ℂ L 1 ∧ L 1 = 0</pre></section><h2>What the bounds establish</h2>
 <p><b>1/20 &lt; H(P) &lt; 3/50<br>1/5 &lt; D* &lt; 2/5<br>0 &lt; D*/(Ω* H(P)) &lt; 2</b></p>
 <p>D* is an explicit convergent series using the exponential integral E₁ and a coefficient sequence with proved growth. Ω* comes from the cubic roots and their arithmetic–geometric mean. Lean proves these intervals without external numerical interval assumptions.</p>
 <h2>What remains open here</h2>
-<p>The quotient lies between zero and two. To conclude it equals one requires more arithmetic. The reduction assumes a rational representation and divisibility at every prime, including 2. It also requires L(1) = 0 and L′(1) = D* for the analytic conclusion.</p>
+<p>The quotient lies between zero and two. To conclude it equals one requires more arithmetic. The reduction assumes a rational representation and divisibility at every prime, including 2. Reduction37 states both analytic premises explicitly. Central37 supplies vanishing for a continuation obtained from the order identity. Identifying L′(1) = D* for the relevant continuation remains open here.</p>
 <p>The actual coefficient sequence, real period, minimal model, local factors, and interpretation of h as the finite order of Sha still require identification. These bounds alone do not establish BSD or compute Sha.</p>
-<p>Saved Nucleus replay · Lean 4.34.1 · 13 modules · 66 audited theorems. <a href="sources/AuditDischarge37.log">Axiom log</a> · <a href="sources/AuditDischarge37.lean">Audit source</a> · <a href="sources/replay-discharge37.sh">Replay after Orbit37</a> · <a href="sources/SHA256SUMS">Checksums</a></p><h2>Reduction37</h2><a href="sources/Reduction37.lean">Lean source</a> · <a href="sources/Reduction37.log">Saved replay</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem interval37 :
+<p>Saved Nucleus replay · Lean 4.34.1 · 13 modules · 66 audited theorems. <a href="sources/AuditDischarge37.log">Axiom log</a> · <a href="sources/AuditDischarge37.lean">Audit source</a> · <a href="sources/replay-discharge37.sh">Replay after Orbit37</a> · <a href="sources/SHA256SUMS">Checksums</a></p><h2 id="reduction">Reduction37</h2><a href="sources/Reduction37.lean">Lean source</a> · <a href="sources/Reduction37.log">Saved replay</a><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem interval37 :
     Summable (fun i : ℕ =&gt; term a37 (i+1)) ∧ 1/5 &lt; D37 ∧ D37 &lt; 2/5</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem quotient : 0 &lt; D37 / (omega37 * H P) ∧ D37 / (omega37 * H P) &lt; 2</pre><pre style="white-space:pre-wrap;overflow-wrap:anywhere">theorem arithmetic {a b h : ℕ} (hb : 0 &lt; b) (hh : 0 &lt; h)
     (rat : D37 * b = omega37 * H P * a)
     (bound : ∀ p : ℕ, p.Prime → 0 ≤ discrepancy a b h p) :
