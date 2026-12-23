@@ -72,7 +72,7 @@ To check the release files without Lean: `python scripts/verify_release.py`.
 
 ## Licence
 
-- Lean sources and scripts: Apache License 2.0 ([`LICENSE`](LICENSE)).
+- [Apache License 2.0](LICENSE) covers original project code, Lean proofs, tools, documentation, data, releases and published copies to the extent the project has the rights to license them. Separate licenses and third-party terms remain in force. See [NOTICE](NOTICE).
 - The write-up in `paper/`: Creative Commons Attribution 4.0 ([`LICENSE-DOCS.md`](LICENSE-DOCS.md)).
 
 No external peer review is implied.

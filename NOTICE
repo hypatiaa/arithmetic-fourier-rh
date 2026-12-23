@@ -5,3 +5,17 @@ Copyright 2026 saphir and contributors.
 The arithmetic Fourier construction (prime phasors, Möbius lift and window, Poisson measure,
 orthogonal modes, the scalar S_B and its inverse, and the energy identity) is saphir's.
 This product includes software formalised with Lean 4 and Mathlib (Apache License 2.0).
+
+The original project materials that saphir has authority to license are
+available under the Apache License, Version 2.0 (SPDX Apache-2.0).
+This includes source code, Lean proofs, tools, viewers, documentation,
+project-authored data and verification records, releases, archived copies
+and GitHub Pages distributions, except where separate terms are stated.
+
+Third-party material retains its own terms and attribution. This grant
+does not extend to third-party rights in bundled dependencies, quoted
+papers, datasets, images, recordings, models or linked external works.
+Keep applicable upstream license texts and attribution notices with copies.
+
+The arithmetic-Fourier write-up in the arithmetic-fourier-rh paper
+directory and copies of that work retain CC BY 4.0 under LICENSE-DOCS.md.
