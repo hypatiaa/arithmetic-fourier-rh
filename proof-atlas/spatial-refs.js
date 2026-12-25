@@ -1157,8 +1157,28 @@ window.AtlasSourceRefs={
   "r252-wg252HeightTransportstep",
   "r252-wg252SignedBalancezero"
  ],
+ "r252-wg252Incidence24incidence": [
+  "r252-wg252Incidence24indicator"
+ ],
+ "r252-wg252LayerTail24energyBound": [
+  "r252-wg252LayerTail24layerBound",
+  "r252-wg252LayerTail24multiples"
+ ],
+ "r252-wg252LayerTail24layerBound": [
+  "r252-wg252LayerTail24multiples"
+ ],
+ "r252-wg252LayerTail24tail": [
+  "r252-wg252LayerTail24energyBound"
+ ],
  "r252-wg252LayerTransportcert_iff": [
   "r252-wg252RowTransportcompressed_iff"
+ ],
+ "r252-wg252Layers24aggregate": [
+  "r252-wg252Layers24decompose"
+ ],
+ "r252-wg252Layers24uniform": [
+  "r252-wg252Layers24aggregate",
+  "r252-wg252Layers24squareSum"
  ],
  "r252-wg252PacketParityoddEdit": [
   "r252-wg252PacketParityeditSign"
