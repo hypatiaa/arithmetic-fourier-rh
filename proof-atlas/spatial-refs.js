@@ -1,0 +1,1200 @@
+// Source references, not kernel dependency certificates.
+window.AtlasSourceRefs={
+ "0ae0a44cb28f9432b88e": [
+  "8d5af3f1b89db5bcd081"
+ ],
+ "5856b16d8c2b2364b80c": [
+  "edited-71192ff010eee9e46b"
+ ],
+ "7389d1d7cdc3b7fa9ab4": [
+  "b4f6b485a48da8e9f2c3"
+ ],
+ "8d5af3f1b89db5bcd081": [
+  "fdca8fd011fa061451a9"
+ ],
+ "ct-BlindPick": [
+  "ct-Shift900"
+ ],
+ "ct-Bridge": [
+  "ct-Gram"
+ ],
+ "ct-ClockDown": [
+  "ct-ClockInheritance"
+ ],
+ "ct-ClockInterior": [
+  "ct-ClockCut"
+ ],
+ "ct-Conflict900": [
+  "ct-Shift900"
+ ],
+ "ct-CorePairsGaAdjacentPrice": [
+  "ct-CorePairsGaSwapIdentity"
+ ],
+ "ct-CorePairsGaSwapGain": [
+  "ct-CorePairsGaSwapIdentity"
+ ],
+ "ct-CoresGaAggregateError": [
+  "ct-CoresGaBlockError",
+  "ct-MassGaTotalPrice"
+ ],
+ "ct-CoresGaAllFilters": [
+  "ct-CoresGaAgree",
+  "ct-CoresGaReconstruct"
+ ],
+ "ct-CoresGaAllStable": [
+  "ct-CoresGaStability"
+ ],
+ "ct-CoresGaAnchorRecovery": [
+  "ct-CoresGaAllFilters",
+  "ct-CoresGaAtAnchor"
+ ],
+ "ct-CoresGaBlockError": [
+  "ct-CoresGaAllStable",
+  "ct-CoresGaAnchorRecovery",
+  "ct-CoresGaPriceIdentity",
+  "ct-MassGaPositiveAttenuation"
+ ],
+ "ct-CoresGaPositiveFilters": [
+  "ct-CoresGaNonnegRecovery"
+ ],
+ "ct-CoresGaReconstruct": [
+  "ct-CoresGaEmpty",
+  "ct-CoresGaStep"
+ ],
+ "ct-CoresGaStep": [
+  "ct-CoresGaGateMul",
+  "ct-CoresGaLiftSlots",
+  "ct-CoresGaScaled"
+ ],
+ "ct-CrossingsGaBudget": [
+  "ct-CrossingsGaEnergyStep"
+ ],
+ "ct-CrossingsGaEnergyStep": [
+  "ct-CrossingsGaIncrement"
+ ],
+ "ct-CrossingsGaFunded": [
+  "ct-CrossingsGaNearby"
+ ],
+ "ct-CrossingsGaIncrement": [
+  "ct-CrossingsGaEntrance",
+  "ct-CrossingsGaStepTooth"
+ ],
+ "ct-CrossingsGaStrictCross": [
+  "ct-CrossingsGaIncrement"
+ ],
+ "ct-CutConservative": [
+  "ct-CutLow",
+  "ct-CutMargin149",
+  "ct-CutPi",
+  "ct-CutPower",
+  "ct-CutTransfer",
+  "ct-CutUniform"
+ ],
+ "ct-CutGeneral": [
+  "ct-CutLow",
+  "ct-CutMargin149",
+  "ct-CutPi",
+  "ct-CutTransfer",
+  "ct-CutWeighted"
+ ],
+ "ct-CutInteger": [
+  "ct-CutCast"
+ ],
+ "ct-CutKnown": [
+  "ct-CutGeneral",
+  "ct-CutSix"
+ ],
+ "ct-CutMargin150": [
+  "ct-CutMargin149"
+ ],
+ "ct-CutPower": [
+  "ct-CutPrimorial"
+ ],
+ "ct-CutPublished": [
+  "ct-CutLow",
+  "ct-CutMargin150",
+  "ct-CutTransfer",
+  "ct-CutUniform"
+ ],
+ "ct-CutStrong": [
+  "ct-CutGeneral"
+ ],
+ "ct-CutTight": [
+  "ct-CutLow",
+  "ct-CutMargin150",
+  "ct-CutTransfer",
+  "ct-CutWeighted"
+ ],
+ "ct-CutTransfer": [
+  "ct-CutArithmetic"
+ ],
+ "ct-CutUniform": [
+  "ct-CutExpand"
+ ],
+ "ct-CutWeighted": [
+  "ct-CutExpand"
+ ],
+ "ct-DblBlocked": [
+  "ct-DblFloor"
+ ],
+ "ct-DblCounter": [
+  "ct-DblPulse"
+ ],
+ "ct-DblFloor": [
+  "ct-DblLoss"
+ ],
+ "ct-DblLoss": [
+  "ct-DblPrefix"
+ ],
+ "ct-ExtraBudget": [
+  "ct-ExtraDirection",
+  "ct-ExtraSlack"
+ ],
+ "ct-ExtraDirection": [
+  "ct-Dominance"
+ ],
+ "ct-FreshGaCoreCap": [
+  "ct-FreshGaToothCap"
+ ],
+ "ct-FreshGaCoreMove": [
+  "ct-FreshGaToothCap"
+ ],
+ "ct-FreshGaDistinctOrders": [
+  "ct-GaSingletonOrder"
+ ],
+ "ct-FreshGaFreshPair": [
+  "ct-FreshGaCoreCap",
+  "ct-FreshGaCoreMove",
+  "ct-FreshGaPairWeights",
+  "ct-FreshGaSieveCost",
+  "ct-FreshGaUnfoldCore"
+ ],
+ "ct-FreshGaMatchedBudget": [
+  "ct-FreshGaNearBound"
+ ],
+ "ct-FreshGaNearBound": [
+  "ct-FreshGaFreshPair"
+ ],
+ "ct-FreshGaPairWeights": [
+  "ct-FreshGaPrimeWeight"
+ ],
+ "ct-GaAccumulated": [
+  "ct-GaStepBudget"
+ ],
+ "ct-GaAcrossOrders": [
+  "ct-GaNetStep"
+ ],
+ "ct-GaArbitrarilyLarge": [
+  "ct-GaReversal"
+ ],
+ "ct-GaB0Split": [
+  "ct-GaSplit"
+ ],
+ "ct-GaBalancedStep": [
+  "ct-GaSquareCost",
+  "ct-GaStepWire"
+ ],
+ "ct-GaBalancedVariation": [
+  "ct-GaBalancedStep"
+ ],
+ "ct-GaComposeWire": [
+  "ct-GaExactLift",
+  "ct-GaHeightPos",
+  "ct-GaLiftFactor"
+ ],
+ "ct-GaCorrectionCap": [
+  "ct-GaExactLift",
+  "ct-GaGainBounds",
+  "ct-GaHeightPos",
+  "ct-GaLiftFactor"
+ ],
+ "ct-GaCrossed": [
+  "ct-GaEval64462",
+  "ct-GaEval64463"
+ ],
+ "ct-GaDivisorStep": [
+  "ct-GaExpand",
+  "ct-GaUnchanged"
+ ],
+ "ct-GaEdgeCap": [
+  "ct-GaWeightCap"
+ ],
+ "ct-GaEventualGap": [
+  "ct-GaEval64463"
+ ],
+ "ct-GaExactLift": [
+  "ct-GaPrimeSplitWire",
+  "ct-GaRemovedImage",
+  "ct-GaWeightLift"
+ ],
+ "ct-GaExpandedOrders": [
+  "ct-GaLayerBound"
+ ],
+ "ct-GaHeadCap": [
+  "ct-GaHeightPos",
+  "ct-GaWireCap"
+ ],
+ "ct-GaInheritedCap": [
+  "ct-GaGainBounds",
+  "ct-GaHeadCap"
+ ],
+ "ct-GaLayerBound": [
+  "ct-GaGainBounds",
+  "ct-GaHeadCap",
+  "ct-GaInheritedCap"
+ ],
+ "ct-GaLiftInterval": [
+  "ct-GaExactLift",
+  "ct-GaStepWire"
+ ],
+ "ct-GaMovingReversal": [
+  "ct-GaMovingError"
+ ],
+ "ct-GaMovingShell": [
+  "ct-GaMovingError"
+ ],
+ "ct-GaNoCorrectionDecoder": [
+  "ct-GaOppositeOrders"
+ ],
+ "ct-GaOppositeOrders": [
+  "ct-GaExactLift"
+ ],
+ "ct-GaPositiveBudget": [
+  "ct-GaSplit"
+ ],
+ "ct-GaPredictedReversal": [
+  "ct-GaMovingReversal"
+ ],
+ "ct-GaPrimeError": [
+  "ct-GaEdgeCap",
+  "ct-GaPrimeSplitWire",
+  "ct-GaRemovedCard"
+ ],
+ "ct-GaReversal": [
+  "ct-GaPrimeWeight",
+  "ct-GaScaledCell"
+ ],
+ "ct-GaSeedDecay": [
+  "ct-GaGainBounds"
+ ],
+ "ct-GaSquareCost": [
+  "ct-GaPrimeError",
+  "ct-GaSquareIdentity"
+ ],
+ "ct-GaStepBudget": [
+  "ct-GaPrimeError",
+  "ct-GaStepWire"
+ ],
+ "ct-GaTwoLayers": [
+  "ct-GaEval64462",
+  "ct-GaLayers",
+  "edited-40b937fcb99336bf88"
+ ],
+ "ct-GoldbachGaBridge": [
+  "ct-GoldbachGaCount",
+  "ct-GoldbachGaZeroSpin"
+ ],
+ "ct-GoldbachGaConjugate": [
+  "ct-GoldbachGaAtInteger",
+  "ct-GoldbachGaPhaseAdd"
+ ],
+ "ct-GoldbachGaCount": [
+  "ct-GoldbachGaComplement",
+  "ct-GoldbachGaRepIff"
+ ],
+ "ct-GoldbachGaFactor": [
+  "ct-GoldbachGaPair"
+ ],
+ "ct-GoldbachGaHalfImaginary": [
+  "ct-GoldbachGaAtInteger",
+  "ct-GoldbachGaFactor",
+  "ct-GoldbachGaPhaseAdd"
+ ],
+ "ct-GoldbachGaIntegerReal": [
+  "ct-GoldbachGaAtInteger",
+  "ct-GoldbachGaFactor"
+ ],
+ "ct-GoldbachGaPair": [
+  "ct-GoldbachGaCentered"
+ ],
+ "ct-GoldbachGaReferenceFactor": [
+  "ct-GoldbachGaNoMiddle",
+  "ct-GoldbachGaPair",
+  "ct-GoldbachGaUnitSwap"
+ ],
+ "ct-GtBudget": [
+  "ct-GtMixedExact",
+  "ct-GtPrimeSplit"
+ ],
+ "ct-GtCoupling": [
+  "ct-GtMixedExact",
+  "ct-GtMixedSub",
+  "ct-GtPrimeSplit"
+ ],
+ "ct-GtGap": [
+  "ct-GtMixedExact",
+  "ct-GtPrimeSplit"
+ ],
+ "ct-GtMixedExact": [
+  "ct-GtMixedInj"
+ ],
+ "ct-GtMixedSub": [
+  "ct-GtPrimeHigh"
+ ],
+ "ct-GtPaid": [
+  "ct-GtMixedExact"
+ ],
+ "ct-GtPair": [
+  "ct-GtPrime"
+ ],
+ "ct-GtPrimeSubset": [
+  "ct-GtPrimeHigh"
+ ],
+ "ct-GtResidual": [
+  "ct-GtCost"
+ ],
+ "ct-GtSwap": [
+  "ct-GtFlip"
+ ],
+ "ct-HtCap": [
+  "ct-HtBand"
+ ],
+ "ct-HtFloor": [
+  "ct-HtCap",
+  "ct-HtSigned"
+ ],
+ "ct-HtFreeBudget": [
+  "ct-HtSigned"
+ ],
+ "ct-HtMargin": [
+  "ct-HtPositive"
+ ],
+ "ct-HtPositive": [
+  "ct-HtFloor"
+ ],
+ "ct-HtReversal": [
+  "ct-HtMargin"
+ ],
+ "ct-HtSide": [
+  "ct-HtFree",
+  "ct-HtSigned"
+ ],
+ "ct-InnChange": [
+  "ct-InnUpdate"
+ ],
+ "ct-Interval": [
+  "ct-Contrast"
+ ],
+ "ct-LtBalance": [
+  "ct-LtClosed"
+ ],
+ "ct-LtCorrected": [
+  "ct-LtMasked"
+ ],
+ "ct-LtDensity": [
+  "ct-LtSign"
+ ],
+ "ct-LtMasked": [
+  "ct-LtBalance",
+  "ct-LtSpan"
+ ],
+ "ct-LtNegative": [
+  "ct-LtDensity"
+ ],
+ "ct-LtReduced": [
+  "ct-LtMasked"
+ ],
+ "ct-LtRemaining": [
+  "ct-LtHigh",
+  "ct-LtMasked"
+ ],
+ "ct-LtSign": [
+  "ct-LtMasked"
+ ],
+ "ct-MassGaAligned": [
+  "ct-MassGaPrimeFlip",
+  "ct-MultiGaBasePos"
+ ],
+ "ct-MassGaCell": [
+  "ct-MultiGaAllDirections"
+ ],
+ "ct-MassGaForecastSplit": [
+  "ct-MassGaExpandWire",
+  "ct-MultiGaFacesExpansion"
+ ],
+ "ct-MassGaFreeze": [
+  "ct-MassGaCell",
+  "ct-MultiGaBasePos",
+  "ct-MultiGaProductCap"
+ ],
+ "ct-MassGaFrozenSum": [
+  "ct-MassGaFreeze",
+  "ct-MassGaTotalPrice"
+ ],
+ "ct-MassGaLargeDirections": [
+  "ct-MultiGaMixedBound"
+ ],
+ "ct-MassGaOuterSum": [
+  "ct-MassGaOuterStep"
+ ],
+ "ct-MassGaRootSum": [
+  "ct-MassGaRootStep"
+ ],
+ "ct-MassGaRowPrice": [
+  "ct-MassGaRootSum"
+ ],
+ "ct-MassGaSignedCell": [
+  "ct-MassGaAligned",
+  "ct-MassGaCell"
+ ],
+ "ct-MassGaTotalPrice": [
+  "ct-MassGaOuterSum",
+  "ct-MassGaRowPrice"
+ ],
+ "ct-Mixture900": [
+  "ct-Signs900"
+ ],
+ "ct-MultiGaAllDirections": [
+  "ct-MultiGaAnyDirection",
+  "ct-MultiGaBasePos"
+ ],
+ "ct-MultiGaAnyDirection": [
+  "ct-MultiGaFilterStep",
+  "ct-MultiGaRemoveImage",
+  "ct-MultiGaRepeatedZero"
+ ],
+ "ct-MultiGaBand": [
+  "ct-MultiGaStep"
+ ],
+ "ct-MultiGaForecastError": [
+  "ct-MultiGaFacesExpansion"
+ ],
+ "ct-MultiGaMaskCost": [
+  "ct-MultiGaFilterStep"
+ ],
+ "ct-MultiGaMixedBound": [
+  "ct-MultiGaAllDirections",
+  "ct-MultiGaBasePos",
+  "ct-MultiGaProductCap"
+ ],
+ "ct-MultiGaOldDefect": [
+  "ct-MultiGaAnyDirection",
+  "ct-MultiGaMaskCost"
+ ],
+ "ct-MultiGaSignedTransfer": [
+  "ct-MultiGaBand"
+ ],
+ "ct-MultiGaStep": [
+  "ct-MultiGaBasePos",
+  "ct-MultiGaForecastError",
+  "ct-MultiGaMixedBound"
+ ],
+ "ct-MultiGaZeroTop": [
+  "ct-MultiGaAllDirections",
+  "ct-MultiGaForecastError"
+ ],
+ "ct-Prime3315": [
+  "ct-PrimeFamily"
+ ],
+ "ct-PrimeFamily": [
+  "ct-PrimeOrders"
+ ],
+ "ct-PrimeOrders": [
+  "ct-FourPrime"
+ ],
+ "ct-ScAverage": [
+  "ct-ScWeighted"
+ ],
+ "ct-ScBands": [
+  "ct-ScSplit"
+ ],
+ "ct-ScBlind": [
+  "ct-ScWeighted"
+ ],
+ "ct-ScChange": [
+  "ct-ScSplit"
+ ],
+ "ct-ScEquiv": [
+  "ct-ScDefect",
+  "ct-ScSplit"
+ ],
+ "ct-ScStep": [
+  "ct-ScSplit"
+ ],
+ "ct-ScWeighted": [
+  "ct-ScSplit"
+ ],
+ "ct-ShBand": [
+  "ct-ShExact"
+ ],
+ "ct-ShBenefit": [
+  "ct-ShRepair"
+ ],
+ "ct-ShCriterion": [
+  "ct-ShSupport"
+ ],
+ "ct-ShExact": [
+  "ct-ShKernel"
+ ],
+ "ct-ShKernel": [
+  "ct-ShTail"
+ ],
+ "ct-ShOther": [
+  "ct-ShExact"
+ ],
+ "ct-ShOverlap": [
+  "ct-ShAgree",
+  "ct-ShExact",
+  "ct-ShValue"
+ ],
+ "ct-ShRepair": [
+  "ct-ShBand"
+ ],
+ "ct-ShValue": [
+  "ct-ShKernel",
+  "ct-ShRadical"
+ ],
+ "ct-SixEven": [
+  "ct-SixPeriod"
+ ],
+ "ct-SixTail": [
+  "ct-SixPeriod"
+ ],
+ "ct-SurvLimit": [
+  "ct-SurvCollision",
+  "ct-Survivor900"
+ ],
+ "ct-SweepGaBatchBound": [
+  "ct-SweepGaLiftPrice"
+ ],
+ "ct-SweepGaCoreMove": [
+  "ct-SweepGaGateCap"
+ ],
+ "ct-SweepGaExampleBlock": [
+  "ct-SweepGaForcedBlock"
+ ],
+ "ct-SweepGaLiftPrice": [
+  "ct-FreshGaPairWeights",
+  "ct-SweepGaDrift",
+  "ct-SweepGaMultiply"
+ ],
+ "ct-SweepGaToothCap": [
+  "ct-SweepGaGateCap"
+ ],
+ "d872b777428c04154558": [
+  "7389d1d7cdc3b7fa9ab4"
+ ],
+ "dyad-wdAllSlots": [
+  "dyad-wdBaseCriterion",
+  "dyad-wdBaseSuffices",
+  "dyad-wdSlotsPay"
+ ],
+ "dyad-wdBaseBound": [
+  "dyad-wdBaseCriterion"
+ ],
+ "dyad-wdBaseCriterion": [
+  "dyad-wdBaseCharge"
+ ],
+ "dyad-wdBaseSuffices": [
+  "dyad-wdBaseBound",
+  "dyad-wdCountControl"
+ ],
+ "dyad-wdCap": [
+  "dyad-wdRowEq"
+ ],
+ "dyad-wdClippedFive": [
+  "dyad-wdBaseCharge",
+  "dyad-wdSlotsPay"
+ ],
+ "dyad-wdCostOrder": [
+  "dyad-wdPairSplit",
+  "dyad-wdSeparated",
+  "dyad-wdSignedPairs",
+  "dyad-wdSurplus"
+ ],
+ "dyad-wdCountControl": [
+  "dyad-wdLayers"
+ ],
+ "dyad-wdDiagonalU": [
+  "dyad-wdDiagonalCap"
+ ],
+ "dyad-wdDonorBound": [
+  "dyad-wdOneSpare"
+ ],
+ "dyad-wdDonorsPay": [
+  "dyad-wdBaseCharge",
+  "dyad-wdBaseCriterion",
+  "dyad-wdDonorBound"
+ ],
+ "dyad-wdDyRow": [
+  "dyad-wdLayers"
+ ],
+ "dyad-wdEarliest": [
+  "dyad-wdSharpDelay"
+ ],
+ "dyad-wdExactGap": [
+  "dyad-wdEnvelope"
+ ],
+ "dyad-wdExactLoss": [
+  "dyad-wdPairSplit",
+  "dyad-wdSeparated"
+ ],
+ "dyad-wdExactPrefix": [
+  "dyad-wdClassTransport",
+  "dyad-wdFunded",
+  "dyad-wdPrefixNecessary"
+ ],
+ "dyad-wdFiveEmpty": [
+  "dyad-wdSixStart"
+ ],
+ "dyad-wdFiveSmall": [
+  "dyad-wdBaseCriterion",
+  "dyad-wdFiveEmpty"
+ ],
+ "dyad-wdFourUses": [
+  "dyad-wdReuse"
+ ],
+ "dyad-wdIsolatedPrime": [
+  "dyad-wdRowUnit"
+ ],
+ "dyad-wdJumpLayer": [
+  "dyad-wdJumpTest"
+ ],
+ "dyad-wdJumpTest": [
+  "dyad-wdDeadlineMono"
+ ],
+ "dyad-wdLayerBill": [
+  "dyad-wdDistinctTicks"
+ ],
+ "dyad-wdLayerDecay": [
+  "dyad-wdRowDecay"
+ ],
+ "dyad-wdLayerEnergy": [
+  "dyad-wdPaid"
+ ],
+ "dyad-wdLayerStart": [
+  "dyad-wdNarrow"
+ ],
+ "dyad-wdLightCap": [
+  "dyad-wdDual",
+  "dyad-wdFastCap"
+ ],
+ "dyad-wdMassCap": [
+  "dyad-wdRowMass"
+ ],
+ "dyad-wdMixedPay": [
+  "dyad-wdBaseCharge",
+  "dyad-wdDonorsPay"
+ ],
+ "dyad-wdNearU": [
+  "dyad-wdMassCap"
+ ],
+ "dyad-wdObstruction": [
+  "dyad-wdTransportBound"
+ ],
+ "dyad-wdPaid": [
+  "dyad-wdLayerBill"
+ ],
+ "dyad-wdPositiveSuffices": [
+  "dyad-wdDiagonalU",
+  "dyad-wdPaid",
+  "dyad-wdSurplus"
+ ],
+ "dyad-wdPriceLe": [
+  "dyad-wdLayers"
+ ],
+ "dyad-wdReducedTransfer": [
+  "dyad-wdCrossCap",
+  "dyad-wdNearU",
+  "dyad-wdPositiveSuffices",
+  "dyad-wdRest",
+  "dyad-wdSurplus"
+ ],
+ "dyad-wdResidueAll": [
+  "dyad-wdFunded",
+  "dyad-wdResiduePay"
+ ],
+ "dyad-wdResiduePay": [
+  "dyad-wdCollectStock"
+ ],
+ "dyad-wdReuseIff": [
+  "dyad-wdReuse"
+ ],
+ "dyad-wdReuseSuffices": [
+  "dyad-wdPriceCap"
+ ],
+ "dyad-wdRowDecay": [
+  "dyad-wdPacketWidth"
+ ],
+ "dyad-wdRowEq": [
+  "dyad-wdMirror"
+ ],
+ "dyad-wdRowMass": [
+  "dyad-wdCodeRange",
+  "dyad-wdDecodePair"
+ ],
+ "dyad-wdSeparateTransfer": [
+  "dyad-wdCostOrder",
+  "dyad-wdPositiveSuffices"
+ ],
+ "dyad-wdSignedPairs": [
+  "dyad-wdPacketCross"
+ ],
+ "dyad-wdSignedTransfer": [
+  "dyad-wdDiagonalU",
+  "dyad-wdPaid"
+ ],
+ "dyad-wdSixStart": [
+  "dyad-wdNarrow",
+  "dyad-wdPackedSix"
+ ],
+ "dyad-wdSlotsPay": [
+  "dyad-wdBaseCharge",
+  "dyad-wdBaseCriterion",
+  "dyad-wdSlotsCap"
+ ],
+ "dyad-wdSufficient": [
+  "dyad-wdCore",
+  "dyad-wdTransfer"
+ ],
+ "dyad-wdThinningSuffices": [
+  "dyad-wdCountControl",
+  "dyad-wdPriceLe",
+  "dyad-wdSufficient"
+ ],
+ "dyad-wdTransfer": [
+  "dyad-wdDyRow"
+ ],
+ "dyad-wdTransportSuffices": [
+  "dyad-wdRankTransport",
+  "dyad-wdThinningSuffices",
+  "dyad-wdTransportBound"
+ ],
+ "dyad-wdUniformLayer": [
+  "dyad-wdDiagonalCap",
+  "dyad-wdLayerEnergy",
+  "dyad-wdSurplus"
+ ],
+ "dyad-wdUnmatched": [
+  "dyad-wdCap",
+  "dyad-wdEnvelope"
+ ],
+ "dyad-wdWholeBand": [
+  "dyad-wdBankMono",
+  "dyad-wdFunded",
+  "dyad-wdPacketBounds",
+  "dyad-wdResiduePay"
+ ],
+ "dyadic-thinning-cpBlockTransfer": [
+  "dyadic-thinning-cpLocateBlock"
+ ],
+ "dyadic-thinning-cpExchange35_cost": [
+  "dyadic-thinning-cpExchange35"
+ ],
+ "dyadic-thinning-cpFiniteDescentFunding": [
+  "dyadic-thinning-cpFiniteStop",
+  "dyadic-thinning-cpPotentialFunding"
+ ],
+ "dyadic-thinning-cpFixedJumps": [
+  "dyad-wdJumpLayer",
+  "dyadic-thinning-cpBlockTransfer"
+ ],
+ "dyadic-thinning-cpGeometricFunding": [
+  "dyadic-thinning-cpPathFunding",
+  "dyadic-thinning-cpStaircases",
+  "dyadic-thinning-cpWeightedHall"
+ ],
+ "dyadic-thinning-cpGreedyOptimal": [
+  "dyadic-thinning-cpFewest"
+ ],
+ "dyadic-thinning-cpNewPeak": [
+  "dyadic-thinning-cpCostPos"
+ ],
+ "dyadic-thinning-cpPathFunding": [
+  "dyadic-thinning-cpStaircases",
+  "dyadic-thinning-cpTicketCard"
+ ],
+ "dyadic-thinning-cpPeakMonotone": [
+  "dyadic-thinning-cpCostPos",
+  "dyadic-thinning-cpNewPeak"
+ ],
+ "dyadic-thinning-cpPotentialFunding": [
+  "dyadic-thinning-cpSubunitHall"
+ ],
+ "dyadic-thinning-cpScoreFunding": [
+  "dyadic-thinning-cpGeometricFunding"
+ ],
+ "dyadic-thinning-cpSubunitHall": [
+  "dyadic-thinning-cpCutExcess"
+ ],
+ "ea5faeb4d3c7e74f3fd1": [
+  "91df9f385c4119c26ae0"
+ ],
+ "edited-1e65356287a76db350": [
+  "edited-cc5cc7ca902106ba47"
+ ],
+ "edited-28bb1d8cadafa0f3ad": [
+  "edited-251c0721fc25ef0a6b"
+ ],
+ "edited-3c46ea23ff05d83f15": [
+  "edited-df0a5214fb7932fc6f"
+ ],
+ "edited-4d3f906b483f88b476": [
+  "edited-a1526c5a194143efba"
+ ],
+ "edited-55ace34c96750f7db2": [
+  "edited-a1caa8aaab343a7840",
+  "edited-a5231d169e70a223e5"
+ ],
+ "edited-62b3a4d33a832206f3": [
+  "edited-84ac7a0d68cfa708a0"
+ ],
+ "edited-69905de9305087f63f": [
+  "edited-0fcf7c263e3dab7ee6",
+  "edited-bb634a65ffad8ab296"
+ ],
+ "edited-76d882fc5a952a3958": [
+  "edited-1df5e8bd7b7ba283e9"
+ ],
+ "edited-8b6653263679ea83b6": [
+  "edited-296676c698ab60c22d"
+ ],
+ "edited-8baa7921714055704d": [
+  "edited-145d2ce961666d7388",
+  "edited-1460240fddafdd696b",
+  "edited-47ae912bfcf3d23e80",
+  "edited-8096b56eb5f7d99c08",
+  "edited-e9ffbddc14a5d4431b"
+ ],
+ "edited-a14f37a6abcbcfd134": [
+  "edited-28bb1d8cadafa0f3ad"
+ ],
+ "edited-a1caa8aaab343a7840": [
+  "edited-76d882fc5a952a3958",
+  "edited-c38e39eb237ca6bc1e"
+ ],
+ "edited-a5231d169e70a223e5": [
+  "edited-1badd1cdcee3968cde",
+  "edited-1df5e8bd7b7ba283e9",
+  "edited-b1723c6e2d6ade34b9"
+ ],
+ "edited-bb634a65ffad8ab296": [
+  "edited-0fcf7c263e3dab7ee6",
+  "edited-984ace5e2a677d4a1c"
+ ],
+ "edited-bcbdd0b0788a9d3ea7": [
+  "edited-5bfef3badf6bcecf61",
+  "edited-83a9f657cab315eab4"
+ ],
+ "edited-c38e39eb237ca6bc1e": [
+  "edited-1badd1cdcee3968cde",
+  "edited-cf1e57e9697467447c"
+ ],
+ "edited-c878dc01fff5d0f011": [
+  "edited-8c18c951d99eaea2ce"
+ ],
+ "edited-caf0a9cfbe8713a43e": [
+  "edited-3dadf3db5d99a00b5d"
+ ],
+ "edited-cd1c61b80c8c30f292": [
+  "edited-3dadf3db5d99a00b5d",
+  "edited-cd03d20123aab44859"
+ ],
+ "edited-cecfe7c22b41bc0db7": [
+  "edited-2f98e78eaaea4828ce"
+ ],
+ "edited-cf800293b7dfe18e2f": [
+  "edited-5d3ea9db770762414e"
+ ],
+ "edited-e06878dcff094f4225": [
+  "edited-0bdb385ca5c8e2d939"
+ ],
+ "evidence-gearbox720_prop839_sign": [
+  "evidence-gearbox720_pow_twelve"
+ ],
+ "evidence-localTwist": [
+  "evidence-gate_mul",
+  "evidence-gate_odd",
+  "evidence-twist"
+ ],
+ "f52f0bbdb1a7d49f5d05": [
+  "7389d1d7cdc3b7fa9ab4"
+ ],
+ "farey-depth-fd12": [
+  "farey-depth-fdBudget"
+ ],
+ "farey-depth-fd9": [
+  "farey-depth-fdBudget"
+ ],
+ "garcia-stopping-ctCoresGaStopAggregate": [
+  "ct-CoresGaAtAnchor",
+  "ct-CoresGaPriceIdentity",
+  "garcia-stopping-ctCoresGaStopList"
+ ],
+ "garcia-stopping-ctCoresGaStopBound": [
+  "garcia-stopping-ctCoresGaStopTail",
+  "garcia-stopping-ctCoresGaStopUnit"
+ ],
+ "garcia-stopping-ctCoresGaStopGeometric": [
+  "ct-CoresGaEmpty",
+  "garcia-stopping-ctCoresGaStopIff"
+ ],
+ "garcia-stopping-ctCoresGaStopIff": [
+  "garcia-stopping-ctCoresGaStopTail"
+ ],
+ "garcia-stopping-ctCoresGaStopList": [
+  "ct-CoresGaAgree",
+  "ct-CoresGaStability",
+  "garcia-stopping-ctCoresGaStopBound"
+ ],
+ "garcia-stopping-ctCoresGaStopMiss": [
+  "garcia-stopping-ctCoresGaStopBoundary",
+  "garcia-stopping-ctCoresGaStopTail"
+ ],
+ "garcia-stopping-ctCoresGaStopTail": [
+  "ct-CoresGaStep"
+ ],
+ "garcia-stopping-ctCoresGaStopUnit": [
+  "ct-CoresGaEmpty"
+ ],
+ "gearbox-turns-gbBinaryIV2": [
+  "gearbox-turns-gbWordIV2"
+ ],
+ "gearbox-turns-gbCoherent": [
+  "gearbox-turns-gbDirect",
+  "gearbox-turns-gbExact",
+  "gearbox-turns-gbWordEq14",
+  "gearbox-turns-gbWordIV2"
+ ],
+ "gearbox-turns-gbCorrected": [
+  "gearbox-turns-gbShifts"
+ ],
+ "gearbox-turns-gbDirect": [
+  "gearbox-turns-gbJoint",
+  "gearbox-turns-gbShifts"
+ ],
+ "gearbox-turns-gbExact": [
+  "gearbox-turns-gbOverlap"
+ ],
+ "gearbox-turns-gbIntegerTurns": [
+  "gearbox-turns-gbProductTurns"
+ ],
+ "gearbox-turns-gbWordEq14": [
+  "gearbox-turns-gbIntegerTurns",
+  "gearbox-turns-gbTurnCriterion"
+ ],
+ "gearbox-turns-gbWordIV2": [
+  "gearbox-turns-gbMatrixAverage",
+  "gearbox-turns-gbWordEq14"
+ ],
+ "hermes-hfPrimeCode": [
+  "hermes-hfCodedTruth",
+  "hermes-hfDecode"
+ ],
+ "hermes-hfPrimeWitness": [
+  "hermes-hfCodedTruth",
+  "hermes-hfDecode"
+ ],
+ "hermes-hfStrictCode": [
+  "hermes-hfCodedTruth",
+  "hermes-hfDecode"
+ ],
+ "hermes-knotLower": [
+  "hermes-knotConserve"
+ ],
+ "hermes-rawCodeEquivalence": [
+  "hermes-raw_ok"
+ ],
+ "hermes-raw_exists": [
+  "hermes-raw_ok"
+ ],
+ "integration-hfPrimeIn": [
+  "integration-hfSecond"
+ ],
+ "integration-hfPrimeStrict": [
+  "integration-hfPrimeIn",
+  "integration-hfTruth"
+ ],
+ "integration-hfStrict": [
+  "integration-hfDiagonal",
+  "integration-hfSecond",
+  "integration-hfTruth"
+ ],
+ "r252-wg252B_lt": [
+  "r252-wg252B_closed"
+ ],
+ "r252-wg252Contrastsharper": [
+  "r252-wg252Contrastrefund",
+  "r252-wg252Familydirect"
+ ],
+ "r252-wg252DuetafterPayment": [
+  "r252-wg252Vernierabsorb"
+ ],
+ "r252-wg252Duetbudget": [
+  "r252-wg252Duetenergy"
+ ],
+ "r252-wg252Duetsufficient": [
+  "r252-wg252Duetrobust",
+  "r252-wg252Duettriple"
+ ],
+ "r252-wg252FamilyblockBudget": [
+  "r252-wg252Duetsufficient",
+  "r252-wg252Familysquare"
+ ],
+ "r252-wg252Familycut1048576": [
+  "r252-wg252FamilytwoLayers"
+ ],
+ "r252-wg252Familycut1680052": [
+  "r252-wg252FamilytwoLayers"
+ ],
+ "r252-wg252Familycut2097152": [
+  "r252-wg252FamilytwoLayers"
+ ],
+ "r252-wg252Familycut3360104": [
+  "r252-wg252FamilytwoLayers"
+ ],
+ "r252-wg252Familycut420013": [
+  "r252-wg252FamilytwoLayers"
+ ],
+ "r252-wg252Familycut524288": [
+  "r252-wg252FamilytwoLayers"
+ ],
+ "r252-wg252Familycut840026": [
+  "r252-wg252FamilytwoLayers"
+ ],
+ "r252-wg252Familydirect": [
+  "r252-wg252Duetrobust",
+  "r252-wg252Familytriangle"
+ ],
+ "r252-wg252Familysquare": [
+  "r252-wg252Familytriangle"
+ ],
+ "r252-wg252Vernierabsorb": [
+  "r252-wg252Vernierseed",
+  "r252-wg252Weightedfill"
+ ],
+ "r252-wg252VernierbudgetIff": [
+  "r252-wg252Vernierremainder"
+ ],
+ "r252-wg252Weightedat405071": [
+  "r252-wg252WeightedpooledFloor"
+ ],
+ "r252-wg252WeightedexactWeight": [
+  "r252-wg252fold"
+ ],
+ "r252-wg252Weightedfill": [
+  "r252-wg252Weightedextend"
+ ],
+ "r252-wg252Weightedgap33": [
+  "r252-wg252WeightedmassRange"
+ ],
+ "r252-wg252Weightednever33": [
+  "r252-wg252WeightedexactWeight",
+  "r252-wg252Weightedgap33"
+ ],
+ "r252-wg252addresses": [
+  "r252-wg252reflected"
+ ],
+ "r252-wg252attains": [
+  "r252-wg252countCaps"
+ ],
+ "r252-wg252bridge": [
+  "r252-wg252reflected"
+ ],
+ "r252-wg252centered": [
+  "r252-wg252reflected"
+ ],
+ "r252-wg252circuit_entry": [
+  "r252-wg252unique_path"
+ ],
+ "r252-wg252combined": [
+  "r252-wg252closedFamily"
+ ],
+ "r252-wg252fixedFloor": [
+  "r252-wg252clip_fixed"
+ ],
+ "r252-wg252fold": [
+  "r252-wg252reflected"
+ ],
+ "r252-wg252forced": [
+  "r252-wg252capacity"
+ ],
+ "r252-wg252gearboxTarget": [
+  "r252-wg252attains",
+  "r252-wg252hybridSpec",
+  "r252-wg252opSpec",
+  "r252-wg252peak"
+ ],
+ "r252-wg252liftChoices": [
+  "r252-wg252reflected"
+ ],
+ "r252-wg252missing": [
+  "r252-wg252reflected"
+ ],
+ "r252-wg252obstruction283": [
+  "r252-wg252excluded",
+  "r252-wg252necessary"
+ ],
+ "r252-wg252opSpec": [
+  "r252-wg252countCaps"
+ ],
+ "r252-wg252peak": [
+  "r252-wg252attains",
+  "r252-wg252countCaps"
+ ],
+ "r252-wg252persistent": [
+  "r252-wg252protect"
+ ],
+ "r252-wg252remainderBound": [
+  "r252-wg252fold"
+ ],
+ "r252-wg252signedProduct": [
+  "r252-wg252fold"
+ ],
+ "r252-wg252sixOnly": [
+  "r252-wg252reflected"
+ ],
+ "r252-wg252spare": [
+  "r252-wg252capacityExit"
+ ],
+ "r252-wg252square_word_gates": [
+  "r252-wg252weight_proof"
+ ],
+ "r252-wg252threeNine": [
+  "r252-wg252strictBeforeHalf"
+ ],
+ "serena-exact-agrees": [
+  "serena-exact-read_turn"
+ ],
+ "signed-split-dvClippingEquiv": [
+  "signed-split-ssDelay44"
+ ],
+ "signed-split-dvGapCriterion": [
+  "signed-split-ssDelayTransfer44",
+  "signed-split-ssSum44"
+ ],
+ "signed-split-dvNegativeIff": [
+  "signed-split-dvAccumulated"
+ ],
+ "signed-split-dvTransferV": [
+  "signed-split-dvActualBound"
+ ],
+ "signed-split-ssBound44": [
+  "signed-split-ssSlack44"
+ ],
+ "signed-split-ssCriterion44": [
+  "signed-split-ssTrans44"
+ ],
+ "signed-split-ssDelay44": [
+  "signed-split-ssNet44"
+ ],
+ "signed-split-ssDelayTransfer44": [
+  "signed-split-ssDelay44"
+ ],
+ "signed-split-ssTrans44": [
+  "signed-split-ssSand44"
+ ],
+ "walker-square": [
+  "walker-tick"
+ ]
+};

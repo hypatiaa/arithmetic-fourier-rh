@@ -279,6 +279,7 @@ footer.atlasFoot{
 <link rel="stylesheet" href="../atlas-search.css">
 <link rel="stylesheet" href="../est-reader.css">
 <script src="../atlas-topics.js?v=bsd-rank-20261220"></script><script src="../radial.js?v=20261220"></script>
+<script src="../spatial-refs.js?v=1"></script><script src="../spatial.js?v=1"></script>
 <script src="../est-catalog.js?v=wg-b68eba46"></script>
 <script src="../est-reader.js?v=20261220-readings"></script>
 <style>.est-inline-toggle{margin-inline:.35em;padding:0 .25em;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.18em;font:inherit;cursor:pointer}.est-inline-reading:not([hidden]){display:block;border-inline-start:2px solid currentColor;padding:.55em .75em;margin:.3em 0 .65em;font-family:system-ui,sans-serif;line-height:1.5;overflow-wrap:break-word}</style>
@@ -707,6 +708,7 @@ for (const node of G.nodes) {
   if (["mp_4_upper","mp_6_lower","mp_8_frontier"].includes(node.id)) node.evidence.links.push({"href":"../evidence/hook-rh/index.html#covolume","label":"Hook-RH comparison and open covolume input"});
 }
 AtlasTopics.init(G,true);
+const spatial=AtlasSpatial(G,ESTCatalog,"minimal");
 const nodes = new Map(G.nodes.map(n => [n.id, n]));
 // Standalone vertices still need a selection when opened from search or the graph.
 const onRoute = new Set(G.routes.flatMap(r => r.steps));
@@ -755,7 +757,7 @@ const edgeStyles = {
 const cv = $("map"), pen = cv.getContext("2d"), stage = $("stage");
 let routeIndex = 0, step = 0, tab = "paths", playing = false, dir = 1, speed = 1, timer = 0, hover = null;
 let layoutMode = "layered"; // "layered" (2D) | "spatial" (3D)
-let scopeMode = "highlights"; // "highlights" | "full"
+let scopeMode = new URLSearchParams(location.search).get("scope")==="full" ? "full" : "highlights"; // "highlights" | "full"
 let yaw = 0, pitch = 0, scale = 1, panX = 0, panY = 0, mode = "rotate";
 let targetYaw = 0, targetPitch = 0, targetPanX = 0, targetPanY = 0;
 let W = 1, H = 1, drawn = [], view = {}, frameCenterX = 0, frameCenterY = 0;
@@ -767,6 +769,7 @@ function layeredView() { return layoutMode === "layered"; }
 function horizontalScale() { return Math.min(1.42, Math.max(1, W / Math.max(1, H) * 0.78)); }
 
 function projection([x, y, z]) {
+  if(layoutMode==="spatial" && W<H){x*=.46;y*=1.18}
   const sx = x * horizontalScale();
   const a = sx * Math.cos(yaw) + z * Math.sin(yaw);
   const c = -sx * Math.sin(yaw) + z * Math.cos(yaw);
@@ -803,8 +806,8 @@ function marker(x, y, r, kind, col, isSelected) {
 }
 
 function resetCamera(animate = false) {
-  targetYaw = layeredView() ? 0 : -0.22;
-  targetPitch = layeredView() ? 0 : 0.24;
+  targetYaw = layoutMode !== "radial" ? 0 : -0.22;
+  targetPitch = layoutMode !== "radial" ? 0 : 0.24;
   targetPanX = 0;
   targetPanY = 0;
   scale = 1;
@@ -837,7 +840,7 @@ function nodeCoord(n, wide) {
     const depth = 0.04 * Math.sin(pt[0] * 0.7 + pt[1]);
     return wide ? [forward, across, depth] : [across, forward * 0.9, depth];
   }
-  return n.xyz;
+  return spatial.solve().get(n.id);
 }
 
 function drawArrowHead(ax, ay, bx, by, col, alpha) {
@@ -860,7 +863,7 @@ function drawArrowHead(ax, ay, bx, by, col, alpha) {
 }
 
 let lastCenter=null, radialLabels=[];
-if(new URLSearchParams(location.search).get("layout")==="radial")layoutMode="radial";
+if(["spatial","radial"].includes(new URLSearchParams(location.search).get("layout")))layoutMode=new URLSearchParams(location.search).get("layout");
 function draw() {
   const box = cv.getBoundingClientRect();
   W = Math.max(1, box.width);
@@ -892,7 +895,7 @@ function draw() {
   $("mapStats").textContent = visNodes.length + " of " + G.nodes.length + " nodes · " + G.edges.filter(e => visSet.has(e.src) && visSet.has(e.dst)).length + " typed edges · " + routes.length + " routes";
   $("layoutHint").textContent = layered
     ? (wide ? "Progression runs left to right · Fit resets view" : "Progression runs top to bottom · Fit resets view")
-    : "3D Spatial orbit active · Drag to rotate, Shift-drag to pan";
+    : "Spatial · Solid blue: recorded dependency · Dotted blue: Lean source reference · Faint lines: atlas links";
 
   const titleHeight = $("mapTitle").parentElement.offsetHeight;
   const headroom = Math.min(H * 0.36, Math.max(76, titleHeight + 24));
@@ -973,6 +976,7 @@ function draw() {
     }
   }
 
+  if(!layered)paintSpatialEvidence(pen,spatial,view,cur,hover);
   if (playing && active.steps[step + dir] && view[cur] && view[active.steps[step + dir]]) {
     const a = view[cur], b = view[active.steps[step + dir]];
     const f = Math.min(1, Math.max(0, (performance.now() - flightStart) * speed / 1250));
@@ -993,7 +997,7 @@ function draw() {
     const [x, y, z] = view[n.id];
     const chosen = n.id === cur || n.id === hover;
     const lit = activeIds.has(n.id) || n.highlight || scopeMode === "highlights";
-    const baseR = chosen ? 7.4 : n.highlight ? 6.0 : 4.6;
+    const baseR = chosen ? 7.4 : n.highlight ? 6.0 : !layered && visNodes.length>300 && scale<1.5 ? 3 : 4.6;
     const depthScale = layered ? 1 : Math.max(0.82, Math.min(1.28, 1 + z * 0.14));
     const r = baseR * depthScale;
     const col = AtlasTopics.color(n) || "#c4efa2";
@@ -1019,8 +1023,8 @@ function draw() {
     cur,
     hover,
     ...active.steps,
-    ...visNodes.filter(n => n.mapLabel || n.highlight).map(n => n.id),
-    ...visNodes.map(n => n.id)
+    ...visNodes.filter(n => n.highlight || (n.mapLabel && (layered || scale>=2))).map(n => n.id),
+    ...(layered || scale>=2 ? visNodes.map(n => n.id) : [])
   ];
   const blocks = [];
   pen.font = "11px 'Segoe UI',system-ui,sans-serif";
@@ -1392,7 +1396,7 @@ function go(i) {
   clearTip();
   if (layoutMode==="spatial") {
     const id = routes[routeIndex].steps[step];
-    const p = nodes.get(id).xyz;
+    const p = spatial.solve().get(id);
     targetYaw = Math.max(-0.65, Math.min(0.65, -p[0] * 0.14));
     targetPitch = Math.max(-0.45, Math.min(0.55, 0.22 + p[1] * 0.08));
     animateCameraToTarget();
@@ -1415,8 +1419,8 @@ function focusNode(i, id) {
     scopeMode = "full";
   }
   if (changedRoute) {
-    targetYaw = layeredView() ? 0 : -0.22;
-    targetPitch = layeredView() ? 0 : 0.24;
+    targetYaw = layoutMode !== "radial" ? 0 : -0.22;
+    targetPitch = layoutMode !== "radial" ? 0 : 0.24;
     scale = 1;
     targetPanX = 0;
     targetPanY = 0;
