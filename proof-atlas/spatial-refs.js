@@ -1046,6 +1046,12 @@ window.AtlasSourceRefs={
  "r252-wg252BlockGridtransfer": [
   "r252-wg252BlockGridgrid"
  ],
+ "r252-wg252Budget26overlap": [
+  "r252-wg252Budget26twoWays"
+ ],
+ "r252-wg252Budget26twoWays": [
+  "r252-wg252Incidence26errorBound"
+ ],
  "r252-wg252CommonPairresidual": [
   "r252-wg252CommonPairedge"
  ],
@@ -1160,6 +1166,19 @@ window.AtlasSourceRefs={
  "r252-wg252Incidence24incidence": [
   "r252-wg252Incidence24indicator"
  ],
+ "r252-wg252Incidence26column": [
+  "r252-wg252Inversion26rawCap"
+ ],
+ "r252-wg252Incidence26errorBound": [
+  "r252-wg252Incidence26column",
+  "r252-wg252Incidence26shiftCap"
+ ],
+ "r252-wg252Inversion26energySplit": [
+  "r252-wg252Inversion26exactSplit"
+ ],
+ "r252-wg252Inversion26rawCap": [
+  "r252-wg252LayerTail24multiples"
+ ],
  "r252-wg252LayerTail24energyBound": [
   "r252-wg252LayerTail24layerBound",
   "r252-wg252LayerTail24multiples"
@@ -1182,6 +1201,12 @@ window.AtlasSourceRefs={
  ],
  "r252-wg252PacketParityoddEdit": [
   "r252-wg252PacketParityeditSign"
+ ],
+ "r252-wg252PrimeFlip26response": [
+  "r252-wg252PrimeFlip26change"
+ ],
+ "r252-wg252PrimeFlip26unchanged": [
+  "r252-wg252PrimeFlip26response"
  ],
  "r252-wg252Primitive23canonical": [
   "r252-wg252Primitive23primitive"
