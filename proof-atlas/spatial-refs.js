@@ -1211,6 +1211,31 @@ window.AtlasSourceRefs={
  "r252-wg252StopRulestratified": [
   "r252-wg252StopRuletail"
  ],
+ "r252-wg252Support25supportCS": [
+  "r252-wg252LayerTail24multiples",
+  "r252-wg252Support25outside"
+ ],
+ "r252-wg252Transfer25largePoint": [
+  "r252-wg252Support25supportCS"
+ ],
+ "r252-wg252Transfer25noDivisorLoss": [
+  "r252-wg252Support25weightSum",
+  "r252-wg252Transfer25collect",
+  "r252-wg252Transfer25largePoint",
+  "r252-wg252Transfer25point"
+ ],
+ "r252-wg252Transfer25point": [
+  "r252-wg252Support25supportCS"
+ ],
+ "r252-wg252Twist25energyTwist": [
+  "r252-wg252Twist25layerTwist"
+ ],
+ "r252-wg252Twist25layerTwist": [
+  "r252-wg252Twist25edge"
+ ],
+ "r252-wg252Unsigned25obstruction": [
+  "r252-wg252Unsigned25stockLower"
+ ],
  "r252-wg252Vernierabsorb": [
   "r252-wg252Vernierseed",
   "r252-wg252Weightedfill"
