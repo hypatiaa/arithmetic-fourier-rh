@@ -1205,6 +1205,13 @@ window.AtlasSourceRefs={
   "r252-wg252Layers24aggregate",
   "r252-wg252Layers24squareSum"
  ],
+ "r252-wg252Ledger28ledger": [
+  "r252-wg252Ledger28adjacent",
+  "r252-wg252Ledger28bandSum"
+ ],
+ "r252-wg252Merge28mountain": [
+  "r252-wg252Merge28sweep"
+ ],
  "r252-wg252PacketParityoddEdit": [
   "r252-wg252PacketParityeditSign"
  ],
