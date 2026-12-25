@@ -1059,6 +1059,12 @@ window.AtlasSourceRefs={
   "r252-wg252Contrastrefund",
   "r252-wg252Familydirect"
  ],
+ "r252-wg252Diagonal27crossCap": [
+  "r252-wg252Diagonal27splitEnergy"
+ ],
+ "r252-wg252Diagonal27splitEnergy": [
+  "r252-wg252Diagonal27atShift"
+ ],
  "r252-wg252Displacement23CS": [
   "r252-wg252Displacement23size"
  ],
