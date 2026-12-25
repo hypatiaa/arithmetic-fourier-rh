@@ -1020,6 +1020,17 @@ window.AtlasSourceRefs={
   "integration-hfSecond",
   "integration-hfTruth"
  ],
+ "r252-wg252ActualBand23actual": [
+  "r252-wg252ActualBand23unitC",
+  "r252-wg252FourSites23bandCS"
+ ],
+ "r252-wg252ActualBand23divisorSaving": [
+  "r252-wg252ActualBand23unitC",
+  "r252-wg252DivisorTail23largeCap"
+ ],
+ "r252-wg252ActualBand23extreme": [
+  "r252-wg252ActualBand23unitC"
+ ],
  "r252-wg252ArrivalBoundarrival": [
   "r252-wg252ArrivalBoundeventBound"
  ],
@@ -1041,6 +1052,16 @@ window.AtlasSourceRefs={
  "r252-wg252Contrastsharper": [
   "r252-wg252Contrastrefund",
   "r252-wg252Familydirect"
+ ],
+ "r252-wg252Displacement23CS": [
+  "r252-wg252Displacement23size"
+ ],
+ "r252-wg252Displacement23diagCap": [
+  "r252-wg252Displacement23size"
+ ],
+ "r252-wg252DivisorTail23largeCap": [
+  "r252-wg252DivisorTail23cover",
+  "r252-wg252DivisorTail23telescoping"
  ],
  "r252-wg252DuetafterPayment": [
   "r252-wg252Vernierabsorb"
@@ -1108,6 +1129,21 @@ window.AtlasSourceRefs={
   "r252-wg252FluxDirectionnoRecovery",
   "r252-wg252FluxExamplemeasured"
  ],
+ "r252-wg252FourSites23bandCS": [
+  "r252-wg252Displacement23CS",
+  "r252-wg252FourSites23reduceFour"
+ ],
+ "r252-wg252FourSites23reduceFour": [
+  "r252-wg252Displacement23diagCap",
+  "r252-wg252FourSites23sharedCap",
+  "r252-wg252FourSites23splitMoment"
+ ],
+ "r252-wg252FourSites23sharedCap": [
+  "r252-wg252Displacement23size"
+ ],
+ "r252-wg252FourSites23splitMoment": [
+  "r252-wg252Displacement23expand"
+ ],
  "r252-wg252Groupinggrouped": [
   "r252-wg252Familydirect"
  ],
@@ -1126,6 +1162,12 @@ window.AtlasSourceRefs={
  ],
  "r252-wg252PacketParityoddEdit": [
   "r252-wg252PacketParityeditSign"
+ ],
+ "r252-wg252Primitive23canonical": [
+  "r252-wg252Primitive23primitive"
+ ],
+ "r252-wg252Primitive23primitive": [
+  "r252-wg252Primitive23product"
  ],
  "r252-wg252SignedBalanceenergy": [
   "r252-wg252SignedBalancebalance"
