@@ -1020,6 +1020,9 @@ window.AtlasSourceRefs={
   "integration-hfSecond",
   "integration-hfTruth"
  ],
+ "r252-wg252ArrivalBoundarrival": [
+  "r252-wg252ArrivalBoundeventBound"
+ ],
  "r252-wg252B_lt": [
   "r252-wg252B_closed"
  ],
@@ -1087,6 +1090,23 @@ window.AtlasSourceRefs={
  ],
  "r252-wg252Familysquare": [
   "r252-wg252Familytriangle"
+ ],
+ "r252-wg252FluxBoundfluxBound": [
+  "r252-wg252FluxBoundmajorant"
+ ],
+ "r252-wg252FluxBoundresidualFlux": [
+  "r252-wg252FluxBoundfluxBound",
+  "r252-wg252HeightTransporttransport"
+ ],
+ "r252-wg252FluxDirectiondirectionalBound": [
+  "r252-wg252FluxDirectiondirectional"
+ ],
+ "r252-wg252FluxDirectionmixedCriterion": [
+  "r252-wg252FluxDirectioncosts"
+ ],
+ "r252-wg252FluxExampleseparation": [
+  "r252-wg252FluxDirectionnoRecovery",
+  "r252-wg252FluxExamplemeasured"
  ],
  "r252-wg252Groupinggrouped": [
   "r252-wg252Familydirect"
