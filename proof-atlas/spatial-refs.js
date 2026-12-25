@@ -1020,6 +1020,9 @@ window.AtlasSourceRefs={
   "integration-hfSecond",
   "integration-hfTruth"
  ],
+ "r252-wg252Active30activeCap": [
+  "r252-wg252Budget30billCap"
+ ],
  "r252-wg252ActualBand23actual": [
   "r252-wg252ActualBand23unitC",
   "r252-wg252FourSites23bandCS"
@@ -1046,6 +1049,9 @@ window.AtlasSourceRefs={
  "r252-wg252BlockGridtransfer": [
   "r252-wg252BlockGridgrid"
  ],
+ "r252-wg252Bridge120obstruction": [
+  "r252-wg252Witness120kBound"
+ ],
  "r252-wg252Budget26overlap": [
   "r252-wg252Budget26twoWays"
  ],
@@ -1058,6 +1064,9 @@ window.AtlasSourceRefs={
  "r252-wg252Contrastsharper": [
   "r252-wg252Contrastrefund",
   "r252-wg252Familydirect"
+ ],
+ "r252-wg252Cubic30actualModes": [
+  "r252-wg252Fold29foldMass"
  ],
  "r252-wg252Diagonal27crossCap": [
   "r252-wg252Diagonal27splitEnergy"
@@ -1192,6 +1201,9 @@ window.AtlasSourceRefs={
  "r252-wg252Inversion26rawCap": [
   "r252-wg252LayerTail24multiples"
  ],
+ "r252-wg252Late31late": [
+  "r252-wg252Late31returns"
+ ],
  "r252-wg252LayerTail24energyBound": [
   "r252-wg252LayerTail24layerBound",
   "r252-wg252LayerTail24multiples"
@@ -1218,6 +1230,9 @@ window.AtlasSourceRefs={
  ],
  "r252-wg252Merge28mountain": [
   "r252-wg252Merge28sweep"
+ ],
+ "r252-wg252Mod9Energyeventual_exceedance_of_ingham": [
+  "r252-wg252Mod9Energyexp_sum_recurrence"
  ],
  "r252-wg252Orbit29cross": [
   "r252-wg252Orbit29orbitSquare"
