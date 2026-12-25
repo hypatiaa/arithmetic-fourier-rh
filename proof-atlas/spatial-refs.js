@@ -1141,6 +1141,13 @@ window.AtlasSourceRefs={
   "r252-wg252FluxDirectionnoRecovery",
   "r252-wg252FluxExamplemeasured"
  ],
+ "r252-wg252Fold29foldBound": [
+  "r252-wg252Fold29foldSlack",
+  "r252-wg252Orbit29classes"
+ ],
+ "r252-wg252Fold29foldSlack": [
+  "r252-wg252Fold29foldMass"
+ ],
  "r252-wg252FourSites23bandCS": [
   "r252-wg252Displacement23CS",
   "r252-wg252FourSites23reduceFour"
