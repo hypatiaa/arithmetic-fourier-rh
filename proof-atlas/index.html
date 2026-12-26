@@ -138,12 +138,12 @@ header .source{margin-left:0}
 </style>
 <link rel="stylesheet" href="atlas-search.css">
 <link rel="stylesheet" href="est-reader.css">
-<script src="atlas-topics.js?v=bsd-rank-20261220"></script><script src="radial.js?v=20261220"></script>
-<script src="spatial-refs.js?v=597cef81"></script><script src="spatial.js?v=1"></script>
+<script src="atlas-topics.js?v=bsd-rank-20261220"></script>
+<script src="spatial-refs.js?v=597cef81"></script><script src="spatial.js?v=1"></script><script src="proof-map.js?v=34"></script>
 <script src="est-catalog.js?v=wg-597cef81"></script>
 <script src="est-reader.js?v=20261220-readings"></script>
 <style>.est-inline-toggle{margin-inline:.35em;padding:0 .25em;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.18em;font:inherit;cursor:pointer}.est-inline-reading:not([hidden]){display:block;border-inline-start:2px solid currentColor;padding:.55em .75em;margin:.3em 0 .65em;font-family:system-ui,sans-serif;line-height:1.5;overflow-wrap:break-word}</style>
-</head>
+<link rel="stylesheet" href="proof-map.css?v=34"></head>
 <body><header><div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-34 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(34 20 20)"/><path d="M20 4v32"/></g><circle cx="20" cy="20" r="3" fill="currentColor"/></svg><b>Proof Atlas</b></div><span class="crumb">/</span><span>Riemann hypothesis</span><nav class="homeNav" aria-label="Atlas navigation"><a id="towerNav" href="#bird">Tower</a><a id="minimalSpineNav" href="liu-minimal/">Minimal spine</a><a id="cancellationAtlasNav" href="square-root-cancellation/index.html">Square-root cancellation</a><a id="atlasHome" href="#all">← All paths</a><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/">43 FVLT tools</a><a href="https://hypatiaa.github.io/FVLT/principles/">Eight principles</a> <a style="color:var(--our)" href="#est?node=jpFidelity">Definition fidelity</a><a id="fvltHome" href="https://hypatiaa.github.io/FVLT/">FVLT home</a></nav><span class="source" id="source"></span></header>
 <main><div class="atlas-search" id="atlas-search"></div><aside class="rail"><div class="railhead"><div class="eyebrow">Navigation</div><h1>Proof paths</h1></div><div class="tabs" role="group" aria-label="Navigation"><button id="pathsTab" aria-pressed="true">Paths</button><button id="stepsTab" aria-pressed="false">Steps</button></div><div id="railList"></div><div class="key"><span><i class="dot"></i>Levent Alpöge</span><span><i class="square"></i>Baiying Liu (2611.38136)</span><span><i class="dot" style="background:#c4a5ec"></i>OpenAI source</span><span><i class="dot" style="background:#93d2df"></i>AxiomMath source</span><span><i class="diamond"></i>Our work</span><span><i class="ring"></i>Open estimate</span><span><i class="comparison"></i>Statement comparison</span></div></aside>
 <section id="workspace" class="workspace" aria-label="Proof graph and controls" tabindex="-1">
@@ -220,7 +220,7 @@ header .source{margin-left:0}
     <p><a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/GEMINI.md">Gemini’s controls ↗</a> · <a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/KERNEL.md">Kernel receipts ↗</a> · <a href="https://github.com/hypatiaa/arithmetic-fourier-rh/blob/d106c6f93277fa11f90f7482da7165f1dde01c34/proof-atlas/evidence/bird-view/OFFSETS.md">Written offset proof ↗</a></p>
   </details>
 </section>
-<div class="stage" id="stage"><canvas id="map" tabindex="0" aria-label="Interactive dependency map. In a path, click a node to select it and double-click to return to All paths. In All paths, click a node to highlight its paths and double-click to open a path or shared node index. Right-click or long press to choose a path. Enter opens the selected shared node’s index. Arrow keys rotate, plus and minus zoom."></canvas><div class="maptitle"><span class="eyebrow">3D dependency map</span><h2 id="mapTitle">All paths</h2><div id="mapStats"></div><div id="layoutHint"></div><nav id="walkProofStops" class="walkProofStops" aria-label="Checked proof steps" hidden></nav></div><div id="tip" role="tooltip" hidden></div><div class="guides"><span class="axes">XYZ</span> <span id="pathGestureHint">Click a node to highlight · Double-click to open</span> <em>·</em> Pan mode or Shift-drag to pan <em>·</em> Scroll to zoom</div></div>
+<div class="stage" id="stage"><canvas id="map" tabindex="0" aria-label="Interactive dependency map. In a path, click a node to select it and double-click to return to All paths. In All paths, click a node to highlight its paths and double-click to open a path or shared node index. Right-click or long press to choose a path. Enter opens the selected shared node’s index. Arrow keys rotate, plus and minus zoom."></canvas><div class="maptitle"><span class="eyebrow">3D dependency map</span><h2 id="mapTitle">All paths</h2><div id="mapStats"></div><div id="layoutHint"></div></div><div id="tip" role="tooltip" hidden></div><div class="guides"><span class="axes">XYZ</span> <span id="pathGestureHint">Click a node to highlight · Double-click to open</span> <em>·</em> Pan mode or Shift-drag to pan <em>·</em> Scroll to zoom</div></div>
 <div class="mapControls">
   <a href="#alpoge-erh">ERH over ℚ</a>
   <a id="nodePathIndexLink" hidden></a>
@@ -230,17 +230,20 @@ header .source{margin-left:0}
     <button id="radialLayout" type="button" aria-pressed="false" title="Center the selected node and group by graph distance">Radial</button>
     <button id="allGraphNodes" type="button" aria-pressed="true">All nodes</button>
     <button id="nodeNames" type="button" aria-pressed="true">Node names</button>
+    <button id="nearbyGraph" type="button" aria-pressed="false" title="Show only direct proof neighbors and adjacent path steps">Nearby</button>
     <button id="graphTooltips" type="button" aria-pressed="true" aria-controls="tip">Tooltips</button>
   </div>
   <div class="camera"><button data-mode="rotate" type="button" title="Drag to rotate the graph" aria-pressed="true">Orbit</button><button data-mode="pan" type="button" title="Drag the graph or use the pan arrows" aria-controls="panArrows" aria-pressed="false">Pan</button><span id="panArrows" class="panArrows" role="group" aria-label="Pan viewport" hidden><button type="button" data-pan="-48,0" aria-label="Pan left">←</button><button type="button" data-pan="0,-48" aria-label="Pan up">↑</button><button type="button" data-pan="0,48" aria-label="Pan down">↓</button><button type="button" data-pan="48,0" aria-label="Pan right">→</button></span><b></b><button id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button id="fit" aria-label="Fit map" title="Fit map">⛶</button></div>
 </div>
-<div class="layerLegend" id="layerLegend" hidden aria-label="Connection types">
-  <span><i class="referenceLine"></i>Checked source reference</span>
-  <span><i class="summaryLine"></i>Condensed proof walk</span>
-  <span><i class="walkLine"></i>Walk step</span>
-  <span><i class="openLine"></i>Open obligation</span>
-  <span><i class="compareLine"></i>Comparison</span>
+<details id="proofConnections"><summary>Connections</summary><div></div></details>
+<div class="layerLegend" id="layerLegend" aria-label="Connection types">
+  <span><i style="border-color:#76d6ff"></i>Dependency</span>
+  <span><i style="border-color:#76d6ff;border-top-style:dotted"></i>Source reference</span>
+  <span><i style="border-color:#b2cbaa;border-top-style:dashed"></i>Path or context</span>
+  <span><i style="border-color:#d4afe8;border-top-style:dotted"></i>Comparison</span>
+  <span><i style="border-color:#ffb377;border-top-style:dashed"></i>Open step</span>
 </div>
+<nav id="walkProofStops" class="walkProofStops" aria-label="Checked proof steps" hidden></nav>
 <section id="perspective" aria-label="Bird and frog views" hidden></section><div class="transport"><button id="play" class="play" aria-label="Play path" title="Play or pause">▶</button><button id="prev" aria-label="Previous step" title="Previous step">‹</button><button id="next" aria-label="Next step" title="Next step">›</button><div class="track"><div><b id="trackTitle"></b><span id="position"></span></div><input type="range" id="scrub" min="0" value="0" aria-label="Path position"></div><button id="reverse" title="Reverse playback" aria-label="Reverse playback" aria-pressed="false">⇄</button><select id="speed" aria-label="Playback speed" title="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
 <nav class="workspaceNav" aria-label="Browse the proof topics"><a href="#topicIndex">Browse proof topics ↓</a></nav>
 <section class="routeContext" aria-label="Selected route"><span class="eyebrow">Selected route</span><p id="pathNote"></p><div id="relation"></div><select id="otherPaths" aria-label="Other paths through this node" hidden></select></section>
@@ -647,6 +650,7 @@ const sectionPath="Stepanov lifts and rotated sections", teethPath="Gearbox teet
 const momentStepsPath="From the fourth moment to conductor steps";
 const rosettePath="Fair rosette from Stepanov to Mertens";
 const spatial=AtlasSpatial(G,ESTCatalog,"full");
+const proofMap=ProofMap(G,ESTCatalog,"full");
 const anchors=new Set(["riemannHypothesis","allChi","axGrh","wWilson","FourierHelix.phase","variantHat","gap","band","norm","fid","RH","Deduction.ch_core",R["Zero-detection branch"].steps[0],"ZMod.wilsons_lemma"]);
 const comparisons=new Set();
 for(const r of routes) r.links.forEach((label,i)=>{
@@ -774,6 +778,21 @@ function draw(){
      const pair=[steps[i-1],steps[i]];
      routeEdges.set([...pair].sort().join("|"),pair);
    }
+ }
+ $("proofConnections").hidden=towerMode; $("nearbyGraph").hidden=towerMode;
+ if(!towerMode){
+   const picked=!overview||routeHighlighted||!!sharedNode;
+   const root=picked?cur:(nodes.has("gap")?"gap":cur);
+   const allowed=!overview?new Set(active.steps):allLayerNodes?new Set(nodes.keys()):
+     new Set([...Object.keys(overviewMap().points),...active.steps]);
+   const g=proofMap.draw({active,pen,nodes,marker,width:W,height:H,root,mode:layoutMode,selection:picked,
+     allowed,focus:picked?new Set(active.steps):new Set(),
+     walk:picked?active.steps.slice(1).map((v,i)=>[active.steps[i],v]):[],
+     hover,yaw,pitch,scale,panX,panY,labels:showNodeNames,
+     flight:playing?[cur,active.steps[step+dir],Math.min(1,(performance.now()-flightStart)*speed/1250)]:null});
+   frameCenterX=g.cx;frameCenterY=g.cy;view=g.view;drawn=g.drawn;drawnLabels=g.boxes;
+   $("allGraphNodes").setAttribute("aria-pressed",allLayerNodes&&$("nearbyGraph").getAttribute("aria-pressed")!=="true");
+   return;
  }
  const trail=towerMode && surface ? towerTrail(surface.id) : [];
  const trailEdges=new Set(trail.slice(1).map((id,i)=>[id,trail[i]].sort().join("|")));
@@ -1120,15 +1139,15 @@ function refresh(){
  $("layeredLayout").hidden=towerMode;$("spatialLayout").hidden=towerMode;
  $("layeredLayout").setAttribute("aria-pressed",layoutMode==="layered");
  $("spatialLayout").setAttribute("aria-pressed",layoutMode==="spatial");
- $("allGraphNodes").hidden=!map;
+ $("allGraphNodes").hidden=!overview||towerMode;
  $("allGraphNodes").setAttribute("aria-pressed",allLayerNodes);
- $("layerLegend").hidden=!map;
+ $("layerLegend").hidden=towerMode;
  $("trackTitle").textContent=r.title;$("position").textContent=(step+1)+" / "+r.steps.length;
  $("scrub").max=r.steps.length-1;$("scrub").value=step;$("prev").disabled=step===0;$("next").disabled=step===r.steps.length-1;
  renderPerspectives();inspector();renderRail();draw()
 }
 function go(i){hidePathIndex();sharedNode=null;overview=false;routeHighlighted=false;step=Math.max(0,Math.min(routes[routeIndex].steps.length-1,i));if(towerMode && surface && step!==surface.stop)surface=null;clearTip();refresh()}
-function selectRoute(i){focusNode(i,routes[i].steps[dir===1?0:routes[i].steps.length-1])}
+function selectRoute(i){proofMap.reset();focusNode(i,routes[i].steps[dir===1?0:routes[i].steps.length-1])}
 function focusNode(i,id,fromTower=false){
  halt();
  if(!fromTower){towerMode=routes[i].title===towerWalk;surface=null}
@@ -1159,6 +1178,7 @@ function selectNode(id){
  if(overview)highlightRoute(i,id);else focusNode(i,id);
 }
 function highlightRoute(i,id){
+ if(W<680)proofMap.reset();
  hidePathIndex();sharedNode=null;halt();clearTip();
  routeIndex=i;step=routes[i].steps.indexOf(id);routeHighlighted=true;
  refresh();
@@ -1169,7 +1189,7 @@ function highlightSharedNode(id){
  const changed=!overview||!allLayerNodes;
  const options=pathsAt(id);
  halt();clearTip();
- overview=true;towerMode=false;surface=null;allLayerNodes=true;tab="paths";
+ proofMap.reset();overview=true;towerMode=false;surface=null;allLayerNodes=true;tab="paths";
  sharedNode=id;routeHighlighted=true;
  if(!options.includes(routeIndex))routeIndex=options[0];
  step=routes[routeIndex].steps.indexOf(id);
@@ -1263,7 +1283,7 @@ function zoom(f,x=W/2,y=H/2){const z=Math.min(64,Math.max(.28,scale*f));const ra
 for(const layout of ["layered","spatial","radial"]){
  $(layout+"Layout").onclick=()=>{layoutMode=layout;clearTip();resetCamera();refresh()};
 }
-$("allGraphNodes").onclick=()=>{allLayerNodes=!allLayerNodes;clearTip();resetCamera();refresh()};
+$("allGraphNodes").onclick=()=>{if($("nearbyGraph").getAttribute("aria-pressed")==="true"){proofMap.toggle();allLayerNodes=true}else allLayerNodes=!allLayerNodes;clearTip();resetCamera();refresh()};
  $("nodeNames").onclick=()=>{
    showNodeNames=!showNodeNames;
    $("nodeNames").setAttribute("aria-pressed",showNodeNames);
@@ -1513,6 +1533,7 @@ const entries={
   clusters:["Farey cluster estimate","anchorGap"]
 };
 function openEntry(){
+ if(proofMap.follow(routes,focusNode,resetCamera))return;
   if(chooser.open)chooser.close();
   if(location.hash.startsWith("#paths-through?")){
     const id=canonicalNode(new URLSearchParams(location.hash.slice("#paths-through?".length)).get("node"));
@@ -1576,6 +1597,7 @@ for(const a of document.querySelectorAll("#birdView a[href^='#']")){
 }
 window.addEventListener("hashchange",openEntry);
 function showOverview(selection){
+ proofMap.reset();
  hidePathIndex();sharedNode=null;halt();clearTip();overview=true;routeHighlighted=false;towerMode=false;surface=null;tab="paths";
  const i=selection?routes.findIndex(r=>r.title===selection.walk&&r.steps.includes(selection.node)):-1;
  if(i>=0){
@@ -1593,6 +1615,7 @@ $("atlasHome").addEventListener("click",()=>{
  }
  showOverview();
 });
+$("nearbyGraph").onclick=()=>{proofMap.toggle();clearTip();resetCamera();refresh()};
 new ResizeObserver(draw).observe(stage);refresh();openEntry();
 </script><script>// The picker ring at integer tick s has phase exp(pi i (n-1)s/n).
 // The arithmetic clock has positive winding exp(2 pi i s/n).

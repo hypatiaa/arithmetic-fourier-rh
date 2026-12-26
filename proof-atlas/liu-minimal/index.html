@@ -278,12 +278,12 @@ footer.atlasFoot{
 
 <link rel="stylesheet" href="../atlas-search.css">
 <link rel="stylesheet" href="../est-reader.css">
-<script src="../atlas-topics.js?v=bsd-rank-20261220"></script><script src="../radial.js?v=20261220"></script>
-<script src="../spatial-refs.js?v=597cef81"></script><script src="../spatial.js?v=1"></script>
+<script src="../atlas-topics.js?v=bsd-rank-20261220"></script>
+<script src="../spatial-refs.js?v=597cef81"></script><script src="../proof-map.js?v=34"></script>
 <script src="../est-catalog.js?v=wg-597cef81"></script>
 <script src="../est-reader.js?v=20261220-readings"></script>
 <style>.est-inline-toggle{margin-inline:.35em;padding:0 .25em;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.18em;font:inherit;cursor:pointer}.est-inline-reading:not([hidden]){display:block;border-inline-start:2px solid currentColor;padding:.55em .75em;margin:.3em 0 .65em;font-family:system-ui,sans-serif;line-height:1.5;overflow-wrap:break-word}</style>
-</head>
+<link rel="stylesheet" href="../proof-map.css?v=34"></head>
 <body>
 <header>
   <div class="brand">
@@ -346,7 +346,7 @@ footer.atlasFoot{
         <span class="eyebrow" id="mapEyebrow">2D Layered · Highlights</span>
         <h2 id="mapTitle">Minimal Proof Spine (8 steps)</h2>
         <div id="mapStats"></div>
-        <div id="layoutHint"></div><nav id="iasWalkSteps" aria-label="FVLT–IAS comparison steps" hidden></nav>
+        <div id="layoutHint"></div>
       </div>
       <div id="tip" role="tooltip" hidden></div>
       <div class="guides"><span class="axes">XYZ</span> Drag to orbit <em>·</em> Shift-drag to pan <em>·</em> Scroll to zoom <em>·</em> Click node to inspect</div>
@@ -358,7 +358,8 @@ footer.atlasFoot{
           <button id="layeredLayout" type="button" aria-pressed="true">Layered</button>
           <button id="spatialLayout" type="button" aria-pressed="false">Spatial</button>
     <button id="radialLayout" type="button" aria-pressed="false" title="Center the selected node and group by graph distance">Radial</button>
-          <button id="graphTooltips" type="button" aria-pressed="true" aria-controls="tip">Tooltips</button>
+          <button id="nearbyGraph" type="button" aria-pressed="false" title="Show only direct proof neighbors and adjacent path steps">Nearby</button>
+    <button id="graphTooltips" type="button" aria-pressed="true" aria-controls="tip">Tooltips</button>
         </div>
         <div id="scopeModes" class="layoutModes" role="group" aria-label="Graph scope mode">
           <button id="highlightsScope" type="button" aria-pressed="true">Highlights (Minimal)</button>
@@ -375,14 +376,15 @@ footer.atlasFoot{
       </div>
     </div>
 
-    <div class="layerLegend" aria-label="Typed edge legend">
-      <span><i class="verLine" style="border-color:var(--our)"></i>MP_DEPENDS</span>
-      <span><i class="simLine"></i>MP_SIMPLIFIES</span>
-      <span><i class="conLine"></i>MP_CONTRASTS</span>
-      <span><i class="elLine"></i>MP_ELEGANCE_TARGET</span>
-      <span><i class="verLine"></i>MP_VERIFIED_BY</span>
-      <span><i class="bbLine"></i>MP_BLACK_BOX</span>
-    </div>
+    <details id="proofConnections"><summary>Connections</summary><div></div></details>
+<div class="layerLegend" id="layerLegend" aria-label="Connection types">
+  <span><i style="border-color:#76d6ff"></i>Dependency</span>
+  <span><i style="border-color:#76d6ff;border-top-style:dotted"></i>Source reference</span>
+  <span><i style="border-color:#b2cbaa;border-top-style:dashed"></i>Path or context</span>
+  <span><i style="border-color:#d4afe8;border-top-style:dotted"></i>Comparison</span>
+  <span><i style="border-color:#ffb377;border-top-style:dashed"></i>Open step</span>
+</div>
+<nav id="iasWalkSteps" aria-label="FVLT–IAS comparison steps" hidden></nav>
 
     <div class="transport">
       <button id="play" class="play" type="button" aria-label="Play path" title="Play or pause">▶</button>
@@ -708,7 +710,7 @@ for (const node of G.nodes) {
   if (["mp_4_upper","mp_6_lower","mp_8_frontier"].includes(node.id)) node.evidence.links.push({"href":"../evidence/hook-rh/index.html#covolume","label":"Hook-RH comparison and open covolume input"});
 }
 AtlasTopics.init(G,true);
-const spatial=AtlasSpatial(G,ESTCatalog,"minimal");
+const proofMap=ProofMap(G,ESTCatalog,"minimal");
 const nodes = new Map(G.nodes.map(n => [n.id, n]));
 // Standalone vertices still need a selection when opened from search or the graph.
 const onRoute = new Set(G.routes.flatMap(r => r.steps));
@@ -828,40 +830,6 @@ function visibleNodesList() {
   return G.nodes.filter(n => n.highlight || activeSet.has(n.id));
 }
 
-function nodeCoord(n, wide) {
-  if (layeredView()) {
-    if(scopeMode==="highlights"&&routes[routeIndex].kind==="fvltComparison"){
-      const forward=routes[routeIndex].steps.indexOf(n.id)*.7;
-      return wide?[forward,0,0]:[0,forward,0];
-    }
-    const pt = scopeMode === "full" ? n.layout2d.full : n.layout2d.highlights;
-    const forward = pt[0] * 0.56;
-    const across = pt[1] * 0.58;
-    const depth = 0.04 * Math.sin(pt[0] * 0.7 + pt[1]);
-    return wide ? [forward, across, depth] : [across, forward * 0.9, depth];
-  }
-  return spatial.solve().get(n.id);
-}
-
-function drawArrowHead(ax, ay, bx, by, col, alpha) {
-  const dx = bx - ax, dy = by - ay;
-  const len = Math.hypot(dx, dy);
-  if (len < 16) return;
-  const ux = dx / len, uy = dy / len;
-  const tx = bx - ux * 11, ty = by - uy * 11;
-  const px = -uy, py = ux;
-  pen.save();
-  pen.globalAlpha = alpha;
-  pen.fillStyle = col;
-  pen.beginPath();
-  pen.moveTo(tx, ty);
-  pen.lineTo(tx - ux * 7 + px * 3.4, ty - uy * 7 + py * 3.4);
-  pen.lineTo(tx - ux * 7 - px * 3.4, ty - uy * 7 - py * 3.4);
-  pen.closePath();
-  pen.fill();
-  pen.restore();
-}
-
 let lastCenter=null, radialLabels=[];
 if(["spatial","radial"].includes(new URLSearchParams(location.search).get("layout")))layoutMode=new URLSearchParams(location.search).get("layout");
 function draw() {
@@ -879,193 +847,13 @@ function draw() {
   const active = routes[routeIndex];
   const cur = active.steps[step];
   const activeIds = new Set(active.steps);
-  const activeStepPairs = new Set();
-  for (let i = 1; i < active.steps.length; i++) {
-    activeStepPairs.add(active.steps[i - 1] + "|" + active.steps[i]);
-    activeStepPairs.add(active.steps[i] + "|" + active.steps[i - 1]);
-  }
-
-  const layered = layeredView();
-  const wide = W >= 660;
-  const visNodes = visibleNodesList();
-  const visSet = new Set(visNodes.map(n => n.id));
-
-  $("mapEyebrow").textContent = (layered ? "2D Layered" : "3D Spatial") + " · " + (scopeMode === "full" ? `Full Theory (${G.nodes.length} nodes)` : AtlasTopics.isRoute(active)?"BSD":active.kind==="fvltComparison"?(active.id==="route_ias_faces"?"FVLT–IAS comparison":"Selected route"):"Highlights · Minimal Spine");
-  $("mapTitle").textContent = active.title;
-  $("mapStats").textContent = visNodes.length + " of " + G.nodes.length + " nodes · " + G.edges.filter(e => visSet.has(e.src) && visSet.has(e.dst)).length + " typed edges · " + routes.length + " routes";
-  $("layoutHint").textContent = layered
-    ? (wide ? "Progression runs left to right · Fit resets view" : "Progression runs top to bottom · Fit resets view")
-    : "Spatial · Solid blue: recorded dependency · Dotted blue: Lean source reference · Faint lines: atlas links";
-
-  const titleHeight = $("mapTitle").parentElement.offsetHeight;
-  const headroom = Math.min(H * 0.36, Math.max(76, titleHeight + 24));
-  const roomX = Math.max(40, W - Math.min(120, W * 0.22));
-  const roomY = Math.max(40, H - headroom - 52);
-
-  if(layoutMode==="radial"){
-    if(lastCenter!==cur){panX=panY=targetPanX=targetPanY=0;lastCenter=cur}
-    $("mapEyebrow").textContent="Radial · "+(scopeMode==="full"?"Full theory":"Highlights");
-    $("layoutHint").textContent="Select a node to center it · Rings count links in either direction";
-    const links=G.edges.map(e=>[e.src,e.dst,...(edgeStyles[e.kind]||["#94b5ff",[]]),activeStepPairs.has(e.src+"|"+e.dst)]);
-    const g=paintRadial({pen,ids:[...visSet],links,root:cur,nodes,colors,ink:AtlasTopics.color,marker,width:W,height:H,top:headroom,scale,dx:panX,dy:panY,angle:yaw,hover,labels:true,focus:activeIds});
-    frameCenterX=g.cx;frameCenterY=g.cy;view=g.view;drawn=g.drawn;radialLabels=g.boxes;
-    if(g.other)$("mapStats").textContent+=" · "+g.other+" unconnected on outer ring";
-    return;
-  }
-  const locations = new Map();
-  for (const n of visNodes) locations.set(n.id, nodeCoord(n, wide));
-
-  const projected = [...locations.values()].map(p => projection(p));
-  const xs = projected.map(p => p[0]);
-  const ys = projected.map(p => p[1]);
-  const left = Math.min(...xs), right = Math.max(...xs);
-  const top = Math.min(...ys), bottom = Math.max(...ys);
-  const k = scale * Math.min(roomX / Math.max(0.45, right - left), roomY / Math.max(0.45, bottom - top));
-  frameCenterX = W / 2;
-  frameCenterY = (H + headroom - 26) / 2;
-
-  const screen = p => {
-    const [a, b, z] = projection(p);
-    return [
-      frameCenterX + (a - (left + right) / 2) * k + panX,
-      frameCenterY + (b - (top + bottom) / 2) * k + panY,
-      z
-    ];
-  };
-  view = Object.fromEntries([...locations].map(([id, p]) => [id, screen(p)]));
-
-  if (!layered) {
-    pen.save();
-    pen.lineWidth = 0.7;
-    pen.strokeStyle = "#86a99522";
-    for (let t = -3.5; t <= 3.51; t += 0.5) {
-      const p1 = screen([-3.6, t * 0.6, -1.35]), q1 = screen([3.6, t * 0.6, -1.35]);
-      pen.beginPath(); pen.moveTo(p1[0], p1[1]); pen.lineTo(q1[0], q1[1]); pen.stroke();
-      const p2 = screen([t, -2.1, -1.35]), q2 = screen([t, 2.1, -1.35]);
-      pen.beginPath(); pen.moveTo(p2[0], p2[1]); pen.lineTo(q2[0], q2[1]); pen.stroke();
-    }
-    pen.restore();
-  }
-
-  const visEdges = G.edges
-    .filter(e => visSet.has(e.src) && visSet.has(e.dst))
-    .map(e => ({
-      ...e,
-      depth: ((view[e.src]?.[2] ?? 0) + (view[e.dst]?.[2] ?? 0)) / 2
-    }))
-    .sort((a, b) => a.depth - b.depth);
-
-  for (const e of visEdges) {
-    const a = view[e.src], b = view[e.dst];
-    if (!a || !b) continue;
-    const onRoute = activeIds.has(e.src) && activeIds.has(e.dst) && activeStepPairs.has(e.src + "|" + e.dst);
-    const touchesCur = e.src === cur || e.dst === cur || e.src === hover || e.dst === hover;
-    const lit = onRoute || touchesCur;
-    const [col, dash] = edgeStyles[e.kind] || ["#94b5ff", []];
-    pen.save();
-    pen.lineWidth = onRoute ? 2.3 : touchesCur ? 1.8 : 0.95;
-    pen.strokeStyle = col + (onRoute ? "eb" : touchesCur ? "cf" : scopeMode === "highlights" ? "7a" : "3d");
-    pen.setLineDash(dash);
-    pen.beginPath();
-    pen.moveTo(a[0], a[1]);
-    pen.lineTo(b[0], b[1]);
-    pen.stroke();
-    pen.restore();
-    if (lit || visNodes.length <= 12) {
-      drawArrowHead(a[0], a[1], b[0], b[1], col, onRoute ? 0.95 : touchesCur ? 0.85 : 0.55);
-    }
-  }
-
-  if(!layered)paintSpatialEvidence(pen,spatial,view,cur,hover);
-  if (playing && active.steps[step + dir] && view[cur] && view[active.steps[step + dir]]) {
-    const a = view[cur], b = view[active.steps[step + dir]];
-    const f = Math.min(1, Math.max(0, (performance.now() - flightStart) * speed / 1250));
-    const px = a[0] + (b[0] - a[0]) * f, py = a[1] + (b[1] - a[1]) * f;
-    pen.save();
-    pen.fillStyle = "#ffffff";
-    pen.shadowBlur = 12;
-    pen.shadowColor = colors.minimal;
-    pen.beginPath();
-    pen.arc(px, py, 3.6, 0, Math.PI * 2);
-    pen.fill();
-    pen.restore();
-  }
-
-  drawn = [];
-  const orderedNodes = [...visNodes].sort((a, b) => (view[a.id]?.[2] ?? 0) - (view[b.id]?.[2] ?? 0));
-  for (const n of orderedNodes) {
-    const [x, y, z] = view[n.id];
-    const chosen = n.id === cur || n.id === hover;
-    const lit = activeIds.has(n.id) || n.highlight || scopeMode === "highlights";
-    const baseR = chosen ? 7.4 : n.highlight ? 6.0 : !layered && visNodes.length>300 && scale<1.5 ? 3 : 4.6;
-    const depthScale = layered ? 1 : Math.max(0.82, Math.min(1.28, 1 + z * 0.14));
-    const r = baseR * depthScale;
-    const col = AtlasTopics.color(n) || "#c4efa2";
-    if (chosen || n.id === "mp_8_frontier" || n.id === "target_rh") {
-      const halo = pen.createRadialGradient(x, y, 1, x, y, 24);
-      halo.addColorStop(0, col + (chosen ? "55" : "2b"));
-      halo.addColorStop(1, col + "00");
-      pen.fillStyle = halo;
-      pen.fillRect(x - 24, y - 24, 48, 48);
-      if (chosen) {
-        pen.strokeStyle = col + "cc";
-        pen.lineWidth = 1.1;
-        pen.beginPath();
-        pen.arc(x, y, r + 4.5, 0, Math.PI * 2);
-        pen.stroke();
-      }
-    }
-    marker(x, y, r, n.kind, col + (lit || chosen ? "ff" : "70"), chosen);
-    drawn.push({ id: n.id, x, y, r });
-  }
-
-  const labelOrder = [
-    cur,
-    hover,
-    ...active.steps,
-    ...visNodes.filter(n => n.highlight || (n.mapLabel && (layered || scale>=2))).map(n => n.id),
-    ...(layered || scale>=2 ? visNodes.map(n => n.id) : [])
-  ];
-  const blocks = [];
-  pen.font = "11px 'Segoe UI',system-ui,sans-serif";
-  for (const id of new Set(labelOrder)) {
-    if (!id || !view[id]) continue;
-    const n = nodes.get(id);
-    const [x, y] = view[id];
-    let txt = n.mapLabel || (n.step ? `${n.step}. ${n.label}` : n.label);
-    const maxWidth = Math.min(200, W * 0.36);
-    if (pen.measureText(txt).width + 10 > maxWidth) {
-      while (pen.measureText(txt + "…").width + 10 > maxWidth && txt.length > 2) txt = txt.slice(0, -1);
-      txt += "…";
-    }
-    const w = pen.measureText(txt).width + 10;
-    const offsets = x > W * 0.62 ? [x - w - 9, x + 9] : [x + 9, x - w - 9];
-    let placed = false;
-    for (const dy of [-9, 10, -25, 25, -40, 40]) {
-      const py = y + dy;
-      for (const px of offsets) {
-        const rect = [px, py, w, 17];
-        if (
-          px < 4 || px + w > W - 4 ||
-          py < headroom - 8 || py + 17 > H - 24 ||
-          blocks.some(b => px < b[0] + b[2] + 3 && px + w + 3 > b[0] && py < b[1] + b[3] + 2 && py + 17 + 2 > b[1])
-        ) continue;
-        pen.fillStyle = n.id === cur ? "#162419eb" : "#0e1512dd";
-        pen.fillRect(px, py, w, 17);
-        if (n.id === cur) {
-          pen.strokeStyle = (AtlasTopics.color(n) || "#c4efa2") + "99";
-          pen.lineWidth = 1;
-          pen.strokeRect(px, py, w, 17);
-        }
-        pen.fillStyle = n.id === cur ? (AtlasTopics.color(n) || "#c4efa2") : (activeIds.has(id) || n.highlight ? "#e2ebe0" : "#b5c1b7");
-        pen.fillText(txt, px + 5, py + 12.5);
-        blocks.push(rect);
-        placed = true;
-        break;
-      }
-      if (placed) break;
-    }
-  }
+  $("mapEyebrow").textContent=layoutMode+" · "+(scopeMode==="full"?"Full theory":"Highlights");
+  $("mapTitle").textContent=active.title;
+  const g=proofMap.draw({active,pen,nodes,marker,width:W,height:H,root:cur,mode:layoutMode,selection:true,
+    allowed:new Set(visibleNodesList().map(n=>n.id)),focus:activeIds,
+    walk:active.steps.slice(1).map((v,i)=>[active.steps[i],v]),hover,yaw,pitch,scale,panX,panY,labels:true,
+    flight:playing?[cur,active.steps[step+dir],Math.min(1,(performance.now()-flightStart)*speed/1250)]:null});
+  frameCenterX=g.cx;frameCenterY=g.cy;view=g.view;drawn=g.drawn;radialLabels=g.boxes;
 }
 
 function animateCameraToTarget() {
@@ -1093,7 +881,7 @@ function nearest(x, y) {
     const d = Math.hypot(q.x - x, q.y - y);
     if (d <= Math.max(12, q.r + 5) && d <= min) { best = q.id; min = d; }
   }
-  return best || (layoutMode==="radial" && radialLabels.find(({rect:[a,b,w,h]})=>x>=a&&x<=a+w&&y>=b&&y<=b+h)?.id) || null;
+  return best || (radialLabels.find(({rect:[a,b,w,h]})=>x>=a&&x<=a+w&&y>=b&&y<=b+h)?.id) || null;
 }
 
 const tooltipButton = $("graphTooltips");
@@ -1394,17 +1182,11 @@ function refresh() {
 function go(i) {
   step = Math.max(0, Math.min(routes[routeIndex].steps.length - 1, i));
   clearTip();
-  if (layoutMode==="spatial") {
-    const id = routes[routeIndex].steps[step];
-    const p = spatial.solve().get(id);
-    targetYaw = Math.max(-0.65, Math.min(0.65, -p[0] * 0.14));
-    targetPitch = Math.max(-0.45, Math.min(0.55, 0.22 + p[1] * 0.08));
-    animateCameraToTarget();
-  }
   refresh();
 }
 
 function selectRoute(i) {
+  proofMap.reset();
   const targetId = routes[i].steps[dir === 1 ? 0 : routes[i].steps.length - 1];
   focusNode(i, targetId);
 }
@@ -1432,6 +1214,7 @@ function focusNode(i, id) {
 function selectNode(id) {
   const n = nodes.get(id);
   if (!n) return;
+  if(W<680)proofMap.reset();
   if (routes[routeIndex].steps.includes(id)) {
     focusNode(routeIndex, id);
     return;
@@ -1513,6 +1296,7 @@ $("spatialLayout").onclick = () => {
 };
 $("highlightsScope").onclick = () => {
   scopeMode = "highlights";
+  proofMap.expand();
   clearTip();
   if (!nodes.get(routes[routeIndex].steps[step])?.highlight) {
     routeIndex = 0;
@@ -1523,6 +1307,7 @@ $("highlightsScope").onclick = () => {
 };
 $("fullScope").onclick = () => {
   scopeMode = "full";
+  proofMap.expand();
   clearTip();
   resetCamera(false);
   refresh();
@@ -1685,12 +1470,14 @@ AtlasEST.showRelated($("hook-rh-est"),[
   "hook-rh-fischer","hook-rh-giambelli","hook-rh-all-rank-qr","hook-rh-weighted-gamma",
   "hook-rh-staircase-mellin","hook-rh-marked-gaussian","hook-rh-covolume-open"
 ]);
+$("nearbyGraph").onclick=()=>{proofMap.toggle();clearTip();resetCamera();refresh()};
 new ResizeObserver(draw).observe(stage);
 updateTheta();
 setCovPreset(1);
 resetCamera(false);
 refresh();
 function openFrontier() {
+ if(proofMap.follow(routes,focusNode,resetCamera))return;
   if (location.hash.startsWith("#node?")) {
     const params=new URLSearchParams(location.hash.slice(6));
     const requestedId=params.get("id"),id=requestedId==="oracleWilsonPolygon"?"wWilson":requestedId,requested=params.get("route")==="route_vernier_phase_hall"&&id==="cOpen"?"route_vernier_signed_unsigned":params.get("route");

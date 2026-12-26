@@ -1,0 +1,34 @@
+#stage .maptitle{max-width:min(92%,630px);left:16px;top:14px}
+#stage #layoutHint{font-size:12px;line-height:1.3}
+#stage #mapStats{font-size:11px;line-height:1.5}
+#stage .guides{white-space:nowrap;max-width:98%;overflow:hidden;text-overflow:ellipsis}
+#stage #mapTitle{font-size:clamp(17px,2vw,22px);line-height:1.2;margin:4px 0;overflow-wrap:anywhere}
+#layerLegend:not([hidden]){display:flex;flex-wrap:wrap;gap:5px 15px;font-size:11px;line-height:1.5}
+#layerLegend i{border-top:2px solid;width:16px}
+#layoutModes button[hidden],#layerLegend[hidden]{display:none!important}
+@media(max-width:680px){
+ #stage.stage{height:clamp(376px,54svh,560px);min-height:376px}
+ #stage .guides{display:none}
+ #stage .maptitle{top:11px;left:12px;max-width:calc(100% - 24px)}
+ #stage .eyebrow{letter-spacing:1.2px;font-size:10px}
+ #stage #mapTitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .mapControls{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:6px 8px}
+ .mapControls .layoutGroup,.mapControls .layoutModes,.mapControls .camera{display:flex;flex-wrap:wrap;gap:3px;min-width:0;max-width:100%}
+ .mapControls .layoutModes button,.mapControls .camera button,.mapControls .camera button[data-mode]{font-size:12px;min-height:40px;min-width:40px;padding-inline:7px}
+ .mapControls .camera button[data-mode]{width:auto}
+ #layerLegend:not([hidden]){font-size:10.5px;gap:3px 12px;padding:6px 10px}
+ #stage canvas{touch-action:none}
+}
+
+#walkProofStops:not([hidden]),#iasWalkSteps:not([hidden]){line-height:1.6;padding:8px 14px;max-width:90ch;margin:0;overflow-wrap:anywhere}
+#stage{scroll-margin-top:110px}
+
+#proofConnections{color:#d5e3da;border-bottom:1px solid #33443a;font:13px/1.45 system-ui;background:#111915}
+#proofConnections summary{cursor:pointer;min-height:44px;padding:12px 15px;color:#d0efa9;font-weight:550}
+#proofConnections div{padding:4px 16px 14px;max-height:48svh;overflow:auto;overflow-wrap:anywhere}
+#proofConnections h4{font:11px/1.5 var(--mono,monospace);letter-spacing:1.5px;text-transform:uppercase;color:#a5beb3;margin:14px 0 2px}
+#proofConnections a{display:block;min-height:44px;padding:11px 0;border-bottom:1px solid #27382f;text-underline-offset:3px;color:#c8edaf}
+#proofConnections a:focus-visible{outline:2px solid #8edcec}
+#proofConnections[hidden]{display:none}
+
+#otherPaths{min-width:0;max-width:100%;box-sizing:border-box;text-overflow:ellipsis}
