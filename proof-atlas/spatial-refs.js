@@ -1074,6 +1074,33 @@ window.AtlasSourceRefs={
   "gearbox-turns-gbMatrixAverage",
   "gearbox-turns-gbWordEq14"
  ],
+ "graph42-graph42divisorHasse_1001_properties": [
+  "graph42-graph42divisorHasse_coprime_properties"
+ ],
+ "graph42-graph42divisorHasse_720720_properties": [
+  "graph42-graph42divisorHasse_coprime_properties"
+ ],
+ "graph42-graph42divisorHasse_720_properties": [
+  "graph42-graph42divisorHasse_coprime_properties"
+ ],
+ "graph42-graph42divisorHasse_coprime_properties": [
+  "graph42-graph42boxProd_every_edge_in_C4",
+  "graph42-graph42boxProd_no_articulation",
+  "graph42-graph42divisorHasse_bipartite",
+  "graph42-graph42divisorHasse_connected"
+ ],
+ "graph42-graph42divisors24": [
+  "graph42-graph42exactGrid"
+ ],
+ "graph42-graph42inBoth": [
+  "graph42-graph42address_range"
+ ],
+ "graph42-graph42noThree": [
+  "graph42-graph42choices"
+ ],
+ "graph42-graph42no_boxProd_iso_of_prime_card": [
+  "graph42-graph42boxProd_card_not_prime"
+ ],
  "hermes-hfPrimeCode": [
   "hermes-hfCodedTruth",
   "hermes-hfDecode"
