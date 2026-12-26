@@ -1527,6 +1527,9 @@ window.AtlasSourceRefs={
   "strip38-strip38prescribe",
   "strip38-strip38primitive_at_prime"
  ],
+ "strip38-strip38base_bound": [
+  "strip38-strip38characterHalf"
+ ],
  "strip38-strip38boundary": [
   "strip38-strip38bucket",
   "strip38-strip38stock"
@@ -1553,6 +1556,12 @@ window.AtlasSourceRefs={
   "strip38-strip38identities",
   "strip38-strip38parityBound"
  ],
+ "strip38-strip38endpoint": [
+  "strip38-strip38base_bound",
+  "strip38-strip38base_rule",
+  "strip38-strip38finish",
+  "strip38-strip38finite_steps"
+ ],
  "strip38-strip38exact_layer_decomposition": [
   "strip38-strip38Dchi_eq_sum_layers",
   "strip38-strip38Vchi_eq_sum_layers"
@@ -1564,9 +1573,16 @@ window.AtlasSourceRefs={
  "strip38-strip38expand": [
   "strip38-strip38selector"
  ],
+ "strip38-strip38finite_steps": [
+  "strip38-strip38flip_rule",
+  "strip38-strip38one_step"
+ ],
  "strip38-strip38fixedHead": [
   "strip38-strip38boundary",
   "strip38-strip38trapped"
+ ],
+ "strip38-strip38hit_le": [
+  "strip38-strip38recurrence"
  ],
  "strip38-strip38layer_swap_exact_bound": [
   "strip38-strip38firstHit_swap_preserves_layer"
@@ -1575,6 +1591,10 @@ window.AtlasSourceRefs={
   "strip38-strip38density",
   "strip38-strip38saturation"
  ],
+ "strip38-strip38linear_price": [
+  "strip38-strip38density",
+  "strip38-strip38price_floor"
+ ],
  "strip38-strip38loss": [
   "strip38-strip38coeff",
   "strip38-strip38partner",
@@ -1582,6 +1602,10 @@ window.AtlasSourceRefs={
  ],
  "strip38-strip38no_floor": [
   "strip38-strip38price"
+ ],
+ "strip38-strip38one_step": [
+  "strip38-strip38delta",
+  "strip38-strip38hit_le"
  ],
  "strip38-strip38parityBound": [
   "strip38-strip38expand",
