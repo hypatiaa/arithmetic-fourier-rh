@@ -1520,6 +1520,9 @@ window.AtlasSourceRefs={
  "signed-split-ssTrans44": [
   "signed-split-ssSand44"
  ],
+ "strip38-strip38Bchi_le_swap_unmatched": [
+  "strip38-strip38layer_swap_exact_bound"
+ ],
  "strip38-strip38align": [
   "strip38-strip38prescribe",
   "strip38-strip38primitive_at_prime"
@@ -1528,21 +1531,45 @@ window.AtlasSourceRefs={
   "strip38-strip38bucket",
   "strip38-strip38stock"
  ],
+ "strip38-strip38characterHalf": [
+  "strip38-strip38eitherHalf"
+ ],
+ "strip38-strip38crossParity": [
+  "strip38-strip38characterHalf",
+  "strip38-strip38identities"
+ ],
  "strip38-strip38density": [
   "strip38-strip38Countprice",
   "strip38-strip38many",
   "strip38-strip38rare"
  ],
+ "strip38-strip38dyadic_mertens_of_Bchi_bound": [
+  "strip38-strip38exact_layer_decomposition"
+ ],
  "strip38-strip38dyadic_mertens_of_unmatched_power_saving": [
   "strip38-strip38firstHitSwap_exact_cancel"
+ ],
+ "strip38-strip38eitherHalf": [
+  "strip38-strip38identities",
+  "strip38-strip38parityBound"
+ ],
+ "strip38-strip38exact_layer_decomposition": [
+  "strip38-strip38Dchi_eq_sum_layers",
+  "strip38-strip38Vchi_eq_sum_layers"
  ],
  "strip38-strip38exitInvariant": [
   "strip38-strip38idle",
   "strip38-strip38splitSum"
  ],
+ "strip38-strip38expand": [
+  "strip38-strip38selector"
+ ],
  "strip38-strip38fixedHead": [
   "strip38-strip38boundary",
   "strip38-strip38trapped"
+ ],
+ "strip38-strip38layer_swap_exact_bound": [
+  "strip38-strip38firstHit_swap_preserves_layer"
  ],
  "strip38-strip38linear": [
   "strip38-strip38density",
@@ -1555,6 +1582,11 @@ window.AtlasSourceRefs={
  ],
  "strip38-strip38no_floor": [
   "strip38-strip38price"
+ ],
+ "strip38-strip38parityBound": [
+  "strip38-strip38expand",
+  "strip38-strip38multiples",
+  "strip38-strip38periodBound"
  ],
  "strip38-strip38prescribe": [
   "strip38-strip38residue"
