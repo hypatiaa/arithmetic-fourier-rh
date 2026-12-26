@@ -1706,6 +1706,13 @@ window.AtlasSourceRefs={
  "strip38-strip38stripGate": [
   "strip38-strip38primitive_iff"
  ],
+ "swap44-swap44flip": [
+  "swap44-swap44live",
+  "swap44-swap44valid"
+ ],
+ "swap44-swap44weightedZero": [
+  "swap44-swap44flip"
+ ],
  "walker-square": [
   "walker-tick"
  ]
