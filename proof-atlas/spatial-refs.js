@@ -1074,6 +1074,22 @@ window.AtlasSourceRefs={
   "gearbox-turns-gbMatrixAverage",
   "gearbox-turns-gbWordEq14"
  ],
+ "graph42-graph42boxDag_every_edge_in_induced_diamond": [
+  "graph42-graph42boxDag_unique_orthogonal_completion"
+ ],
+ "graph42-graph42divisorHasseDag_1001_criterion": [
+  "graph42-graph42divisorHasseDag_coprime_diamond_criterion"
+ ],
+ "graph42-graph42divisorHasseDag_720720_criterion": [
+  "graph42-graph42divisorHasseDag_coprime_diamond_criterion"
+ ],
+ "graph42-graph42divisorHasseDag_720_criterion": [
+  "graph42-graph42divisorHasseDag_coprime_diamond_criterion"
+ ],
+ "graph42-graph42divisorHasseDag_coprime_diamond_criterion": [
+  "graph42-graph42boxDag_every_edge_in_induced_diamond",
+  "graph42-graph42divisorHasseDag_diamond_induced_and_unique"
+ ],
  "graph42-graph42divisorHasse_1001_properties": [
   "graph42-graph42divisorHasse_coprime_properties"
  ],
@@ -1092,14 +1108,27 @@ window.AtlasSourceRefs={
  "graph42-graph42divisors24": [
   "graph42-graph42exactGrid"
  ],
+ "graph42-graph42grow": [
+  "graph42-graph42seven"
+ ],
  "graph42-graph42inBoth": [
   "graph42-graph42address_range"
+ ],
+ "graph42-graph42noFour": [
+  "graph42-graph42grow"
+ ],
+ "graph42-graph42noMap1001": [
+  "graph42-graph42noFour"
  ],
  "graph42-graph42noThree": [
   "graph42-graph42choices"
  ],
  "graph42-graph42no_boxProd_iso_of_prime_card": [
   "graph42-graph42boxProd_card_not_prime"
+ ],
+ "graph42-graph42positive_subproduct_P3_box_P2": [
+  "graph42-graph42boxDag_every_edge_in_induced_diamond",
+  "graph42-graph42boxDag_unique_orthogonal_completion"
  ],
  "hermes-hfPrimeCode": [
   "hermes-hfCodedTruth",
