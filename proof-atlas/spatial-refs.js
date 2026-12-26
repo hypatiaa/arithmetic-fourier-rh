@@ -1533,6 +1533,9 @@ window.AtlasSourceRefs={
   "strip38-strip38many",
   "strip38-strip38rare"
  ],
+ "strip38-strip38dyadic_mertens_of_unmatched_power_saving": [
+  "strip38-strip38firstHitSwap_exact_cancel"
+ ],
  "strip38-strip38exitInvariant": [
   "strip38-strip38idle",
   "strip38-strip38splitSum"
