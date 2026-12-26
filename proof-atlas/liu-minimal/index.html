@@ -279,11 +279,11 @@ footer.atlasFoot{
 <link rel="stylesheet" href="../atlas-search.css">
 <link rel="stylesheet" href="../est-reader.css">
 <script src="../atlas-topics.js?v=bsd-rank-20261220"></script>
-<script src="../spatial-refs.js?v=597cef81"></script><script src="../proof-map.js?v=34"></script>
-<script src="../est-catalog.js?v=wg-597cef81"></script>
+<script src="../spatial-refs.js?v=597cef81"></script><script src="../proof-map.js?v=35"></script>
+<script src="../est-catalog.js?v=wg-597cef81-35"></script>
 <script src="../est-reader.js?v=20261220-readings"></script>
 <style>.est-inline-toggle{margin-inline:.35em;padding:0 .25em;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.18em;font:inherit;cursor:pointer}.est-inline-reading:not([hidden]){display:block;border-inline-start:2px solid currentColor;padding:.55em .75em;margin:.3em 0 .65em;font-family:system-ui,sans-serif;line-height:1.5;overflow-wrap:break-word}</style>
-<link rel="stylesheet" href="../proof-map.css?v=34"></head>
+<link rel="stylesheet" href="../proof-map.css?v=35"></head>
 <body>
 <header>
   <div class="brand">
@@ -593,12 +593,12 @@ footer.atlasFoot{
       <article class="labCard" id="hall-regional-charge">
         <h3>Regional Hall charge from signed Möbius intervals</h3>
         <p>Lean expresses the deficit as a signed interval sum plus a correction on the same cut. The reverse peak test shows that the correction changes sign with the choice of hulls. The joint square-root estimate for a maximizing cut at every cutoff in both orientations remains open.</p>
-        <p><a href="../index.html#path?walk=Policy-3+Hall+cluster+census&amp;node=hallRegionalCharge">Regional charge in the full Atlas</a> · <a href="../evidence/mobius-interval-union/index.html#hall-regional-charge">Partition test and the open estimate</a> · <a href="https://github.com/hypatiaa/FVLT/blob/96ac8e1adb5b4fa8c90a56cde9ae4a4df1e7db24/Lean/projects/square-root-cancellation/hall-regional-charge/RegionalHall.lean#L428">Pinned Lean identity</a> · <a href="https://github.com/hypatiaa/FVLT/blob/96ac8e1adb5b4fa8c90a56cde9ae4a4df1e7db24/Lean/projects/square-root-cancellation/hall-regional-charge/NUCLEUS_REGIONAL_LEAN.txt">Nucleus Lean replay</a></p>
+        <p><a href="../index.html#path?walk=Regional+signed+intervals+and+the+Hall+cap&amp;node=hallRegionalCharge">Regional charge in the full Atlas</a> · <a href="../evidence/mobius-interval-union/index.html#hall-regional-charge">Partition test and the open estimate</a> · <a href="https://github.com/hypatiaa/FVLT/blob/96ac8e1adb5b4fa8c90a56cde9ae4a4df1e7db24/Lean/projects/square-root-cancellation/hall-regional-charge/RegionalHall.lean#L428">Pinned Lean identity</a> · <a href="https://github.com/hypatiaa/FVLT/blob/96ac8e1adb5b4fa8c90a56cde9ae4a4df1e7db24/Lean/projects/square-root-cancellation/hall-regional-charge/NUCLEUS_REGIONAL_LEAN.txt">Nucleus Lean replay</a></p>
       </article>
       <article class="labCard" id="hall-cell-transport">
         <h3>Adjacent-cell Hall matching</h3>
         <p>The adjacent-cell graph certifies the per-side budget across all 1,000,001 cutoffs in the peak window and 12 points through 500 million. At the peak its deficit bound is 4,390 against 8,590. The uniform weighted cut estimate remains open.</p>
-        <p><a href="../index.html#path?walk=Policy-3+Hall+cluster+census&amp;node=hallCellTransport">Adjacent-cell matching in the full Atlas</a> · <a href="../evidence/mobius-interval-union/index.html#hall-cell-transport">Finite certificates and the open inequality</a> · <a href="https://github.com/hypatiaa/FVLT/blob/d51e110d35e5e99954b71d425f0ac210dbe9f78b/Lean/projects/square-root-cancellation/hall-cell-transport/CellTransport.lean#L80">Pinned Lean comparison</a> · <a href="https://github.com/hypatiaa/FVLT/blob/d51e110d35e5e99954b71d425f0ac210dbe9f78b/Lean/projects/square-root-cancellation/hall-cell-transport/NUCLEUS_LEAN.txt">Nucleus Lean replay</a></p>
+        <p><a href="../index.html#path?walk=Adjacent-cell+weighted+cuts+and+the+Hall+cap&amp;node=hallCellTransport">Adjacent-cell matching in the full Atlas</a> · <a href="../evidence/mobius-interval-union/index.html#hall-cell-transport">Finite certificates and the open inequality</a> · <a href="https://github.com/hypatiaa/FVLT/blob/d51e110d35e5e99954b71d425f0ac210dbe9f78b/Lean/projects/square-root-cancellation/hall-cell-transport/CellTransport.lean#L80">Pinned Lean comparison</a> · <a href="https://github.com/hypatiaa/FVLT/blob/d51e110d35e5e99954b71d425f0ac210dbe9f78b/Lean/projects/square-root-cancellation/hall-cell-transport/NUCLEUS_LEAN.txt">Nucleus Lean replay</a></p>
       </article>
       <article class="labCard" id="garcia-principal-join" aria-labelledby="garcia-principal-join-heading">
         <h3 id="garcia-principal-join-heading">Principal window → García band and rational ERH</h3>
@@ -759,6 +759,7 @@ const edgeStyles = {
 const cv = $("map"), pen = cv.getContext("2d"), stage = $("stage");
 let routeIndex = 0, step = 0, tab = "paths", playing = false, dir = 1, speed = 1, timer = 0, hover = null;
 let layoutMode = "layered"; // "layered" (2D) | "spatial" (3D)
+let singlePath=false, lastMapTap;
 let scopeMode = new URLSearchParams(location.search).get("scope")==="full" ? "full" : "highlights"; // "highlights" | "full"
 let yaw = 0, pitch = 0, scale = 1, panX = 0, panY = 0, mode = "rotate";
 let targetYaw = 0, targetPitch = 0, targetPanX = 0, targetPanY = 0;
@@ -823,9 +824,10 @@ function resetCamera(animate = false) {
 }
 
 function visibleNodesList() {
+  if(singlePath)return routes[routeIndex].steps.map(id=>nodes.get(id));
   if (scopeMode === "full") return G.nodes;
   const route=routes[routeIndex];
-  if (route.kind==="fvltComparison") return route.steps.map(id=>nodes.get(id));
+  if (route.kind==="fvltComparison" && !proofMap.previewing()) return route.steps.map(id=>nodes.get(id));
   const activeSet = new Set(route.steps);
   return G.nodes.filter(n => n.highlight || activeSet.has(n.id));
 }
@@ -847,8 +849,8 @@ function draw() {
   const active = routes[routeIndex];
   const cur = active.steps[step];
   const activeIds = new Set(active.steps);
-  $("mapEyebrow").textContent=layoutMode+" · "+(scopeMode==="full"?"Full theory":"Highlights");
-  $("mapTitle").textContent=active.title;
+  $("mapEyebrow").textContent=layoutMode+" · "+(singlePath?"Single path":scopeMode==="full"?"Full theory":"Highlights");
+  $("mapTitle").textContent=scopeMode==="full"&&!singlePath&&$("nearbyGraph").getAttribute("aria-pressed")!=="true"?"All paths":active.title;
   const g=proofMap.draw({active,pen,nodes,marker,width:W,height:H,root:cur,mode:layoutMode,selection:true,
     allowed:new Set(visibleNodesList().map(n=>n.id)),focus:activeIds,
     walk:active.steps.slice(1).map((v,i)=>[active.steps[i],v]),hover,yaw,pitch,scale,panX,panY,labels:true,
@@ -1100,7 +1102,7 @@ function renderRail() {
   } else if (tab === "paths") {
     addGroup(`Walkable routes (${routes.length})`);
     routes.forEach((r, i) => {
-      makeRow(r.title, r.kind, r.steps.length, routeIndex === i, () => selectRoute(i));
+      makeRow(r.title, r.kind, r.steps.length, routeIndex === i, e => chooseMapPath(i,e));
     });
     addGroup("Minimal 8-step jump");
     const spine = routes[0];
@@ -1165,8 +1167,8 @@ function refresh() {
   $("radialLayout").setAttribute("aria-pressed",String(layoutMode==="radial"));
   $("layeredLayout").setAttribute("aria-pressed", String(layoutMode === "layered"));
   $("spatialLayout").setAttribute("aria-pressed", String(layoutMode === "spatial"));
-  $("highlightsScope").setAttribute("aria-pressed", String(scopeMode === "highlights"));
-  $("fullScope").setAttribute("aria-pressed", String(scopeMode === "full"));
+  $("highlightsScope").setAttribute("aria-pressed", String(!singlePath && scopeMode === "highlights"));
+  $("fullScope").setAttribute("aria-pressed", String(!singlePath && scopeMode === "full"));
   updateIASLinks(r);
   $("trackTitle").textContent = r.title;
   $("position").textContent = (step + 1) + " / " + r.steps.length;
@@ -1185,6 +1187,18 @@ function go(i) {
   refresh();
 }
 
+let pendingPath;
+function chooseMapPath(i,event){
+ const now=performance.now(),r=routes[i];
+ const again=pendingPath?.i===i&&now-pendingPath.time<500;
+ pendingPath={i,time:now};
+ if(again||event?.detail===0||singlePath){
+   pendingPath=null;proofMap.expand();singlePath=true;focusNode(i,r.steps[dir===1?0:r.steps.length-1]);return
+ }
+ const id=r.steps[dir===1?0:r.steps.length-1];
+ proofMap.preview();
+ halt();routeIndex=i;step=r.steps.indexOf(id);refresh();
+}
 function selectRoute(i) {
   proofMap.reset();
   const targetId = routes[i].steps[dir === 1 ? 0 : routes[i].steps.length - 1];
@@ -1295,7 +1309,7 @@ $("spatialLayout").onclick = () => {
   refresh();
 };
 $("highlightsScope").onclick = () => {
-  scopeMode = "highlights";
+  singlePath=false;scopeMode = "highlights";
   proofMap.expand();
   clearTip();
   if (!nodes.get(routes[routeIndex].steps[step])?.highlight) {
@@ -1306,7 +1320,7 @@ $("highlightsScope").onclick = () => {
   refresh();
 };
 $("fullScope").onclick = () => {
-  scopeMode = "full";
+  singlePath=false;scopeMode = "full";
   proofMap.expand();
   clearTip();
   resetCamera(false);
@@ -1378,7 +1392,17 @@ cv.onpointerup = e => {
   gesture = null;
   if (!moved && pressed) {
     const id = nearest(e.clientX - b.left, e.clientY - b.top);
-    if (id) selectNode(id);
+    const now=performance.now(),last=lastMapTap;
+    const twice=last&&now-last.time<460&&Math.hypot(last.x-e.clientX,last.y-e.clientY)<16;
+    if(twice){
+      lastMapTap=null;singlePath=!singlePath;proofMap.expand();resetCamera(false);refresh();
+    }else if(id){
+      lastMapTap={x:e.clientX,y:e.clientY,time:now};
+      if(!singlePath)proofMap.preview();
+      halt();clearTip();
+      if(!routes[routeIndex].steps.includes(id))routeIndex=routes.findIndex(r=>r.steps.includes(id));
+      step=routes[routeIndex].steps.indexOf(id);refresh();
+    }
   }
   if (!ptr.size) { pressed = null; cv.style.cursor = "grab"; }
 };
@@ -1477,6 +1501,7 @@ setCovPreset(1);
 resetCamera(false);
 refresh();
 function openFrontier() {
+ singlePath=false;
  if(proofMap.follow(routes,focusNode,resetCamera))return;
   if (location.hash.startsWith("#node?")) {
     const params=new URLSearchParams(location.hash.slice(6));

@@ -139,12 +139,12 @@ header .source{margin-left:0}
 <link rel="stylesheet" href="atlas-search.css">
 <link rel="stylesheet" href="est-reader.css">
 <script src="atlas-topics.js?v=bsd-rank-20261220"></script>
-<script src="spatial-refs.js?v=597cef81"></script><script src="spatial.js?v=1"></script><script src="proof-map.js?v=34"></script>
-<script src="est-catalog.js?v=wg-597cef81"></script>
+<script src="spatial-refs.js?v=597cef81"></script><script src="spatial.js?v=1"></script><script src="proof-map.js?v=35"></script>
+<script src="est-catalog.js?v=wg-597cef81-35"></script>
 <script src="est-reader.js?v=20261220-readings"></script>
 <style>.est-inline-toggle{margin-inline:.35em;padding:0 .25em;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.18em;font:inherit;cursor:pointer}.est-inline-reading:not([hidden]){display:block;border-inline-start:2px solid currentColor;padding:.55em .75em;margin:.3em 0 .65em;font-family:system-ui,sans-serif;line-height:1.5;overflow-wrap:break-word}</style>
-<link rel="stylesheet" href="proof-map.css?v=34"></head>
-<body><header><div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-34 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(34 20 20)"/><path d="M20 4v32"/></g><circle cx="20" cy="20" r="3" fill="currentColor"/></svg><b>Proof Atlas</b></div><span class="crumb">/</span><span>Riemann hypothesis</span><nav class="homeNav" aria-label="Atlas navigation"><a id="towerNav" href="#bird">Tower</a><a id="minimalSpineNav" href="liu-minimal/">Minimal spine</a><a id="cancellationAtlasNav" href="square-root-cancellation/index.html">Square-root cancellation</a><a id="atlasHome" href="#all">← All paths</a><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/">43 FVLT tools</a><a href="https://hypatiaa.github.io/FVLT/principles/">Eight principles</a> <a style="color:var(--our)" href="#est?node=jpFidelity">Definition fidelity</a><a id="fvltHome" href="https://hypatiaa.github.io/FVLT/">FVLT home</a></nav><span class="source" id="source"></span></header>
+<link rel="stylesheet" href="proof-map.css?v=35"></head>
+<body><header><div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-34 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(34 20 20)"/><path d="M20 4v32"/></g><circle cx="20" cy="20" r="3" fill="currentColor"/></svg><b>Proof Atlas</b></div><span class="crumb">/</span><span>Riemann hypothesis</span><nav class="homeNav" aria-label="Atlas navigation"><a id="towerNav" href="#bird">Tower</a><a id="minimalSpineNav" href="liu-minimal/">Minimal spine</a><a id="cancellationAtlasNav" href="square-root-cancellation/index.html">Square-root cancellation</a><a id="atlasHome" href="#all">← All paths</a><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/">Fourier tools</a><a href="https://hypatiaa.github.io/FVLT/principles/">Eight principles</a> <a style="color:var(--our)" href="#est?node=jpFidelity">Definition fidelity</a><a id="fvltHome" href="https://hypatiaa.github.io/FVLT/">FVLT home</a></nav><span class="source" id="source"></span></header>
 <main><div class="atlas-search" id="atlas-search"></div><aside class="rail"><div class="railhead"><div class="eyebrow">Navigation</div><h1>Proof paths</h1></div><div class="tabs" role="group" aria-label="Navigation"><button id="pathsTab" aria-pressed="true">Paths</button><button id="stepsTab" aria-pressed="false">Steps</button></div><div id="railList"></div><div class="key"><span><i class="dot"></i>Levent Alpöge</span><span><i class="square"></i>Baiying Liu (2611.38136)</span><span><i class="dot" style="background:#c4a5ec"></i>OpenAI source</span><span><i class="dot" style="background:#93d2df"></i>AxiomMath source</span><span><i class="diamond"></i>Our work</span><span><i class="ring"></i>Open estimate</span><span><i class="comparison"></i>Statement comparison</span></div></aside>
 <section id="workspace" class="workspace" aria-label="Proof graph and controls" tabindex="-1">
 <section id="nodePaths" class="nodePaths" aria-labelledby="nodePathsTitle" hidden>
@@ -452,7 +452,7 @@ const overviewMap=()=>G.overviewLayout[allLayerNodes?"full":"highlights"];
 let frameCenterX=0,frameCenterY=0;
 let flightStart=0,frame=0;
 const ptr=new Map();let moved=false,pressed=null,gesture=null,focusAfterDraw=false;
-let lastNodeClick=null, mouseDoubleNode=null;
+let lastNodeClick=null;
 let sharedNode=null, pathIndexNode=null, pressTimer=0, held=false;
 const edges=new Map();
 let towerMode=false, surface=null;
@@ -1095,7 +1095,7 @@ function renderRail(){
  }else if(tab==="paths"){
  row("All paths","target",routes.length,overview,()=>$("atlasHome").click());
  for(const [type,title] of [["ours","Our work"],["liu","Baiying Liu (2611.38136)"],["open","Missing proof"],["original","Levent Alpöge"],["external","OpenAI source"],["axiommath","AxiomMath source"],["comparison","Results and comparisons"]]){
- group(title);routes.forEach((r,i)=>{if(r.kind===type)row(r.title,r.kind,r.steps.length,routeIndex===i&&!overview,()=>selectRoute(i))})}
+ group(title);routes.forEach((r,i)=>{if(r.kind===type)row(r.title,r.kind,r.steps.length,routeIndex===i&&(!overview||routeHighlighted),e=>chooseMapPath(i,e))})}
  }else{
  group(routes[routeIndex].title);routes[routeIndex].steps.forEach((id,i)=>{const n=nodes.get(id);row(n.label,n.kind,null,i===step,()=>{halt();go(i)},String(i+1).padStart(2,"0"))})
  }
@@ -1147,6 +1147,17 @@ function refresh(){
  renderPerspectives();inspector();renderRail();draw()
 }
 function go(i){hidePathIndex();sharedNode=null;overview=false;routeHighlighted=false;step=Math.max(0,Math.min(routes[routeIndex].steps.length-1,i));if(towerMode && surface && step!==surface.stop)surface=null;clearTip();refresh()}
+let pendingPath;
+function chooseMapPath(i,event){
+ const now=performance.now(),r=routes[i];
+ const again=pendingPath?.i===i&&now-pendingPath.time<500;
+ pendingPath={i,time:now};
+ if(again||event?.detail===0||!(overview&&!towerMode)){
+   pendingPath=null;proofMap.expand();focusNode(i,r.steps[dir===1?0:r.steps.length-1]);return
+ }
+ const id=r.steps[dir===1?0:r.steps.length-1];
+ highlightRoute(i,id);
+}
 function selectRoute(i){proofMap.reset();focusNode(i,routes[i].steps[dir===1?0:routes[i].steps.length-1])}
 function focusNode(i,id,fromTower=false){
  halt();
@@ -1159,7 +1170,7 @@ function focusNode(i,id,fromTower=false){
  go(routes[i].steps.indexOf(id));
 }
 function selectNode(id){
- if(pathIndexNode&&id!==pathIndexNode){
+ if(!overview&&pathIndexNode&&id!==pathIndexNode){
    if(pathsAt(id).length>1)location.hash=pathIndexURL(id);
    else navigatePerspective("path",routes[pathsAt(id)[0]].title,id);
    return;
@@ -1178,7 +1189,7 @@ function selectNode(id){
  if(overview)highlightRoute(i,id);else focusNode(i,id);
 }
 function highlightRoute(i,id){
- if(W<680)proofMap.reset();
+ if(overview)proofMap.preview();
  hidePathIndex();sharedNode=null;halt();clearTip();
  routeIndex=i;step=routes[i].steps.indexOf(id);routeHighlighted=true;
  refresh();
@@ -1186,10 +1197,10 @@ function highlightRoute(i,id){
 function pathIndexURL(id){return "#paths-through?"+new URLSearchParams({node:id})}
 function hidePathIndex(){pathIndexNode=null;$("nodePaths").hidden=true}
 function highlightSharedNode(id){
- const changed=!overview||!allLayerNodes;
+ const changed=!overview;
  const options=pathsAt(id);
  halt();clearTip();
- proofMap.reset();overview=true;towerMode=false;surface=null;allLayerNodes=true;tab="paths";
+ if(overview)proofMap.preview();else proofMap.reset();overview=true;towerMode=false;surface=null;tab="paths";
  sharedNode=id;routeHighlighted=true;
  if(!options.includes(routeIndex))routeIndex=options[0];
  step=routes[routeIndex].steps.indexOf(id);
@@ -1256,15 +1267,7 @@ function toggleNodePath(id){
   showOverview(selection);
   return;
  }
- const [erhPath,erhNode]=entries["alpoge-erh"];
- if(id===erhNode){
-   navigatePerspective("path",erhPath,erhNode);
-   return;
- }
- if(pathsAt(id).length>1){
-   openSharedPathIndex(id);
-   return;
- }
+ proofMap.expand();
  const route=current.steps.includes(id)?current:R[surface?.walk]||routes.find(r=>r.steps.includes(id));
  navigatePerspective("path",route.title,id);
 }
@@ -1311,7 +1314,7 @@ function hit(e){
 cv.oncontextmenu=e=>{
  e.preventDefault();cancelLongPress();
  const id=hit(e);
- if(id&&!moved){held=true;lastNodeClick=null;mouseDoubleNode=null;showPathChooser(id,e.clientX,e.clientY)}
+ if(id&&!moved){held=true;lastNodeClick=null;showPathChooser(id,e.clientX,e.clientY)}
 };
 cv.onwheel=e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoom(Math.exp(-Math.sign(e.deltaY)*.11),e.clientX-b.left,e.clientY-b.top)};
 function fingers(){const [a,b]=[...ptr.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}}
@@ -1322,7 +1325,7 @@ cv.onpointerdown=e=>{
    if(e.pointerType!=="mouse"&&id){
      pressTimer=setTimeout(()=>{
        if(moved||ptr.size!==1)return;
-       held=true;lastNodeClick=null;mouseDoubleNode=null;
+       held=true;lastNodeClick=null;
        showPathChooser(id,e.clientX,e.clientY);
      },520);
    }
@@ -1344,25 +1347,21 @@ cv.onpointerup=e=>{
  const previous=lastNodeClick, now=performance.now();
  const sameType=previous?.type===e.pointerType;
  const nearby=click&&sameType&&now-previous.time<=450&&Math.hypot(e.clientX-previous.x,e.clientY-previous.y)<=16;
- const id=click?(nearby&&overview&&pathsAt(previous.id).length>1?previous.id:hit(e)):null;
+ const id=click?(nearby&&overview&&previous.id?previous.id:hit(e)):null;
  const sameNode=id&&sameType&&previous.id===id;
  // Selecting on the first click can move the label before the second click.
  const pathNode=inPath&&nearby&&previous.inPath?previous.id||id:id;
- mouseDoubleNode=e.pointerType==="mouse"?(inPath?pathNode:sameNode?id:null):null;
+
  lastNodeClick=click&&(id||inPath)?{id,inPath,type:e.pointerType,time:now,x:e.clientX,y:e.clientY}:null;
  if(!ptr.size){pressed=null;cv.style.cursor="grab"}
  if(!click)return;
- if(e.pointerType!=="mouse"&&nearby&&(sameNode||(inPath&&previous.inPath))&&now-previous.time<=450){
+ if(nearby&&(sameNode||(inPath&&previous.inPath))&&now-previous.time<=450){
    toggleNodePath(pathNode);return;
  }
  if(id)selectNode(id);
 };
-cv.ondblclick=e=>{
- const id=mouseDoubleNode;mouseDoubleNode=null;
- if(e.button===0&&!moved&&(!overview||id))toggleNodePath(id);
-};
 cv.onpointercancel=e=>{
- cancelLongPress();ptr.delete(e.pointerId);gesture=null;moved=true;pressed=null;lastNodeClick=null;mouseDoubleNode=null;
+ cancelLongPress();ptr.delete(e.pointerId);gesture=null;moved=true;pressed=null;lastNodeClick=null;
  cv.style.cursor="grab";
 };
 cv.onpointerleave=()=>{clearTip();draw()};

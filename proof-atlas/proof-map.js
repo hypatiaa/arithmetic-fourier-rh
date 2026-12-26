@@ -234,7 +234,7 @@ window.ProofMap = function(graph,catalog,edition) {
     const q=new URLSearchParams(location.hash.slice(8)),id=q.get('id');
     const i=routes.findIndex(r=>(r.id||r.title)===q.get('route')&&r.steps.includes(id));
     if(i<0)return false;
-    scope=true;
+    pinned=null;scope=true;
     focusNode(i,id);
     resetCamera();
     document.getElementById('stage').scrollIntoView({block:'center'});
@@ -242,7 +242,7 @@ window.ProofMap = function(graph,catalog,edition) {
   }
 
 
-  let cache,scope;
+  let pinned,lastRoot,cache,scope;
   const nearby=document.getElementById('nearbyGraph');
   const text=(id,value)=>{const el=document.getElementById(id);if(el.textContent!==value)el.textContent=value};
   function draw({active,pen,nodes,marker,width:w,height:h,root,mode,selection,allowed,focus,walk,hover,yaw,pitch,scale,panX,panY,labels,flight}){
@@ -263,16 +263,17 @@ window.ProofMap = function(graph,catalog,edition) {
     const vis=new Set(list),n=list.length;
     const linked=[...adj.get(root)].filter(v=>vis.has(v)).length;
     const dense=n>80, rad=mode==='radial',layer=mode==='layered';
-    const key=[mode,w,h,rad||close?root:'',...list].join('|');
+    const origin=pinned&&list.includes(pinned)?pinned:root;lastRoot=origin;
+    const key=[mode,w,h,rad||close?origin:'',...list].join('|');
     if(key!==cache?.key){
       const relevant=[...links.values()].filter(e=>vis.has(e.a)&&vis.has(e.b));
-      const outside=rad?n-distances(root,vis).size:0;
+      const outside=rad?n-distances(origin,vis).size:0;
       cache={key,relevant,outside};
     }
     const {relevant,outside}=cache;
     text('mapStats',n+' of '+ids.length+' nodes · '+relevant.length+' proof links'+(selection||rad||close?' · '+linked+' adjacent':''));
     const fringe=list.filter(id=>!adj.get(id).size).length;
-    text('layoutHint',layer?(fringe===n?'Path links only · No recorded dependencies here':(w>h?'Prerequisites to the left':'Prerequisites above')+(fringe?' · Unlinked '+(w>h?'at right':'below'):'')):
+    text('layoutHint',dense?'Click to highlight · Double-click or double-tap to open':layer?(fringe===n?'Path links only · No recorded dependencies here':(w>h?'Prerequisites to the left':'Prerequisites above')+(fringe?' · Unlinked '+(w>h?'at right':'below'):'')):
       rad?('Rings count proof links'+(outside?' · '+outside+' outside component':'')):'Closer groups share proof links');
     const title=document.getElementById('mapTitle').parentElement;
     const top=Math.min(h*.4,title.offsetHeight+title.offsetTop+8);
@@ -280,7 +281,7 @@ window.ProofMap = function(graph,catalog,edition) {
     const rx=Math.max(28,w/2-(dense?18:34)),ry=Math.max(28,(bottom-top)/2-(dense?13:25));
     const ratio=rx/ry;
     if(!cache.pos||cache.ratio!==ratio){
-      cache.pos=layer?layers(list,ratio,w>h):rad?orbit(list,root,ratio):space(list);
+      cache.pos=layer?layers(list,ratio,w>h):rad?orbit(list,origin,ratio):space(list);
       cache.ratio=ratio;
     }
     const pos=cache.pos,view=Object.create(null),boxes=[],drawn=[];
@@ -310,8 +311,8 @@ window.ProofMap = function(graph,catalog,edition) {
       const proof=kind==='dep'||kind==='ref',cmp=kind==='compare';
       const open=[a,b].some(id=>['open','fvltOpen','elegance'].includes(nodes.get(id).kind));
       pen.strokeStyle=proof?'#76d6ff':open?'#ffb377':cmp?'#d4afe8':'#b2cbaa';
-      pen.globalAlpha=lit?.96:selected?.68:proof?(dense?.25:.6):.24;
-      pen.lineWidth=lit?1.9:selected?1.5:dense?.76:1.1;
+      pen.globalAlpha=lit?.96:selected?.98:proof?(dense?.25:.6):.24;
+      pen.lineWidth=selected?3:lit?1.9:dense?.76:1.1;
       pen.setLineDash(kind==='dep'?[]:proof?[2,3]:cmp?[1,4]:[5,4]);
       pen.beginPath();pen.moveTo(x,y);pen.lineTo(u,v);pen.stroke();
       const len=Math.hypot(u-x,v-y);
@@ -323,8 +324,8 @@ window.ProofMap = function(graph,catalog,edition) {
     }
     const selectedPairs=new Set(walk.map(([a,b])=>pair(a,b)));
     for(const [id,e] of context)if(!selectedPairs.has(id)&&(!dense||[e.a,e.b].includes(focusId)))line(e.a,e.b,e.kind);
-    for(const [a,b] of walk)if(!links.has(pair(a,b)))line(a,b,context.get(pair(a,b))?.kind||'context',true);
-    for(const {a,b,kind} of relevant)line(a,b,kind,selectedPairs.has(pair(a,b)));
+    for(const [a,b] of walk)line(a,b,links.get(pair(a,b))?.kind||context.get(pair(a,b))?.kind||'context',true);
+    for(const {a,b,kind} of relevant)if(!selectedPairs.has(pair(a,b)))line(a,b,kind);
     pen.setLineDash([]);
     const order=[...list].sort((a,b)=>Number(a===root)-Number(b===root)||view[a][2]-view[b][2]);
     for(const id of order){
@@ -332,7 +333,7 @@ window.ProofMap = function(graph,catalog,edition) {
       const active=(id===root&&(selection||rad||close))||id===hover;
       const node=nodes.get(id),col=AtlasTopics.color(node);
       const r=active?6.2:radius+(focus.has(id)&&dense?1.2:0);
-      pen.globalAlpha=active||!dense||focus.has(id)||hot(id)?1:adj.get(id).size?.7:.38;
+      pen.globalAlpha=active||!dense||focus.has(id)||hot(id)?1:pinned ? .22 : adj.get(id).size?.7:.38;
       if(active){
         pen.strokeStyle=col;pen.lineWidth=1.4;pen.fillStyle='#0c1712';
         pen.beginPath();pen.arc(x,y,r+4,0,2*Math.PI);pen.fill();pen.stroke();
@@ -376,6 +377,6 @@ window.ProofMap = function(graph,catalog,edition) {
     pen.restore();
     return {view,drawn,boxes,cx,cy};
   }
-  return {follow,draw,rank,adj,parents,distances,links,context,reset(){scope=undefined},expand(){scope=false},
-    toggle(){scope=nearby.getAttribute('aria-pressed')!=='true'}};
+  return {follow,draw,rank,adj,parents,distances,links,context,previewing(){return pinned!=null},preview(){if(nearby.getAttribute("aria-pressed")!=="true"){scope=false;pinned=lastRoot}},reset(){pinned=null;scope=undefined},expand(){pinned=null;scope=false},
+    toggle(){pinned=null;scope=nearby.getAttribute('aria-pressed')!=='true'}};
 };

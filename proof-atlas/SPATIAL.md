@@ -1,5 +1,7 @@
 # Following a proof across the atlas
 
+In All paths, click or tap once to highlight a path in place. Double-click or double-tap to open it. You can also use the path list.
+
 Choose a theorem, then open **Connections** below the map. **Uses** goes toward prerequisites. **Used by** goes toward results that refer to this theorem. **Other atlas links** includes comparisons and reading steps. To change sections, choose a path under **Continue along a path**. At the end of a path you can retrace its previous step. Follow links retain the selected path in the URL and support browser Back.
 
 Both editions build all three layouts from the same graph rules applied to their own snapshots. **Nearby** focuses on the selected node, its direct neighbors and adjacent reading steps. Where no proof links exist, it shows contextual neighbors. Switch Nearby off to return to the current scope. On phones this focus opens automatically for large selections and when a step connects outside its path.
