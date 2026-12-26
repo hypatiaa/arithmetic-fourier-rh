@@ -1249,6 +1249,82 @@ window.AtlasSourceRefs={
   "integration-hfSecond",
   "integration-hfTruth"
  ],
+ "isolated49-isolated49allRanks": [
+  "isolated49-isolated49rankFromSplit",
+  "isolated49-isolated49tailOfAP",
+  "isolated49-isolated49tailSplit"
+ ],
+ "isolated49-isolated49below": [
+  "isolated49-isolated49identify",
+  "isolated49-isolated49strict"
+ ],
+ "isolated49-isolated49count": [
+  "isolated49-isolated49countStrict"
+ ],
+ "isolated49-isolated49countStrict": [
+  "isolated49-isolated49goodFactor",
+  "isolated49-isolated49rankLimit"
+ ],
+ "isolated49-isolated49downward": [
+  "isolated49-isolated49goodFactor"
+ ],
+ "isolated49-isolated49isolated48_u_mem_isolatedSet": [
+  "isolated49-isolated49mem_isolatedSet_iff",
+  "rewire48-rewire48isolated"
+ ],
+ "isolated49-isolated49isolatedCount_le_U": [
+  "isolated49-isolated49isolatedSet_subset_unmatched"
+ ],
+ "isolated49-isolated49isolatedCount_one": [
+  "isolated49-isolated49one_mem_isolatedSet"
+ ],
+ "isolated49-isolated49isolatedSet_subset_unmatched": [
+  "isolated49-isolated49legalEdge_symm",
+  "isolated49-isolated49mem_isolatedSet_iff"
+ ],
+ "isolated49-isolated49isolated_has_plus_imp_17_dvd": [
+  "isolated49-isolated49isolated_prime_lt_missing_opp"
+ ],
+ "isolated49-isolated49isolated_no_plus_imp_prime_lt_29": [
+  "isolated49-isolated49isolated_prime_lt_missing_opp"
+ ],
+ "isolated49-isolated49isolated_prime_lt_missing_opp": [
+  "isolated49-isolated49isolated_iff_prime_exchange"
+ ],
+ "isolated49-isolated49isolated_primorial_confinement": [
+  "isolated49-isolated49isolated_prime_lt_missing_opp"
+ ],
+ "isolated49-isolated49one_le_isolatedCount": [
+  "isolated49-isolated49one_mem_isolatedSet"
+ ],
+ "isolated49-isolated49one_mem_isolatedSet": [
+  "isolated49-isolated49mem_isolatedSet_iff"
+ ],
+ "isolated49-isolated49rankFromSplit": [
+  "isolated49-isolated49sign"
+ ],
+ "isolated49-isolated49rankLimit": [
+  "isolated49-isolated49downward",
+  "isolated49-isolated49goodFactor",
+  "isolated49-isolated49sign"
+ ],
+ "isolated49-isolated49strict": [
+  "isolated49-isolated49allRanks"
+ ],
+ "isolated49-isolated49tailOfAP": [
+  "isolated49-isolated49dropSix"
+ ],
+ "isolated49-isolated49tailSplit": [
+  "isolated49-isolated49sign"
+ ],
+ "isolated49-isolated49uniform": [
+  "isolated49-isolated49count",
+  "isolated49-isolated49rankFromSplit",
+  "isolated49-isolated49tailSplit"
+ ],
+ "isolated49-isolated49uniformCost": [
+  "isolated49-isolated49below"
+ ],
  "prime47-prime47boundary_iff": [
   "prime47-prime47stripFilters"
  ],
