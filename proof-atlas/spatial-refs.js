@@ -1256,8 +1256,14 @@ window.AtlasSourceRefs={
   "prime47-prime47factor",
   "prime47-prime47splitPrime"
  ],
+ "prime47-prime47single_pair_strict_loss": [
+  "prime47-prime47prefixSwap_exact_cancel"
+ ],
  "prime47-prime47splitPrime": [
   "prime47-prime47multiple"
+ ],
+ "prime47-prime47strict_loss_17_29": [
+  "prime47-prime47single_pair_strict_loss"
  ],
  "prime47-prime47stripFilters": [
   "prime47-prime47onePrime",
