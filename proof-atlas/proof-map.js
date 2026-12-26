@@ -242,7 +242,7 @@ window.ProofMap = function(graph,catalog,edition) {
   }
 
 
-  let pinned,lastRoot,cache,scope;
+  let pinned,cache,scope;
   const nearby=document.getElementById('nearbyGraph');
   const text=(id,value)=>{const el=document.getElementById(id);if(el.textContent!==value)el.textContent=value};
   function draw({active,pen,nodes,marker,width:w,height:h,root,mode,selection,allowed,focus,walk,hover,yaw,pitch,scale,panX,panY,labels,flight}){
@@ -263,7 +263,7 @@ window.ProofMap = function(graph,catalog,edition) {
     const vis=new Set(list),n=list.length;
     const linked=[...adj.get(root)].filter(v=>vis.has(v)).length;
     const dense=n>80, rad=mode==='radial',layer=mode==='layered';
-    const origin=pinned&&list.includes(pinned)?pinned:root;lastRoot=origin;
+    const origin=root;
     const key=[mode,w,h,rad||close?origin:'',...list].join('|');
     if(key!==cache?.key){
       const relevant=[...links.values()].filter(e=>vis.has(e.a)&&vis.has(e.b));
@@ -290,7 +290,7 @@ window.ProofMap = function(graph,catalog,edition) {
       const a=rad?x/ratio:x;
       const X=rad?(a*Math.cos(yaw)-y*Math.sin(yaw))*ratio:x*Math.cos(yaw)+z*Math.sin(yaw);
       const Z=rad?0:z*Math.cos(yaw)-x*Math.sin(yaw);
-      const Y=rad?y:y*Math.cos(pitch)-Z*Math.sin(pitch);
+      const Y=rad?a*Math.sin(yaw)+y*Math.cos(yaw):y*Math.cos(pitch)-Z*Math.sin(pitch);
       view[id]=[X,Y,Z];xmax=Math.max(X,xmax);xmin=Math.min(X,xmin);ymax=Math.max(Y,ymax);ymin=Math.min(Y,ymin);
     }
     const mx=rad?0:(xmin+xmax)/2,my=rad?0:(ymin+ymax)/2;
@@ -377,6 +377,6 @@ window.ProofMap = function(graph,catalog,edition) {
     pen.restore();
     return {view,drawn,boxes,cx,cy};
   }
-  return {follow,draw,rank,adj,parents,distances,links,context,previewing(){return pinned!=null},preview(){if(nearby.getAttribute("aria-pressed")!=="true"){scope=false;pinned=lastRoot}},reset(){pinned=null;scope=undefined},expand(){pinned=null;scope=false},
+  return {follow,draw,rank,adj,parents,distances,links,context,previewing(){return pinned!=null},preview(){if(nearby.getAttribute("aria-pressed")!=="true"){scope=false;pinned=true}},reset(){pinned=null;scope=undefined},expand(){pinned=null;scope=false},
     toggle(){pinned=null;scope=nearby.getAttribute('aria-pressed')!=='true'}};
 };

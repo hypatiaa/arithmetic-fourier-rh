@@ -279,7 +279,7 @@ footer.atlasFoot{
 <link rel="stylesheet" href="../atlas-search.css">
 <link rel="stylesheet" href="../est-reader.css">
 <script src="../atlas-topics.js?v=bsd-rank-20261220"></script>
-<script src="../spatial-refs.js?v=597cef81"></script><script src="../proof-map.js?v=35"></script>
+<script src="../spatial-refs.js?v=597cef81"></script><script src="../proof-map.js?v=36"></script>
 <script src="../est-catalog.js?v=wg-597cef81-35"></script>
 <script src="../est-reader.js?v=20261220-readings"></script>
 <style>.est-inline-toggle{margin-inline:.35em;padding:0 .25em;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.18em;font:inherit;cursor:pointer}.est-inline-reading:not([hidden]){display:block;border-inline-start:2px solid currentColor;padding:.55em .75em;margin:.3em 0 .65em;font-family:system-ui,sans-serif;line-height:1.5;overflow-wrap:break-word}</style>
@@ -848,6 +848,7 @@ function draw() {
 
   const active = routes[routeIndex];
   const cur = active.steps[step];
+  if(layoutMode==="radial"&&cur!==lastCenter){panX=panY=targetPanX=targetPanY=0;lastCenter=cur}
   const activeIds = new Set(active.steps);
   $("mapEyebrow").textContent=layoutMode+" · "+(singlePath?"Single path":scopeMode==="full"?"Full theory":"Highlights");
   $("mapTitle").textContent=scopeMode==="full"&&!singlePath&&$("nearbyGraph").getAttribute("aria-pressed")!=="true"?"All paths":active.title;
@@ -1398,7 +1399,7 @@ cv.onpointerup = e => {
       lastMapTap=null;singlePath=!singlePath;proofMap.expand();resetCamera(false);refresh();
     }else if(id){
       lastMapTap={x:e.clientX,y:e.clientY,time:now};
-      if(!singlePath)proofMap.preview();
+      lastCenter=null;if(!singlePath)proofMap.preview();
       halt();clearTip();
       if(!routes[routeIndex].steps.includes(id))routeIndex=routes.findIndex(r=>r.steps.includes(id));
       step=routes[routeIndex].steps.indexOf(id);refresh();

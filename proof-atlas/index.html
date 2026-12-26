@@ -139,7 +139,7 @@ header .source{margin-left:0}
 <link rel="stylesheet" href="atlas-search.css">
 <link rel="stylesheet" href="est-reader.css">
 <script src="atlas-topics.js?v=bsd-rank-20261220"></script>
-<script src="spatial-refs.js?v=597cef81"></script><script src="spatial.js?v=1"></script><script src="proof-map.js?v=35"></script>
+<script src="spatial-refs.js?v=597cef81"></script><script src="spatial.js?v=1"></script><script src="proof-map.js?v=36"></script>
 <script src="est-catalog.js?v=wg-597cef81-35"></script>
 <script src="est-reader.js?v=20261220-readings"></script>
 <style>.est-inline-toggle{margin-inline:.35em;padding:0 .25em;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.18em;font:inherit;cursor:pointer}.est-inline-reading:not([hidden]){display:block;border-inline-start:2px solid currentColor;padding:.55em .75em;margin:.3em 0 .65em;font-family:system-ui,sans-serif;line-height:1.5;overflow-wrap:break-word}</style>
@@ -783,6 +783,7 @@ function draw(){
  if(!towerMode){
    const picked=!overview||routeHighlighted||!!sharedNode;
    const root=picked?cur:(nodes.has("gap")?"gap":cur);
+   if(layoutMode==="radial"&&root!==lastCenter){panX=panY=0;lastCenter=root}
    const allowed=!overview?new Set(active.steps):allLayerNodes?new Set(nodes.keys()):
      new Set([...Object.keys(overviewMap().points),...active.steps]);
    const g=proofMap.draw({active,pen,nodes,marker,width:W,height:H,root,mode:layoutMode,selection:picked,
@@ -1358,7 +1359,7 @@ cv.onpointerup=e=>{
  if(nearby&&(sameNode||(inPath&&previous.inPath))&&now-previous.time<=450){
    toggleNodePath(pathNode);return;
  }
- if(id)selectNode(id);
+ if(id){lastCenter=null;selectNode(id);}
 };
 cv.onpointercancel=e=>{
  cancelLongPress();ptr.delete(e.pointerId);gesture=null;moved=true;pressed=null;lastNodeClick=null;
