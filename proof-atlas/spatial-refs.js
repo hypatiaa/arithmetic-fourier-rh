@@ -1706,12 +1706,37 @@ window.AtlasSourceRefs={
  "strip38-strip38stripGate": [
   "strip38-strip38primitive_iff"
  ],
+ "swap44-swap44axis24_nat_faithful": [
+  "swap44-swap44mulPrime_comm_totalSwap"
+ ],
+ "swap44-swap44axis24_poly_faithful": [
+  "swap44-swap44parityFlip_involutive",
+  "swap44-swap44shift2_iter"
+ ],
+ "swap44-swap44boolCube_1001_faithful": [
+  "swap44-swap44totalSwap_comm"
+ ],
+ "swap44-swap44evenProj_idempotent_collapse": [
+  "swap44-swap44parityFlip_involutive"
+ ],
  "swap44-swap44flip": [
   "swap44-swap44live",
   "swap44-swap44valid"
  ],
+ "swap44-swap44sameEndpoints": [
+  "swap44-swap44forget",
+  "swap44-swap44independent"
+ ],
+ "swap44-swap44shift1_not_comm_parityFlip": [
+  "swap44-swap44parityFlip_involutive",
+  "swap44-swap44shift1_anticomm_parityFlip"
+ ],
  "swap44-swap44weightedZero": [
   "swap44-swap44flip"
+ ],
+ "swap44-swap44windowCriterion": [
+  "swap44-swap44bridge",
+  "swap44-swap44missing"
  ],
  "walker-square": [
   "walker-tick"
