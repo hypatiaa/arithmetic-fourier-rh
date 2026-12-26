@@ -1533,6 +1533,10 @@ window.AtlasSourceRefs={
   "strip38-strip38many",
   "strip38-strip38rare"
  ],
+ "strip38-strip38fixedHead": [
+  "strip38-strip38boundary",
+  "strip38-strip38trapped"
+ ],
  "strip38-strip38linear": [
   "strip38-strip38density",
   "strip38-strip38saturation"
@@ -1547,6 +1551,9 @@ window.AtlasSourceRefs={
  ],
  "strip38-strip38prescribe": [
   "strip38-strip38residue"
+ ],
+ "strip38-strip38residual": [
+  "strip38-strip38firstLaw"
  ],
  "strip38-strip38saturation": [
   "strip38-strip38align",
