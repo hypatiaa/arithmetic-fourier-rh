@@ -1249,6 +1249,20 @@ window.AtlasSourceRefs={
   "integration-hfSecond",
   "integration-hfTruth"
  ],
+ "prime47-prime47boundary_iff": [
+  "prime47-prime47stripFilters"
+ ],
+ "prime47-prime47onePrime": [
+  "prime47-prime47factor",
+  "prime47-prime47splitPrime"
+ ],
+ "prime47-prime47splitPrime": [
+  "prime47-prime47multiple"
+ ],
+ "prime47-prime47stripFilters": [
+  "prime47-prime47onePrime",
+  "prime47-prime47original"
+ ],
  "r252-wg252Active30activeCap": [
   "r252-wg252Budget30billCap"
  ],
