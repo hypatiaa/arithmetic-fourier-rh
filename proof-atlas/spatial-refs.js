@@ -1523,6 +1523,19 @@ window.AtlasSourceRefs={
  "strip38-strip38Bchi_le_swap_unmatched": [
   "strip38-strip38layer_swap_exact_bound"
  ],
+ "strip38-strip38P_one_bound_iff_even_bound": [
+  "strip38-strip38Ppoly_neg_one_sqrt_bound",
+  "strip38-strip38parity_split"
+ ],
+ "strip38-strip38Ppoly_neg_one_eq_sum_fMinus": [
+  "strip38-strip38Tlayer_eq_signed_Clayer"
+ ],
+ "strip38-strip38Ppoly_neg_one_sqrt_bound": [
+  "strip38-strip38Ppoly_neg_one_eq_sum_fMinus"
+ ],
+ "strip38-strip38Ppoly_one": [
+  "strip38-strip38Vchi_eq_sum_layers"
+ ],
  "strip38-strip38align": [
   "strip38-strip38prescribe",
   "strip38-strip38primitive_at_prime"
@@ -1536,6 +1549,9 @@ window.AtlasSourceRefs={
  ],
  "strip38-strip38characterHalf": [
   "strip38-strip38eitherHalf"
+ ],
+ "strip38-strip38collapse": [
+  "strip38-strip38square_collapse"
  ],
  "strip38-strip38crossParity": [
   "strip38-strip38characterHalf",
@@ -1627,6 +1643,9 @@ window.AtlasSourceRefs={
  ],
  "strip38-strip38splitSum": [
   "strip38-strip38residual"
+ ],
+ "strip38-strip38square_collapse": [
+  "strip38-strip38selector"
  ],
  "strip38-strip38stripGate": [
   "strip38-strip38primitive_iff"
