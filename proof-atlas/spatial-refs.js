@@ -933,6 +933,9 @@ window.AtlasSourceRefs={
  "edited-62b3a4d33a832206f3": [
   "edited-84ac7a0d68cfa708a0"
  ],
+ "edited-643ca4e62c7f24dc7a": [
+  "edited-e1b2386b0137b1efd8"
+ ],
  "edited-69905de9305087f63f": [
   "edited-0fcf7c263e3dab7ee6",
   "edited-bb634a65ffad8ab296"
@@ -1516,6 +1519,44 @@ window.AtlasSourceRefs={
  ],
  "signed-split-ssTrans44": [
   "signed-split-ssSand44"
+ ],
+ "strip38-strip38align": [
+  "strip38-strip38prescribe",
+  "strip38-strip38primitive_at_prime"
+ ],
+ "strip38-strip38boundary": [
+  "strip38-strip38bucket",
+  "strip38-strip38stock"
+ ],
+ "strip38-strip38density": [
+  "strip38-strip38Countprice",
+  "strip38-strip38many",
+  "strip38-strip38rare"
+ ],
+ "strip38-strip38linear": [
+  "strip38-strip38density",
+  "strip38-strip38saturation"
+ ],
+ "strip38-strip38loss": [
+  "strip38-strip38coeff",
+  "strip38-strip38partner",
+  "strip38-strip38stock"
+ ],
+ "strip38-strip38no_floor": [
+  "strip38-strip38price"
+ ],
+ "strip38-strip38prescribe": [
+  "strip38-strip38residue"
+ ],
+ "strip38-strip38saturation": [
+  "strip38-strip38align",
+  "strip38-strip38aligned_coeff"
+ ],
+ "strip38-strip38small_principal": [
+  "strip38-strip38no_floor"
+ ],
+ "strip38-strip38stripGate": [
+  "strip38-strip38primitive_iff"
  ],
  "walker-square": [
   "walker-tick"
