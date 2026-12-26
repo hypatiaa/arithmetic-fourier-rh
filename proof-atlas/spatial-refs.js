@@ -581,9 +581,31 @@ window.AtlasSourceRefs={
  "ct-SweepGaToothCap": [
   "ct-SweepGaGateCap"
  ],
+ "cubic253-cubic253abel253": [
+  "cubic253-cubic253swap253"
+ ],
+ "cubic253-cubic253analyticReduction253": [
+  "cubic253-cubic253abel253",
+  "cubic253-cubic253bandMeas253",
+  "cubic253-cubic253causalAbel253"
+ ],
+ "cubic253-cubic253applyIngham253": [
+  "cubic253-cubic253cubicIngham",
+  "cubic253-cubic253normK253",
+  "cubic253-cubic253tailK253"
+ ],
  "cubic253-cubic253assemble253": [
   "cubic253-cubic253poleLimit253",
   "cubic253-cubic253remainderDecay253"
+ ],
+ "cubic253-cubic253bridge253": [
+  "cubic253-cubic253specSplit253"
+ ],
+ "cubic253-cubic253causalAbel253": [
+  "cubic253-cubic253abel253"
+ ],
+ "cubic253-cubic253combinedCoordinates253": [
+  "cubic253-cubic253cubicIngham"
  ],
  "cubic253-cubic253convFixed253": [
   "cubic253-cubic253kerFixed_ae253"
@@ -599,11 +621,49 @@ window.AtlasSourceRefs={
  "cubic253-cubic253coordinatesFinal253": [
   "cubic253-cubic253assemble253"
  ],
+ "cubic253-cubic253cubicIngham": [
+  "cubic253-cubic253analyticReduction253",
+  "cubic253-cubic253forwardFixed253",
+  "cubic253-cubic253inverseFixed253",
+  "cubic253-cubic253kerFixed253_integrable"
+ ],
+ "cubic253-cubic253damped_fubini": [
+  "cubic253-cubic253kerFixed253_invFourier_Icc"
+ ],
+ "cubic253-cubic253damped_split253": [
+  "cubic253-cubic253damped_fubini"
+ ],
+ "cubic253-cubic253forwardFixed253": [
+  "cubic253-cubic253kerFixed253_fourier"
+ ],
+ "cubic253-cubic253inverseFixed253": [
+  "cubic253-cubic253kerFixed253_invFourier_Icc"
+ ],
+ "cubic253-cubic253kerFixed253_continuous": [
+  "cubic253-cubic253kerFixed253_eq_halfCosInt_sq"
+ ],
+ "cubic253-cubic253kerFixed253_eq_halfCosInt_sq": [
+  "cubic253-cubic253kerFixed_neg253",
+  "cubic253-cubic253kerFixed_pos253"
+ ],
+ "cubic253-cubic253kerFixed253_integrable": [
+  "cubic253-cubic253kerFixed253_nonneg"
+ ],
+ "cubic253-cubic253kerFixed253_integral_eq_one": [
+  "cubic253-cubic253kerFixed253_fourier",
+  "cubic253-cubic253kerFixed253_integrable"
+ ],
+ "cubic253-cubic253kerFixed253_nonneg": [
+  "cubic253-cubic253kerFixed253_eq_halfCosInt_sq"
+ ],
  "cubic253-cubic253poleLimit253": [
   "cubic253-cubic253poleShift253"
  ],
  "cubic253-cubic253remainderDecay253": [
   "cubic253-cubic253traceDecay253"
+ ],
+ "cubic253-cubic253split253": [
+  "cubic253-cubic253damped_split253"
  ],
  "d872b777428c04154558": [
   "7389d1d7cdc3b7fa9ab4"
