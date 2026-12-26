@@ -1533,6 +1533,10 @@ window.AtlasSourceRefs={
   "strip38-strip38many",
   "strip38-strip38rare"
  ],
+ "strip38-strip38exitInvariant": [
+  "strip38-strip38idle",
+  "strip38-strip38splitSum"
+ ],
  "strip38-strip38fixedHead": [
   "strip38-strip38boundary",
   "strip38-strip38trapped"
@@ -1561,6 +1565,9 @@ window.AtlasSourceRefs={
  ],
  "strip38-strip38small_principal": [
   "strip38-strip38no_floor"
+ ],
+ "strip38-strip38splitSum": [
+  "strip38-strip38residual"
  ],
  "strip38-strip38stripGate": [
   "strip38-strip38primitive_iff"
