@@ -697,6 +697,13 @@ window.AtlasSourceRefs={
  "d872b777428c04154558": [
   "7389d1d7cdc3b7fa9ab4"
  ],
+ "dilation46-dilation46Areal_bound_of_Treal_bound": [
+  "dilation46-dilation46Areal_dilation_step",
+  "dilation46-dilation46Wreal_bound_of_Treal_bound"
+ ],
+ "dilation46-dilation46Wreal_bound_of_Treal_bound": [
+  "dilation46-dilation46Wreal_dilation_step"
+ ],
  "dilation46-dilation46diff": [
   "dilation46-dilation46sign"
  ],
@@ -710,6 +717,13 @@ window.AtlasSourceRefs={
  ],
  "dilation46-dilation46left": [
   "dilation46-dilation46diff"
+ ],
+ "dilation46-dilation46power_iff": [
+  "dilation46-dilation46Areal_bound_of_Treal_bound",
+  "dilation46-dilation46left",
+  "dilation46-dilation46prefix_eq",
+  "dilation46-dilation46right",
+  "dilation46-dilation46total_eq"
  ],
  "dilation46-dilation46recover": [
   "dilation46-dilation46right"
@@ -730,6 +744,11 @@ window.AtlasSourceRefs={
  "dilation46-dilation46shape": [
   "boundary45-boundary45high_iff",
   "boundary45-boundary45low_iff"
+ ],
+ "dilation46-dilation46total_eq": [
+  "dilation46-dilation46left",
+  "dilation46-dilation46prefix_eq",
+  "dilation46-dilation46right"
  ],
  "dilation46-dilation46transfer": [
   "dilation46-dilation46left",
