@@ -977,7 +977,7 @@ function inspector(){
  $("kind").textContent=n.statusLabel||kinds[n.kind];$("kind").style.color=AtlasTopics.color(n);$("detailName").textContent=n.label;
  $("ident").textContent=n.viewpoint?n.code:n.id==="variantHat"? "GlobalTheory.EisM.hat_char_props · FVLT variant":n.id==="RH"?"RiemannHypothesis":n.code?n.code.split("\n")[0].split(/[\s({:]+/).slice(1,2)[0]:n.id;
  $("detailText").textContent=n.desc||"";
- AtlasEST.show(n);document.getElementById("bsd37Details").hidden=n.id!=="bsdLeading";document.getElementById("atlasConnections").href="connections/index.html#f%3A"+encodeURIComponent(n.id);
+ AtlasEST.show(n);document.getElementById("bsd37Details").hidden=n.id!=="bsdLeading";document.getElementById("atlasConnections").href="connections/index.html?v=47a#f%3A"+encodeURIComponent(n.id);
  $("finiteBandEvidence").hidden=!n.finiteBand;
  if(n.finiteBand){
    $("finiteBandBound").textContent=n.finiteBand.band;

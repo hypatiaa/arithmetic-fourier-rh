@@ -942,7 +942,7 @@ function inspector() {
 `${n.ref}  ·  ArcadeDB key: ${n.key}`;
   $("formulaBox").textContent = n.formula;
   $("detailText").textContent = n.summary;
-  AtlasEST.show(n, true);document.getElementById("bsd37Details").hidden=n.id!=="bsdLeading";document.getElementById("atlasConnections").href="../connections/index.html#m%3A"+encodeURIComponent(n.id);
+  AtlasEST.show(n, true);document.getElementById("bsd37Details").hidden=n.id!=="bsdLeading";document.getElementById("atlasConnections").href="../connections/index.html?v=47a#m%3A"+encodeURIComponent(n.id);
 
   const incoming = G.edges.filter(e => e.dst === id);
   const outgoing = G.edges.filter(e => e.src === id);

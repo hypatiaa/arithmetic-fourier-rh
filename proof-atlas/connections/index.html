@@ -8,11 +8,19 @@
 <div class="bar"><input id="q" type="search" placeholder="Find an item, experiment, or Lean theorem" aria-label="Search evidence"><select id="type" aria-label="Filter by evidence"><option value="">All collections</option><option value="proof">Lean with replay evidence</option></select></div>
 <div id="results"></div><nav id="starts"></nav>
 <div id="trail"></div><main class="grid"><section id="focus"></section><aside><h2>Follow a connection</h2><small>Arrows show the stored direction. You can follow either way.</small><div id="edges"></div></aside></main>
-<footer id="foot">Read-only ArcadeDB snapshot · 20 December 2026. Only a displayed Lean statement carries its proof status. A route, a shared topic, or an experiment does not transfer a proof. <a href="scope.html">How to read the evidence</a></footer>
-<script src="graph.js"></script><script>
+<footer id="foot">ArcadeDB snapshot from 20 December 2026 plus separately labelled atlas updates. Only a displayed Lean statement carries its proof status. A route, a shared topic, or an experiment does not transfer a proof. <a href="scope.html">How to read the evidence</a></footer>
+<script src="graph.js"></script><script src="current.js?v=47a"></script><script>
 const $=s=>document.querySelector(s),V=atlasGraph.vertices,N={},base=new URL('../',location.href),online=location.protocol!=='file:',kernel=online?'https://hypatiaa.github.io/FVLT/kernel-atlas/':'../kernel-atlas/index.html';
 $('#kernel').href=kernel;
-for(const [u,r,v]of atlasGraph.edges){(N[u]??=[]).push([r,v,'→']);(N[v]??=[]).push([r,u,'←'])}
+// Keep the archived graph and its provenance separate from later edition records.
+const added=new Set();
+for(const [id,row] of Object.entries(currentAtlas.entries)){
+ if(Object.hasOwn(V,id))continue;
+ added.add(id);
+ V[id]={...row,type:id.startsWith('m:')?'Minimal atlas':'Full atlas'};
+}
+Object.assign(atlasRoutes,currentAtlas.routes);
+for(const [u,r,v]of [...atlasGraph.edges,...currentAtlas.edges]){(N[u]??=[]).push([r,v,'→']);(N[v]??=[]).push([r,u,'←'])}
 const colors={'Kernel':'#c5b6ff','Experiment':'#ffbd82','Evidence file':'#ffbd82','Replayed Lean':'#bcef98','Saved replay':'#9de3d4','Catalog':'#d6d6c9'},color=v=>colors[v.type]||'#82d8f1';
 function put(p,t,x,cls){let n=document.createElement(t);n.textContent=x;if(cls)n.className=cls;p.append(n);return n}
 function link(p,t,u,cls){let l=put(p,'a',t,cls);l.href=u;return l}
@@ -31,23 +39,25 @@ function find(){let p=$('#results'),s=clean($('#q').value.trim()),t=$('#type').v
 $('#q').oninput=find;$('#type').onchange=find;
 function atlasURL(i){let mini=i.startsWith('m:'),id=i.slice(2),entry=atlasRoutes[i];return new URL((mini?'liu-minimal/':'')+'index.html'+(entry||((mini?'#node?id=':'#est?node=')+encodeURIComponent(id))),base)}
 let historyIds=[];
-function draw(){let i;try{i=decodeURIComponent(location.hash.slice(1))}catch{}if(!i)i=starters[0][1];let v=V[i],f=$('#focus'),e=$('#edges'),trail=$('#trail');
- reset();f.replaceChildren();e.replaceChildren();trail.replaceChildren();if(!v){put(f,'h1','Unknown item');return}
+function draw(){let i;try{i=decodeURIComponent(location.hash.slice(1))}catch{}if(!i)i=starters[0][1];let v=Object.hasOwn(V,i)?V[i]:null,f=$('#focus'),e=$('#edges'),trail=$('#trail');
+ reset();f.replaceChildren();e.replaceChildren();trail.replaceChildren();if(!v){put(f,'h1','Entry unavailable');if(/^[fm]:/.test(i))link(f,'Find this item in the atlas ↗',atlasURL(i),'action');return}
  if(historyIds.at(-1)!==i)historyIds.push(i);historyIds=historyIds.slice(-4);
  for(const j of historyIds.slice(0,-1)){link(trail,V[j].title,hash(j));trail.append('  ›  ')}
  f.style.setProperty('--c',color(v));put(f,'div',v.type+(v.compiler?' · '+v.compiler:''),'tag');put(f,'h1',v.title);put(f,'p',v.note);
  let hint=v.type==='Kernel'?'Kernel text · v3.5.0. Check the linked statement for its exact scope.':v.type==='Catalog'?'This is a catalog transcription. This integration has no separate replay badge for it.':v.type==='Experiment'?'Finite evidence only.':v.receipt?'Check every hypothesis below. The receipt covers the stated result.':'';
+ if(added.has(i))hint=v.status||'';
  if(hint)put(f,'div',hint).id='hint';
  if(['s:fromOrbit','m:bsdLeading','f:bsdLeading'].includes(i))link(f,'Later result for 37a1 · Two labels exhaust the tested cubic classes. The covering comparison remains open.','height.html','action')
  if(v.signature){put(f,'h3','Lean statement');put(f,'pre',v.signature)}
  if(i.startsWith('f:')||i.startsWith('m:'))link(f,'Open in '+v.type+' ↗',atlasURL(i),'action')
  if(v.url)link(f,i.startsWith('k:')?'Open kernel item ↗':'Open evidence ↗',i.startsWith('k:')?kernel+hash(i.slice(2)):v.url,'action')
  if(v.source)link(f,v.signature?'Lean source ↗':'Source ↗',v.source,'action')
-  if(v.receipt)link(f,'Replay receipt ↗',v.receipt,'action')
+  if(v.receipt)link(f,added.has(i)&&!v.signature?'Related evidence ↗':'Replay receipt ↗',v.receipt,'action')
  for(let [t,u]of v.links||[])link(f,t+' ↗',u,'action')
  if(atlasGraph.legacy[i])put(f,'p','Matching v3.4.1 text in ArcadeDB · same item ID and body hash.','tag')
- let details=put(f,'details','');put(details,'summary','ArcadeDB reference');put(details,'pre','FVLTAtlasItem\n'+i+'\n'+atlasVersion+(atlasGraph.legacy[i]?'\n'+atlasGraph.legacy[i]:''));
+ if(added.has(i)){put(f,'small','Current atlas entry · outside the December 20 snapshot. Reading paths show navigation, not proof dependencies.')}else{let details=put(f,'details','');put(details,'summary','ArcadeDB reference');put(details,'pre','FVLTAtlasItem\n'+i+'\n'+atlasVersion+(atlasGraph.legacy[i]?'\n'+atlasGraph.legacy[i]:''));
  if(i.startsWith('k:'))put(details,'pre',i.includes('/Complex.')?('LeanConstant · '+i.slice(2)):('FVLTKernelNode · fvlt:'+atlasGraph.kernel+'/'+i.slice(2)));
+ }
  let pr=j=>proof(V[j])?0:j.startsWith('x:')?1:j.startsWith('k:')?2:3;
  let near=(N[i]||[]).slice().sort((a,b)=>pr(a[1])-pr(b[1]));
  for(let [r,j,d]of near)card(e,j,d+' '+r+' · '+V[j].type);
