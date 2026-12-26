@@ -1651,6 +1651,41 @@ window.AtlasSourceRefs={
  "r252-wg252threeNine": [
   "r252-wg252strictBeforeHalf"
  ],
+ "rewire48-rewire48boundary": [
+  "prime47-prime47stripFilters",
+  "rewire48-rewire48cost"
+ ],
+ "rewire48-rewire48cost": [
+  "rewire48-rewire48prefixExact"
+ ],
+ "rewire48-rewire48eventual_below_sqrt_implies_mertens_half": [
+  "rewire48-rewire48eventual_rewire_implies_M_chi5_bound"
+ ],
+ "rewire48-rewire48eventual_rewire_implies_M_chi5_bound": [
+  "prime47-prime47stripFilters"
+ ],
+ "rewire48-rewire48forced": [
+  "rewire48-rewire48isolated"
+ ],
+ "rewire48-rewire48layerBill": [
+  "rewire48-rewire48sameLayer",
+  "rewire48-rewire48weighted"
+ ],
+ "rewire48-rewire48layerImbalance_le_unmatched": [
+  "rewire48-rewire48layer_sum_le_unmatched"
+ ],
+ "rewire48-rewire48layer_sum_le_unmatched": [
+  "rewire48-rewire48legalEdge_same_omega"
+ ],
+ "rewire48-rewire48prefixExact": [
+  "rewire48-rewire48weighted"
+ ],
+ "rewire48-rewire48unavoidable": [
+  "rewire48-rewire48forced"
+ ],
+ "rewire48-rewire48weighted": [
+  "prime47-prime47signedResidual"
+ ],
  "serena-exact-agrees": [
   "serena-exact-read_turn"
  ],
