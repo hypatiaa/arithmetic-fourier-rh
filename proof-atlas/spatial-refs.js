@@ -1884,6 +1884,35 @@ window.AtlasSourceRefs={
  "r252-wg252threeNine": [
   "r252-wg252strictBeforeHalf"
  ],
+ "rect68-rect68actual": [
+  "rect68-rect68layer",
+  "rect68-rect68strict"
+ ],
+ "rect68-rect68bound": [
+  "rect68-rect68expand",
+  "rect68-rect68occupied",
+  "rect68-rect68partition"
+ ],
+ "rect68-rect68by_count": [
+  "rect68-rect68easy",
+  "rect68-rect68parity"
+ ],
+ "rect68-rect68layer": [
+  "rect68-rect68bound"
+ ],
+ "rect68-rect68markov_exception_cap": [
+  "rect68-rect68markov_sum_bound"
+ ],
+ "rect68-rect68markov_sum_bound": [
+  "rect68-rect68sq_nonneg"
+ ],
+ "rect68-rect68occupied": [
+  "rect68-rect68expand",
+  "rect68-rect68partition"
+ ],
+ "rect68-rect68positive_only": [
+  "rect68-rect68actual"
+ ],
  "rewire48-rewire48boundary": [
   "prime47-prime47stripFilters",
   "rewire48-rewire48cost"
