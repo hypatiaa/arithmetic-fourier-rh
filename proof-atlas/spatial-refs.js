@@ -12,6 +12,67 @@ window.AtlasSourceRefs={
  "8d5af3f1b89db5bcd081": [
   "fdca8fd011fa061451a9"
  ],
+ "align67-align67actual": [
+  "align67-align67expansion",
+  "align67-align67retain"
+ ],
+ "align67-align67boundary": [
+  "align67-align67edgeBudget",
+  "align67-align67narrowEnough"
+ ],
+ "align67-align67bridge": [
+  "align67-align67read",
+  "align67-align67trim"
+ ],
+ "align67-align67budget": [
+  "align67-align67total"
+ ],
+ "align67-align67edgeBudget": [
+  "align67-align67edgeSize",
+  "align67-align67slots"
+ ],
+ "align67-align67expansion": [
+  "align67-align67same"
+ ],
+ "align67-align67identity": [
+  "align67-align67primeRead"
+ ],
+ "align67-align67logarithmic": [
+  "align67-align67primeError",
+  "align67-align67primeRead"
+ ],
+ "align67-align67primeError": [
+  "align67-align67oneSide"
+ ],
+ "align67-align67reduction": [
+  "align67-align67lost",
+  "align67-align67pair"
+ ],
+ "align67-align67removeLarge": [
+  "align67-align67sparse"
+ ],
+ "align67-align67retain": [
+  "align67-align67diagonal"
+ ],
+ "align67-align67small": [
+  "align67-align67chord",
+  "align67-align67geom"
+ ],
+ "align67-align67symCost": [
+  "align67-align67geom"
+ ],
+ "align67-align67top": [
+  "align67-align67flip",
+  "align67-align67halfChar"
+ ],
+ "align67-align67total": [
+  "align67-align67geom",
+  "align67-align67small",
+  "align67-align67symCost"
+ ],
+ "align67-align67trim": [
+  "align67-align67lost"
+ ],
  "boundary45-boundary45adjacent": [
   "boundary45-boundary45high_iff",
   "boundary45-boundary45low_iff"
