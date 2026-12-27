@@ -1482,6 +1482,58 @@ window.AtlasSourceRefs={
  "isolated49-isolated49uniformCost": [
   "isolated49-isolated49below"
  ],
+ "occ70-occ70averaged": [
+  "occ70-occ70distinct",
+  "occ70-occ70orth"
+ ],
+ "occ70-occ70block_lower": [
+  "occ70-occ70block_count"
+ ],
+ "occ70-occ70classEnergy_eq_card_add_complement": [
+  "occ70-occ70firstDiff_mem"
+ ],
+ "occ70-occ70energy_eq_diag_add_SMT": [
+  "occ70-occ70firstDiff_partition_eq_off",
+  "occ70-occ70regime_partition"
+ ],
+ "occ70-occ70excess": [
+  "occ70-occ70sq_mass"
+ ],
+ "occ70-occ70firstDiff_partition_eq_off": [
+  "occ70-occ70firstDiff_mem"
+ ],
+ "occ70-occ70large_sliceR_nonneg": [
+  "occ70-occ70large_firstDiff_positive"
+ ],
+ "occ70-occ70medium_plus_tail_eq_smallClassEnergy": [
+  "occ70-occ70classEnergy_eq_card_add_complement"
+ ],
+ "occ70-occ70net_floor": [
+  "occ70-occ70sq_mass"
+ ],
+ "occ70-occ70obstruction": [
+  "occ70-occ70crowd"
+ ],
+ "occ70-occ70one_row": [
+  "occ70-occ70prime_rest"
+ ],
+ "occ70-occ70regime_partition": [
+  "occ70-occ70firstDiff_partition_eq_off"
+ ],
+ "occ70-occ70residual": [
+  "occ70-occ70sq_mass"
+ ],
+ "occ70-occ70tail_eq_unsigned_collisions": [
+  "occ70-occ70classEnergy_eq_card_add_complement",
+  "occ70-occ70firstDiff_mem",
+  "occ70-occ70large_firstDiff_positive"
+ ],
+ "occ70-occ70two_pass_disjoint_cancel": [
+  "occ70-occ70restrictedSwap_exact_cancel"
+ ],
+ "occ70-occ70zero_row": [
+  "occ70-occ70prime_rest"
+ ],
  "prime47-prime47boundary_iff": [
   "prime47-prime47stripFilters"
  ],
