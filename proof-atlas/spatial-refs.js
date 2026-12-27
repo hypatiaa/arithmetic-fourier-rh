@@ -1951,6 +1951,30 @@ window.AtlasSourceRefs={
  "serena-exact-agrees": [
   "serena-exact-read_turn"
  ],
+ "shift69-shift69few": [
+  "shift69-shift69small"
+ ],
+ "shift69-shift69noToggle": [
+  "shift69-shift69horizontal",
+  "shift69-shift69nonsquare"
+ ],
+ "shift69-shift69sparse": [
+  "shift69-shift69few"
+ ],
+ "shift69-shift69support": [
+  "shift69-shift69corner",
+  "shift69-shift69units"
+ ],
+ "shift69-shift69transfer": [
+  "shift69-shift69sparse",
+  "shift69-shift69split"
+ ],
+ "shift69-shift69windowGate": [
+  "shift69-shift69windows"
+ ],
+ "shift69-shift69windows": [
+  "shift69-shift69windowCS"
+ ],
  "signed-split-dvClippingEquiv": [
   "signed-split-ssDelay44"
  ],
