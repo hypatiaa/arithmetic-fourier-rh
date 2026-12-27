@@ -1180,6 +1180,21 @@ window.AtlasSourceRefs={
  "farey-depth-fd9": [
   "farey-depth-fdBudget"
  ],
+ "gap66-gap66exact": [
+  "gap66-gap66result"
+ ],
+ "gap66-gap66exceptionCover": [
+  "gap66-gap66successive"
+ ],
+ "gap66-gap66necessary": [
+  "gap66-gap66mixedBlock"
+ ],
+ "gap66-gap66pp_exemption_budget_contradiction": [
+  "gap66-gap66aggregated_prime_pairs_lower_bound"
+ ],
+ "gap66-gap66successive": [
+  "gap66-gap66drift"
+ ],
  "garcia-stopping-ctCoresGaStopAggregate": [
   "ct-CoresGaAtAnchor",
   "ct-CoresGaPriceIdentity",
