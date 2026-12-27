@@ -41,6 +41,28 @@ window.AtlasSourceRefs={
   "boundary45-boundary45cancelled",
   "boundary45-boundary45live"
  ],
+ "cap65-cap65equalCutDirection": [
+  "cap65-cap65direction",
+  "clock64-clock64oddCut"
+ ],
+ "cap65-cap65freeSigns": [
+  "cap65-cap65equalCutDirection"
+ ],
+ "cap65-cap65overload": [
+  "cap65-cap65locked"
+ ],
+ "cap65-cap65phaseObeys": [
+  "cap65-cap65freeSigns"
+ ],
+ "cap65-cap65shape_holds_for_all_pos": [
+  "cap65-cap65forced_diag_pos"
+ ],
+ "cap65-cap65sharp": [
+  "cap65-cap65freeSigns"
+ ],
+ "cap65-cap65sieveTransfer": [
+  "cap65-cap65overload"
+ ],
  "clock64-clock64afterExceptions": [
   "clock64-clock64signedReduction"
  ],
@@ -82,6 +104,7 @@ window.AtlasSourceRefs={
   "clock64-clock64flat"
  ],
  "clock64-clock64shape": [
+  "cap65-cap65equalCutDirection",
   "clock64-clock64cut_is_first"
  ],
  "clock64-clock64sieve": [
