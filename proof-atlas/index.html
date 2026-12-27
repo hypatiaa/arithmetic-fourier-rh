@@ -139,7 +139,7 @@ header .source{margin-left:0}
 <link rel="stylesheet" href="atlas-search.css">
 <link rel="stylesheet" href="est-reader.css">
 <script src="atlas-topics.js?v=bsd-rank-20261220"></script>
-<script src="spatial-refs.js?v=2556deca"></script><script src="spatial.js?v=1"></script><script src="proof-map.js?v=36"></script>
+<script src="spatial-refs.js?v=2556deca"></script><script src="spatial.js?v=1"></script><script src="proof-map.js?v=37"></script>
 <script src="est-catalog.js?v=wg-2556deca"></script>
 <script src="est-reader.js?v=20261220-readings"></script>
 <style>.est-inline-toggle{margin-inline:.35em;padding:0 .25em;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.18em;font:inherit;cursor:pointer}.est-inline-reading:not([hidden]){display:block;border-inline-start:2px solid currentColor;padding:.55em .75em;margin:.3em 0 .65em;font-family:system-ui,sans-serif;line-height:1.5;overflow-wrap:break-word}</style>
@@ -1092,13 +1092,13 @@ function renderRail(){
  if(document.body.classList.contains("bsdFocus")){
  row("All paths","target",routes.length,false,()=>$("atlasHome").click());
  const br=routes.find(AtlasTopics.isRoute);
- br.steps.forEach((id,j)=>row(nodes.get(id).label,nodes.get(id).kind,null,id===routes[routeIndex].steps[step],()=>focusNode(routes.indexOf(br),id),String(j+1)));
+ br.steps.forEach((id,j)=>row(nodes.get(id).label,nodes.get(id).kind,null,!proofMap.cleared&&id===routes[routeIndex].steps[step],()=>focusNode(routes.indexOf(br),id),String(j+1)));
  }else if(tab==="paths"){
  row("All paths","target",routes.length,overview,()=>$("atlasHome").click());
  for(const [type,title] of [["ours","Our work"],["liu","Baiying Liu (2611.38136)"],["open","Missing proof"],["original","Levent Alpöge"],["external","OpenAI source"],["axiommath","AxiomMath source"],["comparison","Results and comparisons"]]){
- group(title);routes.forEach((r,i)=>{if(r.kind===type)row(r.title,r.kind,r.steps.length,routeIndex===i&&(!overview||routeHighlighted),e=>chooseMapPath(i,e))})}
+ group(title);routes.forEach((r,i)=>{if(r.kind===type)row(r.title,r.kind,r.steps.length,routeIndex===i&&(!overview||routeHighlighted&&!proofMap.cleared),e=>chooseMapPath(i,e))})}
  }else{
- group(routes[routeIndex].title);routes[routeIndex].steps.forEach((id,i)=>{const n=nodes.get(id);row(n.label,n.kind,null,i===step,()=>{halt();go(i)},String(i+1).padStart(2,"0"))})
+ group(routes[routeIndex].title);routes[routeIndex].steps.forEach((id,i)=>{const n=nodes.get(id);row(n.label,n.kind,null,!proofMap.cleared&&i===step,()=>{halt();go(i)},String(i+1).padStart(2,"0"))})
  }
  l.scrollTop=oldScroll;
  if(tab==="steps"&&playing)l.querySelector(".selected")?.scrollIntoView({block:"nearest",inline:"nearest"});
@@ -1119,14 +1119,17 @@ function renderWalkProofStops(route){
  container.append(makeEl("span",route.proofNote));
 }
 function refresh(){
+ const cleared=proofMap.cleared;
+ document.querySelector('.inspector').hidden=cleared;
+ document.querySelector('.routeContext').hidden=cleared;
  document.body.classList.toggle("atlas-overview",overview);
  $("pathGestureHint").textContent=overview?"Click a node to highlight · Double-click a node to open · Right-click or hold to choose a path":"Click a node to select · Double-click for All paths · Right-click or hold to choose a path";
  const shared=sharedNode||routes[routeIndex].steps[step];
  const indexLink=$("nodePathIndexLink");
- indexLink.hidden=pathsAt(shared).length<2||Boolean(pathIndexNode)||overview&&!routeHighlighted;
+ indexLink.hidden=cleared||pathsAt(shared).length<2||Boolean(pathIndexNode)||overview&&!routeHighlighted;
  indexLink.textContent="View "+pathsAt(shared).length+" paths";
  indexLink.href=pathIndexURL(shared);
- document.body.classList.toggle("atlas-route-highlight",overview&&routeHighlighted);
+ document.body.classList.toggle("atlas-route-highlight",overview&&routeHighlighted&&!cleared);
  $("birdView").hidden=overview || !towerMode;
  $("rosetteClock").hidden=!(overview || routes[routeIndex].title===rosettePath);
  const r=routes[routeIndex];$("mapTitle").textContent=overview?"All paths":r.title;
@@ -1145,9 +1148,12 @@ function refresh(){
  $("layerLegend").hidden=towerMode;
  $("trackTitle").textContent=r.title;$("position").textContent=(step+1)+" / "+r.steps.length;
  $("scrub").max=r.steps.length-1;$("scrub").value=step;$("prev").disabled=step===0;$("next").disabled=step===r.steps.length-1;
- renderPerspectives();inspector();renderRail();draw()
+ if(cleared){
+   $("perspective").hidden=true;$("cutoffPanel").hidden=true;
+ }else{renderPerspectives();inspector()}
+ renderRail();draw()
 }
-function go(i){hidePathIndex();sharedNode=null;overview=false;routeHighlighted=false;step=Math.max(0,Math.min(routes[routeIndex].steps.length-1,i));if(towerMode && surface && step!==surface.stop)surface=null;clearTip();refresh()}
+function go(i){proofMap.pick();hidePathIndex();sharedNode=null;overview=false;routeHighlighted=false;step=Math.max(0,Math.min(routes[routeIndex].steps.length-1,i));if(towerMode && surface && step!==surface.stop)surface=null;clearTip();refresh()}
 let pendingPath;
 function chooseMapPath(i,event){
  const now=performance.now(),r=routes[i];
@@ -1190,6 +1196,7 @@ function selectNode(id){
  if(overview)highlightRoute(i,id);else focusNode(i,id);
 }
 function highlightRoute(i,id){
+ proofMap.pick();
  if(overview)proofMap.preview();
  hidePathIndex();sharedNode=null;halt();clearTip();
  routeIndex=i;step=routes[i].steps.indexOf(id);routeHighlighted=true;
@@ -1198,6 +1205,7 @@ function highlightRoute(i,id){
 function pathIndexURL(id){return "#paths-through?"+new URLSearchParams({node:id})}
 function hidePathIndex(){pathIndexNode=null;$("nodePaths").hidden=true}
 function highlightSharedNode(id){
+ proofMap.pick();
  const changed=!overview;
  const options=pathsAt(id);
  halt();clearTip();
@@ -1277,7 +1285,7 @@ function schedule(){clearTimeout(timer);cancelAnimationFrame(frame);flightStart=
  const animate=()=>{if(playing){draw();frame=requestAnimationFrame(animate)}};
  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)frame=requestAnimationFrame(animate);
  timer=setTimeout(()=>{const target=step+dir;if(target<0||target>=routes[routeIndex].steps.length){halt();return}go(target);schedule()},1250/speed)}
-function play(){if(playing){halt();return}hidePathIndex();sharedNode=null;overview=false;routeHighlighted=false;const end=routes[routeIndex].steps.length-1;if(step===(dir===1?end:0))go(dir===1?0:end);
+function play(){proofMap.pick();if(playing){halt();return}hidePathIndex();sharedNode=null;overview=false;routeHighlighted=false;const end=routes[routeIndex].steps.length-1;if(step===(dir===1?end:0))go(dir===1?0:end);
  playing=true;$("play").textContent="Ⅱ";$("play").setAttribute("aria-label","Pause path");refresh();schedule()}
 $("pathsTab").onclick=()=>{tab="paths";renderRail()};$("stepsTab").onclick=()=>{tab="steps";renderRail()};
 $("play").onclick=play;$("prev").onclick=()=>{halt();go(step-1)};$("next").onclick=()=>{halt();go(step+1)};
@@ -1345,21 +1353,21 @@ cv.onpointerup=e=>{
  ptr.delete(e.pointerId);gesture=null;
  const click=!held&&!moved&&pressed&&e.button===0;
  const inPath=!overview;
- const previous=lastNodeClick, now=performance.now();
+ const previous=lastNodeClick, now=e.timeStamp;
  const sameType=previous?.type===e.pointerType;
  const nearby=click&&sameType&&now-previous.time<=450&&Math.hypot(e.clientX-previous.x,e.clientY-previous.y)<=16;
- const id=click?(nearby&&overview&&previous.id?previous.id:hit(e)):null;
- const sameNode=id&&sameType&&previous.id===id;
- // Selecting on the first click can move the label before the second click.
- const pathNode=inPath&&nearby&&previous.inPath?previous.id||id:id;
-
- lastNodeClick=click&&(id||inPath)?{id,inPath,type:e.pointerType,time:now,x:e.clientX,y:e.clientY}:null;
+ // A node can move under a stationary pointer after the first tap, especially in Radial.
+ const twice=nearby&&previous.inPath===inPath;
+ const id=click?(twice?previous.id:hit(e)):null;
+ lastNodeClick=id?{id,inPath,type:e.pointerType,time:now,x:e.clientX,y:e.clientY}:null;
  if(!ptr.size){pressed=null;cv.style.cursor="grab"}
  if(!click)return;
- if(nearby&&(sameNode||(inPath&&previous.inPath))&&now-previous.time<=450){
-   toggleNodePath(pathNode);return;
+ if(twice){toggleNodePath(id);return}
+ if(id){lastCenter=null;selectNode(id);return}
+ if(!towerMode){
+   pendingPath=null;halt();clearTip();hidePathIndex();sharedNode=null;
+   proofMap.clearSelection(routes[routeIndex],inPath);refresh();
  }
- if(id){lastCenter=null;selectNode(id);}
 };
 cv.onpointercancel=e=>{
  cancelLongPress();ptr.delete(e.pointerId);gesture=null;moved=true;pressed=null;lastNodeClick=null;
@@ -1368,8 +1376,8 @@ cv.onpointercancel=e=>{
 cv.onpointerleave=()=>{clearTip();draw()};
 cv.onkeydown=e=>{
  const id=sharedNode||routes[routeIndex].steps[step];
- if(e.key==="Enter"&&pathsAt(id).length>1){e.preventDefault();openSharedPathIndex(id);return}
- if(e.key==="ContextMenu"||(e.shiftKey&&e.key==="F10")){
+ if(!proofMap.cleared&&e.key==="Enter"&&pathsAt(id).length>1){e.preventDefault();openSharedPathIndex(id);return}
+ if(!proofMap.cleared&&(e.key==="ContextMenu"||(e.shiftKey&&e.key==="F10"))){
    e.preventDefault();const b=cv.getBoundingClientRect();showPathChooser(id,b.left+16,b.top+16);return;
  }
  const key=e.key;if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","+","=","-","Home"," "].includes(key))return;e.preventDefault();if(key===" ")play();else if(key==="Home")resetCamera();else if(key==="+"||key==="=")zoom(1.2);else if(key==="-")zoom(1/1.2);else{const dx=key==="ArrowLeft"?-1:key==="ArrowRight"?1:0,dy=key==="ArrowUp"?-1:key==="ArrowDown"?1:0;if(e.shiftKey||mode==="pan"){panViewport(dx*18,dy*18);return}yaw+=dx*.12;pitch+=dy*.12;draw()}};
@@ -1533,6 +1541,11 @@ const entries={
   clusters:["Farey cluster estimate","anchorGap"]
 };
 function openEntry(){
+ const map=proofMap.restoreMap(routes);
+ if(map){
+   halt();clearTip();hidePathIndex();sharedNode=null;towerMode=false;surface=null;
+   overview=!map.single;routeIndex=map.index;step=0;routeHighlighted=false;refresh();return
+ }
  if(proofMap.follow(routes,focusNode,resetCamera))return;
   if(chooser.open)chooser.close();
   if(location.hash.startsWith("#paths-through?")){
@@ -1597,6 +1610,7 @@ for(const a of document.querySelectorAll("#birdView a[href^='#']")){
 }
 window.addEventListener("hashchange",openEntry);
 function showOverview(selection){
+ proofMap.pick();
  proofMap.reset();
  hidePathIndex();sharedNode=null;halt();clearTip();overview=true;routeHighlighted=false;towerMode=false;surface=null;tab="paths";
  const i=selection?routes.findIndex(r=>r.title===selection.walk&&r.steps.includes(selection.node)):-1;

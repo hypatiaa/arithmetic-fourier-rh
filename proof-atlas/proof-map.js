@@ -243,11 +243,31 @@ window.ProofMap = function(graph,catalog,edition) {
 
 
   let pinned,cache,scope;
+  // Keep the layout anchor and Nearby membership independent of the highlighted node.
+  let cleared=false;
+  function clearSelection(route,single){
+    cleared=true;
+    const state={...history.state};
+    delete state.proofAtlasOverview;
+    history.replaceState(state,'','#map?'+new URLSearchParams({route:route.id||route.title,scope:single?'path':'all'}));
+  }
+  function restoreMap(routes){
+    if(!location.hash.startsWith('#map?'))return null;
+    const q=new URLSearchParams(location.hash.slice(5));
+    const index=routes.findIndex(r=>(r.id||r.title)===q.get('route'));
+    if(index<0)return null;
+    cleared=true;
+    return {index,single:q.get('scope')==='path'};
+  }
+  function pick(){
+    if(cleared&&location.hash.startsWith('#map?'))history.replaceState(history.state,'',location.href.split('#')[0]);
+    cleared=false;
+  }
   const nearby=document.getElementById('nearbyGraph');
   const text=(id,value)=>{const el=document.getElementById(id);if(el.textContent!==value)el.textContent=value};
   function draw({active,pen,nodes,marker,width:w,height:h,root,mode,selection,allowed,focus,walk,hover,yaw,pitch,scale,panX,panY,labels,flight}){
-    panel.hidden=false;
-    connections(root,active);
+    panel.hidden=cleared;
+    if(!cleared)connections(root,active);
     const small=w<680;
     const close=scope??(selection&&small&&(allowed.size>25||[...adj.get(root)].some(id=>!allowed.has(id))));
     nearby.hidden=false;
@@ -264,6 +284,8 @@ window.ProofMap = function(graph,catalog,edition) {
     const linked=[...adj.get(root)].filter(v=>vis.has(v)).length;
     const dense=n>80, rad=mode==='radial',layer=mode==='layered';
     const origin=root;
+    const showRoot=!cleared&&(selection||rad||close);
+    if(cleared){walk=[];focus=new Set()}
     const key=[mode,w,h,rad||close?origin:'',...list].join('|');
     if(key!==cache?.key){
       const relevant=[...links.values()].filter(e=>vis.has(e.a)&&vis.has(e.b));
@@ -271,7 +293,7 @@ window.ProofMap = function(graph,catalog,edition) {
       cache={key,relevant,outside};
     }
     const {relevant,outside}=cache;
-    text('mapStats',n+' of '+ids.length+' nodes · '+relevant.length+' proof links'+(selection||rad||close?' · '+linked+' adjacent':''));
+    text('mapStats',n+' of '+ids.length+' nodes · '+relevant.length+' proof links'+(showRoot?' · '+linked+' adjacent':''));
     const fringe=list.filter(id=>!adj.get(id).size).length;
     text('layoutHint',dense?'Click to highlight · Double-click or double-tap to open':layer?(fringe===n?'Path links only · No recorded dependencies here':(w>h?'Prerequisites to the left':'Prerequisites above')+(fringe?' · Unlinked '+(w>h?'at right':'below'):'')):
       rad?('Rings count proof links'+(outside?' · '+outside+' outside component':'')):'Closer groups share proof links');
@@ -302,8 +324,8 @@ window.ProofMap = function(graph,catalog,edition) {
       p[1]=cy+panY+(p[1]-my)*Math.min(sy,base*factor)*scale;
     }
     pen.save();pen.beginPath();pen.rect(0,top,w,bottom-top);pen.clip();
-    const focusId=hover||((selection||rad||close)?root:null);
-    const hot=id=>id===root||id===hover||adj.get(root).has(id);
+    const focusId=hover||(showRoot?root:null);
+    const hot=id=>id===hover||(!cleared&&(id===root||adj.get(root).has(id)));
     const radius=dense?Math.min(3,Math.max(1.1,Math.sqrt(rx*ry/n)*.28)*Math.sqrt(scale)):n>24?3.1:4.6;
     function line(a,b,kind,selected=false){
       if(!vis.has(a)||!vis.has(b))return;
@@ -330,10 +352,10 @@ window.ProofMap = function(graph,catalog,edition) {
     const order=[...list].sort((a,b)=>Number(a===root)-Number(b===root)||view[a][2]-view[b][2]);
     for(const id of order){
       const [x,y]=view[id];if(x<0||x>w||y<top||y>bottom)continue;
-      const active=(id===root&&(selection||rad||close))||id===hover;
+      const active=(id===root&&showRoot)||id===hover;
       const node=nodes.get(id),col=AtlasTopics.color(node);
       const r=active?6.2:radius+(focus.has(id)&&dense?1.2:0);
-      pen.globalAlpha=active||!dense||focus.has(id)||hot(id)?1:pinned ? .22 : adj.get(id).size?.7:.38;
+      pen.globalAlpha=active||!dense||focus.has(id)||hot(id)?1:pinned&&!cleared ? .22 : adj.get(id).size?.7:.38;
       if(active){
         pen.strokeStyle=col;pen.lineWidth=1.4;pen.fillStyle='#0c1712';
         pen.beginPath();pen.arc(x,y,r+4,0,2*Math.PI);pen.fill();pen.stroke();
@@ -347,13 +369,13 @@ window.ProofMap = function(graph,catalog,edition) {
     }
     if(labels){
       const max=small?(dense?5:9):(dense?14:24);
-      const candidates=[hover,root,...adj.get(root),...focus,...list.slice().sort((a,b)=>adj.get(b).size-adj.get(a).size)];
+      const candidates=[hover,...(cleared?[]:[root,...adj.get(root)]),...focus,...list.slice().sort((a,b)=>adj.get(b).size-adj.get(a).size)];
       const occupied=(x,y,l,t)=>x>=l-5&&x<=l+tw+5&&y>=t-4&&y<=t+bh+4;
       let tw=0,bh=0;
       for(const id of new Set(candidates)){
         if(!view[id]||boxes.length>=max)continue;
         const [x,y]=view[id];if(x<0||x>w||y<top||y>bottom)continue;
-        const primary=id===root||id===hover;
+        const primary=(!cleared&&id===root)||id===hover;
         const nd=nodes.get(id);
         let name=nd.mapLabel||nd.label||id;
         pen.font=(primary?'600 ':'')+12+'px "Segoe UI",sans-serif';
@@ -377,6 +399,6 @@ window.ProofMap = function(graph,catalog,edition) {
     pen.restore();
     return {view,drawn,boxes,cx,cy};
   }
-  return {follow,draw,rank,adj,parents,distances,links,context,previewing(){return pinned!=null},preview(){if(nearby.getAttribute("aria-pressed")!=="true"){scope=false;pinned=true}},reset(){pinned=null;scope=undefined},expand(){pinned=null;scope=false},
+  return {clearSelection,restoreMap,pick,get cleared(){return cleared},follow,draw,rank,adj,parents,distances,links,context,previewing(){return pinned!=null},preview(){if(nearby.getAttribute("aria-pressed")!=="true"){scope=false;pinned=true}},reset(){pinned=null;scope=undefined},expand(){pinned=null;scope=false},
     toggle(){pinned=null;scope=nearby.getAttribute('aria-pressed')!=='true'}};
 };
