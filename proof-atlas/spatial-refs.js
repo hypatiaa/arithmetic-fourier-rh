@@ -41,6 +41,64 @@ window.AtlasSourceRefs={
   "boundary45-boundary45cancelled",
   "boundary45-boundary45live"
  ],
+ "clock64-clock64afterExceptions": [
+  "clock64-clock64signedReduction"
+ ],
+ "clock64-clock64centered": [
+  "clock64-clock64sieve"
+ ],
+ "clock64-clock64centeredEnergy": [
+  "clock64-clock64centered"
+ ],
+ "clock64-clock64certify": [
+  "clock64-clock64isolated"
+ ],
+ "clock64-clock64family_criterion": [
+  "clock64-clock64family_bound"
+ ],
+ "clock64-clock64isolated": [
+  "clock64-clock64rigid"
+ ],
+ "clock64-clock64isolatedCancellation": [
+  "clock64-clock64certify"
+ ],
+ "clock64-clock64mixed_parity_strict_cancel": [
+  "clock64-clock64cross_layer_gap_eq"
+ ],
+ "clock64-clock64noUniform": [
+  "clock64-clock64ninth",
+  "clock64-clock64primeBand"
+ ],
+ "clock64-clock64obstruction": [
+  "clock64-clock64noExchange"
+ ],
+ "clock64-clock64primeBand": [
+  "clock64-clock64unavoidable"
+ ],
+ "clock64-clock64remains": [
+  "clock64-clock64three"
+ ],
+ "clock64-clock64retained": [
+  "clock64-clock64flat"
+ ],
+ "clock64-clock64shape": [
+  "clock64-clock64cut_is_first"
+ ],
+ "clock64-clock64sieve": [
+  "clock64-clock64unit"
+ ],
+ "clock64-clock64signedReduction": [
+  "clock64-clock64strip"
+ ],
+ "clock64-clock64tail": [
+  "clock64-clock64packing"
+ ],
+ "clock64-clock64unavoidable": [
+  "clock64-clock64isolated"
+ ],
+ "clock64-clock64vaughan_list_energy_split": [
+  "clock64-clock64vaughan_block_energy_split"
+ ],
  "ct-BlindPick": [
   "ct-Shift900"
  ],
