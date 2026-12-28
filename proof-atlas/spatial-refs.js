@@ -2013,6 +2013,17 @@ window.AtlasSourceRefs={
  "qgap-qgapFold09_row_cap": [
   "qgap-qgapFold09_axis_cap"
  ],
+ "qgap-qgapGrid18_common_grid": [
+  "qgap-qgapGrid18_bridge_bounds",
+  "qgap-qgapGrid18_walk_lipschitz"
+ ],
+ "qgap-qgapGrid18_row_certificate": [
+  "qgap-qgapGrid18_ordered_bounds",
+  "qgap-qgapGrid18_robust_charge"
+ ],
+ "qgap-qgapGrid18_stronger_credit": [
+  "qgap-qgapGrid18_row_credit"
+ ],
  "qgap-qgapInsert05_complete_row": [
   "qgap-qgapInsert05_divisor_zero"
  ],
