@@ -2029,6 +2029,12 @@ window.AtlasSourceRefs={
  "qgap-qgapJump14_loss_cap": [
   "qgap-qgapJump14_row_change"
  ],
+ "qgap-qgapMoment17_band_minorant": [
+  "qgap-qgapMoment17_square_peak"
+ ],
+ "qgap-qgapMoment17_obstacle": [
+  "qgap-qgapMoment17_four_point_bound"
+ ],
  "qgap-qgapRamp06_common_core": [
   "qgap-qgapRamp06_ramp_count"
  ],
