@@ -1995,6 +1995,12 @@ window.AtlasSourceRefs={
  "qgap-qgapInsert05_fixed_jump": [
   "qgap-qgapInsert05_signed_insert"
  ],
+ "qgap-qgapRamp06_common_core": [
+  "qgap-qgapRamp06_ramp_count"
+ ],
+ "qgap-qgapRamp06_reciprocal_step": [
+  "qgap-qgapRamp06_moving_row"
+ ],
  "qgap-qgapReflect12_edge_odd": [
   "qgap-qgapReflect12_squeeze_edge"
  ],
