@@ -2010,6 +2010,21 @@ window.AtlasSourceRefs={
  "qgap-qgapCover13_stable_base": [
   "qgap-qgapCover13_abs_range"
  ],
+ "qgap-qgapDual19_common_shift": [
+  "qgap-qgapDual19_safe_split"
+ ],
+ "qgap-qgapDual19_cross_saving": [
+  "qgap-qgapDual19_quadratic_cost"
+ ],
+ "qgap-qgapDual19_even_cut": [
+  "qgap-qgapDual19_threshold_location"
+ ],
+ "qgap-qgapDual19_row_sum": [
+  "qgap-qgapDual19_quadratic_cost"
+ ],
+ "qgap-qgapDual19_safe_split": [
+  "qgap-qgapDual19_transfer"
+ ],
  "qgap-qgapFold09_row_cap": [
   "qgap-qgapFold09_axis_cap"
  ],
