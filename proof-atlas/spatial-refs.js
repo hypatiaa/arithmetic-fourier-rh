@@ -2045,6 +2045,15 @@ window.AtlasSourceRefs={
   "qgap-qgapTail15_guaranteed_slots",
   "qgap-qgapTail15_sign_step"
  ],
+ "qgap-qgapWalk16_bin_bound": [
+  "qgap-qgapWalk16_integer_support"
+ ],
+ "qgap-qgapWalk16_budget": [
+  "qgap-qgapWalk16_bin_bound"
+ ],
+ "qgap-qgapWalk16_weighted_test": [
+  "qgap-qgapWalk16_integer_support"
+ ],
  "r252-wg252Active30activeCap": [
   "r252-wg252Budget30billCap"
  ],
