@@ -1979,6 +1979,13 @@ window.AtlasSourceRefs={
   "prime47-prime47onePrime",
   "prime47-prime47original"
  ],
+ "qgap-qgapAbel12_paired": [
+  "qgap-qgapAbel12_period",
+  "qgap-qgapAbel12_reflect"
+ ],
+ "qgap-qgapReflect12_edge_odd": [
+  "qgap-qgapReflect12_squeeze_edge"
+ ],
  "r252-wg252Active30activeCap": [
   "r252-wg252Budget30billCap"
  ],
