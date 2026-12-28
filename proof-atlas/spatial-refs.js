@@ -2077,6 +2077,9 @@ window.AtlasSourceRefs={
  "qgap-qgapReflect12_edge_odd": [
   "qgap-qgapReflect12_squeeze_edge"
  ],
+ "qgap-qgapResponse21_reinforcement": [
+  "qgap-qgapResponse21_threshold_response"
+ ],
  "qgap-qgapTail15_guaranteed_slots": [
   "qgap-qgapTail15_first_hit"
  ],
