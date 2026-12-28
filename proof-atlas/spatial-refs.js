@@ -1777,6 +1777,188 @@ window.AtlasSourceRefs={
  "ord71-ord71unmatched_card_ge_abs_signed_sum": [
   "ord71-ord71matching_preserves_signed_sum"
  ],
+ "pen74-pen74Across_across": [
+  "pen74-pen74Centers_outer_iff"
+ ],
+ "pen74-pen74Across_q26": [
+  "pen74-pen74Centers_coherent"
+ ],
+ "pen74-pen74Actual_both_signs": [
+  "pen74-pen74Actual_mu_four",
+  "pen74-pen74Actual_mu_six",
+  "pen74-pen74Weighted_mean_cross"
+ ],
+ "pen74-pen74AddressAudit60_counter_no_disjoint_cross_class": [
+  "pen74-pen74AddressAudit60_counter_otherOddPairs",
+  "pen74-pen74AddressAudit60_counter_sharedPairs"
+ ],
+ "pen74-pen74AddressAudit60_counter_otherOddPairs": [
+  "pen74-pen74AddressAudit60_counter_members"
+ ],
+ "pen74-pen74AddressAudit60_counter_parts": [
+  "pen74-pen74AddressAudit60_counter_members"
+ ],
+ "pen74-pen74AddressAudit60_counter_sharedPairs": [
+  "pen74-pen74AddressAudit60_counter_members"
+ ],
+ "pen74-pen74Budget61_local_cost": [
+  "pen74-pen74Budget61_width"
+ ],
+ "pen74-pen74Capacity60_shortfall": [
+  "pen74-pen74Capacity60_bill",
+  "pen74-pen74Capacity60_seven"
+ ],
+ "pen74-pen74Capacity60_totals": [
+  "pen74-pen74Capacity60_seven"
+ ],
+ "pen74-pen74Centers_coherent": [
+  "pen74-pen74Centers_odd_index",
+  "pen74-pen74Centers_outer_iff"
+ ],
+ "pen74-pen74Centers_outer_iff": [
+  "pen74-pen74Centers_zero_iff"
+ ],
+ "pen74-pen74Centers_sum_crossings": [
+  "pen74-pen74Centers_coherent"
+ ],
+ "pen74-pen74Change60_change": [
+  "pen74-pen74Change60_insert_one"
+ ],
+ "pen74-pen74Change60_joint": [
+  "pen74-pen74Change60_change"
+ ],
+ "pen74-pen74ClockHalf_actual_half_tick": [
+  "pen74-pen74EnergyDoubling_weightedDefect_eq"
+ ],
+ "pen74-pen74Control61_completion_cost": [
+  "pen74-pen74Completion61_complete",
+  "pen74-pen74Control61_flat"
+ ],
+ "pen74-pen74D60Address_no_same_address_collisions_above_2Wsq": [
+  "pen74-pen74D60Address_same_address_bounded_by_wheel_sq"
+ ],
+ "pen74-pen74D61Audit_pooled_nondecreasing_under_opp_deletion": [
+  "pen74-pen74D61Audit_cross_after_opp_deletion"
+ ],
+ "pen74-pen74D61Audit_separated_ge_pooled_after_opp_deletion": [
+  "pen74-pen74D61Audit_pooled_nondecreasing_under_opp_deletion"
+ ],
+ "pen74-pen74D61Audit_wilson_zero_freq_exceptional_identity": [
+  "pen74-pen74D61Audit_dft_sum_eq_zero_of_w0_zero"
+ ],
+ "pen74-pen74D61Combined_pooled_nondecreasing_under_opp_deletion": [
+  "pen74-pen74D61Combined_cross_after_opp_deletion"
+ ],
+ "pen74-pen74D61Combined_separated_ge_pooled_after_opp_deletion": [
+  "pen74-pen74D61Combined_pooled_nondecreasing_under_opp_deletion"
+ ],
+ "pen74-pen74D61Combined_wilson_zero_freq_exceptional_identity": [
+  "pen74-pen74D61Combined_dft_sum_eq_zero_of_w0_zero"
+ ],
+ "pen74-pen74DC_aggregate": [
+  "pen74-pen74DC_anchor"
+ ],
+ "pen74-pen74DC_same_iff": [
+  "pen74-pen74DC_same_projection"
+ ],
+ "pen74-pen74Energy_mean_energy": [
+  "pen74-pen74Energy_pair_vanish"
+ ],
+ "pen74-pen74Energy_pair_vanish": [
+  "pen74-pen74Energy_vanish"
+ ],
+ "pen74-pen74Energy_vanish": [
+  "pen74-pen74Energy_power"
+ ],
+ "pen74-pen74Family_familySum": [
+  "pen74-pen74Family_fiveSite"
+ ],
+ "pen74-pen74Family_no_reuse": [
+  "pen74-pen74Family_fiveSite"
+ ],
+ "pen74-pen74Four60_negative_prime": [
+  "pen74-pen74Four60_four"
+ ],
+ "pen74-pen74Four60_no_disjoint": [
+  "pen74-pen74Four60_four"
+ ],
+ "pen74-pen74Four60_totals": [
+  "pen74-pen74Four60_four"
+ ],
+ "pen74-pen74Four60_zero_only": [
+  "pen74-pen74Four60_negative_prime",
+  "pen74-pen74Prime60_prime_isolated"
+ ],
+ "pen74-pen74Joint_exact_examples": [
+  "pen74-pen74Actual_mu_four",
+  "pen74-pen74Actual_mu_six",
+  "pen74-pen74Joint_remaining"
+ ],
+ "pen74-pen74Ledger61_ledger": [
+  "pen74-pen74Ledger61_account",
+  "pen74-pen74Ledger61_shifted"
+ ],
+ "pen74-pen74Ledger61_pooled_floor": [
+  "pen74-pen74Ledger61_shifted"
+ ],
+ "pen74-pen74Ledger61_shifted": [
+  "pen74-pen74Ledger61_account"
+ ],
+ "pen74-pen74Ledger61_zero_iff": [
+  "pen74-pen74Ledger61_ledger"
+ ],
+ "pen74-pen74LissajousGCD_gcd_sum_diff_dichotomy": [
+  "pen74-pen74LissajousGCD_gcd_sum_diff_bounds"
+ ],
+ "pen74-pen74Mask61_anchored": [
+  "pen74-pen74Mask61_recover"
+ ],
+ "pen74-pen74Moves61_no_reuse": [
+  "pen74-pen74Budget61_total",
+  "pen74-pen74Moves61_one"
+ ],
+ "pen74-pen74Moves61_one": [
+  "pen74-pen74Budget61_local_cost",
+  "pen74-pen74Change60_change",
+  "pen74-pen74Change60_insert_one"
+ ],
+ "pen74-pen74PanelOrbit_first_return": [
+  "pen74-pen74PanelOrbit_returns_iff"
+ ],
+ "pen74-pen74PanelOrbit_gearbox": [
+  "pen74-pen74PanelOrbit_returns_iff"
+ ],
+ "pen74-pen74Prime60_narrow": [
+  "pen74-pen74Prime60_clock_lower"
+ ],
+ "pen74-pen74Prime60_prime_isolated": [
+  "pen74-pen74Prime60_lessTwice"
+ ],
+ "pen74-pen74Prime60_wilson_pair_excluded": [
+  "pen74-pen74Prime60_narrow"
+ ],
+ "pen74-pen74Support61_iff_blind": [
+  "pen74-pen74Support61_supported_test"
+ ],
+ "pen74-pen74Tick_no_tick": [
+  "pen74-pen74Tick_zero_iff"
+ ],
+ "pen74-pen74Weighted_mean_cross": [
+  "pen74-pen74Weighted_s11_1",
+  "pen74-pen74Weighted_s11_5",
+  "pen74-pen74Weighted_s1_1",
+  "pen74-pen74Weighted_s1_5",
+  "pen74-pen74Weighted_s5_1",
+  "pen74-pen74Weighted_s5_5",
+  "pen74-pen74Weighted_s7_1",
+  "pen74-pen74Weighted_s7_5"
+ ],
+ "pen74-pen74Wheel_kernel": [
+  "pen74-pen74Family_fiveSite"
+ ],
+ "pen74-pen74Wheel_signed": [
+  "pen74-pen74Wheel_kernel"
+ ],
  "prime47-prime47boundary_iff": [
   "prime47-prime47stripFilters"
  ],
