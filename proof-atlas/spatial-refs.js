@@ -1534,6 +1534,171 @@ window.AtlasSourceRefs={
  "occ70-occ70zero_row": [
   "occ70-occ70prime_rest"
  ],
+ "ord71-ord71A_mass_step_eq": [
+  "ord71-ord71H_W_mul_prime_add"
+ ],
+ "ord71-ord71A_mass_step_le": [
+  "ord71-ord71A_mass_step_eq"
+ ],
+ "ord71-ord71A_mass_telescope": [
+  "ord71-ord71A_mass_step_eq"
+ ],
+ "ord71-ord71A_rough_eq_card": [
+  "ord71-ord71roughCore_H_W_eq_moebius"
+ ],
+ "ord71-ord71H_W_mul_prime_add": [
+  "ord71-ord71fibreW_mul_prime_disjoint",
+  "ord71-ord71fibreW_mul_prime_union"
+ ],
+ "ord71-ord71V_band_split_rough_comp": [
+  "ord71-ord71V_band_eq_sum_H_W"
+ ],
+ "ord71-ord71V_eq_Vsmooth_sub_sum_primes": [
+  "ord71-ord71V_eq_Vsmooth_add_Vlarge",
+  "ord71-ord71V_large_eq_neg_sum_primes"
+ ],
+ "ord71-ord71V_interval_telescoping": [
+  "ord71-ord71V_step_exact"
+ ],
+ "ord71-ord71V_large_eq_neg_sum_primes": [
+  "ord71-ord71large_prime_cofactor_iff",
+  "ord71-ord71large_prime_cofactor_moebius",
+  "ord71-ord71unique_large_prime_divisor"
+ ],
+ "ord71-ord71abs_M6_le_sum_dyadic_V": [
+  "ord71-ord71M6_eq_V_add_M6_half"
+ ],
+ "ord71-ord71bridge": [
+  "ord71-ord71step"
+ ],
+ "ord71-ord71centering_abs_lower_bound": [
+  "ord71-ord71centering_sum_eq_V"
+ ],
+ "ord71-ord71centering_sum_eq_V": [
+  "ord71-ord71V_eq_S_add_L_at"
+ ],
+ "ord71-ord71coeff_nonzero": [
+  "ord71-ord71nonzero"
+ ],
+ "ord71-ord71combined_obstruction": [
+  "ord71-ord71growing_wheel"
+ ],
+ "ord71-ord71combined_wheel_ps_lower_bound": [
+  "ord71-ord71combined_wheel_cross_lower_bound"
+ ],
+ "ord71-ord71composite_threshold_zero_migration": [
+  "ord71-ord71threshold_shift_exact_opposite"
+ ],
+ "ord71-ord71cover_primes": [
+  "ord71-ord71coprime_exit"
+ ],
+ "ord71-ord71fibreSum_eq_Hm": [
+  "ord71-ord71fibreSum_eq_wheel"
+ ],
+ "ord71-ord71fibreSum_eq_wheel": [
+  "ord71-ord71commonLabel"
+ ],
+ "ord71-ord71first_groups": [
+  "ord71-ord71no_fixed_balance",
+  "ord71-ord71same"
+ ],
+ "ord71-ord71floor_bound": [
+  "ord71-ord71survivor"
+ ],
+ "ord71-ord71growing_wheel": [
+  "ord71-ord71floor_bound"
+ ],
+ "ord71-ord71inv_deriv": [
+  "ord71-ord71den_one",
+  "ord71-ord71reg_deriv"
+ ],
+ "ord71-ord71kernel_error": [
+  "ord71-ord71kernel_expansion"
+ ],
+ "ord71-ord71large_jump": [
+  "ord71-ord71V_large_eq_neg_sum_primes"
+ ],
+ "ord71-ord71locked": [
+  "ord71-ord71roughCore_fibre_eq_singleton"
+ ],
+ "ord71-ord71mergeGain_35_29_ge_two_subfamA": [
+  "ord71-ord71subfamily_A_pairGain_eq_two"
+ ],
+ "ord71-ord71no_fixed_balance": [
+  "ord71-ord71coeff_nonzero",
+  "ord71-ord71exact_coeff"
+ ],
+ "ord71-ord71nonzero": [
+  "ord71-ord71witness"
+ ],
+ "ord71-ord71posPart_cs_lower_bound": [
+  "ord71-ord71posPart_sq_le_max_bb2a"
+ ],
+ "ord71-ord71prefix_divisor_matching_residual_floor": [
+  "ord71-ord71matching_exact_partition",
+  "ord71-ord71prefix_divisor_edge_small_endpoint"
+ ],
+ "ord71-ord71prime_fibre_eq_neg_one": [
+  "ord71-ord71fibreSum_eq_Hm"
+ ],
+ "ord71-ord71prime_square_migration_cancels": [
+  "ord71-ord71prime_square_migration_exact"
+ ],
+ "ord71-ord71prime_square_migration_exact": [
+  "ord71-ord71threshold_shift_exact_opposite"
+ ],
+ "ord71-ord71required_exits": [
+  "ord71-ord71coprime_exit"
+ ],
+ "ord71-ord71roughCore_H_W_eq_moebius": [
+  "ord71-ord71roughCore_fibre_eq_singleton"
+ ],
+ "ord71-ord71sameFibre": [
+  "ord71-ord71commonLabel"
+ ],
+ "ord71-ord71second_coeff": [
+  "ord71-ord71den_one",
+  "ord71-ord71inv_deriv"
+ ],
+ "ord71-ord71sign_test_indep_of_mu": [
+  "ord71-ord71H_W_eq_mu_mul_S_W"
+ ],
+ "ord71-ord71smooth_jump": [
+  "ord71-ord71V_eq_Vsmooth_add_Vlarge",
+  "ord71-ord71large_jump"
+ ],
+ "ord71-ord71step": [
+  "ord71-ord71V_step_exact"
+ ],
+ "ord71-ord71step_gain_order_dependent_57": [
+  "ord71-ord71H_W_eq_mu_mul_S_W",
+  "ord71-ord71mergeGain_35_29_ge_two_subfamA"
+ ],
+ "ord71-ord71subfamily_A_pairGain_eq_two": [
+  "ord71-ord71H_W_eq_mu_mul_S_W"
+ ],
+ "ord71-ord71survivor": [
+  "ord71-ord71inside",
+  "ord71-ord71lift_sign",
+  "ord71-ord71minus",
+  "ord71-ord71plus",
+  "ord71-ord71preserves"
+ ],
+ "ord71-ord71survivor_floor": [
+  "ord71-ord71prime_isolated"
+ ],
+ "ord71-ord71threshold_shift_exact_opposite": [
+  "ord71-ord71V_eq_S_add_L_at"
+ ],
+ "ord71-ord71triple": [
+  "ord71-ord71locked"
+ ],
+ "ord71-ord71two_step_gain_comm": [
+  "ord71-ord71A_mass_step_eq"
+ ],
+ "ord71-ord71unmatched_card_ge_abs_signed_sum": [
+  "ord71-ord71matching_preserves_signed_sum"
+ ],
  "prime47-prime47boundary_iff": [
   "prime47-prime47stripFilters"
  ],
