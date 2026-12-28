@@ -2384,5 +2384,68 @@ window.AtlasSourceRefs={
  ],
  "walker-square": [
   "walker-tick"
+ ],
+ "wh72-wh72arrival_mul_departure_eq_zero": [
+  "wh72-wh72arrival_eq_zero_of_two_dvd"
+ ],
+ "wh72-wh72arrival_sub_departure_eq_cut3": [
+  "wh72-wh72arrival_eq_ite_cut3",
+  "wh72-wh72moebius_mul_prime"
+ ],
+ "wh72-wh72balance": [
+  "wh72-wh72count3",
+  "wh72-wh72scales",
+  "wh72-wh72vz"
+ ],
+ "wh72-wh72base": [
+  "wh72-wh72scales"
+ ],
+ "wh72-wh72classify": [
+  "wh72-wh72excluded",
+  "wh72-wh72included"
+ ],
+ "wh72-wh72dilation": [
+  "ord71-ord71bridge",
+  "wh72-wh72total"
+ ],
+ "wh72-wh72full_roots_lift_conservation": [
+  "wh72-wh72full_roots_sum_zero"
+ ],
+ "wh72-wh72insert_prime": [
+  "wh72-wh72prime_mul",
+  "wh72-wh72step",
+  "wh72-wh72stepDiv"
+ ],
+ "wh72-wh72inversion": [
+  "wh72-wh72local_echo",
+  "wh72-wh72step",
+  "wh72-wh72stepDiv"
+ ],
+ "wh72-wh72lift_split_p_minus_one_vs_one": [
+  "wh72-wh72lift_count_eq_p",
+  "wh72-wh72lift_div_p_card_eq_one"
+ ],
+ "wh72-wh72local_echo": [
+  "wh72-wh72unique_echo"
+ ],
+ "wh72-wh72rough": [
+  "wh72-wh72classify"
+ ],
+ "wh72-wh72scales": [
+  "wh72-wh72dilation",
+  "wh72-wh72vz"
+ ],
+ "wh72-wh72stepDiv": [
+  "wh72-wh72step"
+ ],
+ "wh72-wh72step_sq_eq_arrival_sq_add_departure_sq": [
+  "wh72-wh72arrival_mul_departure_eq_zero"
+ ],
+ "wh72-wh72total": [
+  "wh72-wh72diff"
+ ],
+ "wh72-wh72wheel": [
+  "wh72-wh72base",
+  "wh72-wh72remove"
  ]
 };
