@@ -1989,6 +1989,12 @@ window.AtlasSourceRefs={
  "qgap-qgapCorner03_corner_total": [
   "qgap-qgapCorner03_corner_pair"
  ],
+ "qgap-qgapInsert05_complete_row": [
+  "qgap-qgapInsert05_divisor_zero"
+ ],
+ "qgap-qgapInsert05_fixed_jump": [
+  "qgap-qgapInsert05_signed_insert"
+ ],
  "qgap-qgapReflect12_edge_odd": [
   "qgap-qgapReflect12_squeeze_edge"
  ],
