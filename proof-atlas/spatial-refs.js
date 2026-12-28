@@ -1983,6 +1983,9 @@ window.AtlasSourceRefs={
   "qgap-qgapAbel12_period",
   "qgap-qgapAbel12_reflect"
  ],
+ "qgap-qgapCorner03_corner_total": [
+  "qgap-qgapCorner03_corner_pair"
+ ],
  "qgap-qgapReflect12_edge_odd": [
   "qgap-qgapReflect12_squeeze_edge"
  ],
