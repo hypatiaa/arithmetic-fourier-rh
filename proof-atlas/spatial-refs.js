@@ -1241,6 +1241,84 @@ window.AtlasSourceRefs={
  "farey-depth-fd9": [
   "farey-depth-fdBudget"
  ],
+ "fo73-fo73address": [
+  "fo73-fo73exactOrder"
+ ],
+ "fo73-fo73aggregate": [
+  "fo73-fo73decompose",
+  "fo73-fo73opposite",
+  "fo73-fo73original"
+ ],
+ "fo73-fo73band": [
+  "fo73-fo73fibre"
+ ],
+ "fo73-fo73budget": [
+  "fo73-fo73mass"
+ ],
+ "fo73-fo73collision": [
+  "fo73-fo73address"
+ ],
+ "fo73-fo73cost_floor": [
+  "fo73-fo73small_count",
+  "fo73-fo73unit_term",
+  "wh72-wh72rough"
+ ],
+ "fo73-fo73diag_energy_ge_singletons": [
+  "fo73-fo73diag_energy_ge_L1"
+ ],
+ "fo73-fo73family": [
+  "fo73-fo73exactOrder"
+ ],
+ "fo73-fo73fibre": [
+  "fo73-fo73resolution",
+  "fo73-fo73select"
+ ],
+ "fo73-fo73first_prime": [
+  "fo73-fo73indices",
+  "fo73-fo73s_one",
+  "fo73-fo73scalar"
+ ],
+ "fo73-fo73opposite": [
+  "fo73-fo73rough_total",
+  "fo73-fo73shifted"
+ ],
+ "fo73-fo73pair41": [
+  "fo73-fo73family"
+ ],
+ "fo73-fo73resolution": [
+  "fo73-fo73delta",
+  "fo73-fo73single"
+ ],
+ "fo73-fo73rough_total": [
+  "fo73-fo73local_sum"
+ ],
+ "fo73-fo73s_one": [
+  "fo73-fo73m_one"
+ ],
+ "fo73-fo73same": [
+  "fo73-fo73small",
+  "fo73-fo73table"
+ ],
+ "fo73-fo73scalar": [
+  "fo73-fo73indices",
+  "fo73-fo73m_one"
+ ],
+ "fo73-fo73shifted": [
+  "fo73-fo73rough_total"
+ ],
+ "fo73-fo73single": [
+  "wh72-wh72local_echo",
+  "wh72-wh72unique_echo"
+ ],
+ "fo73-fo73small": [
+  "fo73-fo73strip"
+ ],
+ "fo73-fo73table": [
+  "fo73-fo73strip"
+ ],
+ "fo73-fo73through16": [
+  "fo73-fo73same"
+ ],
  "gap66-gap66exact": [
   "gap66-gap66result"
  ],
