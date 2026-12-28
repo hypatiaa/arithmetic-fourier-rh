@@ -2025,6 +2025,9 @@ window.AtlasSourceRefs={
  "qgap-qgapDual19_safe_split": [
   "qgap-qgapDual19_transfer"
  ],
+ "qgap-qgapExchange21_exact_compensation": [
+  "qgap-qgapExchange21_two_rows"
+ ],
  "qgap-qgapFold09_row_cap": [
   "qgap-qgapFold09_axis_cap"
  ],
