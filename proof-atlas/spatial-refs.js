@@ -1995,6 +1995,12 @@ window.AtlasSourceRefs={
  "qgap-qgapBoundary04_moving_corner": [
   "qgap-qgapBoundary04_moving_sum"
  ],
+ "qgap-qgapBranch12_example_reserve": [
+  "qgap-qgapBranch12_reserve_injection"
+ ],
+ "qgap-qgapBranch12_missed_band": [
+  "qgap-qgapBranch12_survives"
+ ],
  "qgap-qgapCorner03_corner_total": [
   "qgap-qgapCorner03_corner_pair"
  ],
