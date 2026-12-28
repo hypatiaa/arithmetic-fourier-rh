@@ -2004,6 +2004,12 @@ window.AtlasSourceRefs={
  "qgap-qgapBranch12_missed_band": [
   "qgap-qgapBranch12_survives"
  ],
+ "qgap-qgapCausal26_certificate": [
+  "qgap-qgapCausal26_ledger"
+ ],
+ "qgap-qgapCausal26_ledger": [
+  "qgap-qgapCausal26_endpoint"
+ ],
  "qgap-qgapCorner03_corner_total": [
   "qgap-qgapCorner03_corner_pair"
  ],
