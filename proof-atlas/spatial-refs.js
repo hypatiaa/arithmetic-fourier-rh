@@ -2019,6 +2019,16 @@ window.AtlasSourceRefs={
  "qgap-qgapInsert05_fixed_jump": [
   "qgap-qgapInsert05_signed_insert"
  ],
+ "qgap-qgapJump14_exit_offsets": [
+  "qgap-qgapJump14_jump_residue",
+  "qgap-qgapJump14_unit_residue"
+ ],
+ "qgap-qgapJump14_jump_residue": [
+  "qgap-qgapJump14_unit_residue"
+ ],
+ "qgap-qgapJump14_loss_cap": [
+  "qgap-qgapJump14_row_change"
+ ],
  "qgap-qgapRamp06_common_core": [
   "qgap-qgapRamp06_ramp_count"
  ],
