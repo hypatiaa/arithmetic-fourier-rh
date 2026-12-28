@@ -2098,6 +2098,15 @@ window.AtlasSourceRefs={
  "qgap-qgapResponse21_reinforcement": [
   "qgap-qgapResponse21_threshold_response"
  ],
+ "qgap-qgapStrip27_collective": [
+  "qgap-qgapStrip27_gain"
+ ],
+ "qgap-qgapStrip27_last": [
+  "qgap-qgapStrip27_strip"
+ ],
+ "qgap-qgapStrip27_narrow": [
+  "qgap-qgapStrip27_strip"
+ ],
  "qgap-qgapTail15_guaranteed_slots": [
   "qgap-qgapTail15_first_hit"
  ],
