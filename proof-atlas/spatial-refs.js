@@ -2092,6 +2092,42 @@ window.AtlasSourceRefs={
  "qgap-qgapReciprocal22_packet_cap": [
   "qgap-qgapReciprocal22_short_tail"
  ],
+ "qgap-qgapReciprocalCuts_both": [
+  "qgap-qgapReciprocalCuts_pull"
+ ],
+ "qgap-qgapReciprocalCuts_energy": [
+  "qgap-qgapReciprocalCuts_both"
+ ],
+ "qgap-qgapReciprocalCuts_inject": [
+  "qgap-qgapReciprocalCuts_drop"
+ ],
+ "qgap-qgapReciprocalCuts_noChain": [
+  "qgap-qgapReciprocalCuts_collision"
+ ],
+ "qgap-qgapReciprocalCuts_orientedMix": [
+  "qgap-qgapSurvivorBand_top"
+ ],
+ "qgap-qgapReciprocalCuts_orientedUpper": [
+  "qgap-qgapReciprocalCuts_orientedMix",
+  "qgap-qgapSurvivorBand_selfMix"
+ ],
+ "qgap-qgapReciprocalCuts_pull": [
+  "qgap-qgapReciprocalCuts_inject"
+ ],
+ "qgap-qgapReciprocalCuts_sharp": [
+  "qgap-qgapReciprocalCuts_both",
+  "qgap-qgapReciprocalCuts_noChain"
+ ],
+ "qgap-qgapRectangles_cells": [
+  "qgap-qgapRectangles_geo",
+  "qgap-qgapSurvivorBand_top"
+ ],
+ "qgap-qgapRectangles_defeats": [
+  "qgap-qgapRectangles_exactTotal"
+ ],
+ "qgap-qgapRectangles_exactTotal": [
+  "qgap-qgapRectangles_cells"
+ ],
  "qgap-qgapReflect12_edge_odd": [
   "qgap-qgapReflect12_squeeze_edge"
  ],
@@ -2107,12 +2143,70 @@ window.AtlasSourceRefs={
  "qgap-qgapStrip27_narrow": [
   "qgap-qgapStrip27_strip"
  ],
+ "qgap-qgapSurvivorBand_internalBound": [
+  "qgap-qgapSurvivorBand_mixedBound",
+  "qgap-qgapSurvivorBand_selfMix",
+  "qgap-qgapSurvivorBand_top"
+ ],
+ "qgap-qgapSurvivorBand_ledger": [
+  "qgap-qgapSurvivorBand_top"
+ ],
+ "qgap-qgapSurvivorBand_mixedBound": [
+  "qgap-qgapSurvivorBand_cut_bound",
+  "qgap-qgapSurvivorBand_top"
+ ],
+ "qgap-qgapSurvivorBand_residual": [
+  "qgap-qgapSurvivorBand_ledger",
+  "qgap-qgapSurvivorBand_telescope"
+ ],
+ "qgap-qgapSurvivorBand_telescope": [
+  "qgap-qgapSurvivorBand_splitX",
+  "qgap-qgapSurvivorBand_totalInternal"
+ ],
+ "qgap-qgapSurvivorBand_terminal": [
+  "qgap-qgapSurvivorBand_top"
+ ],
+ "qgap-qgapSurvivorBand_totalInternal": [
+  "qgap-qgapSurvivorBand_internalBound"
+ ],
  "qgap-qgapTail15_guaranteed_slots": [
   "qgap-qgapTail15_first_hit"
  ],
  "qgap-qgapTail15_signed_slots": [
   "qgap-qgapTail15_guaranteed_slots",
   "qgap-qgapTail15_sign_step"
+ ],
+ "qgap-qgapUpperRegion_assemble": [
+  "qgap-qgapUpperRegion_tailCell"
+ ],
+ "qgap-qgapUpperRegion_barrier": [
+  "qgap-qgapUpperRegion_budget",
+  "qgap-qgapUpperRegion_collapse",
+  "qgap-qgapUpperRegion_diff",
+  "qgap-qgapUpperRegion_propagate"
+ ],
+ "qgap-qgapUpperRegion_changeBound": [
+  "qgap-qgapUpperRegion_massChange"
+ ],
+ "qgap-qgapUpperRegion_coarsen": [
+  "qgap-qgapUpperRegion_assemble",
+  "qgap-qgapUpperRegion_changeBound"
+ ],
+ "qgap-qgapUpperRegion_collapse": [
+  "qgap-qgapUpperRegion_diff",
+  "qgap-qgapUpperRegion_flat",
+  "qgap-qgapUpperRegion_triangle"
+ ],
+ "qgap-qgapUpperRegion_converse": [
+  "qgap-qgapUpperRegion_collapse"
+ ],
+ "qgap-qgapUpperRegion_erase": [
+  "qgap-qgapUpperRegion_eraseCost"
+ ],
+ "qgap-qgapUpperRegion_eraseCost": [
+  "qgap-qgapUpperRegion_assemble",
+  "qgap-qgapUpperRegion_coarsen",
+  "qgap-qgapUpperRegion_tailCell"
  ],
  "qgap-qgapWalk16_bin_bound": [
   "qgap-qgapWalk16_integer_support"
