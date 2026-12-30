@@ -2643,6 +2643,12 @@ window.AtlasSourceRefs={
  "qgap-qgapPrimeTransfer_uniform_loss": [
   "qgap-qgapPrimeTransfer_subtract"
  ],
+ "qgap-qgapProbeRank_restore": [
+  "qgap-qgapPrimeTail_combine"
+ ],
+ "qgap-qgapProbeRank_spanScore": [
+  "qgap-qgapProbeRank_packet"
+ ],
  "qgap-qgapProfileInterference_floorBound": [
   "qgap-qgapProfileInterference_contrast"
  ],
