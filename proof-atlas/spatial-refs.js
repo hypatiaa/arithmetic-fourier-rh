@@ -2175,6 +2175,19 @@ window.AtlasSourceRefs={
  "qgap-qgapExchange21_exact_compensation": [
   "qgap-qgapExchange21_two_rows"
  ],
+ "qgap-qgapFareyCuts_combined": [
+  "qgap-qgapFareyCuts_abel",
+  "qgap-qgapFareyCuts_joint",
+  "qgap-qgapFareyCuts_quadratic"
+ ],
+ "qgap-qgapFareyCuts_joint": [
+  "qgap-qgapFareyCuts_split"
+ ],
+ "qgap-qgapFareyCuts_optimal": [
+  "qgap-qgapFareyCuts_achieved",
+  "qgap-qgapFareyCuts_drawdown",
+  "qgap-qgapFareyCuts_extremes"
+ ],
  "qgap-qgapFlow23_crossing": [
   "qgap-qgapFlow23_single_step"
  ],
