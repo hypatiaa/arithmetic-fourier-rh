@@ -2241,6 +2241,29 @@ window.AtlasSourceRefs={
  "qgap-qgapFold09_row_cap": [
   "qgap-qgapFold09_axis_cap"
  ],
+ "qgap-qgapGaussShift_average": [
+  "qgap-qgapGaussShift_cell"
+ ],
+ "qgap-qgapGaussShift_cell": [
+  "qgap-qgapGaussShift_equalSites",
+  "qgap-qgapGaussShift_noMirror",
+  "qgap-qgapGaussShift_parity"
+ ],
+ "qgap-qgapGaussShift_complement": [
+  "qgap-qgapGaussShift_average",
+  "qgap-qgapGaussShift_principal"
+ ],
+ "qgap-qgapGaussShift_helix": [
+  "qgap-qgapAxisDepth_recover",
+  "qgap-qgapGaussShift_complement"
+ ],
+ "qgap-qgapGaussShift_shiftedBound": [
+  "qgap-qgapGaussShift_uniquePartner"
+ ],
+ "qgap-qgapGaussShift_uniquePartner": [
+  "qgap-qgapGaussShift_equalSites",
+  "qgap-qgapGaussShift_noMirror"
+ ],
  "qgap-qgapGcdRay_no_reuse": [
   "qgap-qgapGcdRay_cross"
  ],
