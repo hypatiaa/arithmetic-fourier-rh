@@ -2363,6 +2363,18 @@ window.AtlasSourceRefs={
   "qgap-qgapPolarRows_ledger",
   "qgap-qgapPolarRows_owners"
  ],
+ "qgap-qgapPrimeTransfer_same_range": [
+  "qgap-qgapPrimeTransfer_twist"
+ ],
+ "qgap-qgapPrimeTransfer_signed_block": [
+  "qgap-qgapPrimeTransfer_signed_factor"
+ ],
+ "qgap-qgapPrimeTransfer_two_sided": [
+  "qgap-qgapPrimeTransfer_uniform_loss"
+ ],
+ "qgap-qgapPrimeTransfer_uniform_loss": [
+  "qgap-qgapPrimeTransfer_subtract"
+ ],
  "qgap-qgapProfileInterference_floorBound": [
   "qgap-qgapProfileInterference_contrast"
  ],
