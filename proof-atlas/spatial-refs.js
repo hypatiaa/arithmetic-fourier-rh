@@ -2428,6 +2428,15 @@ window.AtlasSourceRefs={
  "qgap-qgapLevel35_disjoint": [
   "qgap-qgapLevel35_spacing"
  ],
+ "qgap-qgapLocalRound_carry": [
+  "qgap-qgapLocalRound_convex"
+ ],
+ "qgap-qgapLocalRound_jump": [
+  "qgap-qgapMatchingArc_repaired"
+ ],
+ "qgap-qgapLocalRound_steer": [
+  "qgap-qgapLocalRound_convex"
+ ],
  "qgap-qgapMarkedLift_accepts_all": [
   "qgap-qgapMarkedLift_column_floor",
   "qgap-qgapMarkedLift_pivot_floor"
