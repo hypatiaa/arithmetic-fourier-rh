@@ -2032,6 +2032,40 @@ window.AtlasSourceRefs={
  "qgap-qgapCover13_stable_base": [
   "qgap-qgapCover13_abs_range"
  ],
+ "qgap-qgapCrossingPhase_available": [
+  "qgap-qgapCrossingPhase_monotoneNeed",
+  "qgap-qgapCrossingPhase_rightEnd"
+ ],
+ "qgap-qgapCrossingPhase_certificate": [
+  "qgap-qgapCrossingPhase_complete",
+  "qgap-qgapCrossingPhase_totalBound"
+ ],
+ "qgap-qgapCrossingPhase_complete": [
+  "qgap-qgapCrossingPhase_telescope"
+ ],
+ "qgap-qgapCrossingPhase_distinct": [
+  "qgap-qgapCrossingPhase_monotoneNeed",
+  "qgap-qgapCrossingPhase_rightEnd"
+ ],
+ "qgap-qgapCrossingPhase_noReturn": [
+  "qgap-qgapCrossingPhase_nested"
+ ],
+ "qgap-qgapCrossingPhase_pairCertificate": [
+  "qgap-qgapCrossingPhase_certificate"
+ ],
+ "qgap-qgapCrossingPhase_readBill": [
+  "qgap-qgapCrossingPhase_response",
+  "qgap-qgapCrossingPhase_step"
+ ],
+ "qgap-qgapCrossingPhase_step": [
+  "qgap-qgapCrossingPhase_nested"
+ ],
+ "qgap-qgapCrossingPhase_telescope": [
+  "qgap-qgapCrossingPhase_step"
+ ],
+ "qgap-qgapCrossingPhase_totalBound": [
+  "qgap-qgapCrossingPhase_slotsSpec"
+ ],
  "qgap-qgapDepthImbalance_allDepths": [
   "qgap-qgapDepthImbalance_suffix"
  ],
