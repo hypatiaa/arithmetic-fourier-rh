@@ -2372,6 +2372,9 @@ window.AtlasSourceRefs={
  "qgap-qgapNormGain_signed_recover": [
   "qgap-qgapNormGain_recover"
  ],
+ "qgap-qgapPairCascade_linear": [
+  "qgap-qgapPairCascade_telescope"
+ ],
  "qgap-qgapPhaseLock_response": [
   "qgap-qgapPhaseLock_lock"
  ],
