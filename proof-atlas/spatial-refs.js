@@ -2445,6 +2445,40 @@ window.AtlasSourceRefs={
   "qgap-qgapTail15_guaranteed_slots",
   "qgap-qgapTail15_sign_step"
  ],
+ "qgap-qgapThresholdOverlap_aggregate": [
+  "qgap-qgapThresholdOverlap_sufficient"
+ ],
+ "qgap-qgapThresholdOverlap_allowance": [
+  "qgap-qgapThresholdOverlap_sufficient"
+ ],
+ "qgap-qgapThresholdOverlap_distance": [
+  "qgap-qgapThresholdOverlap_ordered",
+  "qgap-qgapThresholdOverlap_stepTotal"
+ ],
+ "qgap-qgapThresholdOverlap_energy": [
+  "qgap-qgapThresholdOverlap_gram"
+ ],
+ "qgap-qgapThresholdOverlap_gram": [
+  "qgap-qgapThresholdOverlap_distance"
+ ],
+ "qgap-qgapThresholdOverlap_jointBudget": [
+  "qgap-qgapThresholdOverlap_scaled"
+ ],
+ "qgap-qgapThresholdOverlap_pulseTotal": [
+  "qgap-qgapThresholdOverlap_stepTotal"
+ ],
+ "qgap-qgapThresholdOverlap_rawCost": [
+  "qgap-qgapThresholdOverlap_distance"
+ ],
+ "qgap-qgapThresholdOverlap_scaled": [
+  "qgap-qgapThresholdOverlap_sufficient"
+ ],
+ "qgap-qgapThresholdOverlap_signed": [
+  "qgap-qgapThresholdOverlap_pulseTotal"
+ ],
+ "qgap-qgapThresholdOverlap_sufficient": [
+  "qgap-qgapThresholdOverlap_bound"
+ ],
  "qgap-qgapUpperRegion_assemble": [
   "qgap-qgapUpperRegion_tailCell"
  ],
