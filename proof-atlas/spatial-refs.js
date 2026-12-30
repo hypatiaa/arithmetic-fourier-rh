@@ -2896,6 +2896,12 @@ window.AtlasSourceRefs={
  "qgap-qgapWalk16_weighted_test": [
   "qgap-qgapWalk16_integer_support"
  ],
+ "qgap-qgapWindowGate_budget": [
+  "qgap-qgapWindowGate_overlap"
+ ],
+ "qgap-qgapWindowGate_stackCost": [
+  "qgap-qgapTwinRise_plateau"
+ ],
  "r252-wg252Active30activeCap": [
   "r252-wg252Budget30billCap"
  ],
