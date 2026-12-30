@@ -2623,6 +2623,31 @@ window.AtlasSourceRefs={
  "qgap-qgapSecondSwap_aggregate": [
   "qgap-qgapSecondSwap_gain"
  ],
+ "qgap-qgapSmallGrid_absoluteFloor": [
+  "qgap-qgapSmallGrid_mass"
+ ],
+ "qgap-qgapSmallGrid_budget": [
+  "qgap-qgapTransverse_transfer"
+ ],
+ "qgap-qgapSmallGrid_complement": [
+  "qgap-qgapSmallGrid_initial",
+  "qgap-qgapSmallGrid_inside"
+ ],
+ "qgap-qgapSmallGrid_full": [
+  "qgap-qgapSmallGrid_total"
+ ],
+ "qgap-qgapSmallGrid_inside": [
+  "qgap-qgapSmallGrid_full"
+ ],
+ "qgap-qgapSmallGrid_mass": [
+  "qgap-qgapSmallGrid_complement"
+ ],
+ "qgap-qgapSmallGrid_outside": [
+  "qgap-qgapSmallGrid_inside"
+ ],
+ "qgap-qgapSmallGrid_total": [
+  "qgap-qgapSmallGrid_initial"
+ ],
  "qgap-qgapSquareOffset_betweenSpec": [
   "qgap-qgapSquareOffset_clique"
  ],
