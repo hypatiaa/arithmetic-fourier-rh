@@ -14,6 +14,7 @@ window.AtlasSourceRefs={
  ],
  "align67-align67actual": [
   "align67-align67expansion",
+  "align67-align67identity",
   "align67-align67retain"
  ],
  "align67-align67boundary": [
@@ -31,6 +32,9 @@ window.AtlasSourceRefs={
   "align67-align67edgeSize",
   "align67-align67slots"
  ],
+ "align67-align67exactCross": [
+  "align67-align67identity"
+ ],
  "align67-align67expansion": [
   "align67-align67same"
  ],
@@ -45,6 +49,7 @@ window.AtlasSourceRefs={
   "align67-align67oneSide"
  ],
  "align67-align67reduction": [
+  "align67-align67identity",
   "align67-align67lost",
   "align67-align67pair"
  ],
@@ -225,6 +230,9 @@ window.AtlasSourceRefs={
   "ct-CoresGaPriceIdentity",
   "ct-MassGaPositiveAttenuation"
  ],
+ "ct-CoresGaGateMul": [
+  "ct-MultiGaRepeatedZero"
+ ],
  "ct-CoresGaPositiveFilters": [
   "ct-CoresGaNonnegRecovery"
  ],
@@ -244,7 +252,8 @@ window.AtlasSourceRefs={
   "ct-CrossingsGaIncrement"
  ],
  "ct-CrossingsGaFunded": [
-  "ct-CrossingsGaNearby"
+  "ct-CrossingsGaNearby",
+  "ct-MassGaRootSum"
  ],
  "ct-CrossingsGaIncrement": [
   "ct-CrossingsGaEntrance",
@@ -1337,6 +1346,8 @@ window.AtlasSourceRefs={
  "garcia-stopping-ctCoresGaStopAggregate": [
   "ct-CoresGaAtAnchor",
   "ct-CoresGaPriceIdentity",
+  "ct-MassGaPositiveAttenuation",
+  "ct-MassGaTotalPrice",
   "garcia-stopping-ctCoresGaStopList"
  ],
  "garcia-stopping-ctCoresGaStopBound": [
@@ -1565,7 +1576,8 @@ window.AtlasSourceRefs={
   "occ70-occ70orth"
  ],
  "occ70-occ70block_lower": [
-  "occ70-occ70block_count"
+  "occ70-occ70block_count",
+  "occ70-occ70sq_mass"
  ],
  "occ70-occ70classEnergy_eq_card_add_complement": [
   "occ70-occ70firstDiff_mem"
@@ -2292,6 +2304,9 @@ window.AtlasSourceRefs={
   "qgap-qgapFareyCuts_drawdown",
   "qgap-qgapFareyCuts_extremes"
  ],
+ "qgap-qgapFirstContact_cost": [
+  "qgap-qgapWindowGate_residual"
+ ],
  "qgap-qgapFlow23_crossing": [
   "qgap-qgapFlow23_single_step"
  ],
@@ -2503,6 +2518,9 @@ window.AtlasSourceRefs={
  "qgap-qgapOddJoint_recover": [
   "qgap-qgapSmallGrid_split"
  ],
+ "qgap-qgapOddJoint_rowProduct": [
+  "qgap-qgapAxisDepth_readRow"
+ ],
  "qgap-qgapPairCascade_linear": [
   "qgap-qgapPairCascade_telescope"
  ],
@@ -2621,6 +2639,9 @@ window.AtlasSourceRefs={
  "qgap-qgapRatioCycle_surviving": [
   "qgap-qgapRatioCycle_isolated"
  ],
+ "qgap-qgapRatioCycle_transfer": [
+  "qgap-qgapEdgeFilter_linear"
+ ],
  "qgap-qgapReciprocal22_packet_cap": [
   "qgap-qgapReciprocal22_short_tail"
  ],
@@ -2710,6 +2731,7 @@ window.AtlasSourceRefs={
   "qgap-qgapSmallGrid_inside"
  ],
  "qgap-qgapSmallGrid_total": [
+  "qgap-qgapConductorFold_sumShells",
   "qgap-qgapSmallGrid_initial"
  ],
  "qgap-qgapSquareOffset_betweenSpec": [
@@ -2925,6 +2947,9 @@ window.AtlasSourceRefs={
  "r252-wg252B_lt": [
   "r252-wg252B_closed"
  ],
+ "r252-wg252BareFloorbound": [
+  "r252-wg252StopRuletail"
+ ],
  "r252-wg252BareFloorfloorCount": [
   "r252-wg252CommonPairbare"
  ],
@@ -2942,6 +2967,9 @@ window.AtlasSourceRefs={
  ],
  "r252-wg252Budget26twoWays": [
   "r252-wg252Incidence26errorBound"
+ ],
+ "r252-wg252CommonPairedge": [
+  "r252-wg252StopRulestripped"
  ],
  "r252-wg252CommonPairresidual": [
   "r252-wg252CommonPairedge"
@@ -3131,6 +3159,12 @@ window.AtlasSourceRefs={
  "r252-wg252Pair29pairBound": [
   "r252-wg252Orbit29perm"
  ],
+ "r252-wg252PrimeExchangeexchange": [
+  "r252-wg252StopRulestripped"
+ ],
+ "r252-wg252PrimeExchangewitness": [
+  "r252-wg252StopRulestripped"
+ ],
  "r252-wg252PrimeFlip26response": [
   "r252-wg252PrimeFlip26change"
  ],
@@ -3189,6 +3223,9 @@ window.AtlasSourceRefs={
  ],
  "r252-wg252Unsigned25obstruction": [
   "r252-wg252Unsigned25stockLower"
+ ],
+ "r252-wg252VernierFoldedge": [
+  "r252-wg252StopRulestripped"
  ],
  "r252-wg252Vernierabsorb": [
   "r252-wg252Vernierseed",
@@ -3292,11 +3329,13 @@ window.AtlasSourceRefs={
   "rect68-rect68strict"
  ],
  "rect68-rect68bound": [
+  "align67-align67identity",
   "rect68-rect68expand",
   "rect68-rect68occupied",
   "rect68-rect68partition"
  ],
  "rect68-rect68by_count": [
+  "align67-align67identity",
   "rect68-rect68easy",
   "rect68-rect68parity"
  ],
@@ -3327,6 +3366,7 @@ window.AtlasSourceRefs={
   "rewire48-rewire48eventual_rewire_implies_M_chi5_bound"
  ],
  "rewire48-rewire48eventual_rewire_implies_M_chi5_bound": [
+  "dilation46-dilation46power_iff",
   "prime47-prime47stripFilters"
  ],
  "rewire48-rewire48forced": [
@@ -3579,6 +3619,7 @@ window.AtlasSourceRefs={
   "wh72-wh72moebius_mul_prime"
  ],
  "wh72-wh72balance": [
+  "ord71-ord71step",
   "wh72-wh72count3",
   "wh72-wh72scales",
   "wh72-wh72vz"

@@ -23,6 +23,24 @@ for key,r in catalog['records'].items():
     if not (0<=i<len(lines)) or name not in lines[i]: continue
     decl[key] = path,i,name
     names[name].append(key)
+# Resolve explicit module names through local imports of hash-matched sources.
+direct = {}
+for path,_,_ in decl.values():
+    if path not in direct:
+        direct[path] = {line.split()[1] for line in sources[path][1]
+                        if line.startswith('import ') and len(line.split()) == 2}
+reachable = {}
+for path in direct:
+    seen = set()
+    pending = list(direct[path])
+    while pending:
+        name = pending.pop()
+        if name in seen or '.' in name:
+            continue
+        seen.add(name)
+        pending.extend(direct.get(path.parent/(name+'.lean'), ()))
+    reachable[path] = seen - {path.stem}
+
 refs = {}
 for key,(p,i,name) in decl.items():
     lines=sources[p][1]
@@ -37,7 +55,7 @@ for key,(p,i,name) in decl.items():
         candidates=[]
         for other in names.get(parts[-1],[]):
             q,j,_=decl[other]
-            if not ((q==p and j<i) or (q.parent==p.parent and q.stem in imports)):continue
+            if not ((q==p and j<i) or (q.parent==p.parent and (q.stem in imports or (len(parts)==2 and q.stem in reachable[p])))):continue
             if len(parts)>1 and parts[-2]!=q.stem:continue
             candidates.append(other)
         if len(candidates)==1:hits.add(candidates[0])
