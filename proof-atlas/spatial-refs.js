@@ -2735,6 +2735,14 @@ window.AtlasSourceRefs={
  "qgap-qgapThresholdOverlap_sufficient": [
   "qgap-qgapThresholdOverlap_bound"
  ],
+ "qgap-qgapTransverse_bound": [
+  "qgap-qgapTransverse_budget",
+  "qgap-qgapTransverse_unique"
+ ],
+ "qgap-qgapTransverse_unique": [
+  "qgap-qgapTransverse_same",
+  "qgap-qgapTransverse_switch"
+ ],
  "qgap-qgapUpperRegion_assemble": [
   "qgap-qgapUpperRegion_tailCell"
  ],
