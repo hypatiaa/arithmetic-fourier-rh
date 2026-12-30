@@ -2789,6 +2789,12 @@ window.AtlasSourceRefs={
   "qgap-qgapConductorFold_sumShells",
   "qgap-qgapSmallGrid_initial"
  ],
+ "qgap-qgapSparseStrip_greedy": [
+  "qgap-qgapSparseStrip_steer"
+ ],
+ "qgap-qgapSparseStrip_recover": [
+  "qgap-qgapProbeRank_restore"
+ ],
  "qgap-qgapSquareOffset_betweenSpec": [
   "qgap-qgapSquareOffset_clique"
  ],
