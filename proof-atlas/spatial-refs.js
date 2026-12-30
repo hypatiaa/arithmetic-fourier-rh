@@ -2197,6 +2197,16 @@ window.AtlasSourceRefs={
  "qgap-qgapCrossingPhase_totalBound": [
   "qgap-qgapCrossingPhase_slotsSpec"
  ],
+ "qgap-qgapCutFlow_discount": [
+  "qgap-qgapCutFlow_cut"
+ ],
+ "qgap-qgapCutFlow_test": [
+  "qgap-qgapCutFlow_parts"
+ ],
+ "qgap-qgapCutFlow_transfer": [
+  "qgap-qgapCutFlow_discount",
+  "qgap-qgapCutFlow_test"
+ ],
  "qgap-qgapDepthImbalance_allDepths": [
   "qgap-qgapDepthImbalance_suffix"
  ],
