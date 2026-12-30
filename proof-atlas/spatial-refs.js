@@ -2175,6 +2175,21 @@ window.AtlasSourceRefs={
  "qgap-qgapResponse21_reinforcement": [
   "qgap-qgapResponse21_threshold_response"
  ],
+ "qgap-qgapSquareOffset_betweenSpec": [
+  "qgap-qgapSquareOffset_clique"
+ ],
+ "qgap-qgapSquareOffset_correction": [
+  "qgap-qgapSquareOffset_split"
+ ],
+ "qgap-qgapSquareOffset_identity": [
+  "qgap-qgapSquareOffset_offDiag",
+  "qgap-qgapSquareOffset_split"
+ ],
+ "qgap-qgapSquareOffset_sameOwners": [
+  "qgap-qgapSquareOffset_debitBound",
+  "qgap-qgapSquareOffset_debitSum",
+  "qgap-qgapSquareOffset_transfer"
+ ],
  "qgap-qgapStrip27_collective": [
   "qgap-qgapStrip27_gain"
  ],
