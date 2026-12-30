@@ -2010,6 +2010,13 @@ window.AtlasSourceRefs={
  "qgap-qgapCausal26_ledger": [
   "qgap-qgapCausal26_endpoint"
  ],
+ "qgap-qgapChannelAlignment_heightSign": [
+  "qgap-qgapChannelAlignment_pairSign"
+ ],
+ "qgap-qgapChannelAlignment_sameSign": [
+  "qgap-qgapChannelAlignment_pairSign",
+  "qgap-qgapChannelAlignment_rigid"
+ ],
  "qgap-qgapCorner03_corner_total": [
   "qgap-qgapCorner03_corner_pair"
  ],
@@ -2082,6 +2089,12 @@ window.AtlasSourceRefs={
  ],
  "qgap-qgapMoment17_obstacle": [
   "qgap-qgapMoment17_four_point_bound"
+ ],
+ "qgap-qgapPhaseLock_response": [
+  "qgap-qgapPhaseLock_lock"
+ ],
+ "qgap-qgapPhaseLock_traces": [
+  "qgap-qgapPhaseLock_lock"
  ],
  "qgap-qgapRamp06_common_core": [
   "qgap-qgapRamp06_ramp_count"
