@@ -2715,6 +2715,16 @@ window.AtlasSourceRefs={
  "qgap-qgapRamp06_reciprocal_step": [
   "qgap-qgapRamp06_moving_row"
  ],
+ "qgap-qgapRankTail_mass": [
+  "qgap-qgapRankTail_total"
+ ],
+ "qgap-qgapRankTail_total": [
+  "qgap-qgapRankTail_step"
+ ],
+ "qgap-qgapRankTail_transfer": [
+  "qgap-qgapRankTail_mass",
+  "qgap-qgapRankTail_rank"
+ ],
  "qgap-qgapRatioCycle_surviving": [
   "qgap-qgapRatioCycle_isolated"
  ],
