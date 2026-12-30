@@ -2609,6 +2609,12 @@ window.AtlasSourceRefs={
   "qgap-qgapPolarRows_ledger",
   "qgap-qgapPolarRows_owners"
  ],
+ "qgap-qgapPrimeDescent_closeBand": [
+  "qgap-qgapGainBand_transfer"
+ ],
+ "qgap-qgapPrimeDescent_descent": [
+  "qgap-qgapPrimeDescent_step"
+ ],
  "qgap-qgapPrimeTransfer_same_range": [
   "qgap-qgapPrimeTransfer_twist"
  ],
