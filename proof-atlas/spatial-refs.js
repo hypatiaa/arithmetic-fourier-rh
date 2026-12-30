@@ -2523,6 +2523,13 @@ window.AtlasSourceRefs={
  "qgap-qgapNormGain_signed_recover": [
   "qgap-qgapNormGain_recover"
  ],
+ "qgap-qgapOccupancyBand_block": [
+  "qgap-qgapOccupancyBand_ladder",
+  "qgap-qgapPrimeDescent_step"
+ ],
+ "qgap-qgapOccupancyBand_ladder": [
+  "qgap-qgapPrimeDescent_step"
+ ],
  "qgap-qgapOddJoint_bothSigns": [
   "qgap-qgapOddJoint_negative",
   "qgap-qgapOddJoint_positive"
