@@ -2051,6 +2051,9 @@ window.AtlasSourceRefs={
   "qgap-qgapBoundary34_uniqueA",
   "qgap-qgapBoundary34_uniqueB"
  ],
+ "qgap-qgapBoundaryPath_merge": [
+  "qgap-qgapBoundaryPath_cost"
+ ],
  "qgap-qgapBranch12_example_reserve": [
   "qgap-qgapBranch12_reserve_injection"
  ],
