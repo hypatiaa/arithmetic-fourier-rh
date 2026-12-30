@@ -2394,6 +2394,21 @@ window.AtlasSourceRefs={
  "qgap-qgapResponse21_reinforcement": [
   "qgap-qgapResponse21_threshold_response"
  ],
+ "qgap-qgapRoughParity_band": [
+  "qgap-qgapRoughParity_gap",
+  "qgap-qgapRoughParity_ratio"
+ ],
+ "qgap-qgapRoughParity_binGap": [
+  "qgap-qgapRoughParity_close",
+  "qgap-qgapRoughParity_gap",
+  "qgap-qgapRoughParity_localRatio"
+ ],
+ "qgap-qgapRoughParity_injectiveBin": [
+  "qgap-qgapRoughParity_close"
+ ],
+ "qgap-qgapRoughParity_separated": [
+  "qgap-qgapRoughParity_band"
+ ],
  "qgap-qgapSquareOffset_betweenSpec": [
   "qgap-qgapSquareOffset_clique"
  ],
