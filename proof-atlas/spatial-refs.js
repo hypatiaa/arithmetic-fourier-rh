@@ -2442,6 +2442,19 @@ window.AtlasSourceRefs={
  "qgap-qgapNormGain_signed_recover": [
   "qgap-qgapNormGain_recover"
  ],
+ "qgap-qgapOddJoint_bothSigns": [
+  "qgap-qgapOddJoint_negative",
+  "qgap-qgapOddJoint_positive"
+ ],
+ "qgap-qgapOddJoint_interior": [
+  "qgap-qgapSmallGrid_outside"
+ ],
+ "qgap-qgapOddJoint_preserve": [
+  "qgap-qgapOddJoint_interior"
+ ],
+ "qgap-qgapOddJoint_recover": [
+  "qgap-qgapSmallGrid_split"
+ ],
  "qgap-qgapPairCascade_linear": [
   "qgap-qgapPairCascade_telescope"
  ],
