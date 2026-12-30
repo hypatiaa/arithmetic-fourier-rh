@@ -2207,6 +2207,9 @@ window.AtlasSourceRefs={
   "qgap-qgapCutFlow_discount",
   "qgap-qgapCutFlow_test"
  ],
+ "qgap-qgapDensityBand_bin": [
+  "qgap-qgapDensityBand_margin"
+ ],
  "qgap-qgapDepthImbalance_allDepths": [
   "qgap-qgapDepthImbalance_suffix"
  ],
