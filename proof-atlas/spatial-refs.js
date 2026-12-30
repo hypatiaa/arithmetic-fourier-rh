@@ -2622,6 +2622,15 @@ window.AtlasSourceRefs={
  "qgap-qgapPrimeDescent_descent": [
   "qgap-qgapPrimeDescent_step"
  ],
+ "qgap-qgapPrimeTail_allPeriods": [
+  "qgap-qgapOccupancyBand_ladder"
+ ],
+ "qgap-qgapPrimeTail_combine": [
+  "qgap-qgapOccupancyBand_restore"
+ ],
+ "qgap-qgapPrimeTail_witness": [
+  "qgap-qgapPrimeTail_pairFloor"
+ ],
  "qgap-qgapPrimeTransfer_same_range": [
   "qgap-qgapPrimeTransfer_twist"
  ],
