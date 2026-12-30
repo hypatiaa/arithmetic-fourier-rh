@@ -2438,6 +2438,12 @@ window.AtlasSourceRefs={
  "qgap-qgapLast25_row_bound": [
   "qgap-qgapLast25_robust"
  ],
+ "qgap-qgapLateFold_estimate": [
+  "qgap-qgapLateFold_harmonic"
+ ],
+ "qgap-qgapLateFold_transfer": [
+  "qgap-qgapLateFold_survivors"
+ ],
  "qgap-qgapLevel35_disjoint": [
   "qgap-qgapLevel35_spacing"
  ],
