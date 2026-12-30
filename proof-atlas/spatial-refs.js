@@ -2828,6 +2828,12 @@ window.AtlasSourceRefs={
  "qgap-qgapSharedPrice_price": [
   "qgap-qgapSharedPrice_mean"
  ],
+ "qgap-qgapShiftMean_energy": [
+  "qgap-qgapShiftMean_low"
+ ],
+ "qgap-qgapShiftMean_transfer": [
+  "qgap-qgapShiftMean_tower"
+ ],
  "qgap-qgapSmallGrid_absoluteFloor": [
   "qgap-qgapSmallGrid_mass"
  ],
