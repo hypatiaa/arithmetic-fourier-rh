@@ -2618,6 +2618,9 @@ window.AtlasSourceRefs={
  "qgap-qgapRamp06_reciprocal_step": [
   "qgap-qgapRamp06_moving_row"
  ],
+ "qgap-qgapRatioCycle_surviving": [
+  "qgap-qgapRatioCycle_isolated"
+ ],
  "qgap-qgapReciprocal22_packet_cap": [
   "qgap-qgapReciprocal22_short_tail"
  ],
