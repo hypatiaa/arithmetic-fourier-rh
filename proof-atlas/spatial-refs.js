@@ -2834,6 +2834,12 @@ window.AtlasSourceRefs={
  "qgap-qgapSharedPrice_price": [
   "qgap-qgapSharedPrice_mean"
  ],
+ "qgap-qgapSharpPhase_mode": [
+  "qgap-qgapSharpPhase_ratio"
+ ],
+ "qgap-qgapSharpPhase_transfer": [
+  "qgap-qgapSharpPhase_budget"
+ ],
  "qgap-qgapShiftMean_energy": [
   "qgap-qgapShiftMean_low"
  ],
