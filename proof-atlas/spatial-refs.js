@@ -2609,6 +2609,10 @@ window.AtlasSourceRefs={
   "qgap-qgapPhaseVariation_total",
   "qgap-qgapPhaseVariation_unavoidable"
  ],
+ "qgap-qgapPhysicalFold_fold": [
+  "qgap-qgapPhysicalFold_shift",
+  "qgap-qgapPhysicalFold_split"
+ ],
  "qgap-qgapPolarRows_budget": [
   "qgap-qgapPolarRows_diagonal"
  ],
