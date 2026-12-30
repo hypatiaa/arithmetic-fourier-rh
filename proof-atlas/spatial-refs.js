@@ -2181,6 +2181,12 @@ window.AtlasSourceRefs={
  "qgap-qgapFold09_row_cap": [
   "qgap-qgapFold09_axis_cap"
  ],
+ "qgap-qgapGolayShift_fullContrast": [
+  "qgap-qgapGolayShift_threshold"
+ ],
+ "qgap-qgapGolayShift_signedTest": [
+  "qgap-qgapGolayShift_complement"
+ ],
  "qgap-qgapGrid18_common_grid": [
   "qgap-qgapGrid18_bridge_bounds",
   "qgap-qgapGrid18_walk_lipschitz"
