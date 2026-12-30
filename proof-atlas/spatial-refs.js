@@ -2723,6 +2723,12 @@ window.AtlasSourceRefs={
  "qgap-qgapSecondSwap_aggregate": [
   "qgap-qgapSecondSwap_gain"
  ],
+ "qgap-qgapSharedPrice_combine": [
+  "qgap-qgapGlobalSlope_merge"
+ ],
+ "qgap-qgapSharedPrice_price": [
+  "qgap-qgapSharedPrice_mean"
+ ],
  "qgap-qgapSmallGrid_absoluteFloor": [
   "qgap-qgapSmallGrid_mass"
  ],
