@@ -2547,6 +2547,9 @@ window.AtlasSourceRefs={
  "qgap-qgapRoughParity_separated": [
   "qgap-qgapRoughParity_band"
  ],
+ "qgap-qgapSecondSwap_aggregate": [
+  "qgap-qgapSecondSwap_gain"
+ ],
  "qgap-qgapSquareOffset_betweenSpec": [
   "qgap-qgapSquareOffset_clique"
  ],
