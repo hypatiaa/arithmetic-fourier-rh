@@ -2313,6 +2313,9 @@ window.AtlasSourceRefs={
  "qgap-qgapFold09_row_cap": [
   "qgap-qgapFold09_axis_cap"
  ],
+ "qgap-qgapGapRefresh_scale": [
+  "qgap-qgapFirstContact_span"
+ ],
  "qgap-qgapGaussShift_average": [
   "qgap-qgapGaussShift_cell"
  ],
