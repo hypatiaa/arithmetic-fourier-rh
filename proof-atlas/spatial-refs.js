@@ -2241,6 +2241,36 @@ window.AtlasSourceRefs={
  "qgap-qgapMoment17_obstacle": [
   "qgap-qgapMoment17_four_point_bound"
  ],
+ "qgap-qgapNearbyMultipliers_charge": [
+  "qgap-qgapNearbyMultipliers_opposite",
+  "qgap-qgapNearbyMultipliers_subtractRows"
+ ],
+ "qgap-qgapNearbyMultipliers_complete": [
+  "qgap-qgapNearbyMultipliers_dyadic"
+ ],
+ "qgap-qgapNearbyMultipliers_cutCertificate": [
+  "qgap-qgapNearbyMultipliers_cutExact"
+ ],
+ "qgap-qgapNearbyMultipliers_dyadic": [
+  "qgap-qgapNearbyMultipliers_polynomialBand"
+ ],
+ "qgap-qgapNearbyMultipliers_isolated": [
+  "qgap-qgapNearbyMultipliers_primeBarrier"
+ ],
+ "qgap-qgapNearbyMultipliers_polynomialBand": [
+  "qgap-qgapNearbyMultipliers_prefixHalf",
+  "qgap-qgapNearbyMultipliers_prefixStep"
+ ],
+ "qgap-qgapNearbyMultipliers_polynomialStrip": [
+  "qgap-qgapNearbyMultipliers_complete",
+  "qgap-qgapNearbyMultipliers_subtractRows"
+ ],
+ "qgap-qgapNearbyMultipliers_prefixHalf": [
+  "qgap-qgapNearbyMultipliers_prefixStep"
+ ],
+ "qgap-qgapNearbyMultipliers_signedControl": [
+  "qgap-qgapNearbyMultipliers_cutBound"
+ ],
  "qgap-qgapPhaseLock_response": [
   "qgap-qgapPhaseLock_lock"
  ],
