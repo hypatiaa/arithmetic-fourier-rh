@@ -2685,6 +2685,9 @@ window.AtlasSourceRefs={
  "qgap-qgapVernierBudget_totalSplit": [
   "qgap-qgapVernierBudget_phaseSplit"
  ],
+ "qgap-qgapVernierFarey_farey": [
+  "qgap-qgapVernierFarey_nested"
+ ],
  "qgap-qgapWalk16_bin_bound": [
   "qgap-qgapWalk16_integer_support"
  ],
