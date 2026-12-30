@@ -2704,6 +2704,13 @@ window.AtlasSourceRefs={
  "qgap-qgapPrimeTransfer_uniform_loss": [
   "qgap-qgapPrimeTransfer_subtract"
  ],
+ "qgap-qgapPrimeTwist_peak": [
+  "qgap-qgapCrossProbe_peak"
+ ],
+ "qgap-qgapPrimeTwist_residual": [
+  "qgap-qgapCrossProbe_localCost",
+  "qgap-qgapPrimeTwist_splitCore"
+ ],
  "qgap-qgapProbeRank_restore": [
   "qgap-qgapPrimeTail_combine"
  ],
