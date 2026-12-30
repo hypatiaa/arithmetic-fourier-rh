@@ -2150,6 +2150,9 @@ window.AtlasSourceRefs={
  "qgap-qgapReflect12_edge_odd": [
   "qgap-qgapReflect12_squeeze_edge"
  ],
+ "qgap-qgapResidualPhase_deficit": [
+  "qgap-qgapResidualPhase_classHall"
+ ],
  "qgap-qgapResponse21_reinforcement": [
   "qgap-qgapResponse21_threshold_response"
  ],
