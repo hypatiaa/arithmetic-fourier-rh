@@ -1992,6 +1992,38 @@ window.AtlasSourceRefs={
  "qgap-qgapAxis11_width_cap": [
   "qgap-qgapAxis11_packet_span"
  ],
+ "qgap-qgapAxisDepth_atZero": [
+  "qgap-qgapAxisDepth_cosine"
+ ],
+ "qgap-qgapAxisDepth_boundIff": [
+  "qgap-qgapAxisDepth_recover"
+ ],
+ "qgap-qgapAxisDepth_bridge": [
+  "qgap-qgapAxisDepth_cosine",
+  "qgap-qgapAxisDepth_readRow"
+ ],
+ "qgap-qgapAxisDepth_cosine": [
+  "qgap-qgapAxisDepth_kernelThree"
+ ],
+ "qgap-qgapAxisDepth_lagFilter": [
+  "qgap-qgapAxisDepth_thirdFilter"
+ ],
+ "qgap-qgapAxisDepth_onAxis": [
+  "qgap-qgapAxisDepth_cosine"
+ ],
+ "qgap-qgapAxisDepth_recover": [
+  "qgap-qgapAxisDepth_bridge"
+ ],
+ "qgap-qgapAxisDepth_reflected": [
+  "qgap-qgapAxisDepth_cosine"
+ ],
+ "qgap-qgapAxisDepth_thirdFilter": [
+  "qgap-qgapAxisDepth_cosine",
+  "qgap-qgapAxisDepth_thirdStep"
+ ],
+ "qgap-qgapAxisDepth_thirdStep": [
+  "qgap-qgapAxisDepth_cosine"
+ ],
  "qgap-qgapBlind07_invisible": [
   "qgap-qgapBlind07_zero_clocks"
  ],
