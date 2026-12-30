@@ -2004,6 +2004,46 @@ window.AtlasSourceRefs={
  "qgap-qgapBranch12_missed_band": [
   "qgap-qgapBranch12_survives"
  ],
+ "qgap-qgapCarryForward_capacity": [
+  "qgap-qgapCarryForward_feeSpec"
+ ],
+ "qgap-qgapCarryForward_carryBound": [
+  "qgap-qgapCarryForward_attain",
+  "qgap-qgapCarryForward_certificate"
+ ],
+ "qgap-qgapCarryForward_certificate": [
+  "qgap-qgapCarryForward_signed",
+  "qgap-qgapCarryForward_spentLe",
+  "qgap-qgapCarryForward_telescope"
+ ],
+ "qgap-qgapCarryForward_noReuse": [
+  "qgap-qgapCarryForward_appendSpent",
+  "qgap-qgapCarryForward_headSpent"
+ ],
+ "qgap-qgapCarryForward_optimum": [
+  "qgap-qgapCarryForward_attain",
+  "qgap-qgapCarryForward_lowerBound"
+ ],
+ "qgap-qgapCarryForward_overhead": [
+  "qgap-qgapCarryForward_headSpent"
+ ],
+ "qgap-qgapCarryForward_prefixIff": [
+  "qgap-qgapCarryForward_headSpent"
+ ],
+ "qgap-qgapCarryForward_scaleIff": [
+  "qgap-qgapCarryForward_overhead",
+  "qgap-qgapCarryForward_spentLe"
+ ],
+ "qgap-qgapCarryForward_signed": [
+  "qgap-qgapCarryForward_feeSpec",
+  "qgap-qgapCarryForward_headSpent"
+ ],
+ "qgap-qgapCarryForward_spentLe": [
+  "qgap-qgapCarryForward_headSpent"
+ ],
+ "qgap-qgapCarryForward_validBlock": [
+  "qgap-qgapCarryForward_prefixIff"
+ ],
  "qgap-qgapCausal26_certificate": [
   "qgap-qgapCausal26_ledger"
  ],
