@@ -2491,6 +2491,12 @@ window.AtlasSourceRefs={
   "qgap-qgapMixedProbe_constant_read",
   "qgap-qgapMixedProbe_totals"
  ],
+ "qgap-qgapMixedShift_smooth": [
+  "qgap-qgapMixedShift_overlap"
+ ],
+ "qgap-qgapMixedShift_transfer": [
+  "qgap-qgapRemovedBand_expand"
+ ],
  "qgap-qgapMoment17_band_minorant": [
   "qgap-qgapMoment17_square_peak"
  ],
