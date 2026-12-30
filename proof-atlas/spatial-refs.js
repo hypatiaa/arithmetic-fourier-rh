@@ -2134,6 +2134,12 @@ window.AtlasSourceRefs={
   "qgap-qgapDepthImbalance_lastBound",
   "qgap-qgapDepthImbalance_motion"
  ],
+ "qgap-qgapDepthVernier_column": [
+  "qgap-qgapDepthVernier_dyadic"
+ ],
+ "qgap-qgapDepthVernier_oneList": [
+  "qgap-qgapDepthVernier_prefixGap"
+ ],
  "qgap-qgapDual19_common_shift": [
   "qgap-qgapDual19_safe_split"
  ],
