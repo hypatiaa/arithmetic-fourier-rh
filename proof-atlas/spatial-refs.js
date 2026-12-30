@@ -2431,6 +2431,13 @@ window.AtlasSourceRefs={
  "qgap-qgapProfileInterference_strip": [
   "qgap-qgapProfileInterference_transfer"
  ],
+ "qgap-qgapRadicalProbe_forced": [
+  "qgap-qgapRadicalProbe_multiple"
+ ],
+ "qgap-qgapRadicalProbe_protected_pair": [
+  "qgap-qgapRadicalProbe_even_amp",
+  "qgap-qgapRadicalProbe_forced"
+ ],
  "qgap-qgapRamp06_common_core": [
   "qgap-qgapRamp06_ramp_count"
  ],
