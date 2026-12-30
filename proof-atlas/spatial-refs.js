@@ -2829,6 +2829,13 @@ window.AtlasSourceRefs={
   "qgap-qgapTransverse_same",
   "qgap-qgapTransverse_switch"
  ],
+ "qgap-qgapTwinRise_joint": [
+  "qgap-qgapTwinRise_change",
+  "qgap-qgapTwinRise_energy",
+  "qgap-qgapTwinRise_row",
+  "qgap-qgapTwinRise_sync",
+  "qgap-qgapTwinRise_transfer"
+ ],
  "qgap-qgapUpperRegion_assemble": [
   "qgap-qgapUpperRegion_tailCell"
  ],
