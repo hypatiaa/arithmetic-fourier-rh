@@ -3012,6 +3012,10 @@ window.AtlasSourceRefs={
  "qgap-qgapWalk16_weighted_test": [
   "qgap-qgapWalk16_integer_support"
  ],
+ "qgap-qgapWideCollar_component": [
+  "qgap-qgapBoundaryPath_loop",
+  "qgap-qgapBoundaryPath_path"
+ ],
  "qgap-qgapWindowGate_budget": [
   "qgap-qgapWindowGate_overlap"
  ],
