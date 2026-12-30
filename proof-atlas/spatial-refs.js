@@ -2104,6 +2104,15 @@ window.AtlasSourceRefs={
  "qgap-qgapComplementPhase_only1085": [
   "qgap-qgapComplementPhase_possibleRatio"
  ],
+ "qgap-qgapConductorFold_fold": [
+  "qgap-qgapConductorFold_sumShells"
+ ],
+ "qgap-qgapConductorFold_project": [
+  "qgap-qgapGaussShift_parity"
+ ],
+ "qgap-qgapConductorFold_reflectionBound": [
+  "qgap-qgapConductorFold_partner"
+ ],
  "qgap-qgapCorner03_corner_total": [
   "qgap-qgapCorner03_corner_pair"
  ],
