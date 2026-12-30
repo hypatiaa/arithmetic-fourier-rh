@@ -2222,6 +2222,28 @@ window.AtlasSourceRefs={
  "qgap-qgapDual19_safe_split": [
   "qgap-qgapDual19_transfer"
  ],
+ "qgap-qgapEdgeFilter_denominator": [
+  "qgap-qgapEdgeFilter_arc"
+ ],
+ "qgap-qgapEdgeFilter_greedy": [
+  "qgap-qgapEdgeFilter_projection"
+ ],
+ "qgap-qgapEdgeFilter_liftPair": [
+  "qgap-qgapCrossSquare_lift"
+ ],
+ "qgap-qgapEdgeFilter_linear": [
+  "qgap-qgapEdgeFilter_account",
+  "qgap-qgapEdgeFilter_expand",
+  "qgap-qgapEdgeFilter_interval",
+  "qgap-qgapEdgeFilter_sweep"
+ ],
+ "qgap-qgapEdgeFilter_optimal": [
+  "qgap-qgapEdgeFilter_greedy"
+ ],
+ "qgap-qgapEdgeFilter_packetHit": [
+  "qgap-qgapCrossSquare_flip",
+  "qgap-qgapCrossSquare_lift"
+ ],
  "qgap-qgapEisensteinSix_classResponse": [
   "qgap-qgapEisensteinSix_energy",
   "qgap-qgapEisensteinSix_liftPair",
