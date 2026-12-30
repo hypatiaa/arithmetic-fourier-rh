@@ -2803,6 +2803,12 @@ window.AtlasSourceRefs={
  "qgap-qgapStripTest_robust": [
   "qgap-qgapStripTest_balanced"
  ],
+ "qgap-qgapSuccessiveClock_budget": [
+  "qgap-qgapSuccessiveClock_gain"
+ ],
+ "qgap-qgapSuccessiveClock_telescope": [
+  "qgap-qgapOrientedClock_abel"
+ ],
  "qgap-qgapSurvivorBand_internalBound": [
   "qgap-qgapSurvivorBand_mixedBound",
   "qgap-qgapSurvivorBand_selfMix",
