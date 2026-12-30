@@ -2154,6 +2154,24 @@ window.AtlasSourceRefs={
  "qgap-qgapEisensteinSix_liftPair": [
   "qgap-qgapEisensteinSix_phaseTable"
  ],
+ "qgap-qgapExceptionalPentad_aligned": [
+  "qgap-qgapExceptionalPentad_sameParity"
+ ],
+ "qgap-qgapExceptionalPentad_coherent": [
+  "qgap-qgapExceptionalPentad_matching"
+ ],
+ "qgap-qgapExceptionalPentad_disjointBudget": [
+  "qgap-qgapExceptionalPentad_sparse"
+ ],
+ "qgap-qgapExceptionalPentad_outerKernel": [
+  "qgap-qgapExceptionalPentad_resolved"
+ ],
+ "qgap-qgapExceptionalPentad_positiveBand": [
+  "qgap-qgapExceptionalPentad_aligned"
+ ],
+ "qgap-qgapExceptionalPentad_resolved": [
+  "qgap-qgapExceptionalPentad_recover"
+ ],
  "qgap-qgapExchange21_exact_compensation": [
   "qgap-qgapExchange21_two_rows"
  ],
