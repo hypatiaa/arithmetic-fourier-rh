@@ -2137,6 +2137,15 @@ window.AtlasSourceRefs={
  "qgap-qgapCover13_stable_base": [
   "qgap-qgapCover13_abs_range"
  ],
+ "qgap-qgapCrossProbe_balanced": [
+  "qgap-qgapCrossProbe_tile"
+ ],
+ "qgap-qgapCrossProbe_localCost": [
+  "qgap-qgapCrossProbe_tile"
+ ],
+ "qgap-qgapCrossProbe_transfer": [
+  "qgap-qgapCrossProbe_peak"
+ ],
  "qgap-qgapCrossSquare_cancel": [
   "qgap-qgapCrossSquare_counterEdge",
   "qgap-qgapCrossSquare_edge"
