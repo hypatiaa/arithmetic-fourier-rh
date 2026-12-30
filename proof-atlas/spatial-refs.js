@@ -2140,6 +2140,20 @@ window.AtlasSourceRefs={
  "qgap-qgapDual19_safe_split": [
   "qgap-qgapDual19_transfer"
  ],
+ "qgap-qgapEisensteinSix_classResponse": [
+  "qgap-qgapEisensteinSix_energy",
+  "qgap-qgapEisensteinSix_liftPair",
+  "qgap-qgapEisensteinSix_unitTable"
+ ],
+ "qgap-qgapEisensteinSix_exactBudget": [
+  "qgap-qgapEisensteinSix_sharedBand"
+ ],
+ "qgap-qgapEisensteinSix_fixedZero": [
+  "qgap-qgapEisensteinSix_rigid"
+ ],
+ "qgap-qgapEisensteinSix_liftPair": [
+  "qgap-qgapEisensteinSix_phaseTable"
+ ],
  "qgap-qgapExchange21_exact_compensation": [
   "qgap-qgapExchange21_two_rows"
  ],
