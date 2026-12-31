@@ -4045,6 +4045,9 @@ window.AtlasSourceRefs={
  "qgap-qgapShortArc_transfer": [
   "qgap-qgapShortArc_reverseBox"
  ],
+ "qgap-qgapShortOffset_gram": [
+  "qgap-qgapShortOffset_energy"
+ ],
  "qgap-qgapSixGrid_actual": [
   "qgap-qgapLaneFold_start"
  ],
