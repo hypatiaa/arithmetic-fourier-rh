@@ -3018,6 +3018,32 @@ window.AtlasSourceRefs={
  "qgap-qgapThresholdOverlap_sufficient": [
   "qgap-qgapThresholdOverlap_bound"
  ],
+ "qgap-qgapTileMean_average": [
+  "qgap-qgapTileMean_averageStep",
+  "qgap-qgapTileMean_budget",
+  "qgap-qgapTileMean_height"
+ ],
+ "qgap-qgapTileMean_averageStep": [
+  "qgap-qgapTileMean_badSize",
+  "qgap-qgapTileMean_geometry",
+  "qgap-qgapTileMean_integrate",
+  "qgap-qgapTileMean_measurableCost",
+  "qgap-qgapTileMean_trivialAP"
+ ],
+ "qgap-qgapTileMean_badSize": [
+  "qgap-qgapTileMean_inverseLip",
+  "qgap-qgapTileMean_pull"
+ ],
+ "qgap-qgapTileMean_fromMajorArc": [
+  "qgap-qgapTileMean_average",
+  "qgap-qgapTileMean_specializeArc"
+ ],
+ "qgap-qgapTileMean_specializeArc": [
+  "qgap-qgapTileMean_admissible"
+ ],
+ "qgap-qgapTileMean_tile": [
+  "qgap-qgapCrossProbe_localCost"
+ ],
  "qgap-qgapTransverse_bound": [
   "qgap-qgapTransverse_budget",
   "qgap-qgapTransverse_unique"
