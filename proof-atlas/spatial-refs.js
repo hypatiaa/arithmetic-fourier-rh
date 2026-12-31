@@ -2843,6 +2843,13 @@ window.AtlasSourceRefs={
  "qgap-qgapGrowthPen_weighted": [
   "qgap-qgapGrowthPen_transform"
  ],
+ "qgap-qgapHiddenCuts_cascade": [
+  "qgap-qgapHiddenCuts_expand",
+  "qgap-qgapLaneSwap_mixed"
+ ],
+ "qgap-qgapHiddenCuts_mesh": [
+  "qgap-qgapPrimeReturn_error"
+ ],
  "qgap-qgapInsert05_complete_row": [
   "qgap-qgapInsert05_divisor_zero"
  ],
