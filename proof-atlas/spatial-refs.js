@@ -2680,6 +2680,92 @@ window.AtlasSourceRefs={
  "qgap-qgapLocalRound_steer": [
   "qgap-qgapLocalRound_convex"
  ],
+ "qgap-qgapLogMean_actual": [
+  "qgap-qgapLogMean_both",
+  "qgap-qgapLogMean_identify",
+  "qgap-qgapLogMean_oneCoeff",
+  "qgap-qgapLogMean_productCoeff"
+ ],
+ "qgap-qgapLogMean_both": [
+  "qgap-qgapLogMean_groupedBound",
+  "qgap-qgapLogMean_multiply",
+  "qgap-qgapLogMean_strip"
+ ],
+ "qgap-qgapLogMean_capacity": [
+  "qgap-qgapLogMean_row"
+ ],
+ "qgap-qgapLogMean_charge": [
+  "qgap-qgapLogMean_symm"
+ ],
+ "qgap-qgapLogMean_dyadic": [
+  "qgap-qgapFreqGate_smallFirst",
+  "qgap-qgapLogMean_project"
+ ],
+ "qgap-qgapLogMean_exactPower": [
+  "qgap-qgapLogMean_expand"
+ ],
+ "qgap-qgapLogMean_expand": [
+  "qgap-qgapLogMean_cross"
+ ],
+ "qgap-qgapLogMean_groupedBound": [
+  "qgap-qgapLogMean_fiber"
+ ],
+ "qgap-qgapLogMean_mean": [
+  "qgap-qgapLogMean_exactPower",
+  "qgap-qgapLogMean_row",
+  "qgap-qgapLogMean_schur",
+  "qgap-qgapLogMean_symm"
+ ],
+ "qgap-qgapLogMean_momentBound": [
+  "qgap-qgapLogMean_costNonneg",
+  "qgap-qgapLogMean_step"
+ ],
+ "qgap-qgapLogMean_numerator": [
+  "qgap-qgapLogMean_muSmall",
+  "qgap-qgapLogMean_partnerSmall"
+ ],
+ "qgap-qgapLogMean_oneCoeff": [
+  "qgap-qgapLogMean_numerator"
+ ],
+ "qgap-qgapLogMean_partnerSmall": [
+  "qgap-qgapLogMean_muSmall"
+ ],
+ "qgap-qgapLogMean_productCoeff": [
+  "qgap-qgapLogMean_monoTau",
+  "qgap-qgapLogMean_numerator"
+ ],
+ "qgap-qgapLogMean_project": [
+  "qgap-qgapFreqGate_projectBand",
+  "qgap-qgapLogMean_actual",
+  "qgap-qgapLogMean_smooth"
+ ],
+ "qgap-qgapLogMean_row": [
+  "qgap-qgapLogMean_charge",
+  "qgap-qgapLogMean_off",
+  "qgap-qgapLogMean_symm"
+ ],
+ "qgap-qgapLogMean_scale": [
+  "qgap-qgapLogMean_subset",
+  "qgap-qgapLogMean_weight"
+ ],
+ "qgap-qgapLogMean_smooth": [
+  "qgap-qgapLogMean_identify"
+ ],
+ "qgap-qgapLogMean_step": [
+  "qgap-qgapLogMean_costNonneg",
+  "qgap-qgapLogMean_fiber",
+  "qgap-qgapLogMean_submul"
+ ],
+ "qgap-qgapLogMean_strip": [
+  "qgap-qgapLogMean_scale"
+ ],
+ "qgap-qgapLogMean_subset": [
+  "qgap-qgapLogMean_mean"
+ ],
+ "qgap-qgapLogMean_weight": [
+  "qgap-qgapLogMean_costNonneg",
+  "qgap-qgapLogMean_momentBound"
+ ],
  "qgap-qgapLowRefresh_mode": [
   "qgap-qgapLowRefresh_young"
  ],
