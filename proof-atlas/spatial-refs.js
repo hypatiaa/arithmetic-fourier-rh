@@ -3812,6 +3812,15 @@ window.AtlasSourceRefs={
  "qgap-qgapRatioCycle_transfer": [
   "qgap-qgapEdgeFilter_linear"
  ],
+ "qgap-qgapRawCut_count": [
+  "qgap-qgapRawCut_close"
+ ],
+ "qgap-qgapRawCut_sides": [
+  "qgap-qgapRawCut_contact"
+ ],
+ "qgap-qgapRawCut_transfer": [
+  "qgap-qgapRawCut_count"
+ ],
  "qgap-qgapRealLift_cell": [
   "qgap-qgapPrimeReturn_matrix"
  ],
