@@ -2564,6 +2564,12 @@ window.AtlasSourceRefs={
   "qgap-qgapFareyCuts_drawdown",
   "qgap-qgapFareyCuts_extremes"
  ],
+ "qgap-qgapFareyRank_progression": [
+  "qgap-qgapFareyRank_middle"
+ ],
+ "qgap-qgapFareyRank_unique": [
+  "qgap-qgapFareyRank_narrow"
+ ],
  "qgap-qgapFirstContact_cost": [
   "qgap-qgapWindowGate_residual"
  ],
