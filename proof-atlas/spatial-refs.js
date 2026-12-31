@@ -3086,6 +3086,49 @@ window.AtlasSourceRefs={
   "qgap-qgapTail15_guaranteed_slots",
   "qgap-qgapTail15_sign_step"
  ],
+ "qgap-qgapTernaryArc_account": [
+  "qgap-qgapTernaryArc_baseLayer",
+  "qgap-qgapTernaryArc_exactCost",
+  "qgap-qgapTernaryArc_ladder"
+ ],
+ "qgap-qgapTernaryArc_crossing": [
+  "qgap-qgapExactDFT_crossing",
+  "qgap-qgapTernaryArc_toArc"
+ ],
+ "qgap-qgapTernaryArc_equivalent": [
+  "qgap-qgapTernaryArc_fromArc",
+  "qgap-qgapTernaryArc_toArc"
+ ],
+ "qgap-qgapTernaryArc_exactCost": [
+  "qgap-qgapTernaryArc_two"
+ ],
+ "qgap-qgapTernaryArc_fromArc": [
+  "qgap-qgapTernaryArc_exactCost"
+ ],
+ "qgap-qgapTernaryArc_ladder": [
+  "qgap-qgapTernaryArc_levels",
+  "qgap-qgapTernaryArc_refineLayer"
+ ],
+ "qgap-qgapTernaryArc_nonneg": [
+  "qgap-qgapExactDFT_split"
+ ],
+ "qgap-qgapTernaryArc_refineLayer": [
+  "qgap-qgapTernaryArc_binary",
+  "qgap-qgapTernaryArc_partition"
+ ],
+ "qgap-qgapTernaryArc_three": [
+  "qgap-qgapTernaryArc_frame",
+  "qgap-qgapTernaryArc_spinDFT"
+ ],
+ "qgap-qgapTernaryArc_toArc": [
+  "qgap-qgapTernaryArc_exactCost",
+  "qgap-qgapTernaryArc_nonneg"
+ ],
+ "qgap-qgapTernaryArc_two": [
+  "qgap-qgapTernaryArc_realSpin",
+  "qgap-qgapTernaryArc_reflected",
+  "qgap-qgapTernaryArc_three"
+ ],
  "qgap-qgapThresholdOverlap_aggregate": [
   "qgap-qgapThresholdOverlap_sufficient"
  ],
