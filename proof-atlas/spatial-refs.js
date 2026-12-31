@@ -3078,6 +3078,33 @@ window.AtlasSourceRefs={
  "qgap-qgapScaleArc_starts": [
   "qgap-qgapScaleArc_combine"
  ],
+ "qgap-qgapScaleSplit_admissible": [
+  "qgap-qgapScaleSplit_edge"
+ ],
+ "qgap-qgapScaleSplit_combined": [
+  "qgap-qgapScaleSplit_energy",
+  "qgap-qgapScaleSplit_radius",
+  "qgap-qgapScaleSplit_rebuild"
+ ],
+ "qgap-qgapScaleSplit_count": [
+  "qgap-qgapScaleSplit_glue",
+  "qgap-qgapScaleSplit_telescope"
+ ],
+ "qgap-qgapScaleSplit_inheritBand": [
+  "qgap-qgapPartnerBand_band",
+  "qgap-qgapScaleSplit_clipped"
+ ],
+ "qgap-qgapScaleSplit_once": [
+  "qgap-qgapScaleSplit_count",
+  "qgap-qgapScaleSplit_reach"
+ ],
+ "qgap-qgapScaleSplit_rebuild": [
+  "qgap-qgapScaleSplit_once"
+ ],
+ "qgap-qgapScaleSplit_telescope": [
+  "qgap-qgapScaleSplit_edge",
+  "qgap-qgapScaleSplit_glue"
+ ],
  "qgap-qgapSecondSwap_aggregate": [
   "qgap-qgapSecondSwap_gain"
  ],
