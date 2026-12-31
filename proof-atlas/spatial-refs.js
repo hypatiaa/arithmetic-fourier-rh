@@ -3284,6 +3284,12 @@ window.AtlasSourceRefs={
   "qgap-qgapOddTurn_exclude",
   "qgap-qgapOddTurn_sharpen"
  ],
+ "qgap-qgapOrbitSign_restored": [
+  "qgap-qgapOrbitSign_orient"
+ ],
+ "qgap-qgapOrbitSign_sign": [
+  "qgap-qgapOrbitSign_orient"
+ ],
  "qgap-qgapOrientedClock_alternative": [
   "qgap-qgapSharedPrice_swapFour"
  ],
