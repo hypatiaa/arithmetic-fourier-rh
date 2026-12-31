@@ -3380,6 +3380,43 @@ window.AtlasSourceRefs={
   "qgap-qgapTail15_guaranteed_slots",
   "qgap-qgapTail15_sign_step"
  ],
+ "qgap-qgapTailPower_account": [
+  "qgap-qgapTailPower_base",
+  "qgap-qgapTailPower_increment"
+ ],
+ "qgap-qgapTailPower_exhaust": [
+  "qgap-qgapLogMean_step",
+  "qgap-qgapTailPower_cover",
+  "qgap-qgapTailPower_mono"
+ ],
+ "qgap-qgapTailPower_finite": [
+  "qgap-qgapTailPower_account"
+ ],
+ "qgap-qgapTailPower_increment": [
+  "qgap-qgapTailPower_cont",
+  "qgap-qgapTailPower_decay",
+  "qgap-qgapTailPower_mono"
+ ],
+ "qgap-qgapTailPower_multiplier": [
+  "qgap-qgapTailPower_phase"
+ ],
+ "qgap-qgapTailPower_product": [
+  "qgap-qgapLogMean_dyadic",
+  "qgap-qgapLogMean_smooth",
+  "qgap-qgapTailPower_base",
+  "qgap-qgapTailPower_transfer"
+ ],
+ "qgap-qgapTailPower_shiftIntegral": [
+  "qgap-qgapTailPower_multiplier"
+ ],
+ "qgap-qgapTailPower_total": [
+  "qgap-qgapTailPower_cont",
+  "qgap-qgapTailPower_exhaust",
+  "qgap-qgapTailPower_finite"
+ ],
+ "qgap-qgapTailPower_transfer": [
+  "qgap-qgapTailPower_total"
+ ],
  "qgap-qgapTernaryArc_account": [
   "qgap-qgapTernaryArc_baseLayer",
   "qgap-qgapTernaryArc_exactCost",
