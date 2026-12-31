@@ -3768,6 +3768,40 @@ window.AtlasSourceRefs={
  "qgap-qgapSpinOrbit_witness": [
   "qgap-qgapSpinOrbit_balanced"
  ],
+ "qgap-qgapSpinReturn_advance": [
+  "qgap-qgapSpinOrbit_cycle",
+  "qgap-qgapSpinReturn_step"
+ ],
+ "qgap-qgapSpinReturn_distinct": [
+  "qgap-qgapSpinOrbit_cycle",
+  "qgap-qgapSpinReturn_step"
+ ],
+ "qgap-qgapSpinReturn_orbit": [
+  "qgap-qgapSpinReturn_advance"
+ ],
+ "qgap-qgapSpinReturn_productReturn": [
+  "qgap-qgapSpinReturn_cubic",
+  "qgap-qgapSpinReturn_regular",
+  "qgap-qgapSpinReturn_returns"
+ ],
+ "qgap-qgapSpinReturn_regular": [
+  "qgap-qgapSpinReturn_obstruction"
+ ],
+ "qgap-qgapSpinReturn_returns": [
+  "qgap-qgapSpinReturn_cut",
+  "qgap-qgapSpinReturn_orbit"
+ ],
+ "qgap-qgapSpinReturn_synthetic": [
+  "qgap-qgapSpinOrbit_cycle",
+  "qgap-qgapSpinReturn_axisLoss",
+  "qgap-qgapSpinReturn_step"
+ ],
+ "qgap-qgapSpinReturn_thirdTurn": [
+  "qgap-qgapSpinOrbit_cycle"
+ ],
+ "qgap-qgapSpinReturn_twoCost": [
+  "qgap-qgapSpinReturn_fiber"
+ ],
  "qgap-qgapSquareOffset_betweenSpec": [
   "qgap-qgapSquareOffset_clique"
  ],
