@@ -4573,6 +4573,10 @@ window.AtlasSourceRefs={
  "qgap-qgapTwinSine_shiftKernel": [
   "qgap-qgapTwinSine_kernelSum"
  ],
+ "qgap-qgapTwistOffset_noRepeat": [
+  "qgap-qgapTwistOffset_near",
+  "qgap-qgapTwistOffset_unique"
+ ],
  "qgap-qgapTypeTwo_actual": [
   "qgap-qgapTypeTwo_expand"
  ],
