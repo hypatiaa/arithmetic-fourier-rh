@@ -3596,6 +3596,16 @@ window.AtlasSourceRefs={
  "qgap-qgapSixGrid_witnessFloor": [
   "qgap-qgapSixGrid_floorEnergy"
  ],
+ "qgap-qgapSlotPower_cover": [
+  "qgap-qgapSixGrid_disjointSum",
+  "qgap-qgapSixGrid_fine"
+ ],
+ "qgap-qgapSlotPower_product": [
+  "qgap-qgapSlotPower_budget",
+  "qgap-qgapSlotPower_reach",
+  "qgap-qgapTailPower_base",
+  "qgap-qgapTailPower_product"
+ ],
  "qgap-qgapSmallGrid_absoluteFloor": [
   "qgap-qgapSmallGrid_mass"
  ],
