@@ -2355,6 +2355,48 @@ window.AtlasSourceRefs={
  "qgap-qgapEisensteinSix_liftPair": [
   "qgap-qgapEisensteinSix_phaseTable"
  ],
+ "qgap-qgapExactDFT_bound": [
+  "qgap-qgapExactDFT_bounded",
+  "qgap-qgapExactDFT_moment",
+  "qgap-qgapExactDFT_parseval",
+  "qgap-qgapExactDFT_split"
+ ],
+ "qgap-qgapExactDFT_bounded": [
+  "qgap-qgapDualBand_weightBound",
+  "qgap-qgapExactDFT_split"
+ ],
+ "qgap-qgapExactDFT_crossing": [
+  "qgap-qgapTileMean_fromMajorArc"
+ ],
+ "qgap-qgapExactDFT_fixed": [
+  "qgap-qgapDualBand_separate",
+  "qgap-qgapExactDFT_bound"
+ ],
+ "qgap-qgapExactDFT_gainLower": [
+  "qgap-qgapExactDFT_near"
+ ],
+ "qgap-qgapExactDFT_majorArc": [
+  "qgap-qgapBlockArc_major"
+ ],
+ "qgap-qgapExactDFT_moment": [
+  "qgap-qgapExactDFT_nowrap"
+ ],
+ "qgap-qgapExactDFT_multiplier": [
+  "qgap-qgapExactDFT_shift"
+ ],
+ "qgap-qgapExactDFT_parseval": [
+  "qgap-qgapExactDFT_transpose"
+ ],
+ "qgap-qgapExactDFT_reverseBound": [
+  "qgap-qgapExactDFT_gainLower",
+  "qgap-qgapExactDFT_multiplier",
+  "qgap-qgapExactDFT_parseval"
+ ],
+ "qgap-qgapExactDFT_split": [
+  "qgap-qgapExactDFT_cap",
+  "qgap-qgapExactDFT_multiplier",
+  "qgap-qgapExactDFT_tail"
+ ],
  "qgap-qgapExceptionalPentad_aligned": [
   "qgap-qgapExceptionalPentad_sameParity"
  ],
