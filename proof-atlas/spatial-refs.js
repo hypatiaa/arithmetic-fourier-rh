@@ -3338,6 +3338,29 @@ window.AtlasSourceRefs={
  "qgap-qgapPhaseLock_traces": [
   "qgap-qgapPhaseLock_lock"
  ],
+ "qgap-qgapPhaseSix_cross": [
+  "qgap-qgapPhaseSix_cycle",
+  "qgap-qgapPhaseSix_expandPair"
+ ],
+ "qgap-qgapPhaseSix_energy": [
+  "qgap-qgapPhaseSix_cross"
+ ],
+ "qgap-qgapPhaseSix_height": [
+  "qgap-qgapPhaseSix_specialize"
+ ],
+ "qgap-qgapPhaseSix_parity": [
+  "qgap-qgapPhaseSix_specialize"
+ ],
+ "qgap-qgapPhaseSix_squarefree": [
+  "qgap-qgapPhaseSix_parity"
+ ],
+ "qgap-qgapPhaseSix_sweep": [
+  "qgap-qgapPhaseSix_cross"
+ ],
+ "qgap-qgapPhaseSix_vanish": [
+  "qgap-qgapPhaseSix_cycle",
+  "qgap-qgapPhaseSix_expandPair"
+ ],
  "qgap-qgapPhaseVariation_bound": [
   "qgap-qgapPhaseVariation_rounded",
   "qgap-qgapPhaseVariation_unavoidable"
