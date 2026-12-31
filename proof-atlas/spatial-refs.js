@@ -2519,6 +2519,37 @@ window.AtlasSourceRefs={
  "qgap-qgapFold09_row_cap": [
   "qgap-qgapFold09_axis_cap"
  ],
+ "qgap-qgapFreqGate_allScales": [
+  "qgap-qgapFreqGate_threshold"
+ ],
+ "qgap-qgapFreqGate_eitherBound": [
+  "qgap-qgapFreqGate_direct",
+  "qgap-qgapFreqGate_threshold"
+ ],
+ "qgap-qgapFreqGate_gate": [
+  "qgap-qgapFreqGate_high",
+  "qgap-qgapFreqGate_low",
+  "qgap-qgapFreqGate_reduce"
+ ],
+ "qgap-qgapFreqGate_low": [
+  "qgap-qgapFreqGate_threshold"
+ ],
+ "qgap-qgapFreqGate_projectBand": [
+  "qgap-qgapFreqGate_three",
+  "qgap-qgapFreqGate_threshold",
+  "qgap-qgapFreqGate_uniform"
+ ],
+ "qgap-qgapFreqGate_smallFirst": [
+  "qgap-qgapScaleSplit_inheritBand"
+ ],
+ "qgap-qgapFreqGate_three": [
+  "qgap-qgapFreqGate_allScales"
+ ],
+ "qgap-qgapFreqGate_uniform": [
+  "qgap-qgapFreqGate_direct",
+  "qgap-qgapFreqGate_frequency",
+  "qgap-qgapFreqGate_gate"
+ ],
  "qgap-qgapGainBand_transfer": [
   "qgap-qgapOrientedClock_lift"
  ],
