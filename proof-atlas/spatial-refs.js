@@ -2140,6 +2140,36 @@ window.AtlasSourceRefs={
  "qgap-qgapCausal26_ledger": [
   "qgap-qgapCausal26_endpoint"
  ],
+ "qgap-qgapCellArc_ceiling": [
+  "qgap-qgapDualBand_weightBound"
+ ],
+ "qgap-qgapCellArc_charge": [
+  "qgap-qgapCellArc_disjointCells"
+ ],
+ "qgap-qgapCellArc_common": [
+  "qgap-qgapCellArc_charge",
+  "qgap-qgapCellArc_cyclic",
+  "qgap-qgapCellArc_early"
+ ],
+ "qgap-qgapCellArc_crossing": [
+  "qgap-qgapCellArc_moment",
+  "qgap-qgapShortArc_crossing"
+ ],
+ "qgap-qgapCellArc_cyclic": [
+  "qgap-qgapCellArc_floorCell"
+ ],
+ "qgap-qgapCellArc_disjointCells": [
+  "qgap-qgapCellArc_floorCell"
+ ],
+ "qgap-qgapCellArc_moment": [
+  "qgap-qgapCellArc_ceiling",
+  "qgap-qgapCellArc_common",
+  "qgap-qgapShortArc_exceptional"
+ ],
+ "qgap-qgapCellArc_powerBound": [
+  "qgap-qgapCellArc_moment",
+  "qgap-qgapShortArc_arc"
+ ],
  "qgap-qgapChannelAlignment_heightSign": [
   "qgap-qgapChannelAlignment_pairSign"
  ],
