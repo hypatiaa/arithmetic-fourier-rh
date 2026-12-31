@@ -2487,6 +2487,14 @@ window.AtlasSourceRefs={
  "qgap-qgapCutOrder_zones": [
   "qgap-qgapCutOrder_outer"
  ],
+ "qgap-qgapCutProbe_edge": [
+  "qgap-qgapCutProbe_jump",
+  "qgap-qgapCutProbe_width"
+ ],
+ "qgap-qgapCutProbe_projection": [
+  "qgap-qgapCutProbe_edge",
+  "qgap-qgapCutProbe_kernel"
+ ],
  "qgap-qgapCutTwin_afterPass": [
   "qgap-qgapCutTwin_erase",
   "qgap-qgapCutTwin_exceptionRow",
