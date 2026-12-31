@@ -4228,6 +4228,25 @@ window.AtlasSourceRefs={
  "qgap-qgapWalk16_weighted_test": [
   "qgap-qgapWalk16_integer_support"
  ],
+ "qgap-qgapWeilMasks_exactTest": [
+  "qgap-qgapWeilMasks_sharp"
+ ],
+ "qgap-qgapWeilMasks_masks": [
+  "qgap-qgapWeilMasks_rectangle"
+ ],
+ "qgap-qgapWeilMasks_oneSide": [
+  "qgap-qgapWeilMasks_scale"
+ ],
+ "qgap-qgapWeilMasks_positiveTransfer": [
+  "qgap-qgapWeilMasks_exclusive",
+  "qgap-qgapWeilMasks_transfer"
+ ],
+ "qgap-qgapWeilMasks_sharp": [
+  "qgap-qgapWeilMasks_slack"
+ ],
+ "qgap-qgapWeilMasks_transfer": [
+  "qgap-qgapWeilMasks_oneSide"
+ ],
  "qgap-qgapWideCollar_component": [
   "qgap-qgapBoundaryPath_loop",
   "qgap-qgapBoundaryPath_path"
