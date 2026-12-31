@@ -2177,6 +2177,55 @@ window.AtlasSourceRefs={
   "qgap-qgapChannelAlignment_pairSign",
   "qgap-qgapChannelAlignment_rigid"
  ],
+ "qgap-qgapCompareArc_blocks": [
+  "qgap-qgapCompareArc_oneHit"
+ ],
+ "qgap-qgapCompareArc_centered": [
+  "qgap-qgapBlockArc_swap",
+  "qgap-qgapCompareArc_blocks",
+  "qgap-qgapCompareArc_periodicRun",
+  "qgap-qgapCompareArc_slideTooth"
+ ],
+ "qgap-qgapCompareArc_constantTypeI": [
+  "qgap-qgapCompareArc_centered"
+ ],
+ "qgap-qgapCompareArc_crossing": [
+  "qgap-qgapCompareArc_scales",
+  "qgap-qgapScaleArc_crossing"
+ ],
+ "qgap-qgapCompareArc_integrableEnergy": [
+  "qgap-qgapCompareArc_measurableEnergy"
+ ],
+ "qgap-qgapCompareArc_interior": [
+  "qgap-qgapBlockArc_actual"
+ ],
+ "qgap-qgapCompareArc_localStep": [
+  "qgap-qgapCompareArc_integrableEnergy",
+  "qgap-qgapCompareArc_one"
+ ],
+ "qgap-qgapCompareArc_measurableEnergy": [
+  "qgap-qgapBlockArc_actual"
+ ],
+ "qgap-qgapCompareArc_one": [
+  "qgap-qgapCompareArc_interior",
+  "qgap-qgapCompareArc_measurableEnergy",
+  "qgap-qgapCompareArc_pack",
+  "qgap-qgapCompareArc_recover",
+  "qgap-qgapCompareArc_rimCost"
+ ],
+ "qgap-qgapCompareArc_periodicRun": [
+  "qgap-qgapCompareArc_repeatTooth",
+  "qgap-qgapCompareArc_slideTooth"
+ ],
+ "qgap-qgapCompareArc_remainder": [
+  "qgap-qgapCompareArc_signedTypeI"
+ ],
+ "qgap-qgapCompareArc_scales": [
+  "qgap-qgapCompareArc_localStep"
+ ],
+ "qgap-qgapCompareArc_signedTypeI": [
+  "qgap-qgapCompareArc_constantTypeI"
+ ],
  "qgap-qgapComplementPhase_no385": [
   "qgap-qgapComplementPhase_possibleRatio"
  ],
@@ -2978,6 +3027,20 @@ window.AtlasSourceRefs={
  ],
  "qgap-qgapRoughParity_separated": [
   "qgap-qgapRoughParity_band"
+ ],
+ "qgap-qgapScaleArc_combine": [
+  "qgap-qgapScaleArc_rescale"
+ ],
+ "qgap-qgapScaleArc_crossing": [
+  "qgap-qgapCellArc_crossing",
+  "qgap-qgapScaleArc_starts"
+ ],
+ "qgap-qgapScaleArc_rescale": [
+  "qgap-qgapScaleArc_logCost",
+  "qgap-qgapScaleArc_logHalf"
+ ],
+ "qgap-qgapScaleArc_starts": [
+  "qgap-qgapScaleArc_combine"
  ],
  "qgap-qgapSecondSwap_aggregate": [
   "qgap-qgapSecondSwap_gain"
