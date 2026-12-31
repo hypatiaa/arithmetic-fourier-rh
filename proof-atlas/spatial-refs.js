@@ -3652,6 +3652,25 @@ window.AtlasSourceRefs={
  "qgap-qgapPrimeFold_uniqueRoot": [
   "qgap-qgapPrimeFold_flip"
  ],
+ "qgap-qgapPrimeGram_balance": [
+  "qgap-qgapPrimeGram_constantBlock",
+  "qgap-qgapPrimeGram_join"
+ ],
+ "qgap-qgapPrimeGram_cost": [
+  "qgap-qgapPrimeGram_squares"
+ ],
+ "qgap-qgapPrimeGram_gram": [
+  "qgap-qgapPrimeGram_join"
+ ],
+ "qgap-qgapPrimeGram_invisible": [
+  "qgap-qgapZoneAlias_period"
+ ],
+ "qgap-qgapPrimeGram_layout": [
+  "qgap-qgapPrimeGram_block"
+ ],
+ "qgap-qgapPrimeGram_transfer": [
+  "qgap-qgapPrimeGram_squares"
+ ],
  "qgap-qgapPrimeTail_allPeriods": [
   "qgap-qgapOccupancyBand_ladder"
  ],
