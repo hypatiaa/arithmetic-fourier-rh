@@ -3653,6 +3653,21 @@ window.AtlasSourceRefs={
   "qgap-qgapSquareOffset_debitSum",
   "qgap-qgapSquareOffset_transfer"
  ],
+ "qgap-qgapStarLane_block": [
+  "qgap-qgapLaneFold_telescope",
+  "qgap-qgapStarLane_depth"
+ ],
+ "qgap-qgapStarLane_depth": [
+  "qgap-qgapStarLane_marked",
+  "qgap-qgapStarLane_mass",
+  "qgap-qgapStarLane_unit"
+ ],
+ "qgap-qgapStarLane_fine": [
+  "qgap-qgapStarLane_marked"
+ ],
+ "qgap-qgapStarLane_unit": [
+  "qgap-qgapLaneTail_unitCost"
+ ],
  "qgap-qgapStrip27_collective": [
   "qgap-qgapStrip27_gain"
  ],
