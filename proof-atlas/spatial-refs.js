@@ -3318,6 +3318,48 @@ window.AtlasSourceRefs={
   "qgap-qgapTwinRise_sync",
   "qgap-qgapTwinRise_transfer"
  ],
+ "qgap-qgapTypeTwo_actual": [
+  "qgap-qgapTypeTwo_expand"
+ ],
+ "qgap-qgapTypeTwo_actualCost": [
+  "qgap-qgapTypeTwo_corrected",
+  "qgap-qgapTypeTwo_pays"
+ ],
+ "qgap-qgapTypeTwo_compare": [
+  "qgap-qgapTypeTwo_transfer"
+ ],
+ "qgap-qgapTypeTwo_corrected": [
+  "qgap-qgapTypeTwo_collapse",
+  "qgap-qgapTypeTwo_fullWindows"
+ ],
+ "qgap-qgapTypeTwo_exactMix": [
+  "qgap-qgapTypeTwo_decomposition",
+  "qgap-qgapTypeTwo_fiber"
+ ],
+ "qgap-qgapTypeTwo_fidelity": [
+  "qgap-qgapTypeTwo_actual"
+ ],
+ "qgap-qgapTypeTwo_fullWindows": [
+  "qgap-qgapTypeTwo_exactMix",
+  "qgap-qgapTypeTwo_fidelity"
+ ],
+ "qgap-qgapTypeTwo_joint": [
+  "qgap-qgapTypeTwo_split"
+ ],
+ "qgap-qgapTypeTwo_lowVanish": [
+  "qgap-qgapTypeTwo_partnerTail"
+ ],
+ "qgap-qgapTypeTwo_split": [
+  "qgap-qgapTypeTwo_collapse",
+  "qgap-qgapTypeTwo_multiplicative"
+ ],
+ "qgap-qgapTypeTwo_transfer": [
+  "qgap-qgapTypeTwo_joint"
+ ],
+ "qgap-qgapTypeTwo_uniqueProduct": [
+  "qgap-qgapTypeTwo_collapse",
+  "qgap-qgapTypeTwo_split"
+ ],
  "qgap-qgapUpperRegion_assemble": [
   "qgap-qgapUpperRegion_tailCell"
  ],
