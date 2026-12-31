@@ -2325,6 +2325,10 @@ window.AtlasSourceRefs={
  "qgap-qgapConductorFold_reflectionBound": [
   "qgap-qgapConductorFold_partner"
  ],
+ "qgap-qgapContactMean_classify": [
+  "qgap-qgapContactMean_families",
+  "qgap-qgapRawCut_contact"
+ ],
  "qgap-qgapCorner03_corner_total": [
   "qgap-qgapCorner03_corner_pair"
  ],
