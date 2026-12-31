@@ -2710,6 +2710,9 @@ window.AtlasSourceRefs={
  "qgap-qgapFirstContact_cost": [
   "qgap-qgapWindowGate_residual"
  ],
+ "qgap-qgapFloorPhase_stable": [
+  "qgap-qgapFloorPhase_evaluate"
+ ],
  "qgap-qgapFlow23_crossing": [
   "qgap-qgapFlow23_single_step"
  ],
