@@ -3679,6 +3679,12 @@ window.AtlasSourceRefs={
  "qgap-qgapPrimeGram_transfer": [
   "qgap-qgapPrimeGram_squares"
  ],
+ "qgap-qgapPrimePack_growth": [
+  "qgap-qgapPrimePack_bounds"
+ ],
+ "qgap-qgapPrimePack_offset": [
+  "qgap-qgapPrimePack_growth"
+ ],
  "qgap-qgapPrimeRead_foldOne": [
   "qgap-qgapPrimeRead_first"
  ],
