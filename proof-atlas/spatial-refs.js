@@ -2708,6 +2708,38 @@ window.AtlasSourceRefs={
  "qgap-qgapLaneFold_unique": [
   "qgap-qgapLaneFold_nested"
  ],
+ "qgap-qgapLanePeel_halve": [
+  "qgap-qgapLanePeel_peel",
+  "qgap-qgapLanePeel_small"
+ ],
+ "qgap-qgapLanePeel_laneCost": [
+  "qgap-qgapLaneAbel_sharp",
+  "qgap-qgapLanePeel_prefixCost"
+ ],
+ "qgap-qgapLanePeel_oddTwist": [
+  "qgap-qgapLanePeel_twist"
+ ],
+ "qgap-qgapLanePeel_prefixCost": [
+  "qgap-qgapLanePeel_combine",
+  "qgap-qgapLanePeel_halve",
+  "qgap-qgapLanePeel_oddTwist",
+  "qgap-qgapLanePeel_third",
+  "qgap-qgapLanePeel_unitF"
+ ],
+ "qgap-qgapLanePeel_source": [
+  "qgap-qgapLanePeel_laneCost"
+ ],
+ "qgap-qgapLanePeel_third": [
+  "qgap-qgapLanePeel_halve",
+  "qgap-qgapLanePeel_peel",
+  "qgap-qgapLanePeel_small",
+  "qgap-qgapLanePeel_thirdTwist",
+  "qgap-qgapLanePeel_twist",
+  "qgap-qgapLanePeel_unitF"
+ ],
+ "qgap-qgapLanePeel_thirdTwist": [
+  "qgap-qgapLanePeel_twist"
+ ],
  "qgap-qgapLaneScale_floorCost": [
   "qgap-qgapLaneScale_single"
  ],
