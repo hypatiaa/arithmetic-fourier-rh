@@ -2832,6 +2832,111 @@ window.AtlasSourceRefs={
  "qgap-qgapMoment17_obstacle": [
   "qgap-qgapMoment17_four_point_bound"
  ],
+ "qgap-qgapMoving_adjacent": [
+  "qgap-qgapMoving_halfOpen"
+ ],
+ "qgap-qgapMoving_assemble": [
+  "qgap-qgapMoving_finiteInt",
+  "qgap-qgapMoving_good",
+  "qgap-qgapMoving_localCost",
+  "qgap-qgapMoving_logBudget",
+  "qgap-qgapMoving_variableShift"
+ ],
+ "qgap-qgapMoving_boxBound": [
+  "qgap-qgapMoving_area",
+  "qgap-qgapMoving_boxInt",
+  "qgap-qgapMoving_logBudget"
+ ],
+ "qgap-qgapMoving_boxInt": [
+  "qgap-qgapMoving_finiteInt"
+ ],
+ "qgap-qgapMoving_dyadicTransfer": [
+  "qgap-qgapMoving_movingWindow",
+  "qgap-qgapMoving_specCont",
+  "qgap-qgapTailPower_total"
+ ],
+ "qgap-qgapMoving_fixed": [
+  "qgap-qgapMoving_agree",
+  "qgap-qgapMoving_ftCont",
+  "qgap-qgapMoving_normDen",
+  "qgap-qgapMoving_plancherel",
+  "qgap-qgapMoving_primitive",
+  "qgap-qgapMoving_specCont",
+  "qgap-qgapMoving_transform",
+  "qgap-qgapMoving_translated",
+  "qgap-qgapTailPower_shiftIntegral"
+ ],
+ "qgap-qgapMoving_ftCont": [
+  "qgap-qgapMoving_normDen",
+  "qgap-qgapMoving_specCont",
+  "qgap-qgapMoving_transform"
+ ],
+ "qgap-qgapMoving_good": [
+  "qgap-qgapMoving_primitive"
+ ],
+ "qgap-qgapMoving_grouped": [
+  "qgap-qgapLogMean_identify",
+  "qgap-qgapLogMean_multiply"
+ ],
+ "qgap-qgapMoving_link": [
+  "qgap-qgapMoving_area",
+  "qgap-qgapMoving_finiteInt",
+  "qgap-qgapMoving_slide",
+  "qgap-qgapMoving_square"
+ ],
+ "qgap-qgapMoving_localCost": [
+  "qgap-qgapMoving_atLog",
+  "qgap-qgapMoving_halfOpen",
+  "qgap-qgapTailPower_endpoints"
+ ],
+ "qgap-qgapMoving_movingWindow": [
+  "qgap-qgapMoving_specInt"
+ ],
+ "qgap-qgapMoving_noOverspend": [
+  "qgap-qgapMoving_ticketMass"
+ ],
+ "qgap-qgapMoving_plancherel": [
+  "qgap-qgapMoving_agree"
+ ],
+ "qgap-qgapMoving_primitive": [
+  "qgap-qgapMoving_atomBound",
+  "qgap-qgapMoving_atomInt"
+ ],
+ "qgap-qgapMoving_product": [
+  "qgap-qgapMoving_grouped",
+  "qgap-qgapMoving_movingWindow",
+  "qgap-qgapMoving_sitesPos",
+  "qgap-qgapTailPower_base",
+  "qgap-qgapTailPower_product"
+ ],
+ "qgap-qgapMoving_specInt": [
+  "qgap-qgapMoving_area",
+  "qgap-qgapMoving_specCont",
+  "qgap-qgapTailPower_total"
+ ],
+ "qgap-qgapMoving_ticketMass": [
+  "qgap-qgapMoving_area"
+ ],
+ "qgap-qgapMoving_transfer": [
+  "qgap-qgapMoving_assemble",
+  "qgap-qgapMoving_fixed"
+ ],
+ "qgap-qgapMoving_transform": [
+  "qgap-qgapMoving_atomFT",
+  "qgap-qgapMoving_atomInt",
+  "qgap-qgapMoving_waveInt"
+ ],
+ "qgap-qgapMoving_translated": [
+  "qgap-qgapMoving_waveInt"
+ ],
+ "qgap-qgapMoving_variableShift": [
+  "qgap-qgapMoving_boxBound",
+  "qgap-qgapMoving_boxInt",
+  "qgap-qgapMoving_finiteInt",
+  "qgap-qgapMoving_link",
+  "qgap-qgapMoving_slide",
+  "qgap-qgapTailPower_logShift"
+ ],
  "qgap-qgapNearbyMultipliers_charge": [
   "qgap-qgapNearbyMultipliers_opposite",
   "qgap-qgapNearbyMultipliers_subtractRows"
