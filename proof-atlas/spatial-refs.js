@@ -3003,6 +3003,17 @@ window.AtlasSourceRefs={
   "qgap-qgapMirror21_repeated_weight",
   "qgap-qgapMirror21_sorted_cuts"
  ],
+ "qgap-qgapMirrorSix_eligible": [
+  "qgap-qgapMirrorSix_product",
+  "qgap-qgapMirrorSix_swap"
+ ],
+ "qgap-qgapMirrorSix_higher": [
+  "qgap-qgapMirrorSix_product",
+  "qgap-qgapMirrorSix_square"
+ ],
+ "qgap-qgapMirrorSix_swap": [
+  "qgap-qgapMirrorSix_square"
+ ],
  "qgap-qgapMixedProbe_constant_read": [
   "qgap-qgapMixedProbe_mixed",
   "qgap-qgapMixedProbe_probe",
