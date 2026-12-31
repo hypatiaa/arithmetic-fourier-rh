@@ -2700,6 +2700,9 @@ window.AtlasSourceRefs={
  "qgap-qgapInsert05_fixed_jump": [
   "qgap-qgapInsert05_signed_insert"
  ],
+ "qgap-qgapIsolatedClock_reinforce": [
+  "qgap-qgapIsolatedClock_staircase"
+ ],
  "qgap-qgapJointFold_allDepths": [
   "qgap-qgapJointFold_change"
  ],
