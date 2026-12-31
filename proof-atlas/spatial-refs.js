@@ -3750,6 +3750,24 @@ window.AtlasSourceRefs={
  "qgap-qgapSparseStrip_recover": [
   "qgap-qgapProbeRank_restore"
  ],
+ "qgap-qgapSpinOrbit_address": [
+  "qgap-qgapSpinOrbit_farey"
+ ],
+ "qgap-qgapSpinOrbit_average": [
+  "qgap-qgapSpinOrbit_cycle"
+ ],
+ "qgap-qgapSpinOrbit_balanced": [
+  "qgap-qgapSpinOrbit_cycle"
+ ],
+ "qgap-qgapSpinOrbit_common": [
+  "qgap-qgapSpinOrbit_cycle"
+ ],
+ "qgap-qgapSpinOrbit_third": [
+  "qgap-qgapMirrorSix_square"
+ ],
+ "qgap-qgapSpinOrbit_witness": [
+  "qgap-qgapSpinOrbit_balanced"
+ ],
  "qgap-qgapSquareOffset_betweenSpec": [
   "qgap-qgapSquareOffset_clique"
  ],
