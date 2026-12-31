@@ -3856,6 +3856,34 @@ window.AtlasSourceRefs={
   "qgap-qgapTernaryArc_reflected",
   "qgap-qgapTernaryArc_three"
  ],
+ "qgap-qgapThinVK_equivalence": [
+  "qgap-qgapThinVK_recover"
+ ],
+ "qgap-qgapThinVK_lattice900": [
+  "qgap-qgapThinVK_variation"
+ ],
+ "qgap-qgapThinVK_mass": [
+  "qgap-qgapThinVK_count"
+ ],
+ "qgap-qgapThinVK_perPair": [
+  "qgap-qgapLaneFold_unique"
+ ],
+ "qgap-qgapThinVK_recover": [
+  "qgap-qgapThinVK_large",
+  "qgap-qgapThinVK_thin"
+ ],
+ "qgap-qgapThinVK_tail": [
+  "qgap-qgapLaneTail_coarse",
+  "qgap-qgapThinVK_variation"
+ ],
+ "qgap-qgapThinVK_thin": [
+  "qgap-qgapThinVK_mass"
+ ],
+ "qgap-qgapThinVK_variation": [
+  "qgap-qgapLaneTail_count",
+  "qgap-qgapLaneTail_pairCost",
+  "qgap-qgapThinVK_perPair"
+ ],
  "qgap-qgapThresholdOverlap_aggregate": [
   "qgap-qgapThresholdOverlap_sufficient"
  ],
