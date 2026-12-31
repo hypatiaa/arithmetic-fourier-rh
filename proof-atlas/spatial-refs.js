@@ -2418,6 +2418,43 @@ window.AtlasSourceRefs={
  "qgap-qgapCrossingPhase_totalBound": [
   "qgap-qgapCrossingPhase_slotsSpec"
  ],
+ "qgap-qgapCutCore_accounting": [
+  "qgap-qgapCutTwin_erase"
+ ],
+ "qgap-qgapCutCore_degree": [
+  "qgap-qgapCutCore_keep"
+ ],
+ "qgap-qgapCutCore_fixed": [
+  "qgap-qgapCutCore_degree",
+  "qgap-qgapCutCore_opposite",
+  "qgap-qgapCutCore_smaller"
+ ],
+ "qgap-qgapCutCore_floorBound": [
+  "qgap-qgapCutCore_accounting",
+  "qgap-qgapCutCore_oneLow"
+ ],
+ "qgap-qgapCutCore_keep": [
+  "qgap-qgapCutTwin_erase",
+  "qgap-qgapCutTwin_symmetry"
+ ],
+ "qgap-qgapCutCore_noUnlock": [
+  "qgap-qgapCutCore_fixed",
+  "qgap-qgapCutCore_removed",
+  "qgap-qgapCutCore_rims",
+  "qgap-qgapCutCore_smaller"
+ ],
+ "qgap-qgapCutCore_oneLow": [
+  "qgap-qgapCutCore_noUnlock",
+  "qgap-qgapCutCore_smaller",
+  "qgap-qgapCutCore_two"
+ ],
+ "qgap-qgapCutCore_removed": [
+  "qgap-qgapCutCore_rims"
+ ],
+ "qgap-qgapCutCore_rims": [
+  "qgap-qgapCutCore_fixed",
+  "qgap-qgapCutCore_smaller"
+ ],
  "qgap-qgapCutFlow_discount": [
   "qgap-qgapCutFlow_cut"
  ],
