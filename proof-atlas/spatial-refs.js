@@ -2039,6 +2039,40 @@ window.AtlasSourceRefs={
  "qgap-qgapBlind07_invisible": [
   "qgap-qgapBlind07_zero_clocks"
  ],
+ "qgap-qgapBlockArc_count": [
+  "qgap-qgapBlockArc_contained",
+  "qgap-qgapBlockArc_swap"
+ ],
+ "qgap-qgapBlockArc_edge": [
+  "qgap-qgapBlockArc_actual",
+  "qgap-qgapTileMean_trivialAP"
+ ],
+ "qgap-qgapBlockArc_goodStart": [
+  "qgap-qgapBlockArc_actual",
+  "qgap-qgapBlockArc_maxBound",
+  "qgap-qgapTileMean_window"
+ ],
+ "qgap-qgapBlockArc_major": [
+  "qgap-qgapBlockArc_cells",
+  "qgap-qgapBlockArc_goodStart",
+  "qgap-qgapBlockArc_price"
+ ],
+ "qgap-qgapBlockArc_maxBound": [
+  "qgap-qgapBlockArc_contained",
+  "qgap-qgapBlockArc_smooth"
+ ],
+ "qgap-qgapBlockArc_mean": [
+  "qgap-qgapBlockArc_major",
+  "qgap-qgapTileMean_fromMajorArc"
+ ],
+ "qgap-qgapBlockArc_price": [
+  "qgap-qgapBlockArc_count"
+ ],
+ "qgap-qgapBlockArc_smooth": [
+  "qgap-qgapBlockArc_edge",
+  "qgap-qgapBlockArc_slide",
+  "qgap-qgapBlockArc_swap"
+ ],
  "qgap-qgapBoundary04_moving_corner": [
   "qgap-qgapBoundary04_moving_sum"
  ],
