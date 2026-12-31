@@ -3635,6 +3635,53 @@ window.AtlasSourceRefs={
  "qgap-qgapSixGrid_witnessFloor": [
   "qgap-qgapSixGrid_floorEnergy"
  ],
+ "qgap-qgapSkyLift_axis": [
+  "qgap-qgapAxisDepth_recover",
+  "qgap-qgapSkyLift_transfer"
+ ],
+ "qgap-qgapSkyLift_budget": [
+  "qgap-qgapSkyLift_totalError"
+ ],
+ "qgap-qgapSkyLift_coherent": [
+  "qgap-qgapSkyLift_loss"
+ ],
+ "qgap-qgapSkyLift_contrast": [
+  "qgap-qgapSkyLift_readout"
+ ],
+ "qgap-qgapSkyLift_error": [
+  "qgap-qgapSkyLift_loss",
+  "qgap-qgapSkyLift_size"
+ ],
+ "qgap-qgapSkyLift_injective": [
+  "qgap-qgapSkyLift_gap"
+ ],
+ "qgap-qgapSkyLift_interior": [
+  "qgap-qgapSkyLift_radial"
+ ],
+ "qgap-qgapSkyLift_loss": [
+  "qgap-qgapSkyLift_fourth"
+ ],
+ "qgap-qgapSkyLift_pairError": [
+  "qgap-qgapSkyLift_interior",
+  "qgap-qgapSkyLift_radial",
+  "qgap-qgapSkyLift_size"
+ ],
+ "qgap-qgapSkyLift_radial": [
+  "qgap-qgapSkyLift_readout"
+ ],
+ "qgap-qgapSkyLift_rotation": [
+  "qgap-qgapSkyLift_readout"
+ ],
+ "qgap-qgapSkyLift_sameSign": [
+  "qgap-qgapSkyLift_orientation"
+ ],
+ "qgap-qgapSkyLift_totalError": [
+  "qgap-qgapSkyLift_pairError"
+ ],
+ "qgap-qgapSkyLift_transfer": [
+  "qgap-qgapSkyLift_error",
+  "qgap-qgapSkyLift_harmonics"
+ ],
  "qgap-qgapSlotPower_cover": [
   "qgap-qgapSixGrid_disjointSum",
   "qgap-qgapSixGrid_fine"
