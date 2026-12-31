@@ -3471,6 +3471,12 @@ window.AtlasSourceRefs={
   "qgap-qgapOddTurn_exclude",
   "qgap-qgapOddTurn_sharpen"
  ],
+ "qgap-qgapOffsetMean_inside": [
+  "qgap-qgapOffsetMean_window"
+ ],
+ "qgap-qgapOffsetMean_transfer": [
+  "qgap-qgapOffsetMean_regroup"
+ ],
  "qgap-qgapOmegaLocal_cost": [
   "qgap-qgapOmegaLocal_residual"
  ],
