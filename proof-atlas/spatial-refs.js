@@ -3222,6 +3222,10 @@ window.AtlasSourceRefs={
  "qgap-qgapOddJoint_rowProduct": [
   "qgap-qgapAxisDepth_readRow"
  ],
+ "qgap-qgapOddTurn_blocked": [
+  "qgap-qgapOddTurn_exclude",
+  "qgap-qgapOddTurn_sharpen"
+ ],
  "qgap-qgapOrientedClock_alternative": [
   "qgap-qgapSharedPrice_swapFour"
  ],
