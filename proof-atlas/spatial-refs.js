@@ -3630,6 +3630,9 @@ window.AtlasSourceRefs={
  "qgap-qgapPrimeBridge_vanish": [
   "qgap-qgapPrimeBridge_composite"
  ],
+ "qgap-qgapPrimeCube_growth": [
+  "qgap-qgapPrimeCube_mult"
+ ],
  "qgap-qgapPrimeDescent_closeBand": [
   "qgap-qgapGainBand_transfer"
  ],
