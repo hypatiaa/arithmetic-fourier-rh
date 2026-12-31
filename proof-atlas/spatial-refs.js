@@ -2970,6 +2970,27 @@ window.AtlasSourceRefs={
  "qgap-qgapShiftMean_transfer": [
   "qgap-qgapShiftMean_tower"
  ],
+ "qgap-qgapShortArc_arc": [
+  "qgap-qgapShortArc_transfer"
+ ],
+ "qgap-qgapShortArc_balance": [
+  "qgap-qgapShortArc_transfer",
+  "qgap-qgapTernaryArc_account",
+  "qgap-qgapTernaryArc_exactCost"
+ ],
+ "qgap-qgapShortArc_capture": [
+  "qgap-qgapShortArc_drift"
+ ],
+ "qgap-qgapShortArc_crossing": [
+  "qgap-qgapExactDFT_crossing",
+  "qgap-qgapShortArc_arc"
+ ],
+ "qgap-qgapShortArc_reverseBox": [
+  "qgap-qgapShortArc_capture"
+ ],
+ "qgap-qgapShortArc_transfer": [
+  "qgap-qgapShortArc_reverseBox"
+ ],
  "qgap-qgapSmallGrid_absoluteFloor": [
   "qgap-qgapSmallGrid_mass"
  ],
