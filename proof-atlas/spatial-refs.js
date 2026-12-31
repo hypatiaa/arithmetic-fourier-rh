@@ -3802,6 +3802,26 @@ window.AtlasSourceRefs={
  "qgap-qgapRatioCycle_transfer": [
   "qgap-qgapEdgeFilter_linear"
  ],
+ "qgap-qgapRealLift_cell": [
+  "qgap-qgapPrimeReturn_matrix"
+ ],
+ "qgap-qgapRealLift_factor": [
+  "qgap-qgapRealLift_realUnit",
+  "qgap-qgapRealLift_unitSquare"
+ ],
+ "qgap-qgapRealLift_lane": [
+  "qgap-qgapPrimeReturn_compensate",
+  "qgap-qgapRealLift_capacity"
+ ],
+ "qgap-qgapRealLift_lift": [
+  "qgap-qgapRealLift_step"
+ ],
+ "qgap-qgapRealLift_realUnit": [
+  "qgap-qgapRealLift_lift"
+ ],
+ "qgap-qgapRealLift_step": [
+  "qgap-qgapRealLift_next"
+ ],
  "qgap-qgapReciprocal22_packet_cap": [
   "qgap-qgapReciprocal22_short_tail"
  ],
