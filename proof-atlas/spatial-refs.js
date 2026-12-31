@@ -2790,6 +2790,42 @@ window.AtlasSourceRefs={
  "qgap-qgapPairCascade_linear": [
   "qgap-qgapPairCascade_telescope"
  ],
+ "qgap-qgapPartnerBand_band": [
+  "qgap-qgapPartnerBand_both",
+  "qgap-qgapPartnerBand_budget"
+ ],
+ "qgap-qgapPartnerBand_block": [
+  "qgap-qgapPartnerBand_residues"
+ ],
+ "qgap-qgapPartnerBand_both": [
+  "qgap-qgapPartnerBand_cover",
+  "qgap-qgapTypeTwo_lowVanish"
+ ],
+ "qgap-qgapPartnerBand_cover": [
+  "qgap-qgapPartnerBand_block"
+ ],
+ "qgap-qgapPartnerBand_fiberSum": [
+  "qgap-qgapPartnerBand_support",
+  "qgap-qgapTypeTwo_partnerTail"
+ ],
+ "qgap-qgapPartnerBand_mult": [
+  "qgap-qgapTypeTwo_multiplicative"
+ ],
+ "qgap-qgapPartnerBand_neighbors": [
+  "qgap-qgapPartnerBand_semiprime"
+ ],
+ "qgap-qgapPartnerBand_regroup": [
+  "qgap-qgapPartnerBand_fiberSum"
+ ],
+ "qgap-qgapPartnerBand_transfer": [
+  "qgap-qgapPartnerBand_decay",
+  "qgap-qgapPartnerBand_transpose"
+ ],
+ "qgap-qgapPartnerBand_transpose": [
+  "qgap-qgapPartnerBand_mult",
+  "qgap-qgapPartnerBand_regroup",
+  "qgap-qgapPartnerBand_slice"
+ ],
  "qgap-qgapPhaseLock_response": [
   "qgap-qgapPhaseLock_lock"
  ],
