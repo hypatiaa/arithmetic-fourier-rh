@@ -2209,6 +2209,14 @@ window.AtlasSourceRefs={
   "qgap-qgapCellArc_moment",
   "qgap-qgapShortArc_arc"
  ],
+ "qgap-qgapChainPhase_extension": [
+  "qgap-qgapChainPhase_interior",
+  "qgap-qgapChainPhase_nextDet",
+  "qgap-qgapFareyRank_progression"
+ ],
+ "qgap-qgapChainPhase_isolated": [
+  "qgap-qgapChainPhase_energy"
+ ],
  "qgap-qgapChannelAlignment_heightSign": [
   "qgap-qgapChannelAlignment_pairSign"
  ],
