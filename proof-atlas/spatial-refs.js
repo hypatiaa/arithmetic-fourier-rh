@@ -4149,6 +4149,10 @@ window.AtlasSourceRefs={
  "qgap-qgapThresholdOverlap_sufficient": [
   "qgap-qgapThresholdOverlap_bound"
  ],
+ "qgap-qgapTickTriple_sharp": [
+  "qgap-qgapTickTriple_aligned",
+  "qgap-qgapTickTriple_fit"
+ ],
  "qgap-qgapTileMean_average": [
   "qgap-qgapTileMean_averageStep",
   "qgap-qgapTileMean_budget",
