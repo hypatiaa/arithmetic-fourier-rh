@@ -2289,6 +2289,21 @@ window.AtlasSourceRefs={
  "qgap-qgapCover13_stable_base": [
   "qgap-qgapCover13_abs_range"
  ],
+ "qgap-qgapCrossFold_recover": [
+  "qgap-qgapCrossFold_telescope"
+ ],
+ "qgap-qgapCrossFold_single": [
+  "qgap-qgapCrossFold_contrast"
+ ],
+ "qgap-qgapCrossFold_slots": [
+  "qgap-qgapCrossFold_contrast"
+ ],
+ "qgap-qgapCrossFold_split": [
+  "qgap-qgapCrossFold_contrast"
+ ],
+ "qgap-qgapCrossFold_telescope": [
+  "qgap-qgapCrossFold_split"
+ ],
  "qgap-qgapCrossProbe_balanced": [
   "qgap-qgapCrossProbe_tile"
  ],
