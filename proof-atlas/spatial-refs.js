@@ -2242,6 +2242,25 @@ window.AtlasSourceRefs={
   "qgap-qgapChannelAlignment_pairSign",
   "qgap-qgapChannelAlignment_rigid"
  ],
+ "qgap-qgapCharClock_lattice": [
+  "qgap-qgapCharClock_recover"
+ ],
+ "qgap-qgapCharClock_multiplicative": [
+  "qgap-qgapCharClock_periodic",
+  "qgap-qgapCharClock_productTable"
+ ],
+ "qgap-qgapCharClock_odd": [
+  "qgap-qgapCharClock_multiplicative"
+ ],
+ "qgap-qgapCharClock_paired": [
+  "qgap-qgapCharClock_block"
+ ],
+ "qgap-qgapCharClock_realSquare": [
+  "qgap-qgapPhaseSix_difference"
+ ],
+ "qgap-qgapCharClock_recover": [
+  "qgap-qgapCharClock_localize"
+ ],
  "qgap-qgapCompareArc_blocks": [
   "qgap-qgapCompareArc_oneHit"
  ],
