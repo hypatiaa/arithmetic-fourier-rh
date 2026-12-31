@@ -3016,6 +3016,18 @@ window.AtlasSourceRefs={
  "qgap-qgapLocalRound_steer": [
   "qgap-qgapLocalRound_convex"
  ],
+ "qgap-qgapLogContrast_budget": [
+  "qgap-qgapLogContrast_restore"
+ ],
+ "qgap-qgapLogContrast_cheap": [
+  "qgap-qgapLogContrast_repair"
+ ],
+ "qgap-qgapLogContrast_locked": [
+  "qgap-qgapLogContrast_oddSignal"
+ ],
+ "qgap-qgapLogContrast_reweight": [
+  "qgap-qgapGrowthPen_growth"
+ ],
  "qgap-qgapLogMean_actual": [
   "qgap-qgapLogMean_both",
   "qgap-qgapLogMean_identify",
