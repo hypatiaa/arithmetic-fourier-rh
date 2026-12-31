@@ -2428,6 +2428,27 @@ window.AtlasSourceRefs={
   "qgap-qgapCutFlow_discount",
   "qgap-qgapCutFlow_test"
  ],
+ "qgap-qgapCutTwin_afterPass": [
+  "qgap-qgapCutTwin_erase",
+  "qgap-qgapCutTwin_exceptionRow",
+  "qgap-qgapCutTwin_quartet"
+ ],
+ "qgap-qgapCutTwin_erase": [
+  "qgap-qgapCutTwin_addRow",
+  "qgap-qgapCutTwin_swap"
+ ],
+ "qgap-qgapCutTwin_exceptionRow": [
+  "qgap-qgapCutTwin_complement"
+ ],
+ "qgap-qgapCutTwin_fourCuts": [
+  "qgap-qgapCutTwin_complement"
+ ],
+ "qgap-qgapCutTwin_swap": [
+  "qgap-qgapCutTwin_symmetry"
+ ],
+ "qgap-qgapCutTwin_witness": [
+  "qgap-qgapCutTwin_complement"
+ ],
  "qgap-qgapDensityBand_bin": [
   "qgap-qgapDensityBand_margin"
  ],
