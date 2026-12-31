@@ -3450,6 +3450,19 @@ window.AtlasSourceRefs={
  "qgap-qgapPrimeDescent_descent": [
   "qgap-qgapPrimeDescent_step"
  ],
+ "qgap-qgapPrimeFold_classes": [
+  "qgap-qgapPrimeFold_split"
+ ],
+ "qgap-qgapPrimeFold_free": [
+  "qgap-qgapPrimeFold_flip"
+ ],
+ "qgap-qgapPrimeFold_truncated": [
+  "qgap-qgapPrimeFold_flip",
+  "qgap-qgapPrimeFold_outside"
+ ],
+ "qgap-qgapPrimeFold_uniqueRoot": [
+  "qgap-qgapPrimeFold_flip"
+ ],
  "qgap-qgapPrimeTail_allPeriods": [
   "qgap-qgapOccupancyBand_ladder"
  ],
