@@ -3369,6 +3369,27 @@ window.AtlasSourceRefs={
   "qgap-qgapOddTurn_exclude",
   "qgap-qgapOddTurn_sharpen"
  ],
+ "qgap-qgapOmegaLocal_cost": [
+  "qgap-qgapOmegaLocal_residual"
+ ],
+ "qgap-qgapOmegaLocal_edge": [
+  "qgap-qgapOmegaLocal_crossing"
+ ],
+ "qgap-qgapOmegaLocal_isolated": [
+  "qgap-qgapOmegaLocal_blocked"
+ ],
+ "qgap-qgapOmegaLocal_noPartner": [
+  "qgap-qgapOmegaLocal_isolated"
+ ],
+ "qgap-qgapOmegaLocal_residual": [
+  "qgap-qgapOmegaLocal_noPartner"
+ ],
+ "qgap-qgapOmegaLocal_rows": [
+  "qgap-qgapOmegaLocal_strip"
+ ],
+ "qgap-qgapOmegaLocal_strip": [
+  "qgap-qgapOmegaLocal_edge"
+ ],
  "qgap-qgapOrbitSign_restored": [
   "qgap-qgapOrbitSign_orient"
  ],
