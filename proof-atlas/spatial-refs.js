@@ -2217,6 +2217,9 @@ window.AtlasSourceRefs={
  "qgap-qgapChainPhase_isolated": [
   "qgap-qgapChainPhase_energy"
  ],
+ "qgap-qgapChainSplit_drift": [
+  "qgap-qgapChainSplit_contrasts"
+ ],
  "qgap-qgapChannelAlignment_heightSign": [
   "qgap-qgapChannelAlignment_pairSign"
  ],
