@@ -1995,6 +1995,45 @@ window.AtlasSourceRefs={
   "qgap-qgapAbel12_period",
   "qgap-qgapAbel12_reflect"
  ],
+ "qgap-qgapAnalyticPass_moving": [
+  "qgap-qgapAnalyticPass_cost",
+  "qgap-qgapAnalyticPass_source",
+  "qgap-qgapAnalyticPass_uniform",
+  "qgap-qgapMoving_product",
+  "qgap-qgapSlotPower_reach"
+ ],
+ "qgap-qgapAnalyticPass_partner": [
+  "qgap-qgapAnalyticPass_source",
+  "qgap-qgapAnalyticPass_uniform",
+  "qgap-qgapPartnerBand_band",
+  "qgap-qgapPartnerBand_saving"
+ ],
+ "qgap-qgapAnalyticPass_product": [
+  "qgap-qgapAnalyticPass_cost",
+  "qgap-qgapAnalyticPass_uniform",
+  "qgap-qgapSlotPower_product",
+  "qgap-qgapStarLane_fine"
+ ],
+ "qgap-qgapAnalyticPass_signed": [
+  "qgap-qgapAnalyticPass_signedCost",
+  "qgap-qgapAnalyticPass_uniform"
+ ],
+ "qgap-qgapAnalyticPass_signedCost": [
+  "qgap-qgapAnalyticPass_six",
+  "qgap-qgapAnalyticPass_slotCost",
+  "qgap-qgapSixGrid_actual",
+  "qgap-qgapSixGrid_signedCost"
+ ],
+ "qgap-qgapAnalyticPass_slotCost": [
+  "qgap-qgapSixGrid_fine",
+  "qgap-qgapStarLane_marked"
+ ],
+ "qgap-qgapAnalyticPass_source": [
+  "qgap-qgapAnalyticPass_six"
+ ],
+ "qgap-qgapAnalyticPass_uniform": [
+  "qgap-qgapAnalyticPass_absorb"
+ ],
  "qgap-qgapAnchor22_budget": [
   "qgap-qgapAnchor22_required"
  ],
