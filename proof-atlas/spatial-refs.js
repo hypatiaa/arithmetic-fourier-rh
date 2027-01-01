@@ -3924,6 +3924,12 @@ window.AtlasSourceRefs={
  "qgap-qgapPrimeLanes_witness": [
   "qgap-qgapPrimeLanes_values"
  ],
+ "qgap-qgapPrimeLift_contradiction": [
+  "qgap-qgapPrimeLift_gap"
+ ],
+ "qgap-qgapPrimeLift_cutoff": [
+  "qgap-qgapPrimeLift_boundary"
+ ],
  "qgap-qgapPrimeMoment_gain": [
   "qgap-qgapPrimeMoment_mean",
   "qgap-qgapPrimeWindow_window"
