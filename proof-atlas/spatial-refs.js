@@ -3079,6 +3079,12 @@ window.AtlasSourceRefs={
  "qgap-qgapJump14_loss_cap": [
   "qgap-qgapJump14_row_change"
  ],
+ "qgap-qgapLabelTail_positive": [
+  "qgap-qgapLabelTail_ratio"
+ ],
+ "qgap-qgapLabelTail_ratio": [
+  "qgap-qgapLabelTail_budget"
+ ],
  "qgap-qgapLaneAbel_backBound": [
   "qgap-qgapLaneAbel_backStep"
  ],
