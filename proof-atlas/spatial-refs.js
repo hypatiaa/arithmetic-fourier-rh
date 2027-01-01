@@ -3882,6 +3882,27 @@ window.AtlasSourceRefs={
  "qgap-qgapPrimeDilate_thin": [
   "qgap-qgapPrimeDilate_short"
  ],
+ "qgap-qgapPrimeFloor_balance": [
+  "qgap-qgapPrimeFloor_floorBound",
+  "qgap-qgapPrimeFloor_split"
+ ],
+ "qgap-qgapPrimeFloor_floorBound": [
+  "qgap-qgapPrimeFloor_reserve",
+  "qgap-qgapPrimeFloor_uniform"
+ ],
+ "qgap-qgapPrimeFloor_lower": [
+  "qgap-qgapPrimeFloor_complete"
+ ],
+ "qgap-qgapPrimeFloor_needSingle": [
+  "qgap-qgapPrimeFloor_balance",
+  "qgap-qgapPrimeFloor_fullTransfer"
+ ],
+ "qgap-qgapPrimeFloor_sharp": [
+  "qgap-qgapPrimeFloor_complete"
+ ],
+ "qgap-qgapPrimeFloor_uniform": [
+  "qgap-qgapPrimeFloor_lower"
+ ],
  "qgap-qgapPrimeFold_classes": [
   "qgap-qgapPrimeFold_split"
  ],
