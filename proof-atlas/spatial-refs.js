@@ -3823,6 +3823,10 @@ window.AtlasSourceRefs={
  "qgap-qgapPrefixTrap_bill": [
   "qgap-qgapPrefixTrap_splitBill"
  ],
+ "qgap-qgapPrimeBlock_packing": [
+  "qgap-qgapPrimeBlock_cap",
+  "qgap-qgapPrimeBlock_disjoint"
+ ],
  "qgap-qgapPrimeBridge_actual": [
   "qgap-qgapPrimeBridge_parity"
  ],
