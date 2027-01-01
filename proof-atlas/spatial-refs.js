@@ -3007,6 +3007,9 @@ window.AtlasSourceRefs={
  "qgap-qgapHiddenCuts_mesh": [
   "qgap-qgapPrimeReturn_error"
  ],
+ "qgap-qgapHitGrid_total": [
+  "qgap-qgapHitGrid_geometric"
+ ],
  "qgap-qgapInsert05_complete_row": [
   "qgap-qgapInsert05_divisor_zero"
  ],
