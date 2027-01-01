@@ -159,7 +159,15 @@ details.atlasIndex{margin-left:auto}
 header .homeNav,.atlasBar .homeNav{order:3;width:100%;justify-content:space-between;margin:0;gap:0 5px;font-size:clamp(11px,3.25vw,14px)}
 header .homeNav a,.atlasBar .homeNav a{padding:6px 0}
 }
-a.atlasBrand,a.atlasBrand:visited,a.atlasBrand:hover,a.atlasBrand:active{text-decoration:none;color:var(--our,#bde99e)}a.atlasBrand b{color:#f3f7f0}a.atlasBrand:focus-visible{outline:2px solid #bde99e;outline-offset:3px} header .homeNav{flex-wrap:wrap;max-width:100%}</style></head>
+a.atlasBrand,a.atlasBrand:visited,a.atlasBrand:hover,a.atlasBrand:active{text-decoration:none;color:var(--our,#bde99e)}a.atlasBrand b{color:#f3f7f0}a.atlasBrand:focus-visible{outline:2px solid #bde99e;outline-offset:3px} header .homeNav{flex-wrap:wrap;max-width:100%}</style><style>
+#rosetteClock .rosLead,#rosetteClock .rosWhy,.rosRead p,.rosMore{font:14px/1.48 system-ui;max-width:76ch;margin:8px 0;color:#d7e2db}
+#rosetteClock .rosLead b{color:white}
+#rosMean{font:13px/1.5 monospace;color:#fff;font-variant-numeric:tabular-nums}
+#rosMu,#rosetteClock .rosLegend,#rosWheelKey{font-size:12px;line-height:1.4}
+.rosMore p,#rosetteClock #rosConvention{font:14px/1.5 system-ui;margin:10px 0}
+#rosFull{color:var(--our)}#rosetteClock .rosControls button{font-size:13px}.rosControls input{min-width:65px}
+@media(max-width:600px){#rosetteClock .rosControls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}#rosetteClock button{min-height:34px}#rosTick{width:100%}#rosTime{justify-self:end}#rosM{font-size:20px}}
+</style></head>
 <body><header><a class="brand atlasBrand" href="index.html" aria-label="The Arithmetic Atlas home"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-34 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(34 20 20)"/><path d="M20 4v32"/></g><circle cx="20" cy="20" r="3" fill="currentColor"/></svg><b>The Arithmetic Atlas</b></a><span class="crumb">/</span><span>Riemann hypothesis</span><nav class="homeNav" aria-label="Atlas navigation"><a id="atlasHome" href="#all">All paths</a><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/">Fourier Tools</a><a href="https://hypatiaa.github.io/FVLT/principles/">Eight principles</a><a id="fvltHome" href="https://hypatiaa.github.io/FVLT/">FVLT Home</a></nav><details class="atlasIndex"><summary>Index</summary><div><a id="towerNav" href="#bird">Tower</a><a href="square-root-cancellation/index.html">Square-root cancellation</a><a href="#est?node=jpFidelity">Definition fidelity</a></div></details><script>(()=>{const menu=document.querySelector('.atlasIndex');document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})})();</script><span class="source" id="source"></span></header>
 <main><div class="atlas-search" id="atlas-search"></div><aside class="rail"><div class="railhead"><div class="eyebrow">Navigation</div><h1>Proof paths</h1></div><div class="tabs" role="group" aria-label="Navigation"><button id="pathsTab" aria-pressed="true">Paths</button><button id="stepsTab" aria-pressed="false">Steps</button></div><div id="railList"></div><div class="key"><span><i class="dot"></i>Levent Alpöge</span><span><i class="square"></i>Baiying Liu (2611.38136)</span><span><i class="dot" style="background:#c4a5ec"></i>OpenAI source</span><span><i class="dot" style="background:#93d2df"></i>AxiomMath source</span><span><i class="diamond"></i>Our work</span><span><i class="ring"></i>Open estimate</span><span><i class="comparison"></i>Statement comparison</span></div></aside>
 <section id="workspace" class="workspace" aria-label="Proof graph and controls" tabindex="-1">
@@ -267,28 +275,36 @@ a.atlasBrand,a.atlasBrand:visited,a.atlasBrand:hover,a.atlasBrand:active{text-de
 <section id="rosetteClock" aria-labelledby="rosTitle">
   <div class="rosHead"><h2 id="rosTitle">The turning rosette</h2>
     <label>Cutoff X <select id="rosCut"><option>9</option><option selected>12</option><option>18</option><option>25</option><option>30</option></select></label></div>
+  <p class="rosLead"><b>Where does the moving dot balance?</b> The wheels set the pace. On the right, the arrows join tip to tail. The green dot is their sum.</p>
   <div class="rosGrid">
     <figure><figcaption><label>Wheels <select id="rosView"><option value="picker">Original rosette</option><option value="fair">Fair-clock phases</option></select></label></figcaption>
       <svg id="rosWheel" viewBox="-122 -111 244 222" role="img" aria-label="Rosette rings with the prime-power wheels highlighted"></svg>
       <div id="rosWheelKey"></div>
     </figure>
     <figure><figcaption>Signed phasor sum</figcaption>
-      <svg id="rosSum" viewBox="-122 -111 244 222" role="img" aria-label="A fixed Mertens coefficient and the tip of the moving phasor chain"></svg>
-      <div class="rosLegend"><span class="rosGold">◆ M(X)</span> · <span class="rosMint">● <span id="rosValue">moving sum</span></span></div>
+      <svg id="rosSum" viewBox="-122 -111 244 222" role="img" aria-label="Green dot for the current sum, white ring for its running average, gold diamond for the Mertens sum"></svg>
+      <div class="rosLegend"><span class="rosMint">● Sum</span>　○ Average<br><span class="rosGold">◆ Balance point</span></div>
     </figure>
     <div class="rosRead">
       <strong id="rosM"></strong><div id="rosMu"></div>
-      <p>Each faint dot is the sum at one fair tick. Their center is M(X). The term at d = 1 stays fixed there while the terms weighted by M(⌊X/d⌋) for d &gt; 1 turn around it.</p>
-      <p id="rosEnergy"></p>
-      <a href="#rosette-mertens">See the Mertens step in Lean →</a>
+      <p id="rosBalance"></p>
+      <p id="rosMean"></p>
     </div>
   </div>
   <div class="rosControls">
     <button type="button" id="rosRun">Pause</button><button type="button" id="rosStep">Next tick</button>
-    <label for="rosTick">Tick s</label><input type="range" id="rosTick" min="0" step="1" value="0">
+    <button type="button" id="rosFull">Full cycle</button><label for="rosTick">Tick s</label><input type="range" id="rosTick" min="0" step="1" value="0">
     <output id="rosTime" for="rosTick"></output>
   </div>
-  <p id="rosConvention"></p>
+  <p class="rosWhy">A full cycle cancels every turning arrow. The fixed arrow remains. Its value is the Mertens sum, M(X).</p>
+  <details class="rosMore"><summary>Why does this work?</summary>
+    <p>Each faint dot records one whole tick. A rotating arrow visits equally spaced directions, so its contributions add to zero over a full cycle. The average counts ticks 1 through the end of the cycle. The animation fills in the motion between ticks.</p>
+    <p>The arrow for d = 1 never turns. Its weight is M(X). The other weights are M(⌊X/d⌋). A negative weight reverses the arrow.</p>
+    <p id="rosTerms"></p><p>Current sum <span id="rosValue"></span></p>
+    <p id="rosConvention"></p><p id="rosEnergy"></p>
+    <p>The clock recovers the balance point exactly. How far can it move from zero as X grows? That is the cancellation question.</p>
+    <a href="#rosette-mertens">See the Mertens step in Lean →</a> · <a href="https://hypatiaa.github.io/FVLT/guide.html#rosette">Walk through the example</a>
+  </details>
 </section>
 
 </section>
@@ -1650,7 +1666,7 @@ new ResizeObserver(draw).observe(stage);refresh();openEntry();
 (() => {
   const panel = $("rosetteClock"), wheels = $("rosWheel"), sum = $("rosSum");
   const tau = 2 * Math.PI, palette = ["#8cd6f2", "#efaeef", "#a5df8f"];
-  let X, Q, M, modes, gears, t = 0, running = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let averages, ring, X, Q, M, modes, gears, t = 0, running = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   let raf = 0, last = null, onscreen = true, hands = [], spiral, chain, trail, tip, zoom;
   function svg(parent, tag, attrs) {
     const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -1692,7 +1708,10 @@ new ResizeObserver(draw).observe(stage);refresh();openEntry();
     const energy=modes.reduce((v,b)=>v+b.c*b.c,0);
     const positive=mu.slice(1).filter(v=>v===1).length,negative=positive-M[X];
     $("rosM").textContent="M("+X+") = "+M[X];
-    $("rosMu").textContent=positive+" positive Möbius terms − "+negative+" negative terms.";
+    $("rosMu").textContent=positive+" positive terms − "+negative+" negative terms. "+(X-positive-negative)+" zeros.";
+    const bucket=v=>mu.map((m,i)=>i&&m===v?i:null).filter(Boolean).join(", ");
+    $("rosTerms").textContent="Möbius signs through "+X+". Positive at "+bucket(1)+". Negative at "+bucket(-1)+". Zero at "+bucket(0)+".";
+    $("rosBalance").textContent="Tap Full cycle to average all "+Q.toLocaleString("en-US")+" ticks. Watch the white ring meet the gold diamond.";
     $("rosEnergy").textContent="Mean squared length over "+Q.toLocaleString("en-US")+" ticks: "+energy+". The fixed term contributes "+M[X]**2+".";
     $("rosWheelKey").replaceChildren(...gears.map(g=>{
       const label=document.createElement("span");label.style.color=g.color;
@@ -1701,9 +1720,9 @@ new ResizeObserver(draw).observe(stage);refresh();openEntry();
     $("rosTick").max=Q;t=0;
     sum.replaceChildren();axes(sum);
     zoom=95/Math.max(1,modes.reduce((v,b)=>v+Math.abs(b.c),0));
-    const dots=[];
-    for(let j=0;j<Q;j++){
-      const [x,y]=phasors(j);dots.push("M"+x.toFixed(2)+" "+y.toFixed(2)+"h.05");
+    const dots=[];averages=[];let ax=0,ay=0;
+    for(let j=1;j<=Q;j++){
+      const [x,y]=phasors(j);ax+=x;ay+=y;averages.push([ax/j,ay/j]);dots.push("M"+x.toFixed(2)+" "+y.toFixed(2)+"h.05");
     }
     svg(sum,"path",{d:dots.join(" "),fill:"none",stroke:"#95c5b2","stroke-opacity":Q>1000?.40:.70,
       "stroke-linecap":"round","stroke-width":Q>1000?1:2.8});
@@ -1713,6 +1732,7 @@ new ResizeObserver(draw).observe(stage);refresh();openEntry();
     svg(sum,"line",{x1:0,y1:0,x2:fixed,y2:0,stroke:"#ffcc82","stroke-width":2.5});
     svg(sum,"path",{d:"M0 -4l4 4 -4 4 -4 -4Z",transform:"translate("+fixed+" 0)",fill:"#ffcc82"});
     tip=svg(sum,"circle",{r:3.7,fill:"#abe7cc"});
+    ring=svg(sum,"circle",{id:"rosRing",r:7,fill:"none",stroke:"#fff","stroke-width":2});
     buildRings();render();
   }
   function buildRings() {
@@ -1771,6 +1791,12 @@ new ResizeObserver(draw).observe(stage);refresh();openEntry();
     const past=[];
     for(let j=48;j>=0;j--)past.push(phasors(t-j/12));
     setPath(trail,past);
+    const count=Math.min(Q,Math.floor(t)),[mx,my]=averages[count-1]||[0,0];
+    ring.style.display=count?"":"none";
+    ring.setAttribute("cx",mx);ring.setAttribute("cy",my);
+    const rounded=x=>(Math.round(x*100)/100).toFixed(2);
+    const mean=rounded(mx/zoom)+(Math.abs(my/zoom)<0.005?"":(my>0?" − ":" + ")+rounded(Math.abs(my/zoom))+"i");
+    $("rosMean").textContent=count?"○ Average of "+count.toLocaleString("en-US")+(count===1?" tick":" ticks")+" = "+mean:"○ The average starts at tick 1.";
     $("rosTick").value=Math.floor(t);
     $("rosTime").value=t.toFixed(1)+" / "+Q.toLocaleString("en-US");
     $("rosRun").textContent=running?"Pause":t>=Q?"Replay":"Play";
@@ -1786,9 +1812,12 @@ new ResizeObserver(draw).observe(stage);refresh();openEntry();
     raf=requestAnimationFrame(frame);
   }
   $("rosRun").onclick=()=>{if(t>=Q)t=0;running=!running;render();sync()};
+  $("rosFull").onclick=()=>{running=false;t=Q;render();sync()};
   $("rosStep").onclick=()=>{running=false;t=t>=Q?0:Math.floor(t)+1;render();sync()};
   $("rosTick").oninput=e=>{running=false;t=Number(e.target.value);render();sync()};
   $("rosCut").onchange=()=>{rebuild();sync()};
+  function showClock(){if(location.hash==="#turning-rosette")requestAnimationFrame(()=>{if(panel.hidden)$("atlasHome").click();requestAnimationFrame(()=>panel.scrollIntoView({block:"start"}))})}
+  panel.style.scrollMarginTop="100px";addEventListener("hashchange",showClock);addEventListener("load",showClock);
   $("rosView").onchange=()=>{buildRings();render()};
   panel.querySelector('a[href="#rosette-mertens"]').onclick=()=>{
     if(location.hash==="#rosette-mertens")openEntry();
