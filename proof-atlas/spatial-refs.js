@@ -4313,6 +4313,12 @@ window.AtlasSourceRefs={
  "qgap-qgapRamp06_reciprocal_step": [
   "qgap-qgapRamp06_moving_row"
  ],
+ "qgap-qgapRankPoint_envelope": [
+  "qgap-qgapRankPoint_square"
+ ],
+ "qgap-qgapRankPoint_rank": [
+  "qgap-qgapRankPoint_square"
+ ],
  "qgap-qgapRankTail_mass": [
   "qgap-qgapRankTail_total"
  ],
