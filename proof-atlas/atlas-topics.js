@@ -108,7 +108,7 @@ const AtlasTopics = (() => {
    if(badge){
       badge.textContent=bsd?"Birch and Swinnerton-Dyer":"Candidate Proof Walkthrough · NOT a verified proof of RH";
       document.querySelector(".bsdReturn").href=bsd?"../index.html#path?walk=Gaussian%20twists%20and%20BSD&node="+(focus[n.id]?n.id:"sectionTeeth"):"../#liu-ab-evidence";
-   }else document.getElementById("minimalSpineNav").href=bsd?"liu-minimal/index.html#node?id="+(focus[n.id]?n.id:"vhClock")+"&route=route_bsd_hecke":"liu-minimal/";
+   }
    note.hidden=!n.atlasSource&&!n.viewpoint;
 
    note.style.color=color(n);

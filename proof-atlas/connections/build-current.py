@@ -1,4 +1,4 @@
-"""Run after editing either edition. The archived ArcadeDB export remains immutable."""
+"""Run after editing the Arithmetic Atlas. The retired viewer snapshot is frozen. The archived ArcadeDB export remains immutable."""
 from pathlib import Path
 import json
 from urllib.parse import quote
@@ -11,7 +11,7 @@ def read(file, marker):
 
 archive = read("connections/graph.js", "atlasGraph=")["vertices"]
 full = read("index.html","const ATLAS=")
-mini = read("liu-minimal/index.html","const SNAPSHOT = ")
+mini = read("archive/liu-minimal.txt","const SNAPSHOT = ")
 sources = {n["id"]:n for n in full["nodes"]}
 extra, routes, edges = {}, {}, set()
 for prefix, data in [("f:",full),("m:",mini)]:

@@ -1,6 +1,6 @@
 # Which arithmetic information survives a Fourier transformation?
 
-[Interactive examples](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/landau-fourier/) · [RH Proof Atlas](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/) · [Minimal atlas](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/liu-minimal/) · [Gaussian twists of 17 and 34](https://github.com/hypatiaa/arithmetic-fourier-rh/blob/main/proof-atlas/evidence/bsd-hecke/README.md)
+[Interactive examples](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/evidence/landau-fourier/) · [RH Proof Atlas](https://hypatiaa.github.io/arithmetic-fourier-rh/proof-atlas/) · [Gaussian twists of 17 and 34](https://github.com/hypatiaa/arithmetic-fourier-rh/blob/main/proof-atlas/evidence/bsd-hecke/README.md)
 
 At the very primes that can divide $n^2+1$ (apart from 2), the quadratic Farey projection vanishes identically. The Fourier pen still measures the twisted Mertens sum. The common switch is the sign of the quadratic character at $-1$. Here is how to check it, together with two other comparisons covering [Landau's four problems](https://www.numdam.org/articles/10.5802/jtnb.676/).
 
