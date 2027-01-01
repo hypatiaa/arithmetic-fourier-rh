@@ -5939,6 +5939,34 @@ window.AtlasSourceRefs={
   "ring-ringRingWave_window_wave",
   "ring-ringShuffleRing_energy"
  ],
+ "ring-ringRingGrowth_allMean_iff": [
+  "ring-ringRingGrowth_allMean",
+  "ring-ringRingGrowth_both_lower",
+  "ring-ringRingGrowth_center_of_growth",
+  "ring-ringRingGrowth_growth_of_center"
+ ],
+ "ring-ringRingGrowth_both_lower": [
+  "ring-ringRingGrowth_allMean",
+  "ring-ringRingGrowth_binary_mode",
+  "ring-ringRingGrowth_coefficient_norm",
+  "ring-ringRingGrowth_halfway",
+  "ring-ringRingTotals_all_lengths"
+ ],
+ "ring-ringRingGrowth_center_of_growth": [
+  "ring-ringRosIntegral_CenterGrowth",
+  "ring-ringRosIntegral_trivial_bound"
+ ],
+ "ring-ringRingGrowth_growth_of_center": [
+  "ring-ringRingGrowth_RingGrowth",
+  "ring-ringRingGrowth_coefficient_norm",
+  "ring-ringShuffleRing_energy"
+ ],
+ "ring-ringRingGrowth_halfway_iff": [
+  "ring-ringRingGrowth_both_lower",
+  "ring-ringRingGrowth_center_of_growth",
+  "ring-ringRingGrowth_growth_of_center",
+  "ring-ringRingGrowth_halfway"
+ ],
  "ring-ringRingTotals_actual_shuffle": [
   "ring-ringRingBound_cloud_zero",
   "ring-ringRingBound_moving_energy",
