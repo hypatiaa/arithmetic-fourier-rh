@@ -5139,6 +5139,9 @@ window.AtlasSourceRefs={
  "qgap-qgapTurnCost_slice": [
   "qgap-qgapTurnCost_cube"
  ],
+ "qgap-qgapTwinMean_coordinate": [
+  "qgap-qgapTwinMean_strip"
+ ],
  "qgap-qgapTwinRise_joint": [
   "qgap-qgapTwinRise_change",
   "qgap-qgapTwinRise_energy",
