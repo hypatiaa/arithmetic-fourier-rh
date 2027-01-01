@@ -5811,6 +5811,314 @@ window.AtlasSourceRefs={
  "rewire48-rewire48weighted": [
   "prime47-prime47signedResidual"
  ],
+ "ring-ringHalfRing_actual_white": [
+  "ring-ringHalfRing_block",
+  "ring-ringHalfRing_halfway",
+  "ring-ringHalfRing_moving"
+ ],
+ "ring-ringHalfRing_coeff": [
+  "ring-ringHalfRing_row"
+ ],
+ "ring-ringHalfRing_complement": [
+  "ring-ringHalfRing_block",
+  "ring-ringHalfRing_decomposition",
+  "ring-ringHalfRing_middle",
+  "ring-ringHalfRing_middle_norm",
+  "ring-ringHalfRing_quarter"
+ ],
+ "ring-ringHalfRing_decomposition": [
+  "ring-ringHalfRing_block",
+  "ring-ringHalfRing_eighth",
+  "ring-ringHalfRing_middle",
+  "ring-ringHalfRing_six",
+  "ring-ringHalfRing_third"
+ ],
+ "ring-ringHalfRing_eighth": [
+  "ring-ringHalfRing_quarter"
+ ],
+ "ring-ringHalfRing_energy": [
+  "ring-ringHalfRing_coeff",
+  "ring-ringHalfRing_row",
+  "ring-ringHalfRing_table"
+ ],
+ "ring-ringHalfRing_halfway": [
+  "ring-ringHalfRing_decomposition"
+ ],
+ "ring-ringHalfRing_mean_square": [
+  "ring-ringHalfRing_block",
+  "ring-ringHalfRing_complement",
+  "ring-ringHalfRing_period_twelve"
+ ],
+ "ring-ringHalfRing_middle_norm": [
+  "ring-ringHalfRing_eighth",
+  "ring-ringHalfRing_third"
+ ],
+ "ring-ringHalfRing_quarter": [
+  "ring-ringHalfRing_period_twelve"
+ ],
+ "ring-ringHalfRing_remaining_four": [
+  "ring-ringHalfRing_oddPart",
+  "ring-ringHalfRing_period_twelve",
+  "ring-ringHalfRing_quarter",
+  "ring-ringHalfRing_third"
+ ],
+ "ring-ringHalfRing_shuffle_value": [
+  "ring-ringHalfRing_energy",
+  "ring-ringHalfRing_period_twelve"
+ ],
+ "ring-ringHalfRing_six": [
+  "ring-ringHalfRing_coeff",
+  "ring-ringHalfRing_moving",
+  "ring-ringHalfRing_row",
+  "ring-ringHalfRing_table"
+ ],
+ "ring-ringHalfRing_third": [
+  "ring-ringHalfRing_quarter"
+ ],
+ "ring-ringRingBound_cap": [
+  "ring-ringRingBound_cloud",
+  "ring-ringRingBound_moving_energy",
+  "ring-ringRingBound_power",
+  "ring-ringRingBound_spectral_sine",
+  "ring-ringRingWave_gain_cap",
+  "ring-ringShuffleRing_energy",
+  "ring-ringWheelGap_frequency_gap"
+ ],
+ "ring-ringRingBound_cloud_zero": [
+  "ring-ringRingBound_cloud"
+ ],
+ "ring-ringRingBound_moving_energy": [
+  "ring-ringRingBound_cloud",
+  "ring-ringRingBound_power",
+  "ring-ringRingBound_spectrum",
+  "ring-ringRingWave_window",
+  "ring-ringShuffleRing_energy"
+ ],
+ "ring-ringRingBound_ratio": [
+  "ring-ringRingBound_cap",
+  "ring-ringRingBound_cloud",
+  "ring-ringRingBound_cloud_zero",
+  "ring-ringRingBound_power",
+  "ring-ringRingBound_shuffle",
+  "ring-ringShuffleRing_energy",
+  "ring-ringShuffleRing_mean_square"
+ ],
+ "ring-ringRingBound_ratio_family": [
+  "ring-ringRingBound_cloud",
+  "ring-ringRingBound_power",
+  "ring-ringRingBound_ratio",
+  "ring-ringRingBound_shuffle",
+  "ring-ringShuffleRing_energy",
+  "ring-ringWheelGap_period_growth"
+ ],
+ "ring-ringRingBound_ratio_thirty": [
+  "ring-ringRingBound_cloud",
+  "ring-ringRingBound_power",
+  "ring-ringRingBound_ratio",
+  "ring-ringRingBound_shuffle",
+  "ring-ringShuffleRing_energy",
+  "ring-ringWheelGap_period_235"
+ ],
+ "ring-ringRingBound_shuffle": [
+  "ring-ringRingBound_cloud"
+ ],
+ "ring-ringRingBound_spectral_sine": [
+  "ring-ringRingBound_angle",
+  "ring-ringRingBound_power",
+  "ring-ringRingBound_spectrum",
+  "ring-ringRingWave_gear_phase",
+  "ring-ringRingWave_geometric_power",
+  "ring-ringRingWave_sine_gap",
+  "ring-ringWheelGap_frequency_gap"
+ ],
+ "ring-ringRingBound_spectrum": [
+  "ring-ringRingBound_cloud",
+  "ring-ringRingBound_power",
+  "ring-ringRingWave_complex_parseval",
+  "ring-ringRingWave_wave",
+  "ring-ringRingWave_window_wave",
+  "ring-ringShuffleRing_energy"
+ ],
+ "ring-ringRingTotals_actual_shuffle": [
+  "ring-ringRingBound_cloud_zero",
+  "ring-ringRingBound_moving_energy",
+  "ring-ringRingBound_shuffle",
+  "ring-ringShuffleRing_mean_square"
+ ],
+ "ring-ringRingTotals_all_lengths": [
+  "ring-ringRingBound_angle",
+  "ring-ringRingBound_power",
+  "ring-ringRingBound_spectrum",
+  "ring-ringRingTotals_root_average"
+ ],
+ "ring-ringRingWave_complex_parseval": [
+  "ring-ringRingWave_orthRing",
+  "ring-ringRingWave_wave"
+ ],
+ "ring-ringRingWave_gain_cap": [
+  "ring-ringRingWave_sine_gap"
+ ],
+ "ring-ringRingWave_geometric_power": [
+  "ring-ringRingWave_chord"
+ ],
+ "ring-ringRingWave_window_wave": [
+  "ring-ringRingWave_wave",
+  "ring-ringRingWave_window"
+ ],
+ "ring-ringRosEta_clock_zero": [
+  "ring-ringRosEta_eta",
+  "ring-ringRosEta_paired_zero",
+  "ring-ringRosEta_term",
+  "ring-ringRosZero_arrow",
+  "ring-ringRosZero_from_clock"
+ ],
+ "ring-ringRosEta_eta_diff": [
+  "ring-ringRosEta_pair",
+  "ring-ringRosEta_pair_bound",
+  "ring-ringRosEta_term"
+ ],
+ "ring-ringRosEta_eta_right": [
+  "ring-ringRosEta_eta",
+  "ring-ringRosEta_pair",
+  "ring-ringRosEta_term"
+ ],
+ "ring-ringRosEta_eta_strip": [
+  "ring-ringRosEta_eta",
+  "ring-ringRosEta_eta_diff",
+  "ring-ringRosEta_eta_right"
+ ],
+ "ring-ringRosEta_pair_bound": [
+  "ring-ringRosEta_pair",
+  "ring-ringRosEta_term"
+ ],
+ "ring-ringRosEta_paired_summable": [
+  "ring-ringRosEta_pair",
+  "ring-ringRosEta_pair_bound"
+ ],
+ "ring-ringRosEta_paired_zero": [
+  "ring-ringRosEta_eta",
+  "ring-ringRosEta_eta_strip"
+ ],
+ "ring-ringRosEta_prime_arrow": [
+  "ring-ringRosEta_prime_log",
+  "ring-ringRosZero_arrow",
+  "ring-ringRosZero_pen"
+ ],
+ "ring-ringRosEta_white_step": [
+  "ring-ringRosEta_white"
+ ],
+ "ring-ringRosIntegral_CenterGrowth": [
+  "ring-ringRosZero_center"
+ ],
+ "ring-ringRosIntegral_centerIntegral": [
+  "ring-ringRosZero_center"
+ ],
+ "ring-ringRosIntegral_centerIntegral_analytic": [
+  "ring-ringRosIntegral_centerIntegral"
+ ],
+ "ring-ringRosIntegral_centerIntegral_one": [
+  "ring-ringRosIntegral_extended_product",
+  "ring-ringRosIntegral_regularizedZeta_one"
+ ],
+ "ring-ringRosIntegral_center_euler": [
+  "ring-ringRosIntegral_centerIntegral",
+  "ring-ringRosIntegral_moebiusCoeff",
+  "ring-ringRosIntegral_trivial_bound",
+  "ring-ringRosZero_center_eq"
+ ],
+ "ring-ringRosIntegral_center_reciprocal": [
+  "ring-ringRosIntegral_centerIntegral",
+  "ring-ringRosIntegral_center_euler"
+ ],
+ "ring-ringRosIntegral_extended_euler": [
+  "ring-ringRosIntegral_centerIntegral",
+  "ring-ringRosIntegral_extended_product",
+  "ring-ringRosIntegral_regularizedZeta_germ"
+ ],
+ "ring-ringRosIntegral_extended_product": [
+  "ring-ringRosIntegral_centerIntegral",
+  "ring-ringRosIntegral_centerIntegral_analytic",
+  "ring-ringRosIntegral_center_euler",
+  "ring-ringRosIntegral_regularizedZeta",
+  "ring-ringRosIntegral_regularizedZeta_analytic",
+  "ring-ringRosIntegral_regularizedZeta_germ"
+ ],
+ "ring-ringRosIntegral_regularizedZeta_analytic": [
+  "ring-ringRosIntegral_regularizedZeta",
+  "ring-ringRosIntegral_regularizedZeta_germ"
+ ],
+ "ring-ringRosIntegral_regularizedZeta_germ": [
+  "ring-ringRosIntegral_regularizedZeta"
+ ],
+ "ring-ringRosIntegral_regularizedZeta_one": [
+  "ring-ringRosIntegral_regularizedZeta"
+ ],
+ "ring-ringRosIntegral_riemannHypothesis_of_center": [
+  "ring-ringRosIntegral_riemannHypothesis_of_right_zero_free",
+  "ring-ringRosIntegral_right_zero_free_of_center"
+ ],
+ "ring-ringRosIntegral_right_zero_free_of_center": [
+  "ring-ringRosIntegral_extended_euler"
+ ],
+ "ring-ringRosIntegral_trivial_bound": [
+  "ring-ringRosZero_center_eq"
+ ],
+ "ring-ringRosZero_arrow": [
+  "ring-ringRosZero_pen"
+ ],
+ "ring-ringRosZero_arrow_eq": [
+  "ring-ringRosZero_arrow",
+  "ring-ringRosZero_pen"
+ ],
+ "ring-ringRosZero_center_eq": [
+  "ring-ringRosZero_center"
+ ],
+ "ring-ringRosZero_from_clock": [
+  "ring-ringRosZero_arrow",
+  "ring-ringRosZero_arrow_eq",
+  "ring-ringRosZero_reconstruct"
+ ],
+ "ring-ringRosZero_inverse": [
+  "ring-ringRosZero_jumps_eq"
+ ],
+ "ring-ringRosZero_jump": [
+  "ring-ringRosZero_center_eq"
+ ],
+ "ring-ringRosZero_jumps": [
+  "ring-ringRosZero_center"
+ ],
+ "ring-ringRosZero_jumps_eq": [
+  "ring-ringRosZero_center",
+  "ring-ringRosZero_jump"
+ ],
+ "ring-ringRosZero_reconstruct": [
+  "ring-ringRosZero_jumps_eq"
+ ],
+ "ring-ringShuffleRing_diagonal": [
+  "ring-ringShuffleRing_cross",
+  "ring-ringShuffleRing_energy",
+  "ring-ringShuffleRing_relabel"
+ ],
+ "ring-ringShuffleRing_mean_square": [
+  "ring-ringShuffleRing_cross",
+  "ring-ringShuffleRing_diagonal",
+  "ring-ringShuffleRing_energy",
+  "ring-ringShuffleRing_offDiagonal"
+ ],
+ "ring-ringShuffleRing_offDiagonal": [
+  "ring-ringShuffleRing_cross",
+  "ring-ringShuffleRing_relabel"
+ ],
+ "ring-ringShuffleRing_relabel": [
+  "ring-ringShuffleRing_cross"
+ ],
+ "ring-ringWheelGap_frequency_gap": [
+  "ring-ringWheelGap_total_digits",
+  "ring-ringWheelGap_wheel_min"
+ ],
+ "ring-ringWheelGap_period_235": [
+  "ring-ringWheelGap_period_growth"
+ ],
  "serena-exact-agrees": [
   "serena-exact-read_turn"
  ],
