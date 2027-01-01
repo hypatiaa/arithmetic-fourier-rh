@@ -3010,6 +3010,13 @@ window.AtlasSourceRefs={
  "qgap-qgapHitGrid_total": [
   "qgap-qgapHitGrid_geometric"
  ],
+ "qgap-qgapHitTree_count": [
+  "qgap-qgapHitTree_oscillation",
+  "qgap-qgapHitTree_separate"
+ ],
+ "qgap-qgapHitTree_families": [
+  "qgap-qgapHitTree_family"
+ ],
  "qgap-qgapInsert05_complete_row": [
   "qgap-qgapInsert05_divisor_zero"
  ],
