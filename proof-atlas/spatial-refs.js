@@ -3693,6 +3693,12 @@ window.AtlasSourceRefs={
  "qgap-qgapPairCut_exclude": [
   "qgap-qgapPairCut_margin"
  ],
+ "qgap-qgapPairSix_exclude": [
+  "qgap-qgapPairSix_lower"
+ ],
+ "qgap-qgapPairSix_lower": [
+  "qgap-qgapPairSix_margin"
+ ],
  "qgap-qgapParentMix_interference": [
   "qgap-qgapParentMix_floorEnergy"
  ],
