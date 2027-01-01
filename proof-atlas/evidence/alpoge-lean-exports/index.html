@@ -11,7 +11,7 @@ a{color:#c8eaa8;text-underline-offset:.2em}h1,h2{line-height:1.2}section{margin-
 </style>
 <style>.est-inline-toggle{margin-inline:.35em;padding:0 .25em;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.18em;font:inherit;cursor:pointer}.est-inline-reading:not([hidden]){display:block;border-inline-start:2px solid currentColor;padding:.55em .75em;margin:.3em 0 .65em;font-family:system-ui,sans-serif;line-height:1.5;overflow-wrap:break-word}</style>
 <style>
-details.atlasIndex{position:relative;display:block;flex:none;margin:0;padding:0;border:none;background:none;color:#c8eaa8;font:inherit;z-index:20}
+a.siteDirectory{color:#c8eaa8;font:13px system-ui;text-decoration:underline;text-underline-offset:3px;padding:6px 0}details.atlasIndex{position:relative;display:block;flex:none;margin:0;padding:0;border:none;background:none;color:#c8eaa8;font:inherit;z-index:20}
 .atlasIndex summary{cursor:pointer;list-style:none;color:inherit;font:inherit;padding:7px 0;white-space:nowrap}
 .atlasIndex summary::-webkit-details-marker{display:none}
 .atlasIndex summary:after{content:" ▾"}
@@ -22,7 +22,7 @@ details.atlasIndex{position:relative;display:block;flex:none;margin:0;padding:0;
 @media(max-width:960px){
 header:has(>.atlasIndex),.atlasBar{display:flex;flex-wrap:wrap;height:auto;row-gap:0;align-items:center}
 header:has(>.atlasIndex)>.crumb,header:has(>.atlasIndex)>.crumb+span,header:has(>.atlasIndex)>.source{display:none}
-details.atlasIndex{margin-left:auto}
+.siteDirectory{margin-left:auto}details.atlasIndex{margin-left:8px}
 header .homeNav,.atlasBar .homeNav{order:3;width:100%;justify-content:space-between;margin:0;gap:0 5px;font-size:clamp(11px,3.25vw,14px)}
 header .homeNav a,.atlasBar .homeNav a{padding:6px 0}
 }
@@ -36,7 +36,7 @@ a.atlasBrand,a.atlasBrand:visited,a.atlasBrand:hover,a.atlasBrand:active{text-de
 
 @media(max-width:600px){.atlasBar{padding:10px;gap:5px}.atlasBar .homeNav{margin-left:0;column-gap:12px}.atlasBar .atlasBrand b{font-size:15px}.atlasBar .atlasBrand svg{width:25px;height:25px}}
 </style></head>
-<body><div class="atlasBar" role="banner"><a class="atlasBrand" href="../../index.html" aria-label="The Arithmetic Atlas home"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-34 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(34 20 20)"/><path d="M20 4v32"/></g><circle cx="20" cy="20" r="3" fill="currentColor"/></svg><b>The Arithmetic Atlas</b></a><nav class="homeNav" aria-label="Atlas navigation"><a id="atlasHome" href="../../index.html#all">All paths</a><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/">Fourier Tools</a><a href="https://hypatiaa.github.io/FVLT/principles/">Eight principles</a><a id="fvltHome" href="https://hypatiaa.github.io/FVLT/">FVLT Home</a></nav><details class="atlasIndex"><summary>Index</summary><div><a id="towerNav" href="../../index.html#bird">Tower</a><a href="../../square-root-cancellation/index.html">Square-root cancellation</a><a href="../../index.html#est?node=jpFidelity">Definition fidelity</a></div></details><script>(()=>{const menu=document.querySelector('.atlasIndex');document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})})();</script></div>
+<body><div class="atlasBar" role="banner"><a class="atlasBrand" href="../../index.html" aria-label="The Arithmetic Atlas home"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-34 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(34 20 20)"/><path d="M20 4v32"/></g><circle cx="20" cy="20" r="3" fill="currentColor"/></svg><b>The Arithmetic Atlas</b></a><nav class="homeNav" aria-label="Atlas navigation"><a id="atlasHome" href="../../index.html#all">All paths</a><a href="https://hypatiaa.github.io/FVLT/tools/fvlt-fourier/">Fourier Tools</a><a href="https://hypatiaa.github.io/FVLT/principles/">Eight principles</a><a id="fvltHome" href="https://hypatiaa.github.io/FVLT/">FVLT Home</a></nav><a class="siteDirectory" href="https://hypatiaa.github.io/">Directory</a><details class="atlasIndex"><summary>Index</summary><div><a id="towerNav" href="../../index.html#bird">Tower</a><a href="../../square-root-cancellation/index.html">Square-root cancellation</a><a href="../../index.html#est?node=jpFidelity">Definition fidelity</a></div></details><script>(()=>{const menu=document.querySelector('.atlasIndex');document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})})();</script></div>
 
 <h1>Alpöge’s Lean exports</h1>
 <p>The five declarations below are the public exports of the pinned Alpöge formalization. Their source links identify the Lean statement and its immediate proof supplier.</p>
