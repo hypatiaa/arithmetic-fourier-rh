@@ -1406,6 +1406,21 @@ window.AtlasSourceRefs={
   "gearbox-turns-gbMatrixAverage",
   "gearbox-turns-gbWordEq14"
  ],
+ "geo-div720_gapCount": [
+  "geo-div720_allGaps"
+ ],
+ "geo-div720_gap_formula": [
+  "geo-div720_gapCount"
+ ],
+ "geo-div720_onePointRR": [
+  "geo-div720_rrDim"
+ ],
+ "geo-div720_sections": [
+  "geo-div720_at_infinity"
+ ],
+ "geo-div720_uniformizer": [
+  "geo-div720_fractionOrder"
+ ],
  "graph42-graph42boxDag_every_edge_in_induced_diamond": [
   "graph42-graph42boxDag_unique_orthogonal_completion"
  ],
