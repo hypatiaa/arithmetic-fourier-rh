@@ -5130,6 +5130,12 @@ window.AtlasSourceRefs={
   "qgap-qgapTransverse_same",
   "qgap-qgapTransverse_switch"
  ],
+ "qgap-qgapTurnCost_insertPoint": [
+  "qgap-qgapTurnCost_geometry"
+ ],
+ "qgap-qgapTurnCost_slice": [
+  "qgap-qgapTurnCost_cube"
+ ],
  "qgap-qgapTwinRise_joint": [
   "qgap-qgapTwinRise_change",
   "qgap-qgapTwinRise_energy",
