@@ -2566,6 +2566,9 @@ window.AtlasSourceRefs={
  "qgap-qgapDepthVernier_oneList": [
   "qgap-qgapDepthVernier_prefixGap"
  ],
+ "qgap-qgapDiagStrip_account": [
+  "qgap-qgapDiagStrip_slope"
+ ],
  "qgap-qgapDual19_common_shift": [
   "qgap-qgapDual19_safe_split"
  ],
