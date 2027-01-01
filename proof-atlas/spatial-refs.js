@@ -2276,6 +2276,9 @@ window.AtlasSourceRefs={
  "qgap-qgapCharClock_recover": [
   "qgap-qgapCharClock_localize"
  ],
+ "qgap-qgapCommonRow_necessary": [
+  "qgap-qgapCommonRow_split"
+ ],
  "qgap-qgapCompareArc_blocks": [
   "qgap-qgapCompareArc_oneHit"
  ],
@@ -2626,6 +2629,9 @@ window.AtlasSourceRefs={
   "qgap-qgapCrossSquare_flip",
   "qgap-qgapCrossSquare_lift"
  ],
+ "qgap-qgapEdgeShift_full": [
+  "qgap-qgapEdgeShift_atom"
+ ],
  "qgap-qgapEisensteinSix_classResponse": [
   "qgap-qgapEisensteinSix_energy",
   "qgap-qgapEisensteinSix_liftPair",
@@ -2724,6 +2730,18 @@ window.AtlasSourceRefs={
  ],
  "qgap-qgapFirstContact_cost": [
   "qgap-qgapWindowGate_residual"
+ ],
+ "qgap-qgapFiveLane_blocks": [
+  "qgap-qgapFiveLane_append"
+ ],
+ "qgap-qgapFiveLane_coarse": [
+  "qgap-qgapFiveLane_blocks",
+  "qgap-qgapFiveLane_inside",
+  "qgap-qgapFiveLane_masses"
+ ],
+ "qgap-qgapFiveLane_inside": [
+  "qgap-qgapFiveLane_masses",
+  "qgap-qgapFiveLane_pairBound"
  ],
  "qgap-qgapFloorPhase_stable": [
   "qgap-qgapFloorPhase_evaluate"
@@ -2826,6 +2844,123 @@ window.AtlasSourceRefs={
  ],
  "qgap-qgapGolayShift_signedTest": [
   "qgap-qgapGolayShift_complement"
+ ],
+ "qgap-qgapGramDet_bounds": [
+  "qgap-qgapGramDet_determinant",
+  "qgap-qgapGramDet_lower",
+  "qgap-qgapGramDet_upper"
+ ],
+ "qgap-qgapGramDet_sandwich": [
+  "qgap-qgapGramDet_bounds",
+  "qgap-qgapGramLift_trace_eq"
+ ],
+ "qgap-qgapGramDet_transfer": [
+  "qgap-qgapGramDet_sandwich",
+  "qgap-qgapGramLift_bothSigns"
+ ],
+ "qgap-qgapGramLift_W0": [
+  "qgap-qgapGramLift_oneSite"
+ ],
+ "qgap-qgapGramLift_bothSigns": [
+  "qgap-qgapGramLift_W0",
+  "qgap-qgapGramLift_entryTransfer",
+  "qgap-qgapGramLift_oneSite"
+ ],
+ "qgap-qgapGramLift_column": [
+  "qgap-qgapGramLift_pos"
+ ],
+ "qgap-qgapGramLift_entry": [
+  "qgap-qgapGramLift_column"
+ ],
+ "qgap-qgapGramLift_entryBound": [
+  "qgap-qgapGramLift_ratio_le",
+  "qgap-qgapGramLift_rowBound",
+  "qgap-qgapGramLift_unit"
+ ],
+ "qgap-qgapGramLift_entryPower": [
+  "qgap-qgapGramLift_entryTransfer"
+ ],
+ "qgap-qgapGramLift_entryTransfer": [
+  "qgap-qgapGramLift_trace_eq",
+  "qgap-qgapGramReturn_entry"
+ ],
+ "qgap-qgapGramLift_fixedSaving": [
+  "qgap-qgapGramLift_prefixToTrace"
+ ],
+ "qgap-qgapGramLift_gramEnergy": [
+  "qgap-qgapGramLift_inverse"
+ ],
+ "qgap-qgapGramLift_inverse": [
+  "qgap-qgapGramLift_pos",
+  "qgap-qgapWeilGram_inverse"
+ ],
+ "qgap-qgapGramLift_matrixTraceBound": [
+  "qgap-qgapGramLift_prefixToTrace",
+  "qgap-qgapGramLift_trace_eq"
+ ],
+ "qgap-qgapGramLift_prefixToTrace": [
+  "qgap-qgapGramLift_finiteBudget",
+  "qgap-qgapGramLift_squareEntry"
+ ],
+ "qgap-qgapGramLift_ratio_le": [
+  "qgap-qgapGramLift_top_le"
+ ],
+ "qgap-qgapGramLift_rowBound": [
+  "qgap-qgapGramLift_interval",
+  "qgap-qgapGramLift_segment"
+ ],
+ "qgap-qgapGramLift_squareEntry": [
+  "qgap-qgapGramLift_entryBound"
+ ],
+ "qgap-qgapGramLift_trace_eq": [
+  "qgap-qgapWeilGram_energy"
+ ],
+ "qgap-qgapGramReturn_entry": [
+  "qgap-qgapWeilGram_energy"
+ ],
+ "qgap-qgapGramReturn_mode": [
+  "qgap-qgapGramReturn_ratio"
+ ],
+ "qgap-qgapGramRound_scale": [
+  "qgap-qgapGramRound_near",
+  "qgap-qgapGramRound_relative"
+ ],
+ "qgap-qgapGramStrip_dyadicStrip": [
+  "qgap-qgapGramLift_dyadicPrefix",
+  "qgap-qgapGramStrip_prefixStrip"
+ ],
+ "qgap-qgapGramStrip_growth": [
+  "qgap-qgapGramStrip_bridge",
+  "qgap-qgapGramStrip_unrestricted"
+ ],
+ "qgap-qgapGramStrip_mertensReciprocal_analytic": [
+  "qgap-qgapGramStrip_cut_growth",
+  "qgap-qgapGramStrip_cut_local"
+ ],
+ "qgap-qgapGramStrip_mertensReciprocal_euler": [
+  "qgap-qgapGramStrip_mellin_cut_eq"
+ ],
+ "qgap-qgapGramStrip_prefixStrip": [
+  "qgap-qgapGramStrip_growth",
+  "qgap-qgapGramStrip_right_zero_free_of_mertens"
+ ],
+ "qgap-qgapGramStrip_regularizedZeta_analytic": [
+  "qgap-qgapGramStrip_regularizedZeta_germ"
+ ],
+ "qgap-qgapGramStrip_restore": [
+  "qgap-qgapGramStrip_primeFlip"
+ ],
+ "qgap-qgapGramStrip_restoreBound": [
+  "qgap-qgapGramStrip_restore"
+ ],
+ "qgap-qgapGramStrip_right_zero_free_of_mertens": [
+  "qgap-qgapGramStrip_mertensReciprocal_analytic",
+  "qgap-qgapGramStrip_mertensReciprocal_euler",
+  "qgap-qgapGramStrip_regularizedZeta_analytic",
+  "qgap-qgapGramStrip_regularizedZeta_germ"
+ ],
+ "qgap-qgapGramStrip_unrestricted": [
+  "qgap-qgapGramStrip_restoreBound"
  ],
  "qgap-qgapGrid18_common_grid": [
   "qgap-qgapGrid18_bridge_bounds",
@@ -3416,6 +3551,16 @@ window.AtlasSourceRefs={
   "qgap-qgapMoving_slide",
   "qgap-qgapTailPower_logShift"
  ],
+ "qgap-qgapNearTone_edgeCoeff": [
+  "qgap-qgapNearTone_edgeGap"
+ ],
+ "qgap-qgapNearTone_phaseTop": [
+  "qgap-qgapDoubleTone_uniqueTop"
+ ],
+ "qgap-qgapNearTone_topSurvives": [
+  "qgap-qgapNearTone_edgeCoeff",
+  "qgap-qgapNearTone_topSum"
+ ],
  "qgap-qgapNearbyMultipliers_charge": [
   "qgap-qgapNearbyMultipliers_opposite",
   "qgap-qgapNearbyMultipliers_subtractRows"
@@ -3516,6 +3661,13 @@ window.AtlasSourceRefs={
  "qgap-qgapOmegaLocal_strip": [
   "qgap-qgapOmegaLocal_edge"
  ],
+ "qgap-qgapOneProduct_asymmetric": [
+  "qgap-qgapOneProduct_center",
+  "qgap-qgapOneProduct_repair"
+ ],
+ "qgap-qgapOneProduct_discrepancy": [
+  "qgap-qgapOneProduct_center"
+ ],
  "qgap-qgapOrbitSign_restored": [
   "qgap-qgapOrbitSign_orient"
  ],
@@ -3527,6 +3679,9 @@ window.AtlasSourceRefs={
  ],
  "qgap-qgapPairCascade_linear": [
   "qgap-qgapPairCascade_telescope"
+ ],
+ "qgap-qgapParentMix_interference": [
+  "qgap-qgapParentMix_floorEnergy"
  ],
  "qgap-qgapPartnerBand_band": [
   "qgap-qgapPartnerBand_both",
@@ -3655,6 +3810,9 @@ window.AtlasSourceRefs={
   "qgap-qgapPolarRows_ledger",
   "qgap-qgapPolarRows_owners"
  ],
+ "qgap-qgapPrefixTrap_bill": [
+  "qgap-qgapPrefixTrap_splitBill"
+ ],
  "qgap-qgapPrimeBridge_actual": [
   "qgap-qgapPrimeBridge_parity"
  ],
@@ -3717,6 +3875,50 @@ window.AtlasSourceRefs={
  "qgap-qgapPrimeGram_transfer": [
   "qgap-qgapPrimeGram_squares"
  ],
+ "qgap-qgapPrimeHits_exactEnergy": [
+  "qgap-qgapPrimeHits_hit"
+ ],
+ "qgap-qgapPrimeHits_hit": [
+  "qgap-qgapGramLift_unit",
+  "qgap-qgapPrimeHits_integralHeight"
+ ],
+ "qgap-qgapPrimeHits_identity": [
+  "qgap-qgapPrimeHits_exactEnergy"
+ ],
+ "qgap-qgapPrimeHits_integralHeight": [
+  "qgap-qgapPrimeHits_integralStep"
+ ],
+ "qgap-qgapPrimeLanes_binary_catches_up": [
+  "qgap-qgapPrimeLanes_values"
+ ],
+ "qgap-qgapPrimeLanes_order_independent": [
+  "qgap-qgapPrimeLanes_split_eq"
+ ],
+ "qgap-qgapPrimeLanes_telescope": [
+  "qgap-qgapPrimeLanes_split_eq"
+ ],
+ "qgap-qgapPrimeLanes_witness": [
+  "qgap-qgapPrimeLanes_values"
+ ],
+ "qgap-qgapPrimeMoment_gain": [
+  "qgap-qgapPrimeMoment_mean",
+  "qgap-qgapPrimeWindow_window"
+ ],
+ "qgap-qgapPrimeMoment_hits": [
+  "qgap-qgapPrimeMoment_gain"
+ ],
+ "qgap-qgapPrimeOwner_converse": [
+  "qgap-qgapPrimeHits_identity"
+ ],
+ "qgap-qgapPrimeOwner_independent": [
+  "qgap-qgapGramStrip_primeFlip"
+ ],
+ "qgap-qgapPrimeOwner_noReuse": [
+  "qgap-qgapPrimeOwner_total"
+ ],
+ "qgap-qgapPrimeOwner_total": [
+  "qgap-qgapPrimeOwner_independent"
+ ],
  "qgap-qgapPrimePack_growth": [
   "qgap-qgapPrimePack_bounds"
  ],
@@ -3754,6 +3956,26 @@ window.AtlasSourceRefs={
  "qgap-qgapPrimeReturn_splitRow": [
   "qgap-qgapCutProbe_kernel"
  ],
+ "qgap-qgapPrimeSky_clock": [
+  "qgap-qgapPrimeSky_angle",
+  "qgap-qgapPrimeSky_phase"
+ ],
+ "qgap-qgapPrimeSky_energy": [
+  "qgap-qgapPrimeSky_read"
+ ],
+ "qgap-qgapPrimeSky_read": [
+  "qgap-qgapPrimeSky_clock"
+ ],
+ "qgap-qgapPrimeSky_runRead": [
+  "qgap-qgapPrimeSky_signedSquare"
+ ],
+ "qgap-qgapPrimeSky_signedSquare": [
+  "qgap-qgapPrimeSky_read"
+ ],
+ "qgap-qgapPrimeSky_transport": [
+  "qgap-qgapGramStrip_primeFlip",
+  "qgap-qgapPrimeSky_clock"
+ ],
  "qgap-qgapPrimeTail_allPeriods": [
   "qgap-qgapOccupancyBand_ladder"
  ],
@@ -3781,6 +4003,67 @@ window.AtlasSourceRefs={
  "qgap-qgapPrimeTwist_residual": [
   "qgap-qgapCrossProbe_localCost",
   "qgap-qgapPrimeTwist_splitCore"
+ ],
+ "qgap-qgapPrimeVote_absorb": [
+  "qgap-qgapPrimeVote_average"
+ ],
+ "qgap-qgapPrimeVote_average": [
+  "qgap-qgapPrimeVote_change",
+  "qgap-qgapPrimeVote_sizeVote",
+  "qgap-qgapPrimeVote_start"
+ ],
+ "qgap-qgapPrimeVote_change": [
+  "qgap-qgapGramLift_unit",
+  "qgap-qgapPrimeVote_finish",
+  "qgap-qgapPrimeVote_sizeVote",
+  "qgap-qgapPrimeVote_still"
+ ],
+ "qgap-qgapPrimeVote_fixed": [
+  "qgap-qgapPrimeVote_absorb"
+ ],
+ "qgap-qgapPrimeVote_paid": [
+  "qgap-qgapPrimeVote_still",
+  "qgap-qgapPrimeVote_voted"
+ ],
+ "qgap-qgapPrimeVote_start": [
+  "qgap-qgapPrimeHits_hit",
+  "qgap-qgapPrimeVote_finish",
+  "qgap-qgapPrimeVote_paid"
+ ],
+ "qgap-qgapPrimeWalk_account": [
+  "qgap-qgapPrimeWalk_flip",
+  "qgap-qgapPrimeWalk_single"
+ ],
+ "qgap-qgapPrimeWalk_diag_le": [
+  "qgap-qgapGramLift_unit"
+ ],
+ "qgap-qgapPrimeWalk_flip": [
+  "qgap-qgapGramStrip_primeFlip"
+ ],
+ "qgap-qgapPrimeWalk_sufficient": [
+  "qgap-qgapPrimeWalk_account",
+  "qgap-qgapPrimeWalk_count_le",
+  "qgap-qgapPrimeWalk_diag_le"
+ ],
+ "qgap-qgapPrimeWindow_move": [
+  "qgap-qgapGramLift_unit",
+  "qgap-qgapPrimeWindow_variation"
+ ],
+ "qgap-qgapPrimeWindow_origin": [
+  "qgap-qgapPrimeWalk_flip"
+ ],
+ "qgap-qgapPrimeWindow_shifts": [
+  "qgap-qgapPrimeWindow_move"
+ ],
+ "qgap-qgapPrimeWindow_variation": [
+  "qgap-qgapGramLift_unit"
+ ],
+ "qgap-qgapPrimeWindow_window": [
+  "qgap-qgapPrimeWalk_account",
+  "qgap-qgapPrimeWalk_count_le",
+  "qgap-qgapPrimeWalk_diag_le",
+  "qgap-qgapPrimeWindow_origin",
+  "qgap-qgapPrimeWindow_shifts"
  ],
  "qgap-qgapProbeRank_restore": [
   "qgap-qgapPrimeTail_combine"
@@ -3810,6 +4093,98 @@ window.AtlasSourceRefs={
  ],
  "qgap-qgapProfileInterference_strip": [
   "qgap-qgapProfileInterference_transfer"
+ ],
+ "qgap-qgapPulseChain_chain": [
+  "qgap-qgapPulseChain_doubleCost",
+  "qgap-qgapPulse_transfer"
+ ],
+ "qgap-qgapPulseChain_changeCost": [
+  "qgap-qgapPulseChain_mixed",
+  "qgap-qgapPulse_symm"
+ ],
+ "qgap-qgapPulseChain_doubleCost": [
+  "qgap-qgapPulseChain_changeCost"
+ ],
+ "qgap-qgapPulseChain_mixed": [
+  "qgap-qgapPulse_cross",
+  "qgap-qgapPulse_splitQ",
+  "qgap-qgapPulse_symm"
+ ],
+ "qgap-qgapPulseJoint_back": [
+  "qgap-qgapPulseJoint_measure"
+ ],
+ "qgap-qgapPulseJoint_countTransfer": [
+  "qgap-qgapPulseJoint_pulseMass",
+  "qgap-qgapPulse_uniform"
+ ],
+ "qgap-qgapPulseJoint_measure": [
+  "qgap-qgapPulseJoint_rescale",
+  "qgap-qgapPulse_uniform"
+ ],
+ "qgap-qgapPulseJoint_rescale": [
+  "qgap-qgapPulseJoint_joint_eq"
+ ],
+ "qgap-qgapPulseJoint_target": [
+  "qgap-qgapPulseJoint_measure"
+ ],
+ "qgap-qgapPulseOverlap_bandControl": [
+  "qgap-qgapPulseOverlap_lock",
+  "qgap-qgapPulseOverlap_sharedProbe"
+ ],
+ "qgap-qgapPulseRate_amplitude": [
+  "qgap-qgapGramLift_unit"
+ ],
+ "qgap-qgapPulseRate_massCount": [
+  "qgap-qgapPulseRate_amplitude"
+ ],
+ "qgap-qgapPulseRate_saving": [
+  "qgap-qgapPulseJoint_countTransfer",
+  "qgap-qgapPulseRate_massCount"
+ ],
+ "qgap-qgapPulseStrip_fromBand": [
+  "qgap-qgapGramLift_unit",
+  "qgap-qgapPulseStrip_dif",
+  "qgap-qgapPulseStrip_fit"
+ ],
+ "qgap-qgapPulseStrip_pulseStrip": [
+  "qgap-qgapGramStrip_prefixStrip",
+  "qgap-qgapPulseRate_bandTotal",
+  "qgap-qgapPulseStrip_fromBand"
+ ],
+ "qgap-qgapPulse_budget": [
+  "qgap-qgapPulse_reset",
+  "qgap-qgapPulse_step",
+  "qgap-qgapPulse_telescope"
+ ],
+ "qgap-qgapPulse_cross": [
+  "qgap-qgapGramLift_segment",
+  "qgap-qgapPulse_small"
+ ],
+ "qgap-qgapPulse_exactChange": [
+  "qgap-qgapPulse_splitQ",
+  "qgap-qgapPulse_symm"
+ ],
+ "qgap-qgapPulse_interference": [
+  "qgap-qgapPulse_exactChange",
+  "qgap-qgapPulse_splitQ"
+ ],
+ "qgap-qgapPulse_small": [
+  "qgap-qgapPulse_bound",
+  "qgap-qgapPulse_telescope"
+ ],
+ "qgap-qgapPulse_sparse": [
+  "qgap-qgapPulse_budget",
+  "qgap-qgapPulse_step"
+ ],
+ "qgap-qgapPulse_transfer": [
+  "qgap-qgapPulse_budget",
+  "qgap-qgapPulse_cross",
+  "qgap-qgapPulse_exactChange"
+ ],
+ "qgap-qgapPulse_uniform": [
+  "qgap-qgapGramLift_top_le",
+  "qgap-qgapGramLift_unit",
+  "qgap-qgapPulse_transfer"
  ],
  "qgap-qgapRadicalProbe_forced": [
   "qgap-qgapRadicalProbe_multiple"
@@ -3947,6 +4322,11 @@ window.AtlasSourceRefs={
  "qgap-qgapRoughParity_separated": [
   "qgap-qgapRoughParity_band"
  ],
+ "qgap-qgapRoughStrip_combined": [
+  "qgap-qgapRoughStrip_dropCost",
+  "qgap-qgapRoughStrip_replaceRow",
+  "qgap-qgapRoughStrip_switch"
+ ],
  "qgap-qgapRowMirror_decode": [
   "qgap-qgapRowMirror_winding"
  ],
@@ -4065,6 +4445,53 @@ window.AtlasSourceRefs={
  ],
  "qgap-qgapShortOffset_gram": [
   "qgap-qgapShortOffset_energy"
+ ],
+ "qgap-qgapSiblingGap_clipped": [
+  "qgap-qgapSiblingGap_localBound"
+ ],
+ "qgap-qgapSiblingGap_localBound": [
+  "qgap-qgapSiblingGap_cost",
+  "qgap-qgapSiblingGap_excess"
+ ],
+ "qgap-qgapSignedArc_actual": [
+  "qgap-qgapSignedArc_budget",
+  "qgap-qgapSignedArc_inArc",
+  "qgap-qgapSignedArc_together",
+  "qgap-qgapSignedArc_transfer"
+ ],
+ "qgap-qgapSignedArc_actualNecessary": [
+  "qgap-qgapSignedArc_budget",
+  "qgap-qgapSignedArc_inArc",
+  "qgap-qgapSignedArc_necessary"
+ ],
+ "qgap-qgapSignedArc_arc": [
+  "qgap-qgapSignedArc_chord"
+ ],
+ "qgap-qgapSignedArc_constantCost": [
+  "qgap-qgapSignedArc_actual"
+ ],
+ "qgap-qgapSignedArc_necessary": [
+  "qgap-qgapSignedArc_logTail",
+  "qgap-qgapSignedArc_together",
+  "qgap-qgapSignedArc_transfer",
+  "qgap-qgapSignedEdges_zeroFree"
+ ],
+ "qgap-qgapSignedArc_together": [
+  "qgap-qgapSignedArc_expandTerm"
+ ],
+ "qgap-qgapSignedArc_transfer": [
+  "qgap-qgapSignedArc_arc",
+  "qgap-qgapSignedArc_tail",
+  "qgap-qgapSignedEdges_recombine"
+ ],
+ "qgap-qgapSignedEdges_triangles": [
+  "qgap-qgapSignedEdges_splitPair"
+ ],
+ "qgap-qgapSignedReturn_coefficient": [
+  "qgap-qgapSignedReturn_reciprocal"
+ ],
+ "qgap-qgapSingletonGap_deficit": [
+  "qgap-qgapSiblingGap_split"
  ],
  "qgap-qgapSixGrid_actual": [
   "qgap-qgapLaneFold_start"
@@ -4224,6 +4651,36 @@ window.AtlasSourceRefs={
  "qgap-qgapSmallGrid_total": [
   "qgap-qgapConductorFold_sumShells",
   "qgap-qgapSmallGrid_initial"
+ ],
+ "qgap-qgapSparseArea_cost": [
+  "qgap-qgapSparseArea_count"
+ ],
+ "qgap-qgapSparseArea_entries": [
+  "qgap-qgapFiveLane_pairBound"
+ ],
+ "qgap-qgapSparseArea_moment": [
+  "qgap-qgapSparseArea_cost",
+  "qgap-qgapSparseArea_mono",
+  "qgap-qgapSparseArea_step"
+ ],
+ "qgap-qgapSparseArea_quarter": [
+  "qgap-qgapSparseArea_scale",
+  "qgap-qgapSparseArea_sparse"
+ ],
+ "qgap-qgapSparseArea_sparse": [
+  "qgap-qgapFiveLane_blocks",
+  "qgap-qgapSparseArea_moment"
+ ],
+ "qgap-qgapSparseArea_step": [
+  "qgap-qgapSparseArea_entries",
+  "qgap-qgapSparseArea_nonempty",
+  "qgap-qgapSparseArea_unbiased"
+ ],
+ "qgap-qgapSparseArea_total": [
+  "qgap-qgapSparseArea_row"
+ ],
+ "qgap-qgapSparseArea_unbiased": [
+  "qgap-qgapSparseArea_total"
  ],
  "qgap-qgapSparseStrip_greedy": [
   "qgap-qgapSparseStrip_steer"
@@ -4696,6 +5153,13 @@ window.AtlasSourceRefs={
  ],
  "qgap-qgapWalk16_weighted_test": [
   "qgap-qgapWalk16_integer_support"
+ ],
+ "qgap-qgapWeilGram_both": [
+  "qgap-qgapWeilGram_identityEntry",
+  "qgap-qgapWeilGram_traceBudget"
+ ],
+ "qgap-qgapWeilGram_identityEntry": [
+  "qgap-qgapWeilGram_transport"
  ],
  "qgap-qgapWeilMasks_exactTest": [
   "qgap-qgapWeilMasks_sharp"
