@@ -4418,6 +4418,9 @@ window.AtlasSourceRefs={
  "qgap-qgapResponse21_reinforcement": [
   "qgap-qgapResponse21_threshold_response"
  ],
+ "qgap-qgapRoughCut_slab": [
+  "qgap-qgapRoughCut_window"
+ ],
  "qgap-qgapRoughParity_band": [
   "qgap-qgapRoughParity_gap",
   "qgap-qgapRoughParity_ratio"
