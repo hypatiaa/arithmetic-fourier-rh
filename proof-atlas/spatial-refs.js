@@ -3921,6 +3921,12 @@ window.AtlasSourceRefs={
  "qgap-qgapPrimeMoment_hits": [
   "qgap-qgapPrimeMoment_gain"
  ],
+ "qgap-qgapPrimeOverlap_triple": [
+  "qgap-qgapPrimeOverlap_cubeSum"
+ ],
+ "qgap-qgapPrimeOverlap_wedge": [
+  "qgap-qgapPrimeOverlap_path"
+ ],
  "qgap-qgapPrimeOwner_converse": [
   "qgap-qgapPrimeHits_identity"
  ],
