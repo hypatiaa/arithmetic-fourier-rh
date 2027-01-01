@@ -3010,6 +3010,27 @@ window.AtlasSourceRefs={
  "qgap-qgapHitGrid_total": [
   "qgap-qgapHitGrid_geometric"
  ],
+ "qgap-qgapHitLens_cap": [
+  "qgap-qgapHitLens_piece"
+ ],
+ "qgap-qgapHitLens_energy": [
+  "qgap-qgapHitLens_transfer"
+ ],
+ "qgap-qgapHitLens_increment": [
+  "qgap-qgapHitLens_piece"
+ ],
+ "qgap-qgapHitLens_lower": [
+  "qgap-qgapHitLens_piece"
+ ],
+ "qgap-qgapHitLens_noThird": [
+  "qgap-qgapHitLens_rangeBound"
+ ],
+ "qgap-qgapHitLens_partition": [
+  "qgap-qgapHitLens_increment"
+ ],
+ "qgap-qgapHitLens_rangeBound": [
+  "qgap-qgapHitLens_piece"
+ ],
  "qgap-qgapHitStarts_dyadic": [
   "qgap-qgapHitStarts_slots"
  ],
