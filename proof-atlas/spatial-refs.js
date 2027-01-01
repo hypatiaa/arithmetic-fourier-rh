@@ -3690,6 +3690,9 @@ window.AtlasSourceRefs={
  "qgap-qgapPairCascade_linear": [
   "qgap-qgapPairCascade_telescope"
  ],
+ "qgap-qgapPairCut_exclude": [
+  "qgap-qgapPairCut_margin"
+ ],
  "qgap-qgapParentMix_interference": [
   "qgap-qgapParentMix_floorEnergy"
  ],
